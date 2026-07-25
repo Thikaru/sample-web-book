@@ -4056,6 +4056,69 @@ dlIndeterminate.addEventListener("click", () => {
 }`,
     js: ``,
   },
+
+  {
+    id: "html-details-exclusive-accordion",
+    title: "details の name属性 — JSなしで排他的アコーディオン",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    date: "2026-07-25",
+    summary:
+      "複数のdetailsに同じname属性を付けるだけで「1つ開くと他が自動で閉じる」排他的アコーディオンになる。JS不要でFAQなどに便利。",
+    description:
+      "details要素はもともと1つずつ独立して開閉するもので、複数並べても全部同時に開いたままにできてしまいます。「1つ開いたら他は自動で閉じる」いわゆる排他的アコーディオン(exclusive accordion)を作るには、以前はJavaScriptで自前管理する必要がありました。そこに追加されたのがdetailsのname属性です。同じname値を持つdetails同士を1つのグループとして扱い、そのうちどれか1つを開くと、同じグループの他のdetailsをブラウザが自動的に閉じてくれます。グループ内の要素は兄弟要素である必要はなく、離れた場所にあってもname値さえ揃っていれば正しく連動します。この機能はChrome 120、Safari 17.2、Firefox 130(2024年後半に安定版で有効化)で対応が進み、主要ブラウザで広く使えるようになっています。ただし対応前の古いブラウザでは通常のdetailsとして(排他にならず)動作するだけなので、致命的な壊れ方はしません。",
+    points: [
+      "同じname属性を持つdetails同士は1グループになり、1つ開くと他が自動で閉じる",
+      "JSでのopen/closeの手動管理が不要になり、HTMLだけでFAQやアコーディオンメニューが作れる",
+      "グループ内の要素は兄弟である必要はない(name値だけで紐づく)。未対応環境でも通常のdetailsとして壊れずに動く",
+    ],
+    html: `<h2>❓ よくある質問(排他的アコーディオン)</h2>
+<details name="faq">
+  <summary>送料はいくらですか?</summary>
+  <p>全国一律 500円です。5,000円以上のご注文で送料無料になります。</p>
+</details>
+<details name="faq">
+  <summary>返品はできますか?</summary>
+  <p>商品到着後30日以内であれば返品を受け付けています。</p>
+</details>
+<details name="faq">
+  <summary>支払い方法は何がありますか?</summary>
+  <p>クレジットカード・銀行振込・代金引換に対応しています。</p>
+</details>
+<p class="hint">同じ name="faq" を持つ3つのdetailsのうち、開けるのは常に1つだけ。試しに複数クリックしてみて。</p>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+details {
+  border: 2px solid #f0cfe0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #b05585;
+  background: #fff6fa;
+}
+details[open] summary {
+  background: #ffe3f0;
+}
+details p {
+  margin: 0;
+  padding: 10px 14px;
+  color: #555;
+}
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #777;
+}`,
+    js: ``,
+  },
 ];
 
 /* ---------------------------------------------------------
