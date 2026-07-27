@@ -4119,6 +4119,120 @@ details p {
 }`,
     js: ``,
   },
+
+  {
+    id: "js-classlist-toggle",
+    title: "classList — クラスの出し入れでUIを操る",
+    category: "JS",
+    level: "基礎",
+    date: "2026-07-27",
+    summary:
+      "タスクをクリックして完了クラスをtoggle、ボタンでまとめてadd/removeして、classListの基本メソッド(add/remove/toggle/contains)を体で覚える見本。",
+    description:
+      "要素が持つクラスをJavaScriptから操作したいとき、element.className = \"foo bar\" のように文字列を直接書き換える方法もありますが、これでは既存のクラスをうっかり消してしまったり、スペースの有無でtypoが起きたりしがちです。classListプロパティを使うと、要素が持つクラスの集合をDOMTokenListという専用の形で安全に操作できます。add(name)で追加、remove(name)で削除、toggle(name)で「あれば外す・なければ付ける」を1回の呼び出しで切り替え、contains(name)で今そのクラスを持っているかどうかをtrue/falseで判定できます。toggle()は第2引数に真偽値を渡すと、その値に応じて明示的にon/offを指定することもできます(例: list.classList.toggle(\"done\", isDone))。見た目の変化そのものはCSS側で「.doneクラスがついた要素はこう見せる」という形であらかじめ定義しておき、JS側は『クラスを付けるか外すか』という状態の管理だけに専念するのが定石です。こうしておくと見た目(CSS)とロジック(JS)の役割がはっきり分かれ、あとから見た目だけ変えたいときもCSSを直すだけで済みます。classListはモダンブラウザはもちろん、かなり昔のブラウザからも使える、非常に安定した基礎的なAPIです。",
+    points: [
+      "add(name) / remove(name) / toggle(name) / contains(name) の4つを覚えれば、クラスの出し入れのほとんどをカバーできる",
+      "toggle(name, force) のように第2引数へ真偽値を渡すと、条件に応じて明示的にon/offを指定できる",
+      "見た目の変化はCSS側で「クラスが付いた状態」を定義し、JSは付け外しの判断だけに専念すると役割がすっきり分かれる",
+    ],
+    html: `<h1>classList — クラスの出し入れでUIを操る</h1>
+<p class="lead">タスクをクリックすると完了/未完了を切り替えます。見た目を直接書き換えず、「done」というクラスの有無で表現しています。</p>
+
+<ul id="taskList" class="task-list">
+  <li class="task">牛乳を買う</li>
+  <li class="task">HTMLの見本を1つ追加する</li>
+  <li class="task">部屋を片付ける</li>
+  <li class="task">本を10ページ読む</li>
+</ul>
+
+<div class="buttons">
+  <button id="markAllBtn" type="button">全部完了にする</button>
+  <button id="resetBtn" type="button">全部リセット</button>
+</div>
+
+<p id="status" class="status">完了: 0 / 4</p>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+.lead { font-size: 13px; color: #6b7a99; margin-bottom: 14px; }
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task {
+  padding: 10px 14px;
+  background: #f3f6ff;
+  border: 1px solid #d7e0fb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+.task:hover { background: #e8edff; }
+.task.done {
+  background: #eef7ee;
+  border-color: #cfe8cf;
+  color: #7c8b7c;
+  text-decoration: line-through;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.buttons button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2c9e6b;
+  color: white;
+  cursor: pointer;
+}
+.buttons button:hover { background: #227d55; }
+#resetBtn { background: #9aa5b1; }
+#resetBtn:hover { background: #7c8794; }
+
+.status { font-size: 14px; font-weight: bold; color: #2c9e6b; }`,
+    js: `const taskList = document.getElementById("taskList");
+const status = document.getElementById("status");
+const markAllBtn = document.getElementById("markAllBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+function updateStatus() {
+  const tasks = taskList.querySelectorAll(".task");
+  const doneCount = [...tasks].filter((task) => task.classList.contains("done")).length;
+  status.textContent = \`完了: \${doneCount} / \${tasks.length}\`;
+}
+
+taskList.addEventListener("click", (event) => {
+  const task = event.target.closest(".task");
+  if (!task) return;
+  // toggleは「あれば外す・なければ付ける」を1回で行う。第2引数に真偽値を渡せば明示的にon/offもできる
+  task.classList.toggle("done");
+  updateStatus();
+});
+
+markAllBtn.addEventListener("click", () => {
+  taskList.querySelectorAll(".task").forEach((task) => task.classList.add("done"));
+  updateStatus();
+});
+
+resetBtn.addEventListener("click", () => {
+  taskList.querySelectorAll(".task").forEach((task) => task.classList.remove("done"));
+  updateStatus();
+});
+
+updateStatus();`,
+  },
 ];
 
 /* ---------------------------------------------------------
