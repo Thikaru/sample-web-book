@@ -4348,6 +4348,128 @@ taskList.addEventListener("drop", (event) => {
   status.textContent = \`並べ替えの回数: \${dragCount}\`;
 });`,
   },
+
+  {
+    id: "js-optional-chaining",
+    title: "オプショナルチェーン(?.)とNull合体演算子(??)",
+    category: "JS",
+    level: "基礎",
+    date: "2026-08-01",
+    summary:
+      "ネストしたプロパティが存在するかわからないときに ?. で安全にたどり、?? で「値がない時だけ」既定値に切り替える書き方の見本。",
+    description:
+      "オプショナルチェーン(?.)は、プロパティアクセスやメソッド呼び出しの途中でオブジェクトがnullまたはundefinedだった場合に、エラーを投げずにundefinedを返す演算子です。従来はuser && user.address && user.address.cityのように何段階もnullチェックを重ねる必要がありましたが、user?.address?.cityと書くだけで同じ安全性を得られます。プロパティアクセス(?.)だけでなく、関数呼び出し(?.())や計算プロパティアクセス(?.[])にも使えます。合わせてよく使われるのがNull合体演算子(??)で、左辺がnullまたはundefinedのときだけ右辺の既定値に置き換わります。よく似た||との違いは、||が0や空文字列、falseなどすべてのfalsy値を置き換えてしまうのに対し、??はnull/undefinedだけを対象にする点です。年齢0や空文字列のニックネームのように「値として意図的に設定されたfalsy値」を残したい場面では??を使うのが安全です。どちらもECMAScript 2020(ES2020)で標準化された構文で、MDNのBaseline判定では2020年7月時点でWidely Availableとなっており、主要ブラウザで長く安定して使えます。",
+    points: [
+      "user.address?.city のように ?. をつなげると、途中のaddressがnull/undefinedでもエラーにならずundefinedを返す(&&を重ねるnullチェックが不要になる)",
+      "?? は左辺がnullまたはundefinedのときだけ右辺の既定値を使う。0や空文字列など「値としては存在するfalsy値」はそのまま残るのが||との決定的な違い",
+      "?.() で関数呼び出し、?.[] で計算プロパティアクセスも安全にできる。ES2020で標準化され、2020年7月時点でBaseline Widely Available"
+    ],
+    html: `<h1>ユーザープロフィールカード</h1>
+<p class="lead">存在するかわからないネストしたプロパティを、?.(オプショナルチェーン)と??(Null合体演算子)で安全に読み取る見本です。ボタンでユーザーを切り替えてみてください。</p>
+
+<div class="controls">
+  <button class="active">田中さん</button>
+  <button>鈴木さん</button>
+  <button>佐藤さん</button>
+</div>
+
+<div id="card" class="card"></div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+.lead { font-size: 13px; color: #6b7a99; margin-bottom: 14px; }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.controls button {
+  padding: 8px 14px;
+  border: 2px solid #d8e0f0;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+.controls button.active {
+  background: #3a6df0;
+  border-color: #3a6df0;
+  color: #fff;
+}
+
+.card {
+  border: 1px solid #e2e8f5;
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #f8faff;
+}
+.card h2 { margin: 0 0 10px; font-size: 17px; }
+.card dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+.card dt { color: #6b7a99; font-size: 12px; }
+.card dd { margin: 0; font-size: 13px; font-weight: bold; }`,
+    js: `const users = [
+  { name: "田中", age: 28, nickname: "たなたな", address: { city: "東京都" }, social: { twitter: "@tanaka_dev" } },
+  { name: "鈴木", age: 0, nickname: "", address: { city: "" }, social: null },
+  { name: "佐藤", age: null },
+];
+
+const card = document.getElementById("card");
+const buttons = document.querySelectorAll(".controls button");
+
+function render(index) {
+  const user = users[index];
+
+  // ?. で存在しないかもしれないネストのプロパティを安全にたどる(途中がnull/undefinedならundefinedを返す)
+  const city = user.address?.city;
+  const twitter = user.social?.twitter;
+
+  // ?? は左辺がnull/undefinedのときだけ右辺に切り替わる(0や""は「値がある」として残る)
+  const ageText = user.age ?? "非公開";
+  const nicknameNullish = user.nickname ?? "(未設定)";
+  const nicknameOr = user.nickname || "(未設定)"; // 比較用:||だと""や0も置き換わってしまう
+
+  const rows = [
+    ["年齢 (?? 使用)", String(ageText)],
+    ["市区町村", city ?? "登録なし"],
+    ["Twitter", twitter ?? "登録なし"],
+    ["ニックネーム (?? 使用)", '"' + nicknameNullish + '"'],
+    ["ニックネーム (|| 使用・比較用)", '"' + nicknameOr + '"'],
+  ];
+
+  card.textContent = "";
+
+  const h2 = document.createElement("h2");
+  h2.textContent = user.name;
+  card.appendChild(h2);
+
+  const dl = document.createElement("dl");
+  rows.forEach(([label, value]) => {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    dl.appendChild(dt);
+    dl.appendChild(dd);
+  });
+  card.appendChild(dl);
+
+  buttons.forEach((b, i) => b.classList.toggle("active", i === index));
+}
+
+buttons.forEach((btn, i) => {
+  btn.addEventListener("click", () => render(i));
+});
+
+render(0);`,
+  },
 ];
 
 /* ---------------------------------------------------------
