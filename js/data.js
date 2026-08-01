@@ -4233,6 +4233,121 @@ resetBtn.addEventListener("click", () => {
 
 updateStatus();`,
   },
+
+  {
+    id: "html-drag-and-drop",
+    title: "HTML Drag and Drop API — draggable属性で並べ替え",
+    category: "HTML",
+    level: "応用",
+    date: "2026-07-30",
+    summary:
+      "要素にdraggable属性を付けてdragstart/dragover/dropイベントを組み合わせるだけで、マウスで自由に並べ替えられるリストが作れる見本。",
+    description:
+      "HTML Drag and Drop APIは、要素に draggable=\"true\" を付けて dragstart・dragover・drop などのイベントを組み合わせることで、マウス操作によるドラッグ&ドロップをブラウザ標準の仕組みだけで実現できるAPIです。ドラッグされている要素の情報はDataTransferオブジェクトに載せて運び、dragstart側で event.dataTransfer.setData(\"text/plain\", id) のように保存し、drop側で event.dataTransfer.getData(\"text/plain\") として取り出します。ドロップを受け付ける側の要素では、既定動作(ドロップを許可しない)を dragover イベントで event.preventDefault() することで初めて drop イベントが発火するようになる点に注意が必要です。マウス・トラックパッド操作については主要デスクトップブラウザで長らく安定して使えていますが、モバイルでは事情が異なり、iOS/iPadOS Safariは外付けマウスやApple Pencilなどでの操作には対応している一方、指によるタッチ操作からはdragイベントが発火しません(Android版Firefoxも同様に指タッチでは動きません)。そのためスマホでも並べ替えを提供したい場合は、Pointer Eventsを使った自前実装(このサイトのjs-drag-cardのような方式)や、タッチ対応のドラッグライブラリを別途組み合わせる必要があります。",
+    points: [
+      "draggable=\"true\" を付けた要素はdragstart / dragend、受け皿側はdragover / drop などのイベントを持つ",
+      "運ぶデータはevent.dataTransferにsetData/getDataで出し入れする。drop側はdragoverでpreventDefault()しないと発火しない",
+      "デスクトップのマウス操作では広く安定して使えるが、スマホの指タッチではdragイベントが発火しないため要注意(Pointer Eventsでの代替実装が必要)",
+    ],
+    html: `<h1>タスクをドラッグして並べ替え</h1>
+<p class="lead">カードをつかんで上下にドラッグすると順番を入れ替えられます(マウス・トラックパッド向け)。</p>
+
+<ul id="taskList" class="drag-list">
+  <li class="drag-item" draggable="true" data-id="1">📄 企画書をまとめる</li>
+  <li class="drag-item" draggable="true" data-id="2">📞 クライアントに連絡</li>
+  <li class="drag-item" draggable="true" data-id="3">🎨 デザイン案を確認</li>
+  <li class="drag-item" draggable="true" data-id="4">🚀 リリース準備</li>
+</ul>
+
+<p id="status" class="status">並べ替えの回数: 0</p>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+.lead { font-size: 13px; color: #6b7a99; margin-bottom: 14px; }
+
+.drag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drag-item {
+  padding: 12px 14px;
+  background: #fff8ec;
+  border: 2px solid #f0d9a6;
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  transition: background 0.15s, opacity 0.15s, border-color 0.15s;
+}
+.drag-item:active { cursor: grabbing; }
+.drag-item.dragging {
+  opacity: 0.4;
+}
+.drag-item.drag-over {
+  border-color: #d98c2b;
+  background: #ffedcf;
+}
+
+.status { font-size: 13px; color: #b5772c; font-weight: bold; }`,
+    js: `const taskList = document.getElementById("taskList");
+const status = document.getElementById("status");
+let dragCount = 0;
+let draggedItem = null;
+
+taskList.addEventListener("dragstart", (event) => {
+  const item = event.target.closest(".drag-item");
+  if (!item) return;
+  draggedItem = item;
+  // ドラッグ中の要素のidをDataTransferに載せて運ぶ
+  event.dataTransfer.setData("text/plain", item.dataset.id);
+  event.dataTransfer.effectAllowed = "move";
+  item.classList.add("dragging");
+});
+
+taskList.addEventListener("dragend", (event) => {
+  const item = event.target.closest(".drag-item");
+  if (item) item.classList.remove("dragging");
+  taskList.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
+});
+
+taskList.addEventListener("dragover", (event) => {
+  const item = event.target.closest(".drag-item");
+  if (!item || item === draggedItem) return;
+  // dropイベントを発火させるには既定動作をキャンセルする必要がある
+  event.preventDefault();
+  item.classList.add("drag-over");
+});
+
+taskList.addEventListener("dragleave", (event) => {
+  const item = event.target.closest(".drag-item");
+  if (item) item.classList.remove("drag-over");
+});
+
+taskList.addEventListener("drop", (event) => {
+  event.preventDefault();
+  const target = event.target.closest(".drag-item");
+  if (!target || !draggedItem || target === draggedItem) return;
+  target.classList.remove("drag-over");
+
+  // targetの直前に挿入するか直後に挿入するかをDOM順で判定する
+  const items = [...taskList.children];
+  const draggedIndex = items.indexOf(draggedItem);
+  const targetIndex = items.indexOf(target);
+  if (draggedIndex < targetIndex) {
+    target.after(draggedItem);
+  } else {
+    target.before(draggedItem);
+  }
+
+  dragCount++;
+  status.textContent = \`並べ替えの回数: \${dragCount}\`;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
