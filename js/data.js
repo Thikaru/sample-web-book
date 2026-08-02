@@ -4470,6 +4470,92 @@ buttons.forEach((btn, i) => {
 
 render(0);`,
   },
+
+  {
+    id: "html-fieldset-output",
+    title: "fieldset・legend・outputで作る割り勘計算フォーム",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-08-02",
+    summary:
+      "関連する入力をfieldsetでひとまとめにし、計算結果をoutput要素で表示する、フォームの基本の型。",
+    description:
+      "フォームが長くなってくると、「どの入力とどの入力が関連しているか」が見た目だけではわかりにくくなります。fieldsetは関連する入力欄をひとまとまりに囲むための要素で、中に置いたlegendがそのグループの見出しになります。ブラウザは既定でfieldsetの周りに枠線を描き、legendを枠線に重ねて表示します。スクリーンリーダーでもlegendはグループ名として読み上げられるため、「このinputは何についての入力か」が伝わりやすくなります。もう一つの主役がoutput要素で、input・selectなど何らかの計算や操作の「結果」を表示するために使います。for属性に計算のもとになった入力欄のid(スペース区切りで複数可)を書いておくと、「どの入力から導かれた結果か」という関連づけができます。output自体に計算機能があるわけではないので、値の更新はJavaScriptで行う必要がありますが、fieldset全体にinputイベントを1つ仕込むだけで、中の複数の入力すべての変更をまとめて拾えます(イベントデリゲーション)。fieldset・legend・outputはいずれもHTMLの基本的なフォーム要素として長年安定して使えます。",
+    points: [
+      "fieldsetは関連する入力をグループ化し、legendがその見出しになる(スクリーンリーダーでもグループ名として読み上げられる)",
+      "outputは計算・操作の結果を表示するための要素。for属性で「どの入力から計算したか」をid参照で紐づけられる",
+      "fieldset(またはform)にinputイベントを1つ仕込めば、中のすべての入力欄の変更をイベントデリゲーションでまとめて拾える",
+    ],
+    html: `<form>
+  <fieldset>
+    <legend>割り勘計算</legend>
+    <p>
+      <label for="total">合計金額(円)</label><br>
+      <input type="number" id="total" value="12000" min="0" step="100">
+    </p>
+    <p>
+      <label for="people">人数</label><br>
+      <input type="number" id="people" value="4" min="1" step="1">
+    </p>
+    <p class="result">
+      ひとり <output for="total people" id="perPerson">0</output> 円
+    </p>
+  </fieldset>
+</form>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+fieldset {
+  border: 2px solid #cfe0ff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  max-width: 320px;
+}
+legend {
+  padding: 0 8px;
+  font-weight: bold;
+  color: #3a6df0;
+}
+label {
+  font-size: 13px;
+  color: #4a5568;
+}
+input[type="number"] {
+  font-size: 15px;
+  padding: 6px 10px;
+  border: 2px solid #e2e8f5;
+  border-radius: 8px;
+  width: 140px;
+  margin-top: 4px;
+}
+.result {
+  margin-top: 14px;
+  font-size: 15px;
+}
+output {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3a6df0;
+}`,
+    js: `const form = document.querySelector("form");
+const total = document.getElementById("total");
+const people = document.getElementById("people");
+const output = document.getElementById("perPerson");
+
+function calc() {
+  // valueAsNumberは数値のinputを直接数値として読める(parseIntの手間が要らない)
+  const t = total.valueAsNumber || 0;
+  const p = people.valueAsNumber || 1;
+  const perPerson = Math.ceil(t / p);
+  output.textContent = perPerson.toLocaleString();
+}
+
+// fieldsetの中の入力ならどれが変わってもここに1つのリスナーで拾える(イベントデリゲーション)
+form.addEventListener("input", calc);
+
+calc();`,
+  },
 ];
 
 /* ---------------------------------------------------------
