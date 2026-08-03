@@ -4556,6 +4556,84 @@ form.addEventListener("input", calc);
 
 calc();`,
   },
+
+  {
+    id: "html-custom-element",
+    title: "カスタム要素をつくる — customElements.define",
+    category: "HTML",
+    level: "応用",
+    date: "2026-08-03",
+    summary:
+      "class extends HTMLElementとcustomElements.defineで、<like-button>のような独自タグを自作。Shadow DOMでスタイルも閉じ込める。",
+    description:
+      "カスタム要素(Custom Elements)は、独自のHTMLタグをJavaScriptで定義できる仕組みです。class extends HTMLElement でクラスを作り、customElements.define(\"タグ名\", クラス) で登録すると、<like-button> のようにまるで標準タグかのように書くだけで使える再利用部品になります。タグ名には必ずハイフンを含める必要があり(将来ブラウザが追加する標準タグ名との衝突を避けるため)、これによってブラウザは「これは独自タグだ」と判別します。attachShadow({ mode: \"open\" }) でShadow DOMを作ると、要素の中のHTML構造とCSSがページ本体から隔離され、外側のスタイルに影響されたり影響を与えたりしない、閉じた部品になります。HTMLElementを継承して作るこの方式(オートノマスなカスタム要素)とShadow DOMは、2020年1月時点で全主要ブラウザがBaseline対応済みの安定した機能で、Web Componentsという仕組みの中核をなしています。なお、既存のHTMLタグ(buttonなど)を拡張する「Customized Built-in Elements」という別方式は、SafariがサポートしないためBaseline未達である点に注意してください。",
+    points: [
+      "class extends HTMLElement { ... } と customElements.define(\"タグ名\", クラス) で独自タグを定義できる(タグ名は必ずハイフンを含む)",
+      "connectedCallback() は要素が実際にDOMへ挿入された瞬間に呼ばれる。属性を読むならconstructorより安全",
+      "attachShadow({ mode: \"open\" }) でShadow DOMを作ると、中のCSSがページ本体のスタイルと衝突しない",
+    ],
+    html: `<h1>カスタム要素 — &lt;like-button&gt;</h1>
+<p class="lead">JSで定義した独自タグを、標準タグと同じように書くだけで使える。</p>
+
+<like-button count="3"></like-button>
+<like-button count="12" label="ナイス"></like-button>
+<like-button></like-button>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+.lead { color: #a294b8; font-size: 13px; margin-bottom: 16px; }
+
+/* like-button自体はカスタム要素。ここでは並び方だけ外側から整える */
+like-button {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+}`,
+    js: `// HTMLElementを継承して、独自のふるまいを持つクラスを作る
+class LikeButton extends HTMLElement {
+  connectedCallback() {
+    // ページに実際に配置された瞬間に呼ばれる(属性がまだ無いconstructor内より安全)
+    const initial = Number(this.getAttribute("count")) || 0;
+    const label = this.getAttribute("label") || "Like";
+    let liked = false;
+
+    // Shadow DOMを作ると、中のHTML構造とCSSがページ本体から隔離される
+    const shadow = this.attachShadow({ mode: "open" });
+
+    const style = document.createElement("style");
+    style.textContent =
+      "button { display: inline-flex; align-items: center; gap: 6px; " +
+      "padding: 8px 16px; border: 2px solid #ff7ab6; border-radius: 999px; " +
+      "background: white; color: #ff7ab6; font-size: 15px; font-family: sans-serif; cursor: pointer; } " +
+      "button.liked { background: #ff7ab6; color: white; }";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.innerHTML =
+      '<span class="heart">🤍</span> <span class="label"></span> <span class="num"></span>';
+
+    shadow.append(style, button);
+
+    const heart = button.querySelector(".heart");
+    const labelEl = button.querySelector(".label");
+    const num = button.querySelector(".num");
+
+    labelEl.textContent = label;
+    num.textContent = initial;
+
+    button.addEventListener("click", () => {
+      liked = !liked;
+      heart.textContent = liked ? "❤️" : "🤍";
+      num.textContent = initial + (liked ? 1 : 0);
+      button.classList.toggle("liked", liked);
+    });
+  }
+}
+
+// タグ名とクラスを結びつける(タグ名は必ずハイフンを含む)
+customElements.define("like-button", LikeButton);`,
+  },
 ];
 
 /* ---------------------------------------------------------
