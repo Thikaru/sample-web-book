@@ -4634,6 +4634,144 @@ class LikeButton extends HTMLElement {
 // タグ名とクラスを結びつける(タグ名は必ずハイフンを含む)
 customElements.define("like-button", LikeButton);`,
   },
+
+  {
+    id: "js-set-collection",
+    title: "Set — 重複のないコレクションでタグを管理する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-08-07",
+    summary:
+      "タグ入力フォームをSetだけで実装。同じタグを何度追加しても増えない「重複しない集合」の性質を体で覚える見本。",
+    description:
+      "Set は「重複しない値の集まり」を表すビルトインオブジェクトで、配列と並んでよく使うデータ構造の1つです。new Set() で空のSetを作り、add(value) で値を追加しますが、すでに同じ値が入っていれば何も起きません(エラーにもならず、静かに無視されます)。この「同じ値かどうか」の判定は === とほぼ同じですが、NaN 同士は同じ値として扱われる点だけ異なります(SameValueZeroというアルゴリズム)。has(value) で存在確認、delete(value) で削除、size プロパティで件数を取得でき、配列の length のようにインデックスで要素へアクセスすることはできません。代わりに for...of やスプレッド構文 [...set] で挿入順のまま反復・配列化できるため、「配列からダブりを消す」用途では [...new Set(array)] という1行がよく使われます。存在確認(has)は配列の includes よりも高速に働くよう設計されているため、大量のデータに対して「入っているかどうか」だけを繰り返し調べたい場面(タグ・選択状態・訪問済みIDの管理など)に向いています。",
+    points: [
+      "add(value) は同じ値を渡しても増えない。has(value) で存在確認、delete(value) で削除、size で件数を取得する",
+      "配列と違いインデックスはないが、for...of や [...set] で挿入順のまま反復・配列化できる",
+      "[...new Set(array)] は配列から重複を取り除く定番の書き方",
+    ],
+    html: `<div class="app">
+  <h1>🏷️ タグマネージャー</h1>
+  <p class="lead">同じタグを追加しようとすると、Setが自動ではじきます。</p>
+
+  <div class="input-row">
+    <input id="tagInput" type="text" placeholder="タグを入力(例: 旅行)">
+    <button id="addBtn" type="button">追加</button>
+  </div>
+
+  <p id="status" class="status">タグ: 0件</p>
+  <ul id="tagList" class="tag-list"></ul>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; margin-bottom: 4px; }
+.lead { font-size: 13px; color: #6b7a99; margin-bottom: 14px; }
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#tagInput {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #cfd6e6;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#addBtn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #7c5cff;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+#addBtn:hover { background: #6544e0; }
+
+.status { font-size: 13px; color: #7c5cff; font-weight: bold; margin-bottom: 10px; }
+
+.tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  background: #f1ecff;
+  border: 1px solid #ddd0ff;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #4a3b8f;
+}
+.tag button {
+  border: none;
+  background: transparent;
+  color: #8a7cc7;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+.tag button:hover { color: #4a3b8f; }`,
+    js: `const tagInput = document.getElementById("tagInput");
+const addBtn = document.getElementById("addBtn");
+const status = document.getElementById("status");
+const tagList = document.getElementById("tagList");
+
+// Setは「重複しない値の集まり」。同じ値を何度addしても1つにまとまる
+const tags = new Set();
+
+function render() {
+  tagList.innerHTML = "";
+
+  // for...ofやスプレッド構文で、挿入した順のまま反復・配列化できる
+  for (const tag of tags) {
+    const li = document.createElement("li");
+    li.className = "tag";
+    li.innerHTML = \`<span>\${tag}</span><button type="button" aria-label="\${tag}を削除">×</button>\`;
+    li.querySelector("button").addEventListener("click", () => {
+      tags.delete(tag);
+      render();
+    });
+    tagList.appendChild(li);
+  }
+
+  status.textContent = \`タグ: \${tags.size}件\`;
+}
+
+function addTag() {
+  const value = tagInput.value.trim();
+  if (!value) return;
+
+  // has()で先に確認しなくても、addは同じ値なら実質何もしない。ここではメッセージを出すために確認している
+  if (tags.has(value)) {
+    status.textContent = \`「\${value}」はすでに追加済みです\`;
+    tagInput.value = "";
+    return;
+  }
+
+  tags.add(value);
+  tagInput.value = "";
+  render();
+}
+
+addBtn.addEventListener("click", addTag);
+tagInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addTag();
+});
+
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
