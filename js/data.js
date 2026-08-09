@@ -4772,6 +4772,90 @@ tagInput.addEventListener("keydown", (event) => {
 
 render();`,
   },
+
+  {
+    id: "js-resize-observer",
+    title: "ResizeObserverで要素のサイズ変化を監視する",
+    category: "JS",
+    level: "応用",
+    date: "2026-08-09",
+    summary: "要素の幅や高さが変わった瞬間をJSで検知。レスポンシブなカード内レイアウトの切り替えなどに使える。",
+    description:
+      "ResizeObserver は「監視している要素の実際の表示サイズが変わったとき」に呼び出されるAPIです。window の resize イベントは画面全体のサイズ変化しか拾えませんが、ResizeObserver は個々の要素(サイドバーの開閉やコンテナクエリが効かない古いブラウザ向けの代替など)のサイズ変化をピンポイントに検知できます。2020年7月ごろから主要ブラウザで使えるようになった、幅広く利用可能な(Baseline Widely available)APIです。ここではCSSの resize:both で手動リサイズできる箱を用意し、サイズに応じて表示ラベルを切り替えます。",
+    points: [
+      "new ResizeObserver(callback) で監視役を作り、observer.observe(要素) で監視開始",
+      "callbackの引数 entries から entry.contentRect.width / height でサイズが取れる",
+      "window の resize イベントと違い、特定の要素だけのサイズ変化を軽量に検知できる",
+    ],
+    html: `<div class="box" id="box">
+  <p>右下の角をドラッグしてサイズを変えてみて 🖱️</p>
+  <p class="size" id="sizeLabel">--- x ---</p>
+  <p class="mode" id="modeLabel">サイズ: ふつう</p>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+.box {
+  resize: both;
+  overflow: auto;
+  width: 260px;
+  height: 160px;
+  min-width: 160px;
+  min-height: 100px;
+  max-width: 90vw;
+  padding: 16px;
+  border: 2px solid #b8a8ff;
+  border-radius: 12px;
+  background: #f6f3ff;
+  box-sizing: border-box;
+}
+
+.size {
+  font-weight: bold;
+  color: #4a3b8f;
+}
+
+.mode {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e4dcff;
+  color: #4a3b8f;
+  font-size: 13px;
+}
+
+.mode.wide {
+  background: #d3f5e0;
+  color: #1f7a4d;
+}`,
+    js: `const box = document.getElementById("box");
+const sizeLabel = document.getElementById("sizeLabel");
+const modeLabel = document.getElementById("modeLabel");
+
+// 「この要素のサイズが変わったら教えて」という監視員を作る
+const observer = new ResizeObserver((entries) => {
+  for (const entry of entries) {
+    // contentRect にpadding分を除いた実際のコンテンツサイズが入っている
+    const width = Math.round(entry.contentRect.width);
+    const height = Math.round(entry.contentRect.height);
+
+    sizeLabel.textContent = \`\${width} x \${height}\`;
+
+    if (width >= 320) {
+      modeLabel.textContent = "サイズ: ワイド";
+      modeLabel.classList.add("wide");
+    } else {
+      modeLabel.textContent = "サイズ: ふつう";
+      modeLabel.classList.remove("wide");
+    }
+  }
+});
+
+// 監視スタート。以降はリサイズのたびに自動でcallbackが呼ばれる
+observer.observe(box);`,
+  },
 ];
 
 /* ---------------------------------------------------------
