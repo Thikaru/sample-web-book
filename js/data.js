@@ -4856,6 +4856,71 @@ const observer = new ResizeObserver((entries) => {
 // 監視スタート。以降はリサイズのたびに自動でcallbackが呼ばれる
 observer.observe(box);`,
   },
+
+  {
+    id: "html-video-audio",
+    title: "video・audio要素 — ブラウザ標準のメディアプレイヤー",
+    category: "HTML",
+    level: "応用",
+    date: "2026-08-10",
+    summary: "controls属性だけで再生UIが手に入る。source要素で形式違いに備え、track要素で字幕もつけられる。",
+    description:
+      "video タグと audio タグは、プラグイン不要でブラウザに動画・音声を再生させるHTML5からの標準機能です。controls 属性を1つ書くだけで、再生/一時停止・シークバー・音量・全画面といった操作UIをブラウザが用意してくれます。中に複数の source 要素を並べておくと、ブラウザは対応している形式を上から順に探して読み込むため、形式違いによる再生できないトラブルを防げます(全ての source が使えない場合に備え、最後にフォールバック用のテキストも入れておきます)。さらに track 要素(kind=\"captions\")を使うと、WebVTTという字幕専用フォーマットのテキストを字幕として表示できます。この見本では、その場でJavaScriptからWebVTTのテキストを組み立ててBlobにし、URL.createObjectURL()でtrackのsrcに渡しています。サーバーに.vttファイルを置かなくても、字幕の仕組みを手元で試せる小技です。",
+    points: [
+      "controls属性だけで再生・音量・全画面などのUIがまるごと手に入る",
+      "source要素を複数並べると、ブラウザが対応形式を自動で選んでくれる(フォールバック)",
+      "track要素(kind=\"captions\")+WebVTT形式で字幕をつけられる。Blob URLでその場生成も可能",
+    ],
+    html: `<h1>video要素 — 動画プレイヤー</h1>
+<p class="hint">右下の「CC」ボタンで字幕のON/OFFを切り替えられます</p>
+
+<video id="myVideo" controls width="480" poster="https://picsum.photos/id/1043/480/270">
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+  <track id="captionTrack" kind="captions" srclang="ja" label="日本語字幕" default>
+  お使いのブラウザは video タグに対応していません。
+</video>
+
+<h2>audio要素 — 音声プレイヤー</h2>
+<audio controls>
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+  お使いのブラウザは audio タグに対応していません。
+</audio>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin-top: 28px; }
+
+.hint {
+  font-size: 13px;
+  color: #a294b8;
+}
+
+video, audio {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+video {
+  border: 3px solid #ffd3e6;
+}`,
+    js: `// WebVTT形式の字幕テキストをその場で組み立てる
+// (本来は .vtt ファイルをサーバーに置いて track の src に指定する)
+const vtt = \`WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+🌸 お花畑の映像です
+
+00:00:03.000 --> 00:00:07.000
+(この動画に音声はありません)\`;
+
+// テキストをBlob(ファイルのようなデータ)に変換し、
+// それを指すURLを作ってtrack要素のsrcに渡す
+const blob = new Blob([vtt], { type: "text/vtt" });
+const captionTrack = document.querySelector("#captionTrack");
+captionTrack.src = URL.createObjectURL(blob);`,
+  },
 ];
 
 /* ---------------------------------------------------------
