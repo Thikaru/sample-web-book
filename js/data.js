@@ -4921,6 +4921,128 @@ const blob = new Blob([vtt], { type: "text/vtt" });
 const captionTrack = document.querySelector("#captionTrack");
 captionTrack.src = URL.createObjectURL(blob);`,
   },
+
+  {
+    id: "js-map-inventory",
+    title: "Map — キーと値のペアで在庫を数える",
+    category: "JS",
+    level: "基礎",
+    date: "2026-08-11",
+    summary:
+      "果物ボタンを押すたびにMapで個数をカウントする在庫アプリ。set・get・has・delete・sizeをひと通り体験できる見本。",
+    description:
+      "Map は「キーと値のペア」を順序を保ったまま管理できるビルトインオブジェクトです。オブジェクト({})でも似たことはできますが、Map には次のような違いがあります。まず、キーに文字列以外(数値・オブジェクト・関数など)をそのまま使え、勝手に文字列へ変換されません。次に、size プロパティで件数を即座に取得できます(オブジェクトだと Object.keys(obj).length のような一手間が必要)。さらに for...of や map.entries() / map.keys() / map.values() で挿入した順のまま反復できるため、「あとから追加した順に表示したい」場面で扱いやすいのも特徴です。基本操作は set(key, value) で追加・更新、get(key) で取得、has(key) で存在確認、delete(key) で削除の4つだけなので、Set(重複しない値の集合)と対で覚えると整理しやすくなります。この見本では商品名をキー、個数を値にした在庫管理アプリで、追加のたびに get(key) ?? 0 に1を足して set(key, ...) し直すという、カウンター的な使い方を試せます。",
+    points: [
+      "set(key, value)で追加・更新、get(key)で取得、has(key)で存在確認、delete(key)で削除",
+      "キーに文字列以外(数値・オブジェクトなど)もそのまま使える。sizeで件数を即取得できる",
+      "for...ofやmap.entries()で挿入順のまま反復できる。Setと対で覚えると整理しやすい",
+    ],
+    html: `<div class="app">
+  <h1>📦 在庫カウンター</h1>
+  <p class="lead">ボタンを押すたびにMapで個数を+1します。</p>
+
+  <div class="btn-row">
+    <button type="button" data-item="🍎 りんご">🍎 りんご</button>
+    <button type="button" data-item="🍌 バナナ">🍌 バナナ</button>
+    <button type="button" data-item="🍇 ぶどう">🍇 ぶどう</button>
+    <button type="button" data-item="🍊 みかん">🍊 みかん</button>
+  </div>
+
+  <p id="status" class="status">種類: 0件 / 合計: 0個</p>
+  <ul id="stockList" class="stock-list"></ul>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; margin-bottom: 4px; }
+.lead { font-size: 13px; color: #8a7256; margin-bottom: 14px; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.btn-row button {
+  padding: 8px 14px;
+  border: 1px solid #f3c88a;
+  border-radius: 8px;
+  background: #fff6e9;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-row button:hover { background: #ffe9c2; }
+
+.status { font-size: 13px; color: #d97706; font-weight: bold; margin-bottom: 10px; }
+
+.stock-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #fff8ee;
+  border: 1px solid #f3dfb8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.stock-item .count { font-weight: bold; color: #b45309; }
+.stock-item button {
+  border: none;
+  background: transparent;
+  color: #c08a4f;
+  cursor: pointer;
+  font-size: 13px;
+}
+.stock-item button:hover { color: #7c4a12; }`,
+    js: `const buttons = document.querySelectorAll(".btn-row button");
+const status = document.getElementById("status");
+const stockList = document.getElementById("stockList");
+
+// Mapは「キーと値のペア」を挿入順のまま保持できるコレクション
+// キー: 商品名(文字列), 値: 個数(数値)
+const stock = new Map();
+
+function render() {
+  stockList.innerHTML = "";
+
+  // for...ofで [キー, 値] のペアを挿入順のまま取り出せる
+  for (const [name, count] of stock) {
+    const li = document.createElement("li");
+    li.className = "stock-item";
+    li.innerHTML = \`<span>\${name} <span class="count">×\${count}</span></span><button type="button" aria-label="\${name}を削除">削除</button>\`;
+    li.querySelector("button").addEventListener("click", () => {
+      stock.delete(name);
+      render();
+    });
+    stockList.appendChild(li);
+  }
+
+  // sizeでキーの種類数、valuesを合計して総個数を出す
+  const total = [...stock.values()].reduce((sum, n) => sum + n, 0);
+  status.textContent = \`種類: \${stock.size}件 / 合計: \${total}個\`;
+}
+
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const name = btn.dataset.item;
+    // get(key)は無ければundefinedを返すので、?? 0で初期値を補ってから+1する
+    const current = stock.get(name) ?? 0;
+    stock.set(name, current + 1);
+    render();
+  });
+});
+
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
