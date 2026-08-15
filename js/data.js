@@ -5043,6 +5043,101 @@ buttons.forEach((btn) => {
 
 render();`,
   },
+
+  {
+    id: "css-custom-properties",
+    title: "CSSカスタムプロパティ(CSS変数)入門",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-08-12",
+    summary:
+      "「--accent」のようなCSS変数をvar()で使う基本を、カラーピッカーで色を書き換えながら体験する見本。",
+    description:
+      "CSSカスタムプロパティ(通称CSS変数)は、\`--名前: 値;\` という形で値を保存し、\`var(--名前)\` で参照できる仕組みです。Sassなどのプリプロセッサにある「変数」と似ていますが、決定的に違うのは解決されるタイミングです。プリプロセッサの変数はビルド時に文字列として置き換わって終わりですが、CSSカスタムプロパティはブラウザが実行中ずっと値を保持しているため、JavaScriptから動的に書き換えたり、要素ごとに異なる値を持たせたりできます。:root に定義した変数はページ全体で使える「グローバル変数」のように働きますが、実体は通常のCSSプロパティと同じくカスケード・継承のルールに従っているだけです。そのため、特定の要素の内側で同じ名前を再定義すれば、その要素とその子孫だけ値が上書きされます(外側やきょうだい要素には影響しません)。この性質を利用すると、テーマカラーの一括切り替えや、コンポーネント単位での見た目の上書きが驚くほど簡単に書けます。",
+    points: [
+      "「--変数名: 値;」で定義し、var(--変数名) で使う。:rootに置くとページ全体で共有できる",
+      "通常のCSSプロパティと同じようにカスケード・継承する。特定の要素の中で再定義すれば、その内側だけ値が変わる",
+      "element.style.setProperty() / getPropertyValue() でJavaScriptからも読み書きできるので、テーマ切り替えなどに使える",
+    ],
+    html: `<div class="panel">
+  <h3>テーマカラーを変えてみよう</h3>
+  <label class="picker-label">
+    アクセントカラー:
+    <input type="color" id="colorPicker" value="#6366f1" />
+  </label>
+
+  <div class="cards">
+    <div class="card">
+      <h4>カード A</h4>
+      <p>共通の <code>--accent</code> をそのまま使っています。</p>
+      <button class="btn">ボタン</button>
+    </div>
+    <div class="card card--override">
+      <h4>カード B</h4>
+      <p>このカードだけ <code>--accent</code> を内部で上書きしています。</p>
+      <button class="btn">ボタン</button>
+    </div>
+  </div>
+</div>`,
+    css: `:root {
+  --accent: #6366f1;
+}
+
+.panel {
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+
+.picker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 200px;
+  padding: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+}
+
+/* このカードの内側だけ --accent を上書きする */
+.card--override {
+  --accent: #f97316;
+}
+
+.btn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  /* var(第2引数) でフォールバック値も指定できる */
+  background: var(--accent, #6366f1);
+}
+
+code {
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}`,
+    js: `const picker = document.querySelector("#colorPicker");
+
+picker.addEventListener("input", (e) => {
+  // documentElement(html要素)の --accent を書き換えると、
+  // :root で定義した値が上書きされ、上書きしていない要素すべてに伝わる
+  document.documentElement.style.setProperty("--accent", e.target.value);
+});`,
+  },
+
 ];
 
 /* ---------------------------------------------------------
