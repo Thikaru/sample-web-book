@@ -5138,6 +5138,113 @@ picker.addEventListener("input", (e) => {
 });`,
   },
 
+  {
+    id: "html-file-input-preview",
+    title: "input type=\"file\" — 選んだ画像をその場でプレビュー",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-08-15",
+    summary:
+      "ファイル選択ダイアログやドラッグ&ドロップで受け取った画像を、サーバーに送らずブラウザ内だけでプレビュー表示する見本。",
+    description:
+      "input type=\"file\" はファイル選択ダイアログを開くための標準的な部品です。accept属性で「image/*」のように許可するファイル形式を絞り込め、multiple属性を付けると複数ファイルを一度に選べます。選んだファイルはinput.filesにFileList(Fileオブジェクトの一覧)として入ります。ブラウザ内で画像をプレビューする定番の方法は主に2つあります。ひとつはFileReaderでファイルの中身をBase64のdata URLとして読み込む方法、もうひとつはURL.createObjectURL()でファイルを指す一時的なURL(blob:から始まる)を作る方法です。後者はファイルの中身を丸ごと読み込まずメモリ上の参照を作るだけなので軽量で、画像サイズが大きい場合にも向いています。作ったURLは使い終わったらURL.revokeObjectURL()で明示的に解放するのがマナーです(ページを閉じれば自動的に解放されますが、SPAなど長く動き続けるページではURLが溜まり続けてしまうため)。また、ドラッグ&ドロップで画像を受け取りたい場合は、任意の要素にdragoverとdropのイベントを設定し、e.preventDefault()でブラウザの既定動作(画像を別タブで開こうとする挙動)を止めたうえで、e.dataTransfer.filesからFileListを取り出せば、input要素を経由せずに同じ処理を再利用できます。",
+    points: [
+      "input要素はtype=\"file\"でファイル選択ダイアログを開ける。accept属性で選べる形式を絞り込み、multiple属性で複数選択を許可できる",
+      "URL.createObjectURL(file)でファイルを指す一時URLを作り、img.srcに渡すだけでプレビューできる。使い終わったらrevokeObjectURL()で解放する",
+      "dragover/dropイベントとe.preventDefault()、e.dataTransfer.filesを組み合わせると、input要素以外の場所でもファイルのドロップを受け取れる",
+    ],
+    html: `<div class="uploader">
+  <label class="drop-zone" for="fileInput" id="dropZone">
+    <span>ここに画像をドラッグ&ドロップ、<br />またはクリックして選択</span>
+    <input type="file" id="fileInput" accept="image/*" multiple />
+  </label>
+  <div id="previewList" class="preview-list"></div>
+</div>`,
+    css: `.uploader {
+  font-family: system-ui, sans-serif;
+}
+
+.drop-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100px;
+  padding: 16px;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  color: #475569;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.drop-zone.dragover {
+  border-color: #6366f1;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+/* input自体は隠し、labelクリックで開かせる */
+.drop-zone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.preview-list img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}`,
+    js: `const fileInput = document.querySelector("#fileInput");
+const previewList = document.querySelector("#previewList");
+const dropZone = document.querySelector("#dropZone");
+
+function showPreviews(files) {
+  [...files].forEach((file) => {
+    if (!file.type.startsWith("image/")) return;
+
+    // ファイルを指す一時URLを作ってそのままimgに渡す
+    const url = URL.createObjectURL(file);
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = file.name;
+
+    // 表示し終わったらメモリ上のURLを解放する
+    img.addEventListener("load", () => URL.revokeObjectURL(url));
+
+    previewList.appendChild(img);
+  });
+}
+
+// ダイアログで選んだ場合
+fileInput.addEventListener("change", (e) => {
+  showPreviews(e.target.files);
+});
+
+// ドラッグ&ドロップで受け取る場合
+["dragover", "drop"].forEach((eventName) => {
+  dropZone.addEventListener(eventName, (e) => e.preventDefault());
+});
+dropZone.addEventListener("dragover", () => dropZone.classList.add("dragover"));
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+dropZone.addEventListener("drop", (e) => {
+  dropZone.classList.remove("dragover");
+  showPreviews(e.dataTransfer.files);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
