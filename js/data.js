@@ -5245,6 +5245,144 @@ dropZone.addEventListener("drop", (e) => {
   showPreviews(e.dataTransfer.files);
 });`,
   },
+
+  {
+    id: "js-custom-event",
+    title: "CustomEventで作る「疎結合」なコンポーネント間通信",
+    category: "JS",
+    level: "応用",
+    date: "2026-08-16",
+    summary:
+      "商品カードが「カートに追加」ボタンでCustomEventを発信し、離れた場所のカート表示がそれを受け取って更新するミニショップの見本。発信側と受信側がお互いの実装を知らずに連携できる仕組みを体験する。",
+    description:
+      "CustomEvent は、ブラウザが用意している click や submit のような「標準イベント」とは別に、自分だけのオリジナルイベントを作れるコンストラクタです。new CustomEvent(\"任意のイベント名\", { detail: 任意のデータ }) で作成し、要素.dispatchEvent(イベント) で発信します。detail プロパティには文字列や数値だけでなくオブジェクトも自由に積め、受け取る側は addEventListener で登録したハンドラの引数(event.detail)からそのデータを読み取れます。この仕組みが便利なのは、発信する側と受け取る側がお互いの実装を知らなくてもよい点です。ボタンを押した商品カードは「カートがどこにあるか」を知らず、ただ cart:add という名前のイベントを投げるだけ。カート側も「どのボタンが押されたか」ではなく「cart:add が来たらこう処理する」というルールだけを知っていればよく、両者は直接関数を呼び合う必要がありません。さらに bubbles: true を付けて発信すると、イベントは通常のDOMイベントと同じようにクリックした要素から祖先要素へと伝播していくため、document やコンテナ要素にリスナーを1つ置くだけで、あとから動的に追加されたカードのイベントも自動的に拾えます(クリックイベントを1箇所で受け止める「イベント委任」と同じ考え方です)。detail プロパティ自体は2015年7月ごろから主要ブラウザに実装され、現在はすべてのモダンブラウザで問題なく使える安定した機能です。",
+    points: [
+      "new CustomEvent(名前, { detail }) でオリジナルイベントを作り、要素.dispatchEvent() で発信する",
+      "detail プロパティに任意のデータ(オブジェクトも可)を積め、受け取り側は event.detail から読み取る",
+      "bubbles: true を付ければイベントは祖先要素へ伝播するため、documentなど1箇所にリスナーを置くだけで済む(イベント委任と同じ考え方)",
+    ],
+    html: `<div class="shop">
+  <h1>🛒 ミニショップ</h1>
+  <p class="lead">「カートに追加」を押すと、商品カードがCustomEventを発信します。離れた場所にあるカートはイベントを受け取るだけで更新されます。</p>
+
+  <div class="products" id="products">
+    <article class="product" data-name="コーヒー豆" data-price="800">
+      <h2>コーヒー豆</h2>
+      <p class="price">¥800</p>
+      <button type="button" class="add-btn">カートに追加</button>
+    </article>
+    <article class="product" data-name="マグカップ" data-price="1200">
+      <h2>マグカップ</h2>
+      <p class="price">¥1,200</p>
+      <button type="button" class="add-btn">カートに追加</button>
+    </article>
+    <article class="product" data-name="ドリッパー" data-price="2400">
+      <h2>ドリッパー</h2>
+      <p class="price">¥2,400</p>
+      <button type="button" class="add-btn">カートに追加</button>
+    </article>
+  </div>
+
+  <aside class="cart">
+    <h2>カート <span id="cartCount">0</span>点</h2>
+    <p class="total">合計: <strong id="cartTotal">¥0</strong></p>
+    <ul id="cartLog" class="cart-log"></ul>
+  </aside>
+</div>`,
+    css: `.shop {
+  font-family: system-ui, sans-serif;
+}
+h1 { font-size: 20px; margin-bottom: 4px; }
+.lead { font-size: 13px; color: #6b7a99; margin-bottom: 14px; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.product {
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-align: center;
+}
+.product h2 { font-size: 14px; margin: 0 0 4px; }
+.product .price { font-size: 13px; color: #475569; margin: 0 0 8px; }
+.add-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #0ea5a5;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+.add-btn:hover { background: #0c8a8a; }
+
+.cart {
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+.cart h2 { font-size: 15px; margin: 0 0 4px; }
+.cart .total { font-size: 13px; margin: 0 0 8px; }
+.cart-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  color: #475569;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.cart-log li {
+  padding: 4px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}`,
+    js: `const productsEl = document.getElementById("products");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+const cartLog = document.getElementById("cartLog");
+
+let count = 0;
+let total = 0;
+
+// 商品カード側:クリックされたらCustomEventを発信するだけで、
+// 「カートがどこにあるか」「カートが何をするか」は一切知らない
+productsEl.addEventListener("click", (event) => {
+  const btn = event.target.closest(".add-btn");
+  if (!btn) return;
+
+  const card = btn.closest(".product");
+  const detail = {
+    name: card.dataset.name,
+    price: Number(card.dataset.price),
+  };
+
+  // detailに任意のデータを積んで発信。bubbles:trueで祖先要素まで伝播させる
+  const addEvent = new CustomEvent("cart:add", {
+    detail,
+    bubbles: true,
+  });
+  card.dispatchEvent(addEvent);
+});
+
+// カート側:イベント名を知っているだけで、発信元のボタンやカードの構造は一切知らない
+document.addEventListener("cart:add", (event) => {
+  const { name, price } = event.detail;
+
+  count += 1;
+  total += price;
+  cartCount.textContent = count;
+  cartTotal.textContent = \`¥\${total.toLocaleString()}\`;
+
+  const li = document.createElement("li");
+  li.textContent = \`\${name} を追加(¥\${price.toLocaleString()})\`;
+  cartLog.prepend(li);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
