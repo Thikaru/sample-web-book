@@ -5383,6 +5383,72 @@ document.addEventListener("cart:add", (event) => {
   cartLog.prepend(li);
 });`,
   },
+
+  {
+    id: "html-ruby-furigana",
+    title: "ruby要素 — ふりがなを構造化して付ける",
+    category: "HTML",
+    level: "応用",
+    date: "2026-08-17",
+    summary: "見た目を小さくしただけの文字ではなく、「読み方」として意味を持たせるふりがなタグ。",
+    description:
+      "ruby要素は、漢字などの上や下に「ふりがな(ルビ)」を意味的に付けるためのタグです。ruby の中に本文を置き、rt要素で読み方を、rp要素で ruby 非対応ブラウザ向けのフォールバック(丸カッコなど)を指定します。CSSで文字を小さくしただけの表現と違い、読み方であることが構造として伝わるため、スクリーンリーダーや検索エンジンにも正しく認識されます。ふりがなを上に出すか下に出すかは CSS の ruby-position プロパティ(over / under)で制御でき、このプロパティは2024年12月に全主要ブラウザで使えるBaseline機能になりました。",
+    points: [
+      "ruby > rt(読み方) + rp(非対応ブラウザ向けの丸カッコ) という3点セットで組む",
+      "<span>を小さくするのと違い、読み方という「意味」が構造として伝わる",
+      "ruby-position: over / under でふりがなの表示位置を切り替えられる(2024年12月Baseline)",
+    ],
+    html: `<h1>ふりがなを ruby で付ける</h1>
+
+<p class="passage">
+  <ruby>日本語<rp>(</rp><rt>にほんご</rt><rp>)</rp></ruby>の
+  <ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>み
+  <ruby>方<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>を、
+  <ruby>構造化<rp>(</rp><rt>こうぞうか</rt><rp>)</rp></ruby>して
+  <ruby>表現<rp>(</rp><rt>ひょうげん</rt><rp>)</rp></ruby>できます。
+</p>
+
+<button id="toggleBtn">ふりがなの位置を切り替え(上⇄下)</button>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; }
+
+.passage {
+  font-size: 22px;
+  line-height: 2.6;
+}
+
+/* rt(読み方)を目立たせる */
+rt {
+  color: #ff7ab6;
+  font-weight: bold;
+}
+
+/* ruby-position でふりがなの位置を制御(2024年12月Baseline) */
+.passage.under {
+  ruby-position: under;
+}
+
+button {
+  margin-top: 16px;
+  font-size: 14px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #9a7bff;
+  color: white;
+  cursor: pointer;
+}`,
+    js: `const passage = document.querySelector(".passage");
+const toggleBtn = document.querySelector("#toggleBtn");
+
+toggleBtn.addEventListener("click", () => {
+  // ruby-position: under を付け外しして、ふりがなの位置を切り替える
+  passage.classList.toggle("under");
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
