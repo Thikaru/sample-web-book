@@ -5449,6 +5449,59 @@ toggleBtn.addEventListener("click", () => {
   passage.classList.toggle("under");
 });`,
   },
+
+  {
+    id: "html-time-element",
+    title: "time要素 — 見た目と「機械可読な日時」を分ける",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-08-24",
+    summary: "「2026年8月24日」という表記の裏に、機械が読み取れる正式な日時をdatetime属性で持たせる。",
+    description:
+      "time要素は、日付・時刻・期間を表すためのタグです。画面には「2026年8月24日」のように好きな形式で表示しつつ、datetime属性にはYYYY-MM-DDのような規格化された値を書いておけます。この2つを分けられるおかげで、見た目は自由なまま、ブラウザや検索エンジン、スクリーンリーダーは正確な日時を読み取れます。datetime属性にはPT1H30M(1時間30分)のような「期間」も書けるため、記事の公開日だけでなく所要時間や上映時間の表現にも使えます。ずっと以前からHTML5仕様に含まれる古参のタグで、対応状況を気にせず使えます。",
+    points: [
+      "表示用の文字列と、datetime属性の機械可読な値は別々に書ける",
+      "datetime には日付だけでなく PT1H30M のような「期間」も指定できる",
+      "検索エンジンやカレンダーアプリ、スクリーンリーダーが日時を正しく認識できる",
+    ],
+    html: `<article>
+  <h1>夏祭りレポート</h1>
+  <p class="meta">
+    公開: <time datetime="2026-08-20">2026年8月20日</time>
+    ・更新: <time datetime="2026-08-24">2026年8月24日</time>
+  </p>
+  <p>
+    今年の夏祭りは、去年よりも屋台の数が増えていました。
+    かき氷を食べながら花火を見て、とても良い夜でした。
+  </p>
+  <p class="meta">
+    レポート動画の長さ: <time datetime="PT1H30M">1時間30分</time>
+  </p>
+</article>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+article {
+  max-width: 420px;
+  background: #fff7ee;
+  border-radius: 12px;
+  padding: 20px;
+}
+h1 {
+  font-size: 20px;
+  margin-top: 0;
+}
+.meta {
+  color: #b08a5a;
+  font-size: 13px;
+}
+/* time要素そのものに特別な見た目はないので、目印として下線を付けてみる */
+time {
+  border-bottom: 1px dashed #ff7ab6;
+}`,
+    js: ``,
+  },
 ];
 
 /* ---------------------------------------------------------
