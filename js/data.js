@@ -5502,6 +5502,92 @@ time {
 }`,
     js: ``,
   },
+
+  {
+    id: "js-clipboard-copy",
+    title: "Clipboard API — ボタン1つでコピー機能",
+    category: "JS",
+    level: "基礎",
+    date: "2026-08-29",
+    summary: "navigator.clipboard.writeText() で、コードやリンクを「コピーしました」ボタン付きで共有する。",
+    description:
+      "以前はコピー機能を作るのに、非表示の<textarea>に値を入れてdocument.execCommand(\"copy\")を呼ぶ、という少し無理やりな方法が必要でした。Clipboard APIのnavigator.clipboard.writeText()を使うと、文字列を渡すだけでクリップボードにコピーできます。戻り値はPromiseなので、コピーが終わった後に「コピーしました」という表示をしたり、失敗時にエラー処理をしたりできます。2020年3月から全主要ブラウザでBaseline対応済みの安定した機能ですが、HTTPS(またはlocalhost)などの安全なコンテキストでのみ動作し、ボタンクリックのようなユーザー操作の直後に呼び出す必要がある点に注意してください。",
+    points: [
+      "navigator.clipboard.writeText(文字列) はコピー完了時に解決するPromiseを返す",
+      "HTTPS(安全なコンテキスト)+ ユーザー操作(クリックなど)の直後に呼ぶのが条件",
+      "try/catchで失敗時(権限拒否など)のフォールバック表示もできる",
+    ],
+    html: `<div class="snippet-card">
+  <div class="snippet-head">
+    <span>install.sh</span>
+    <button id="copyBtn">コピー</button>
+  </div>
+  <pre id="codeBlock">npm install sample-web-stack</pre>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  background: #1e1e2e;
+}
+.snippet-card {
+  max-width: 380px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #282a3a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #33354a;
+  color: #cfd2e3;
+  font-size: 13px;
+}
+#copyBtn {
+  font-size: 12px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #9a7bff;
+  color: white;
+  cursor: pointer;
+}
+#copyBtn.copied {
+  background: #4ade80;
+  color: #08341c;
+}
+#codeBlock {
+  margin: 0;
+  padding: 14px;
+  color: #ff7ab6;
+  font-size: 14px;
+  overflow-x: auto;
+}`,
+    js: `const copyBtn = document.querySelector("#copyBtn");
+const codeBlock = document.querySelector("#codeBlock");
+
+copyBtn.addEventListener("click", async () => {
+  const text = codeBlock.textContent;
+
+  try {
+    // クリック(ユーザー操作)の直後に呼ぶのがポイント
+    await navigator.clipboard.writeText(text);
+    copyBtn.textContent = "コピーしました!";
+    copyBtn.classList.add("copied");
+  } catch (err) {
+    // 権限が無い/対応していない環境向けのフォールバック表示
+    copyBtn.textContent = "コピーできませんでした";
+    console.error("clipboard error:", err);
+  }
+
+  setTimeout(() => {
+    copyBtn.textContent = "コピー";
+    copyBtn.classList.remove("copied");
+  }, 1500);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
