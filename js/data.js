@@ -5588,6 +5588,104 @@ copyBtn.addEventListener("click", async () => {
   }, 1500);
 });`,
   },
+
+  {
+    id: "css-media-query-basics",
+    title: "メディアクエリ — 画面の幅に合わせてレイアウトを切り替える",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-09-01",
+    summary: "@media (min-width: ...) で、画面(表示エリア)の幅に応じてCSSを出し分ける。レスポンシブデザインの土台になる仕組み。",
+    description:
+      "メディアクエリは「今の画面(や表示エリア)の幅・高さなどの条件」を書いて、条件を満たすときだけCSSを適用できる仕組みです。@media (min-width: 600px) { ... } と書くと、幅が600px以上のときだけ中のスタイルが有効になります。スマホ向けの1カラムレイアウトを基本のCSSとして書き、画面が広がったときだけ@media (min-width: ...)で2カラムや余白の調整を上書きしていく進め方は「モバイルファースト」と呼ばれ、現在の主流の考え方です。古くからある min-width / max-width を使う書き方はIE9の時代から使えるほど互換性が高く、今でも定番です。近年は @media (width >= 600px) のように比較演算子で範囲を書ける新しい構文も登場し、2023年時点で主要ブラウザ(Safariは16.4)がそろって対応してBaseline入りしていますが、対応幅の広さでは従来のmin-width/max-width表記がまだ無難な選択です。この見本ではブラウザの幅を実際に変えて(またはこのページの横幅を伸び縮みさせて)、レイアウトが切り替わる瞬間を確かめてみてください。",
+    points: [
+      "@media (min-width: 600px) { ... } は「幅600px以上のときだけ」CSSを適用する",
+      "スマホ向けを基本にして、画面が広がるごとに@media (min-width: ...)で上書きする『モバイルファースト』",
+      "比較演算子で書ける新しい範囲構文 (width >= 600px) は2023年からBaseline対応済み",
+    ],
+    html: `<div class="mq-status" id="mqStatus">現在: モバイル表示(幅 600px 未満)</div>
+<ul class="mq-cards">
+  <li class="mq-card">
+    <h3>🍞 パン</h3>
+    <p>毎朝焼きたてを店頭に並べます。</p>
+  </li>
+  <li class="mq-card">
+    <h3>☕ コーヒー</h3>
+    <p>豆は週替わりで自家焙煎。</p>
+  </li>
+  <li class="mq-card">
+    <h3>🥐 クロワッサン</h3>
+    <p>バターの香りが自慢の一品。</p>
+  </li>
+</ul>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  background: #fef6ee;
+}
+
+/* ベース(モバイル)は1カラムの縦並び */
+.mq-status {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffd9a0;
+  color: #7a4a12;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+.mq-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mq-card {
+  padding: 16px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(122, 74, 18, 0.15);
+}
+.mq-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.mq-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #7a6a5a;
+}
+
+/* 幅が600px以上のときだけ、ここから下が上書きされる */
+@media (min-width: 600px) {
+  .mq-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mq-card {
+    padding: 20px;
+  }
+  .mq-status {
+    background: #a0d9c4;
+    color: #10453a;
+  }
+}`,
+    js: `const statusEl = document.querySelector("#mqStatus");
+// CSSの @media (min-width: 600px) と同じ条件をJS側でも監視する
+const mql = window.matchMedia("(min-width: 600px)");
+
+function updateStatus(e) {
+  statusEl.textContent = e.matches
+    ? "現在: デスクトップ表示(幅 600px 以上)"
+    : "現在: モバイル表示(幅 600px 未満)";
+}
+
+updateStatus(mql);
+// 条件の真偽が切り替わった瞬間に呼ばれる(リサイズのたびではない)
+mql.addEventListener("change", updateStatus);`,
+  },
 ];
 
 /* ---------------------------------------------------------
