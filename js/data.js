@@ -5686,6 +5686,142 @@ updateStatus(mql);
 // 条件の真偽が切り替わった瞬間に呼ばれる(リサイズのたびではない)
 mql.addEventListener("change", updateStatus);`,
   },
+
+  {
+    id: "js-mutation-observer",
+    title: "MutationObserverでDOMの変化を自動検知する",
+    category: "JS",
+    level: "応用",
+    date: "2026-09-02",
+    summary: "誰か(自分のコードでも他のスクリプトでも)がDOMを書き換えた瞬間を、ポーリングせずにJSで検知する。",
+    description:
+      "MutationObserver は「監視している要素の中で、子要素の追加/削除や属性の変更が起きたとき」に呼び出されるAPIです。IntersectionObserverが『画面に入ったか』、ResizeObserverが『サイズが変わったか』を監視するのに対し、MutationObserverは『DOMの構造や属性そのものが書き換わったか』を監視します。setInterval で定期的にDOMを見に行く(ポーリング)方法と違い、実際に変化が起きたときだけコールバックが呼ばれるため無駄がありません。ライブラリが後からDOMに要素を差し込んでくる場合や、自分の管理外のコードが属性を書き換える場合など、『変更元のコードを直接いじれない』状況で特に役立ちます。observer.observe(対象, オプション) の第2引数で childList(子要素の増減)・attributes(属性変更)・subtree(孫要素以下も含める)などを組み合わせて指定します。主要ブラウザで長年サポートされている、安定したAPIです。",
+    points: [
+      "new MutationObserver(callback) → observer.observe(要素, {childList:true, attributes:true, subtree:true}) で監視開始",
+      "callbackの引数 mutationsList には『何が起きたか』のリストが入り、mutation.type で childList/attributes を判別できる",
+      "setIntervalによるポーリングと違い、実際にDOMが変化した瞬間だけ呼ばれるので無駄がない",
+    ],
+    html: `<div class="app">
+  <h1>🔍 MutationObserver ログ</h1>
+  <div class="watched" id="watched">
+    <p>この枠の中身が監視対象です</p>
+    <ul id="itemList">
+      <li>最初からある項目</li>
+    </ul>
+  </div>
+  <div class="buttons">
+    <button id="addBtn">項目を追加</button>
+    <button id="toggleBtn">枠の色を切り替え</button>
+  </div>
+  <h2>検知ログ</h2>
+  <ul id="log" class="log"></ul>
+</div>`,
+    css: `.app {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 480px;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 14px; margin-top: 20px; color: #555; }
+
+.watched {
+  border: 3px dashed #8ab4ff;
+  border-radius: 12px;
+  padding: 14px;
+  background: #f2f6ff;
+  transition: background 0.3s, border-color 0.3s;
+}
+.watched.alert {
+  background: #fff2e8;
+  border-color: #ffab66;
+}
+
+.watched p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #556;
+}
+
+#itemList {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.buttons {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font-size: 13px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4a6cf7;
+  color: white;
+  cursor: pointer;
+}
+button:last-child {
+  background: #ff9f43;
+}
+
+.log {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 12px;
+  font-family: monospace;
+  color: #2d6a4f;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.log li {
+  padding: 4px 8px;
+  border-bottom: 1px solid #e5e5e5;
+}`,
+    js: `const watched = document.getElementById("watched");
+const itemList = document.getElementById("itemList");
+const addBtn = document.getElementById("addBtn");
+const toggleBtn = document.getElementById("toggleBtn");
+const log = document.getElementById("log");
+
+function addLog(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  log.prepend(li);
+}
+
+// 「watched の中で何が変わったか」を教えてくれる監視員を作る
+const observer = new MutationObserver((mutationsList) => {
+  for (const mutation of mutationsList) {
+    if (mutation.type === "childList" && mutation.addedNodes.length > 0) {
+      addLog(\`➕ 子要素が \${mutation.addedNodes.length} 個追加されました\`);
+    } else if (mutation.type === "attributes") {
+      addLog(\`🎨 属性 "\${mutation.attributeName}" が変わりました\`);
+    }
+  }
+});
+
+// childList: 子要素の増減 / attributes: 属性変更 / subtree: 孫要素以下も対象
+observer.observe(watched, {
+  childList: true,
+  attributes: true,
+  subtree: true,
+});
+
+let count = 1;
+addBtn.addEventListener("click", () => {
+  count++;
+  const li = document.createElement("li");
+  li.textContent = \`追加された項目 #\${count}\`;
+  itemList.appendChild(li); // これがMutationObserverに検知される
+});
+
+toggleBtn.addEventListener("click", () => {
+  watched.classList.toggle("alert"); // class属性の変更もattributesとして検知される
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
