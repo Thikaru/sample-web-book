@@ -5822,6 +5822,95 @@ toggleBtn.addEventListener("click", () => {
   watched.classList.toggle("alert"); // class属性の変更もattributesとして検知される
 });`,
   },
+
+  {
+    id: "css-logical-properties",
+    title: "論理プロパティ — inline-start/endで書字方向に強いCSSを書く",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-09-03",
+    summary: "margin-left/rightのような「物理プロパティ」の代わりにmargin-inline-startなどの「論理プロパティ」を使い、書字方向が変わっても崩れないCSSを書く。",
+    description:
+      "CSSの margin-left や padding-right のような「物理プロパティ」は、常に画面上の絶対的な方向(左・右・上・下)を指定します。しかし英語や日本語の横書きは左→右に文字が流れるのに対し、アラビア語やヘブライ語は右→左というように、言語によって文字の流れる方向(inline方向)は異なります。「論理プロパティ」は margin-inline-start のように「書字方向における開始側・終了側」で指定するため、要素に dir=\"rtl\" を設定するだけで、余白や配置が自動的に正しい側へ切り替わります。inline(インライン)方向は文字が並ぶ方向、block(ブロック)方向は行が積み重なる方向を指し、margin/padding/border/insetそれぞれに inline-start・inline-end・block-start・block-end などの論理版が用意されています。margin-inline-start や padding-inline のようなプロパティはSafariを含む主要ブラウザで長年広くサポートされており、実務でも安心して使えます。多言語対応サイトを作る予定がなくても「開始・終了」という考え方に慣れておくと、Flexbox/Gridの justify-content: start/end などとも概念が揃い、CSS全体の理解が深まります。",
+    points: [
+      "margin-left/rightの代わりにmargin-inline-start/endを使うと、dir=\"rtl\"(右→左言語)でも自動的に正しい側に余白がつく",
+      "inline方向は「文字が並ぶ方向」、block方向は「行が積み重なる方向」。横書きならinline=横、block=縦",
+      "margin-inline・padding-block・border-inline-start・inset-inlineなど、ボックスモデルの主要プロパティに論理版が用意されている",
+    ],
+    html: `<div class="app">
+  <h1>🔤 論理プロパティ実験室</h1>
+  <p>書字方向を切り替えて、物理プロパティ(left/right)と論理プロパティ(inline-start/end)の違いを見てみよう。</p>
+  <button id="dirBtn">方向を切り替え(現在: 左→右)</button>
+  <div class="demo" id="demo">
+    <div class="box physical">
+      <p class="label">物理プロパティ<br><code>margin-left</code></p>
+    </div>
+    <div class="box logical">
+      <p class="label">論理プロパティ<br><code>margin-inline-start</code></p>
+    </div>
+  </div>
+</div>`,
+    css: `.app {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 480px;
+}
+h1 { font-size: 20px; }
+p { font-size: 13px; color: #556; line-height: 1.6; }
+
+button {
+  font-size: 13px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4a6cf7;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.box {
+  background: #f2f6ff;
+  border-radius: 8px;
+  padding: 10px;
+  border: 2px solid #8ab4ff;
+}
+
+.box .label {
+  margin: 0;
+  font-size: 12px;
+  color: #234;
+}
+
+/* 物理プロパティ: 常に画面の「左」に固定される。dirを変えても動かない */
+.physical {
+  margin-left: 40px;
+}
+
+/* 論理プロパティ: 書字方向の「開始側」に追従する。dir="rtl"にすると右側へ移動する */
+.logical {
+  margin-inline-start: 40px;
+}`,
+    js: `const demo = document.getElementById("demo");
+const btn = document.getElementById("dirBtn");
+let isRtl = false;
+
+btn.addEventListener("click", () => {
+  isRtl = !isRtl;
+  // dir属性を切り替えると、論理プロパティの「開始側」が反転する
+  demo.dir = isRtl ? "rtl" : "ltr";
+  btn.textContent = \`方向を切り替え(現在: \${isRtl ? "右→左" : "左→右"})\`;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
