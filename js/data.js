@@ -5911,6 +5911,73 @@ btn.addEventListener("click", () => {
   btn.textContent = \`方向を切り替え(現在: \${isRtl ? "右→左" : "左→右"})\`;
 });`,
   },
+
+  {
+    id: "html-range-slider",
+    title: "input type=\"range\" — スライダーで数値を選ぶ",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-09-04",
+    summary:
+      "つまみをドラッグして数値を選べるスライダー。min・max・stepと、inputイベントでのリアルタイム反映を学ぶ。",
+    description:
+      "input要素の type=\"range\" を使うと、指定した範囲の中から数値を選べるスライダーUIをJSなしで作れます。範囲は min(最小値)・max(最大値)・step(刻み幅)・value(初期値)属性で決まり、選ばれた値はテキスト入力などと同じく input.value で取得できます。値が変わるたびに何かを反映したい場合は input イベントを使うと、ドラッグ中も連続して発火するため滑らかに反応させられます(change イベントはつまみを離した瞬間の1回だけ)。見た目については、つまみやバーの色は accent-color プロパティ1つでブラウザ標準の見た目を保ったまま簡単に変更でき、凝った独自デザインにしたい場合だけ ::-webkit-slider-thumb や ::-moz-range-thumb のようなブラウザ別の疑似要素でトラック・つまみを個別にスタイルします。",
+    points: [
+      "min・max・step・value属性でスライダーの範囲と刻み幅を指定",
+      "input イベントはドラッグ中に連続発火、change はつまみを離した時だけ発火",
+      "accent-color でベンダープレフィックスなしにつまみ・バーの色を変えられる",
+    ],
+    html: `<div class="stage">
+  <label for="sizeRange">
+    文字サイズ: <output id="sizeValue">24</output>px
+  </label>
+  <input
+    type="range"
+    id="sizeRange"
+    min="12"
+    max="64"
+    step="1"
+    value="24"
+  />
+  <p id="preview">こんにちは、Web Stack Lab!</p>
+</div>`,
+    css: `.stage {
+  padding: 32px 20px;
+  text-align: center;
+  font-family: sans-serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+output {
+  color: #6d28d9;
+}
+
+input[type="range"] {
+  width: 100%;
+  max-width: 320px;
+  /* つまみとバーの色をまとめて変更(ベンダープレフィックス不要) */
+  accent-color: #6d28d9;
+}
+
+#preview {
+  margin-top: 24px;
+  transition: font-size 0.05s linear;
+}`,
+    js: `const range = document.querySelector("#sizeRange");
+const output = document.querySelector("#sizeValue");
+const preview = document.querySelector("#preview");
+
+// ドラッグ中も連続して発火するので、なめらかに追従する
+range.addEventListener("input", () => {
+  output.textContent = range.value;
+  preview.style.fontSize = \`\${range.value}px\`;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
