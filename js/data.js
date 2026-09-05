@@ -5978,6 +5978,103 @@ range.addEventListener("input", () => {
   preview.style.fontSize = \`\${range.value}px\`;
 });`,
   },
+
+  {
+    id: "html-contenteditable",
+    title: "contenteditable属性 — どんな要素も編集可能にする",
+    category: "HTML",
+    level: "応用",
+    date: "2026-09-05",
+    summary:
+      "div や p に contenteditable=\"true\" を付けるだけで、その場で書き換えられるテキスト領域になる。inputやtextareaと違い自由な中身を持てる。",
+    description:
+      "contenteditable 属性は、要素に付けるだけでその中身をユーザーが直接クリックして書き換えられるようにするグローバル属性です。input や textarea が「1種類のプレーンテキストしか持てない部品」なのに対し、contenteditable な要素は太字や画像、リストなど任意のHTMLをそのまま中身として持てるため、簡易的なリッチテキスト編集(メモ帳やコメント欄、簡易CMSなど)によく使われます。編集内容の変更を検知するには input イベントを使うのが今の標準的なやり方で、かつてよく使われた document.execCommand は仕様上非推奨(廃止方向)なので新規実装では避け、選択範囲を扱いたい場合は Selection / Range API を直接操作します。また、contenteditable な要素はそのままではスクリーンリーダーに「編集可能なテキスト入力」だと伝わらないため、role=\"textbox\" や aria-label、複数行なら aria-multiline=\"true\" を補ってアクセシブルにする必要があります。加えて、他サイトからのコピー&ペーストでは書式付きHTMLがそのまま紛れ込みやすく、意図しないスタイルが混入したりXSSの温床になり得るため、実務では paste イベントでプレーンテキストへ変換してから挿入するのが定石です。",
+    points: [
+      "contenteditable=\"true\" を付けるだけで、divやpが太字・画像なども保持できる編集可能領域になる",
+      "変更検知は input イベントで。document.execCommand は非推奨なので新規実装では使わず、Selection/Range APIで操作する",
+      "role・aria-label・aria-multilineなどのARIA属性の補完と、貼り付け時のプレーンテキスト化(書式・XSS対策)が実務では必須",
+    ],
+    html: `<div class="note-app">
+  <h3>📝 編集できる付箋</h3>
+  <div
+    id="note"
+    class="note"
+    contenteditable="true"
+    role="textbox"
+    aria-multiline="true"
+    aria-label="メモ"
+    spellcheck="false"
+  >ここをクリックして自由に書き換えてみて。<strong>太字</strong>もそのまま残るよ。</div>
+  <p class="count">文字数: <span id="charCount">0</span></p>
+  <p class="hint">💡 他のサイトの文章をコピーして貼り付けてみて。書式が混ざらず、プレーンテキストだけが入ることを確認してみよう。</p>
+</div>`,
+    css: `.note-app {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 360px;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.note {
+  min-height: 100px;
+  padding: 16px;
+  background: #fff8d6;
+  border: 1px solid #e8dfa0;
+  border-radius: 6px;
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.08);
+  line-height: 1.6;
+  outline: none;
+}
+
+.note:focus {
+  border-color: #d4af00;
+  box-shadow: 0 0 0 3px rgba(212, 175, 0, 0.25);
+}
+
+.count {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: #555;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888;
+}`,
+    js: `const note = document.getElementById("note");
+const charCount = document.getElementById("charCount");
+
+function updateCount() {
+  // innerHTMLだとタグまで数えてしまうので、見た目通りの文字数はinnerTextで数える
+  charCount.textContent = note.innerText.length;
+}
+
+// 変更検知は input イベントで行う(document.execCommandは非推奨なので使わない)
+note.addEventListener("input", updateCount);
+
+// 外部からのペーストは書式付きHTMLが混ざりやすいので、プレーンテキストに変換してから挿入する
+note.addEventListener("paste", (e) => {
+  e.preventDefault();
+  const text = e.clipboardData.getData("text/plain");
+  insertPlainText(text);
+});
+
+function insertPlainText(text) {
+  const selection = window.getSelection();
+  if (!selection.rangeCount) return;
+  selection.deleteFromDocument();
+  const range = selection.getRangeAt(0);
+  range.insertNode(document.createTextNode(text));
+  selection.collapseToEnd();
+  updateCount();
+}
+
+updateCount();`,
+  },
 ];
 
 /* ---------------------------------------------------------
