@@ -6075,6 +6075,167 @@ function insertPlainText(text) {
 
 updateCount();`,
   },
+
+  {
+    id: "js-structured-clone",
+    title: "structuredClone() — オブジェクトを丸ごと複製する",
+    category: "JS",
+    level: "基礎",
+    modern: true,
+    date: "2026-09-06",
+    summary:
+      "ネストしたオブジェクトや配列を、参照を共有しない「本当のコピー」として複製できる標準API。JSON変換にありがちな落とし穴も回避できる見本。",
+    description:
+      "JavaScriptでオブジェクトを複製するとき、ネストした階層まで含めて完全に独立したコピー(ディープコピー)を作りたい場面は多くあります。従来は JSON.parse(JSON.stringify(obj)) という書き方がよく使われてきましたが、この方法にはいくつも落とし穴があります。Date型は文字列に変わってしまい、Map・Setは正しく複製できず空のオブジェクトになり、undefinedのプロパティは消え、循環参照があるオブジェクトを渡すとエラーになります。structuredClone() は、こうした問題を解決するためにブラウザ標準として用意されたグローバル関数で、ブラウザ内部で使われている「構造化複製アルゴリズム」をJavaScriptから直接呼び出せるようにしたものです。Date・RegExp・Map・Set・ArrayBuffer・循環参照を持つオブジェクトなどを正しく複製でき、外部ライブラリ(lodashのcloneDeepなど)を使わずにディープコピーができます。ただし万能ではなく、関数やDOMノード、Errorオブジェクトの一部など「複製できない値」を含むオブジェクトを渡すとDataCloneErrorが発生する点には注意が必要です。structuredClone()は2022年3月時点でMDNのBaseline判定においてWidely Availableとなっており、主要ブラウザで長く安定して使える機能です。",
+    points: [
+      "structuredClone(obj) と書くだけで、ネストしたオブジェクトも含めて参照を共有しない独立したコピーが作れる(複製側を変更しても元データは影響を受けない)",
+      "JSON.parse(JSON.stringify())と違い、Date・Map・Set・循環参照のあるオブジェクトも正しく複製できる。一方で関数やDOMノードは複製できずDataCloneErrorになる",
+      "ブラウザ標準のグローバル関数なのでライブラリ不要。2022年3月時点でBaseline Widely Available",
+    ],
+    html: `<div class="wrap">
+  <h1>structuredClone() で安全にディープコピー</h1>
+  <p class="lead">Date・Setを含むネストしたオブジェクトを複製し、複製側だけを変更しても元データ(original)が影響を受けないことを確認する見本です。</p>
+
+  <div class="actions">
+    <button id="cloneBtn">① structuredCloneで複製する</button>
+    <button id="mutateBtn">② 複製側だけ変更する</button>
+    <button id="jsonBtn">JSON方式だとどうなる?</button>
+    <button id="resetBtn" class="ghost">リセット</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>元データ (original)</h2>
+      <pre id="original"></pre>
+    </div>
+    <div class="panel">
+      <h2>複製データ (clone)</h2>
+      <pre id="clone"></pre>
+    </div>
+  </div>
+
+  <p id="log" class="log"></p>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 20px; margin: 0 0 6px; }
+.lead { font-size: 13px; color: #6b7a99; margin: 0 0 14px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #3a6df0;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.actions button.ghost {
+  background: #fff;
+  color: #3a6df0;
+  border: 1px solid #3a6df0;
+}
+
+.panels {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.panel {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid #e2e8f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #f8faff;
+}
+.panel h2 { margin: 0 0 8px; font-size: 14px; }
+.panel pre {
+  margin: 0;
+  font-size: 12px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #26324a;
+}
+
+.log {
+  min-height: 20px;
+  font-size: 12px;
+  color: #3a6df0;
+  background: #eef3ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+}`,
+    js: `const original = {
+  name: "田中 花子",
+  createdAt: new Date("2026-01-15T09:00:00"),
+  tags: new Set(["JavaScript", "初心者"]),
+  address: { city: "東京都", zip: "100-0001" },
+};
+
+let clone = null;
+
+const originalEl = document.getElementById("original");
+const cloneEl = document.getElementById("clone");
+const logEl = document.getElementById("log");
+
+function formatValue(obj) {
+  return \`名前: \${obj.name}
+作成日: \${obj.createdAt.toLocaleString("ja-JP")} (Dateインスタンス: \${obj.createdAt instanceof Date})
+タグ: \${[...obj.tags].join("、")} (Setインスタンス: \${obj.tags instanceof Set})
+住所: \${obj.address.city} \${obj.address.zip}\`;
+}
+
+function render() {
+  originalEl.textContent = formatValue(original);
+  cloneEl.textContent = clone ? formatValue(clone) : "(まだ複製していません)";
+}
+
+function log(message) {
+  logEl.textContent = message;
+}
+
+document.getElementById("cloneBtn").addEventListener("click", () => {
+  clone = structuredClone(original);
+  log("structuredClone() で複製しました。中身は同じですが、参照は別のオブジェクトです。");
+  render();
+});
+
+document.getElementById("mutateBtn").addEventListener("click", () => {
+  if (!clone) {
+    log("先に「① structuredCloneで複製する」を押してください。");
+    return;
+  }
+  clone.address.city = "大阪府";
+  clone.tags.add("上級者");
+  log("複製側の住所とタグだけを変更しました。元データ(original)は変わっていないはずです。");
+  render();
+});
+
+document.getElementById("jsonBtn").addEventListener("click", () => {
+  const jsonCopy = JSON.parse(JSON.stringify(original));
+  log(
+    \`JSON.parse(JSON.stringify())方式だと、createdAtは\${typeof jsonCopy.createdAt}型になり(Dateが文字列に変わってしまう)、tagsは\${JSON.stringify(jsonCopy.tags)}になります(Setの中身が消えてただの空オブジェクトに)。\`
+  );
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  clone = null;
+  logEl.textContent = "";
+  render();
+});
+
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
