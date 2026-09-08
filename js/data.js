@@ -6236,6 +6236,173 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 
 render();`,
   },
+
+  {
+    id: "js-abort-fetch",
+    title: "AbortController — 非同期処理を途中でキャンセルする",
+    category: "JS",
+    level: "応用",
+    date: "2026-09-08",
+    summary:
+      "検索ボックスに入力するたびに走る非同期リクエストを、AbortControllerで安全に中断する見本。前の結果が後から画面を上書きしてしまう「競合状態」を防ぐ定番パターン。",
+    description:
+      "fetch() などの非同期処理は、開始すると基本的に最後まで実行されてしまいます。しかし検索ボックスのように「入力のたびに新しいリクエストを送る」場面では、古いリクエストの結果が新しいリクエストより後に返ってきて、画面が古い結果で上書きされてしまう「競合状態(レースコンディション)」が起こりがちです。AbortControllerは、こうした非同期処理を途中で中断するための標準APIです。new AbortController() でコントローラーを作り、そのsignalプロパティをfetch(url, { signal })のように処理側へ渡しておくと、controller.abort() を呼んだ瞬間に処理が中断され、AbortError(DOMExceptionの一種)がthrowされます。この見本では実際のネットワーク通信の代わりに setTimeout で「1.2秒かかる模擬検索API」を作り、signalのabortイベントを監視して中断を再現しています。新しい入力があるたびに前のリクエストのcontroller.abort()を呼んでから次のリクエストを始めることで、古い結果が画面に反映されるのを防いでいます。AbortController.abort()はMDNの記載によれば2019年3月時点で主要ブラウザに実装済みで、長く安定して使えるAPIです。",
+    points: [
+      "new AbortController()のsignalをfetchなど非同期処理に渡しておき、controller.abort()を呼ぶと処理側にAbortErrorが伝わって中断できる",
+      "検索ボックスの入力のように連続してリクエストが発生する場面では、新しいリクエストを送る前に前のリクエストをabort()しておくと、古い結果が後から画面を上書きする競合状態を防げる",
+      "abort()によるエラーはname: \\\"AbortError\\\"のDOMExceptionとして届くので、catchの中で他のエラーと区別して扱える",
+    ],
+    html: `<div class="wrap">
+  <h1>AbortControllerで非同期処理をキャンセルする</h1>
+  <p class="lead">検索ボックスに文字を入力するたびに模擬APIを呼び出します。入力が続くと、直前のリクエストをAbortControllerで中断し、古い結果が後から画面を上書きしないようにします。</p>
+
+  <div class="search-box">
+    <input type="text" id="queryInput" placeholder="検索したいキーワードを入力(例: ねこ)" autocomplete="off" />
+    <button id="manualAbortBtn" class="ghost">今のリクエストを手動で中断</button>
+  </div>
+
+  <p id="status" class="status">まだ何も検索していません</p>
+
+  <ul id="log" class="log"></ul>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #26324a;
+}
+h1 { font-size: 20px; margin: 0 0 6px; }
+.lead { font-size: 13px; color: #6b7a99; margin: 0 0 14px; }
+
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.search-box input {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5f0;
+  border-radius: 8px;
+}
+.search-box button.ghost {
+  padding: 8px 14px;
+  border: 1px solid #3a6df0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3a6df0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.status {
+  min-height: 20px;
+  font-size: 13px;
+  color: #3a6df0;
+  background: #eef3ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f5;
+  border-radius: 10px;
+}
+.log li {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid #f0f3fb;
+  color: #445;
+}
+.log li:last-child { border-bottom: none; }`,
+    js: `const input = document.getElementById("queryInput");
+const statusEl = document.getElementById("status");
+const logEl = document.getElementById("log");
+const manualAbortBtn = document.getElementById("manualAbortBtn");
+
+let currentController = null;
+let debounceTimer = null;
+
+function addLog(text) {
+  const li = document.createElement("li");
+  const time = new Date().toLocaleTimeString("ja-JP");
+  li.textContent = \`[\${time}] \${text}\`;
+  logEl.prepend(li);
+}
+
+// 模擬API: 1.2秒後に検索結果を返す。途中でsignalがabortされたらAbortErrorを投げる
+function fakeSearchAPI(keyword, signal) {
+  return new Promise((resolve, reject) => {
+    const timerId = setTimeout(() => {
+      resolve(\`「\${keyword}」の検索結果: \${keyword.length * 3}件見つかりました\`);
+    }, 1200);
+
+    signal.addEventListener("abort", () => {
+      clearTimeout(timerId);
+      reject(new DOMException("中断されました", "AbortError"));
+    });
+  });
+}
+
+async function runSearch(keyword) {
+  if (currentController) {
+    currentController.abort(); // 前のリクエストを中断してから次を始める
+  }
+  const controller = new AbortController();
+  currentController = controller;
+
+  statusEl.textContent = \`「\${keyword}」を検索中...\`;
+  addLog(\`リクエスト開始: 「\${keyword}」\`);
+
+  try {
+    const result = await fakeSearchAPI(keyword, controller.signal);
+    statusEl.textContent = result;
+    addLog(\`受信成功: \${result}\`);
+  } catch (err) {
+    if (err.name === "AbortError") {
+      addLog(\`中断されました: 「\${keyword}」のリクエストはキャンセル済み\`);
+    } else {
+      addLog(\`エラー: \${err.message}\`);
+    }
+  } finally {
+    // このリクエストがまだ「現在進行中」として記録されている場合だけクリアする
+    // (すでに次のリクエストに置き換わっている場合は上書きしない)
+    if (currentController === controller) {
+      currentController = null;
+    }
+  }
+}
+
+input.addEventListener("input", () => {
+  const keyword = input.value.trim();
+  clearTimeout(debounceTimer);
+
+  if (!keyword) {
+    if (currentController) currentController.abort();
+    statusEl.textContent = "まだ何も検索していません";
+    return;
+  }
+
+  debounceTimer = setTimeout(() => runSearch(keyword), 300);
+});
+
+manualAbortBtn.addEventListener("click", () => {
+  if (currentController) {
+    currentController.abort();
+    addLog("手動で中断ボタンが押されました");
+  } else {
+    addLog("中断できるリクエストはありません");
+  }
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
