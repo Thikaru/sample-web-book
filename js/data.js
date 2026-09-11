@@ -6506,4 +6506,207 @@ checkBtn.addEventListener("click", () => {
   }, 800);
 });`,
   },
+  {
+    id: "js-intl-format",
+    title: "Intl.NumberFormat / Intl.DateTimeFormat — 数値と日付を「その地域らしく」整形する",
+    category: "JS",
+    level: "応用",
+    date: "2026-09-11",
+    summary:
+      "同じ金額・同じ日付でも、地域によって桁区切りや通貨記号、曜日の書き方は変わる。ブラウザ標準のIntl APIでロケールに応じた整形を行う見本。",
+    description:
+      "金額や日付を画面に表示するとき、「12,800円」なのか「¥12,800」なのか、「2026/9/11」なのか「September 11, 2026」なのかといった書式は、地域(ロケール)によって大きく変わります。これを自前でif文やテンプレート文字列で組み立てようとすると、桁区切りのカンマ位置、通貨記号の前後、曜日や月名の表記など、無数の例外に振り回されがちです。Intl.NumberFormatとIntl.DateTimeFormatは、この「ロケールに応じた整形」をブラウザ標準機能として提供するAPIです。どちらもコンストラクタにロケール文字列(例: \"ja-JP\"、\"en-US\")とオプションを渡してformatterを作り、format()メソッドに値を渡すだけで、その地域の慣習に沿った文字列に変換してくれます。Intl.NumberFormatはstyle: \"currency\"を指定すると通貨記号込みの金額表示に、Intl.DateTimeFormatはdateStyle(short/medium/long/full)を指定すると曜日や月名を含む日付表示に、それぞれ切り替えられます。どちらも2017年9月時点でBaseline Widely Availableに達しており、追加のライブラリなしで安心して使えます。",
+    points: [
+      "new Intl.NumberFormat(locale, { style: \"currency\", currency }) だけで、地域ごとの桁区切り・通貨記号の位置まで自動で整形される",
+      "new Intl.DateTimeFormat(locale, { dateStyle }) を使うと、同じDateオブジェクトでも地域ごとに曜日・月名・区切り文字の異なる表記に変換できる",
+      "toLocaleString()と同じ結果を得られるが、formatterを一度作って使い回せるため、一覧表示など同じ書式で何度も整形する場面で無駄な再生成を避けられる",
+    ],
+    html: `<div class="wrap">
+  <h1>Intl.NumberFormat / Intl.DateTimeFormat</h1>
+  <p class="lead">同じ金額・同じ日付を、地域(ロケール)ごとの書式で表示してみます。</p>
+
+  <section class="block">
+    <h2>💰 金額をその地域らしく表示する</h2>
+    <div class="row">
+      <label>金額
+        <input type="number" id="amount" value="12800" />
+      </label>
+      <label>地域・通貨
+        <select id="localeSelect">
+          <option value="ja-JP|JPY">日本語(円)</option>
+          <option value="en-US|USD">英語 米国(ドル)</option>
+          <option value="de-DE|EUR">ドイツ語(ユーロ)</option>
+          <option value="ar-EG|EGP">アラビア語 エジプト(ポンド)</option>
+        </select>
+      </label>
+    </div>
+    <p class="result" id="numberResult"></p>
+  </section>
+
+  <section class="block">
+    <h2>📅 今日の日付をその地域らしく表示する</h2>
+    <div class="row">
+      <label>表示スタイル(dateStyle)
+        <select id="dateStyleSelect">
+          <option value="short">short</option>
+          <option value="medium" selected>medium</option>
+          <option value="long">long</option>
+          <option value="full">full</option>
+        </select>
+      </label>
+    </div>
+    <ul class="date-list" id="dateList"></ul>
+  </section>
+</div>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #26324a;
+}
+h1 { font-size: 20px; margin: 0 0 6px; }
+.lead { font-size: 13px; color: #6b7a99; margin: 0 0 16px; }
+
+.block {
+  border: 1px solid #e2e8f5;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #f8faff;
+  margin-bottom: 14px;
+}
+.block h2 { font-size: 15px; margin: 0 0 10px; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #6b7a99;
+}
+.row input,
+.row select {
+  padding: 6px 8px;
+  border: 1px solid #cbd5f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.result {
+  font-size: 22px;
+  font-weight: bold;
+  color: #3a6df0;
+  margin: 6px 0 0;
+}
+
+.date-list {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.date-list li {
+  font-variant-numeric: tabular-nums;
+}`,
+    js: `const amountInput = document.getElementById("amount");
+const localeSelect = document.getElementById("localeSelect");
+const numberResult = document.getElementById("numberResult");
+
+function updateNumber() {
+  const [locale, currency] = localeSelect.value.split("|");
+  const value = Number(amountInput.value) || 0;
+  const formatter = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+  });
+  numberResult.textContent = formatter.format(value);
+}
+
+amountInput.addEventListener("input", updateNumber);
+localeSelect.addEventListener("change", updateNumber);
+updateNumber();
+
+const dateStyleSelect = document.getElementById("dateStyleSelect");
+const dateList = document.getElementById("dateList");
+const DATE_LOCALES = ["ja-JP", "en-US", "de-DE", "ar-EG"];
+
+function updateDates() {
+  const now = new Date();
+  dateList.innerHTML = "";
+  DATE_LOCALES.forEach((locale) => {
+    const formatter = new Intl.DateTimeFormat(locale, {
+      dateStyle: dateStyleSelect.value,
+    });
+    const li = document.createElement("li");
+    li.textContent = locale + " → " + formatter.format(now);
+    dateList.appendChild(li);
+  });
+}
+
+dateStyleSelect.addEventListener("change", updateDates);
+updateDates();`,
+  },
 ];
+
+/* ---------------------------------------------------------
+ * 共通ユーティリティ
+ * ------------------------------------------------------- */
+
+/** idから見本を探す */
+function findSample(id) {
+  return SAMPLES.find((s) => s.id === id);
+}
+
+/** レベルバッジ用のクラス名を返す */
+function levelBadgeClass(level) {
+  return level === "応用" ? "badge-level-advanced" : "badge-level";
+}
+
+/**
+ * 本日の見本を返す。
+ * 今日の日付(date)と一致する見本があればそれを優先し、
+ * なければ日数ベースのローテーションで日替わり表示する。
+ */
+function getTodaysSample() {
+  const now = new Date();
+  const todayStr =
+    now.getFullYear() +
+    "-" +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  const exact = SAMPLES.find((s) => s.date === todayStr);
+  if (exact) return exact;
+
+  const days = Math.floor(now.getTime() / (1000 * 60 * 60 * 24));
+  return SAMPLES[days % SAMPLES.length];
+}
+
+/* 「学んだ!」記録 (localStorage) */
+const LEARNED_KEY = "sws-learned";
+
+function getLearnedIds() {
+  try {
+    return JSON.parse(localStorage.getItem(LEARNED_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleLearned(id) {
+  const ids = getLearnedIds();
+  const idx = ids.indexOf(id);
+  if (idx >= 0) {
+    ids.splice(idx, 1);
+  } else {
+    ids.push(id);
+  }
+  localStorage.setItem(LEARNED_KEY, JSON.stringify(ids));
+  return ids.includes(id);
+}
