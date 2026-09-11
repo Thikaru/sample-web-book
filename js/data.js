@@ -6403,62 +6403,107 @@ manualAbortBtn.addEventListener("click", () => {
   }
 });`,
   },
+  {
+    id: "html-aria-live-region",
+    title: "aria-live リージョン — 動的な変更をスクリーンリーダーに伝える",
+    category: "HTML",
+    level: "応用",
+    date: "2026-09-10",
+    summary:
+      "JavaScriptで書き換えた文字を、スクリーンリーダーにも自動で読み上げさせる仕組み。aria-live属性で「静かに」「即座に」を使い分ける。",
+    description:
+      "ページの一部をJavaScriptで書き換えても、その変化は目で見ている人にしか伝わりません。スクリーンリーダーはフォーカスが当たっている要素しか読み上げないため、フォーカスの外で更新された文字数カウンターや検索結果、通知メッセージなどは、見た目には表示されていても読み上げられずに素通りされてしまいます。aria-live属性は、この「フォーカスの外で起きる変化」を読み上げ対象として登録するためのWAI-ARIA属性です。aria-live=\"polite\"を付けた要素は、ユーザーの操作が一段落したタイミングで変化が読み上げられ、既存の読み上げを遮りません。文字数カウンターのように頻繁に変わるが緊急性の低い情報に向いています。一方aria-live=\"assertive\"は、今読み上げている内容を中断してでも即座に伝える設定で、エラーメッセージや在庫切れ通知のように「今すぐ気づいてほしい」情報に使います。role=\"status\"はpolite、role=\"alert\"はassertiveと同じ効果を持つショートハンドとしてよく使われ、role名自体が意味を表すぶん可読性が高くなります。aria-live系の属性はHTML5以前からあるWAI-ARIA仕様の一部で、主要ブラウザ・主要スクリーンリーダーで長年安定してサポートされています。",
+    points: [
+      "aria-live=\"polite\"は操作の切れ目でそっと読み上げ、\"assertive\"(role=\"alert\"相当)は今の読み上げを遮ってでも即座に知らせる",
+      "role=\"status\"はaria-live=\"polite\"、role=\"alert\"はaria-live=\"assertive\"とほぼ同じ効果を持つ意味的なショートハンド",
+      "多くのスクリーンリーダーは、最初からDOMにある要素のaria-live属性しか監視しないため、要素ごとJavaScriptで後から追加すると読み上げられないことがある(空の状態で先に置いておくのが安全)",
+    ],
+    html: `<div class="demo">
+  <h3>1. 文字数カウンター(polite)</h3>
+  <label for="msg">ひとこと(最大60文字)</label><br />
+  <textarea id="msg" maxlength="60" rows="3" placeholder="ここに入力..."></textarea>
+  <p id="counter" aria-live="polite" class="counter">残り 60 文字</p>
+
+  <h3>2. 在庫チェック(role="alert" = assertive相当)</h3>
+  <button id="checkBtn" type="button">在庫を確認する</button>
+  <p id="stockResult" role="alert" class="result"></p>
+</div>`,
+    css: `.demo {
+  font-family: system-ui, sans-serif;
+  max-width: 420px;
+  color: #26324a;
+}
+.demo h3 {
+  font-size: 0.95rem;
+  margin: 1.2em 0 0.4em;
+}
+.demo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5em;
+  font: inherit;
+  border: 1px solid #cbd5f0;
+  border-radius: 6px;
+}
+.counter {
+  margin: 0.3em 0 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+.counter.warn {
+  color: #d9534f;
+  font-weight: bold;
+}
+.demo button {
+  padding: 0.5em 1em;
+  border: 1px solid #3a6df0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3a6df0;
+  cursor: pointer;
+}
+.demo button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.result {
+  min-height: 1.4em;
+  margin: 0.5em 0 0;
+  font-weight: bold;
+}
+.result.ok { color: #2e7d32; }
+.result.ng { color: #c62828; }`,
+    js: `const textarea = document.getElementById("msg");
+const counter = document.getElementById("counter");
+const MAX = 60;
+
+function updateCounter() {
+  const remaining = MAX - textarea.value.length;
+  counter.textContent = "残り " + remaining + " 文字";
+  counter.classList.toggle("warn", remaining <= 10);
+}
+
+textarea.addEventListener("input", updateCounter);
+updateCounter();
+
+const checkBtn = document.getElementById("checkBtn");
+const stockResult = document.getElementById("stockResult");
+
+checkBtn.addEventListener("click", () => {
+  stockResult.textContent = "";
+  stockResult.className = "result";
+  checkBtn.disabled = true;
+  checkBtn.textContent = "確認中...";
+
+  setTimeout(() => {
+    const inStock = Math.random() > 0.5;
+    stockResult.textContent = inStock
+      ? "在庫があります(3個)"
+      : "在庫切れです";
+    stockResult.className = "result " + (inStock ? "ok" : "ng");
+    checkBtn.disabled = false;
+    checkBtn.textContent = "在庫を確認する";
+  }, 800);
+});`,
+  },
 ];
-
-/* ---------------------------------------------------------
- * 共通ユーティリティ
- * ------------------------------------------------------- */
-
-/** idから見本を探す */
-function findSample(id) {
-  return SAMPLES.find((s) => s.id === id);
-}
-
-/** レベルバッジ用のクラス名を返す */
-function levelBadgeClass(level) {
-  return level === "応用" ? "badge-level-advanced" : "badge-level";
-}
-
-/**
- * 本日の見本を返す。
- * 今日の日付(date)と一致する見本があればそれを優先し、
- * なければ日数ベースのローテーションで日替わり表示する。
- */
-function getTodaysSample() {
-  const now = new Date();
-  const todayStr =
-    now.getFullYear() +
-    "-" +
-    String(now.getMonth() + 1).padStart(2, "0") +
-    "-" +
-    String(now.getDate()).padStart(2, "0");
-
-  const exact = SAMPLES.find((s) => s.date === todayStr);
-  if (exact) return exact;
-
-  const days = Math.floor(now.getTime() / (1000 * 60 * 60 * 24));
-  return SAMPLES[days % SAMPLES.length];
-}
-
-/* 「学んだ!」記録 (localStorage) */
-const LEARNED_KEY = "sws-learned";
-
-function getLearnedIds() {
-  try {
-    return JSON.parse(localStorage.getItem(LEARNED_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function toggleLearned(id) {
-  const ids = getLearnedIds();
-  const idx = ids.indexOf(id);
-  if (idx >= 0) {
-    ids.splice(idx, 1);
-  } else {
-    ids.push(id);
-  }
-  localStorage.setItem(LEARNED_KEY, JSON.stringify(ids));
-  return ids.includes(id);
-}
