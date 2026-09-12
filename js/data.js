@@ -6651,6 +6651,118 @@ function updateDates() {
 dateStyleSelect.addEventListener("change", updateDates);
 updateDates();`,
   },
+  {
+    id: "html-description-list",
+    title: "dl / dt / dd — 用語と説明をペアで構造化する",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-09-12",
+    summary:
+      "「用語→説明」「質問→回答」のような対応関係を、見た目ではなく意味として組む description list の使い方。",
+    description:
+      "dl(description list)は、ul/olのような「ただの並び」とは違い、dt(用語・項目名)とdd(その説明・値)という2種類の子要素をペアで扱うためのタグです。用語集、FAQ、プロフィールの項目(名前・所属・連絡先など)、商品のスペック表のように「見出しと中身が1対1、あるいは1対多で対応する」データはdl/dt/ddで組むのが最も意味的に正確です。見た目だけを整えたいなら divやCSS Gridでも似たレイアウトは作れますが、dl/dt/ddで組んでおくと、スクリーンリーダーは「これは用語とその説明の一覧である」ことを利用者に伝えられ、検索エンジンにも構造化データとして扱われやすくなります。1つのdtに対してddは複数書いてよく(例: 1つの用語に複数の意味がある場合)、逆に複数のdtに対して1つのddをまとめて対応させることも仕様上認められています。dl/dt/ddはHTMLの初期から存在するタグで、ブラウザ間の対応状況を気にする必要がないほど古くから安定して使えます。",
+    points: [
+      "dt(用語)とdd(説明)は必ずペアで使い、dl要素の直下に並べる(divで包む場合はHTML5.1以降の仕様でdt/ddの組をdivでグループ化することも認められている)",
+      "「ただの箇条書き」はul、「順序に意味がある一覧」はol、「用語⇄説明などの対応関係」はdl、と目的で使い分けるのが基本",
+      "dtクリックでddの表示/非表示を切り替えるような開閉UIは、CSSのdisplay切り替えとJavaScriptのclassList操作だけで実装でき、アコーディオンの学習にもつながる",
+    ],
+    html: `<div class="glossary">
+  <h3>Web用語ミニ辞典</h3>
+  <p class="hint">用語をクリックすると説明が開きます。</p>
+  <dl id="glossary">
+    <dt>API</dt>
+    <dd>あるソフトウェアが、別のソフトウェアに機能やデータを使わせてあげるための「窓口」の取り決め。</dd>
+
+    <dt>DOM</dt>
+    <dd>ブラウザがHTMLを読み込んで作る、JavaScriptから操作できる木構造のデータ。</dd>
+
+    <dt>レスポンシブ</dt>
+    <dd>画面の幅や向きに応じて、レイアウトが自動的に変わるように作られたデザインのこと。</dd>
+
+    <dt>セマンティック</dt>
+    <dd>見た目の装飾ではなく「意味」に基づいてタグを選ぶ考え方。</dd>
+    <dd>例: 太字にしたいだけならCSS、重要という意味を持たせたいならstrongタグ。</dd>
+  </dl>
+</div>`,
+    css: `.glossary {
+  font-family: system-ui, sans-serif;
+  max-width: 440px;
+  color: #2f3a4f;
+}
+.glossary h3 {
+  margin: 0 0 0.2em;
+}
+.glossary .hint {
+  margin: 0 0 1em;
+  font-size: 0.85rem;
+  color: #6b7690;
+}
+#glossary {
+  margin: 0;
+  border-top: 1px solid #e2e8f5;
+}
+#glossary dt {
+  cursor: pointer;
+  user-select: none;
+  padding: 0.7em 0.4em;
+  font-weight: 700;
+  border-bottom: 1px solid #e2e8f5;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  background: #f7f9ff;
+  transition: background 0.15s ease;
+}
+#glossary dt:hover {
+  background: #ecf1ff;
+}
+#glossary dt .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  color: #7b8bd6;
+}
+#glossary dt.open .arrow {
+  transform: rotate(90deg);
+}
+#glossary dd {
+  margin: 0;
+  padding: 0 0.4em;
+  max-height: 0;
+  overflow: hidden;
+  color: #4a5570;
+  line-height: 1.6;
+  border-bottom: 1px solid #e2e8f5;
+  transition: max-height 0.25s ease, padding 0.25s ease;
+}
+#glossary dd.open {
+  padding: 0.6em 0.4em;
+  max-height: 200px;
+}`,
+    js: `const glossary = document.getElementById("glossary");
+
+// dtだけを集めて、クリックで対応するddをまとめて開閉する
+const terms = glossary.querySelectorAll("dt");
+
+terms.forEach((dt) => {
+  // 見た目用の矢印アイコンを先頭に追加
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "▸";
+  dt.prepend(arrow);
+
+  dt.addEventListener("click", () => {
+    const willOpen = !dt.classList.contains("open");
+    dt.classList.toggle("open", willOpen);
+
+    // このdtの直後から、次のdtが出てくる直前までのddを全部トグル対象にする
+    let node = dt.nextElementSibling;
+    while (node && node.tagName === "DD") {
+      node.classList.toggle("open", willOpen);
+      node = node.nextElementSibling;
+    }
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
