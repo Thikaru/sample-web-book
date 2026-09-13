@@ -6763,6 +6763,124 @@ terms.forEach((dt) => {
   });
 });`,
   },
+  {
+    id: "css-text-wrap-balance",
+    title: "見出しの行の長さを揃える — text-wrap: balance",
+    category: "CSS",
+    level: "基礎",
+    modern: true,
+    date: "2026-09-13",
+    summary:
+      "見出しが「1行目は長いのに2行目は1単語だけ」のようにガタガタに折り返されるのを、ブラウザに自動で整えてもらうCSSプロパティ。",
+    description:
+      "複数行になる見出しをそのままにしておくと、ウィンドウ幅によっては「1行目にほとんどの文字が入り、最後の行に単語が1つだけポツンと残る」ような不格好な折り返しになることがあります。今までは手動で改行を入れたり文言を調整したりして対処していましたが、text-wrap: balance をその要素に指定するだけで、ブラウザが行数はそのままに各行の文字数をできるだけ均等になるよう自動で折り返し位置を計算し直してくれます。text-wrap: balance は2024年半ばまでにChrome・Edge・Firefox・Safariの最新版がそろって対応し、Baseline(主要ブラウザで広く使える状態)入りした機能です。ただし実装上の制限として、Chromium系ブラウザでは対象要素の行数がある程度(目安として6行程度)を超えると自動的に通常の折り返しに戻る仕様になっており、見出しのような短いテキスト向けの最適化であることがわかります。似た値に text-wrap: pretty(行末に単語が1つだけ残る「孤立行」を減らす目的)もありますが、2026年現在はFirefoxが未対応のため、balanceほど気軽には使えません。",
+    points: [
+      "text-wrap: balance を見出しなどに指定すると、行数は変えずに各行の文字数がなるべく均等になるようブラウザが自動調整する",
+      "2024年半ばにChrome・Edge・Firefox・Safariがそろって対応し、Baseline入りした比較的新しいCSSプロパティ",
+      "Chromium系では対象要素がおよそ6行を超えると通常の折り返しに戻る制限があり、主に短い見出し向けの機能",
+    ],
+    html: `<div class="wrap-demo">
+  <label class="toggle">
+    <input type="checkbox" id="balanceToggle" checked>
+    text-wrap: balance を使う
+  </label>
+
+  <div class="cards">
+    <article class="card">
+      <h3 class="headline">通常の折り返し(参考用に固定)</h3>
+      <p class="fixed-normal">
+        猫はなぜ箱に入りたがるのか調べてみた結果
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 class="headline">balanceの効果を確認</h3>
+      <p class="target">
+        猫はなぜ箱に入りたがるのか調べてみた結果
+      </p>
+    </article>
+  </div>
+
+  <p class="hint">
+    カードの幅をブラウザの表示エリアで狭めたり、チェックを外したりして
+    右側の見出しの折り返され方を見比べてみましょう。
+  </p>
+</div>`,
+    css: `.wrap-demo {
+  font-family: system-ui, sans-serif;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 14px;
+  background: #fafafa;
+}
+
+.card h3.headline {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.fixed-normal,
+.target {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #222;
+}
+
+/* 左側は常に通常の折り返し(比較用) */
+.fixed-normal {
+  text-wrap: wrap;
+}
+
+/* 右側だけJSでクラスを切り替えて balance のON/OFFを試す */
+.target.balanced {
+  text-wrap: balance;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+@media (max-width: 480px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}`,
+    js: `const toggle = document.getElementById("balanceToggle");
+const target = document.querySelector(".target");
+
+function applyState() {
+  target.classList.toggle("balanced", toggle.checked);
+}
+
+toggle.addEventListener("change", applyState);
+applyState();`,
+  },
 ];
 
 /* ---------------------------------------------------------
