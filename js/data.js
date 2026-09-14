@@ -6881,6 +6881,148 @@ function applyState() {
 toggle.addEventListener("change", applyState);
 applyState();`,
   },
+
+  {
+    id: "js-event-delegation",
+    title: "イベント委任 — 親要素1つで子要素の増減に対応する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-09-14",
+    summary:
+      "タスクリストの親要素にクリックイベントを1つだけ設定し、event.targetを調べることで、あとから追加したタスクの削除ボタンにも自動で対応する「イベント委任」の見本。",
+    description:
+      "クリックなどのDOMイベントは、発生した要素からその祖先要素へと自動的に伝わっていきます。これを「バブリング」と呼びます。イベント委任(イベントデリゲーション)は、このバブリングの性質を利用して、子要素の1つ1つにイベントリスナーを付ける代わりに、共通の親要素にリスナーを1つだけ設定しておくテクニックです。クリックされた瞬間のevent.targetを調べれば、実際にどの子要素がクリックされたのかを判定できます。この方法には大きく2つの利点があります。1つは要素の数が多いときにリスナーの総数を1つに減らせること。もう1つは、あとからJavaScriptで動的に追加した要素にも、個別にaddEventListenerをし直さなくても最初から反応することです。この見本では、タスクを追加するたびに新しい<li>と削除ボタンをJSで生成していますが、削除ボタン自体には一切イベントリスナーを付けていません。親の<ul>に置いた1つのクリックリスナーが、event.target.closest(\".del\")でクリックされた要素が削除ボタンかどうかを判定し、該当する<li>を取り除いています。イベントバブリングやaddEventListenerの仕組み自体はDOM Level 2 Events(2000年ごろ)から存在する古くからの標準機能で、closest()メソッドも含めて現在はすべてのモダンブラウザで長年安定して使えます。",
+    points: [
+      "クリックイベントは発生した要素から祖先要素へ伝わっていく(バブリング)。イベント委任はこの性質を利用する",
+      "共通の親要素に1つだけリスナーを置き、event.target.closest()でクリックされた子要素を特定する",
+      "あとから動的に追加した要素にも、個別にリスナーを付け直さずに最初から対応できる",
+    ],
+    html: `<div class="delegation-demo">
+  <div class="add-row">
+    <input type="text" id="newItemText" placeholder="タスクを入力してEnterか追加" />
+    <button id="addBtn" type="button">追加</button>
+  </div>
+
+  <ul id="taskList">
+    <li>牛乳を買う<button class="del" type="button" aria-label="削除">×</button></li>
+    <li>レポートを書く<button class="del" type="button" aria-label="削除">×</button></li>
+    <li>部屋を片付ける<button class="del" type="button" aria-label="削除">×</button></li>
+  </ul>
+
+  <p class="hint">
+    「追加」で増えたタスクの×ボタンも、ちゃんと削除できます。
+    &lt;ul&gt;に置いたクリックリスナーは、実は1つだけです。
+  </p>
+</div>`,
+    css: `.delegation-demo {
+  font-family: system-ui, sans-serif;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.add-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.add-row button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#taskList {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#taskList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f4f4f8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.del {
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.del:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #666;
+}`,
+    js: `const taskList = document.getElementById("taskList");
+const addBtn = document.getElementById("addBtn");
+const newItemText = document.getElementById("newItemText");
+
+// 新しいタスクを追加する。ここで作るli/削除ボタンには
+// 一切イベントリスナーを付けていない点に注目
+function addTask() {
+  const text = newItemText.value.trim();
+  if (!text) return;
+
+  const li = document.createElement("li");
+  li.textContent = text;
+
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "del";
+  delBtn.setAttribute("aria-label", "削除");
+  delBtn.textContent = "×";
+
+  li.appendChild(delBtn);
+  taskList.appendChild(li);
+  newItemText.value = "";
+  newItemText.focus();
+}
+
+addBtn.addEventListener("click", addTask);
+newItemText.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addTask();
+});
+
+// イベント委任:削除ボタンのクリックは、
+// ulに置いたこの1つのリスナーだけですべて処理する
+taskList.addEventListener("click", (event) => {
+  const delBtn = event.target.closest(".del");
+  if (!delBtn) return; // 削除ボタン以外がクリックされたときは何もしない
+
+  const li = delBtn.closest("li");
+  li.remove();
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
