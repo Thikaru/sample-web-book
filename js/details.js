@@ -514,4 +514,18 @@ const SAMPLE_DETAILS = {
 </ul>
 <h4>この見本のJavaScriptで学べること</h4>
 <p>dtをクリックすると、その<code>nextElementSibling</code>を辿って「次のdtが現れるまでのdd」をすべて開閉しています。この「1つのdtに対してddが何個続くか分からない」という前提でループを書くテクニックは、dl特有の構造を扱うときによく使う形です。</p>`,
+
+  "css-at-property": `
+<h4>なぜ普通の--変数はアニメーションできないのか</h4>
+<p>登録されていないカスタムプロパティは、CSSエンジンの内部では「トークン列(ただの文字の並び)」として扱われます。<code>red</code> から <code>blue</code> への「途中の色」を計算するには、まず値が「色である」と分かっている必要がありますが、未登録の--変数にはその情報がありません。だからtransition/animationに指定しても、0%地点の値からある瞬間に100%地点の値へ切り替わるだけで、中間状態が存在しないのです。</p>
+<h4>@propertyがしていること</h4>
+<ul>
+<li><code>syntax</code> — 値の型を宣言する。<code>"&lt;angle&gt;"</code> <code>"&lt;color&gt;"</code> <code>"&lt;length&gt;"</code> <code>"&lt;percentage&gt;"</code> <code>"&lt;number&gt;"</code> のほか、<code>"small | medium | large"</code> のように取りうる値を列挙することもできる</li>
+<li><code>inherits</code> — 子要素に継承させるかどうか。falseにすると、通常のCSSプロパティと同じく各要素で独立した値を持てる</li>
+<li><code>initial-value</code> — その要素に一度も値を指定していないときの初期値。型に合わない値が来たときのフォールバックにもなる</li>
+</ul>
+<h4>JSから登録することもできる</h4>
+<p><code>CSS.registerProperty({ name: "--angle", syntax: "&lt;angle&gt;", inherits: false, initialValue: "0deg" })</code> という書き方も可能で、内容は@propertyルールと同じです。ライブラリを作る場合など、条件によって登録するかどうかを分岐したい場面で使われます。</p>
+<h4>実務での使いどころ</h4>
+<p>グラデーションの角度や配色をなめらかに変えるボタン・ローディング表示のほか、デザインシステムでテーマカラーをJSで動的に切り替える際、切り替え瞬間の「パチッ」とした違和感をなくすのにも使われます。ただし型を厳密にする分、値の書き間違いに気づきやすくなる(=デバッグしやすくなる)という副次的な利点もあります。</p>`,
 };

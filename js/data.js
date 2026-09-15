@@ -7023,6 +7023,104 @@ taskList.addEventListener("click", (event) => {
   li.remove();
 });`,
   },
+
+  {
+    id: "css-at-property",
+    title: "@property — 型つきカスタムプロパティで滑らかにアニメーション",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-09-15",
+    summary:
+      "普通のCSS変数は「ただの文字列」なのでアニメーションできない。@propertyで型を教えてあげると、角度も色もなめらかに変化するようになる見本。",
+    description:
+      "通常のCSSカスタムプロパティ(--foo: red; のような変数)は、ブラウザから見ると中身がただの文字列で、途中の値を計算する方法が分からないため、transitionやanimationで指定してもなめらかに変化させることができません(色から色へ変えようとしても、瞬間的にパッと切り替わってしまいます)。@propertyルールを使うと、カスタムプロパティに syntax(型)・inherits(継承するかどうか)・initial-value(初期値)をあらかじめ登録でき、ブラウザはその型に応じて値と値のあいだを補間できるようになります。たとえば syntax: \"<angle>\" と登録した角度のカスタムプロパティは 0deg から 360deg までなめらかに回転できますし、syntax: \"<color>\" と登録した色のカスタムプロパティは色から色へなめらかにクロスフェードします。@propertyは2024年7月に主要ブラウザが出そろって対応した比較的新しい機能で、Baselineの区分では「Newly available」に入った段階です(2026年9月現在、主要ブラウザには行き渡っていますが、Baselineのルール上「Widely available」表示になるのは対応から30か月後、2027年1月ごろの見込みです)。",
+    points: [
+      "@property --angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; } のように型・継承・初期値を登録すると、そのカスタムプロパティはアニメーション可能になる",
+      "syntax には \"<color>\" \"<length>\" \"<percentage>\" \"<number>\" などが指定できる。型に合わない値が来たときは initial-value にフォールバックする",
+      "未登録の--変数はただの文字列扱いなのでtransition/animationで補間できないが、@propertyで登録すれば普通のCSSプロパティのようになめらかに変化させられる",
+    ],
+    html: `<div class="at-property-demo">
+  <section class="demo-block">
+    <h2>① 回転するグラデーションリング</h2>
+    <div class="ring" aria-hidden="true"></div>
+    <p class="caption">--angle を &lt;angle&gt; 型として登録しているので、0deg→360degがなめらかに回転します。</p>
+  </section>
+
+  <section class="demo-block">
+    <h2>② ホバーで色がクロスフェードするボックス</h2>
+    <div class="color-box" tabindex="0">Hover / Focus</div>
+    <p class="caption">--box-color を &lt;color&gt; 型として登録しているので、色から色へなめらかに変化します。</p>
+  </section>
+</div>`,
+    css: `@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --box-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #6c8cff;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+}
+
+.at-property-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.demo-block {
+  max-width: 240px;
+}
+
+h2 { font-size: 15px; margin: 0 0 10px; }
+
+.ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(from var(--angle), #6c8cff, #ff8a8a, #ffd76c, #6c8cff);
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+.color-box {
+  width: 100%;
+  height: 96px;
+  border-radius: 12px;
+  background: var(--box-color);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: --box-color 0.6s ease;
+}
+
+.color-box:hover,
+.color-box:focus-visible {
+  --box-color: #ff5f7e;
+  outline: none;
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #666;
+}`,
+    js: ``,
+  },
 ];
 
 /* ---------------------------------------------------------
