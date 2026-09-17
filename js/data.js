@@ -7121,6 +7121,124 @@ h2 { font-size: 15px; margin: 0 0 10px; }
 }`,
     js: ``,
   },
+
+  {
+    id: "html-hidden-until-found",
+    title: "hidden=\"until-found\" と beforematch — ページ内検索でも見つかるアコーディオン",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    date: "2026-09-17",
+    summary:
+      "hidden属性に\"until-found\"を指定すると、見た目は非表示のまま、ブラウザの「ページ内検索(Ctrl/Cmd+F)」やURLフラグメントで一致したときだけ自動的に表示される。閉じたアコーディオンの中身も検索対象にできる見本。",
+    description:
+      "通常のhidden属性(真偽値として指定するもの)を付けた要素は、display: noneと同じ扱いになり、ブラウザの「ページ内検索」でも一切ヒットしません。よくあるアコーディオンやタブ切り替えのUIでは、閉じている項目の文章がまるごと検索から漏れてしまうのが弱点でした。hidden=\"until-found\"は、この属性に特別な文字列\"until-found\"を値として渡す新しい書き方で、要素を見た目上は非表示にしつつも、ブラウザのページ内検索や#フラグメントでのジャンプがその要素の中身にマッチしたときだけ、ブラウザが自動的にhidden属性を取り除いて表示してくれます。表示される直前には対象要素でbeforematchイベントが発火するので、JS側でaria-expandedを更新したり、開いた項目をハイライトしたりといった後処理を挟めます。beforematchイベント自体は2025年12月にBaseline入り(Newly available)しましたが、hidden=\"until-found\"属性を含めた機能全体はSafariの対応がまだ済んでおらず、2026年9月時点ではBaseline「Widely available」表示には至っていません。使う際はhidden属性自体が古いブラウザでも安全にフォールバックする(単なる非表示として振る舞う)性質を活かし、対応状況に依存しすぎない設計にするのがおすすめです。",
+    points: [
+      "hidden=\"until-found\" を指定した要素はページ内検索/フラグメント一致時に自動でhidden属性が外れて表示される。通常のhidden(真偽値)は検索対象にすらならない",
+      "表示される直前にbeforematchイベントが要素上で発火するので、aria-expandedの更新など見た目の後処理をここで行える",
+      "2026年9月時点でbeforematchイベント自体はBaseline入り済みだが、hidden=\"until-found\"を含む機能全体はSafari未対応のためWidely available表示ではない。非対応環境では単なる非表示として安全に振る舞う",
+    ],
+    html: `<div class="faq">
+  <h2>よくある質問(ページ内検索でも見つかります)</h2>
+
+  <section class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="answer1" type="button">
+      Q. hidden="until-found" とは何ですか?
+    </button>
+    <div id="answer1" class="faq-answer" hidden="until-found">
+      A. 通常のhidden属性と違い、ブラウザの「ページ内検索(Ctrl+F / Cmd+F)」やURLの#フラグメントで一致した瞬間に、ブラウザが自動的に表示してくれる特別な値です。
+    </div>
+  </section>
+
+  <section class="faq-item">
+    <button class="faq-toggle" aria-expanded="false" aria-controls="answer2" type="button">
+      Q. 検索で開いたあと、また自動で閉じますか?
+    </button>
+    <div id="answer2" class="faq-answer" hidden="until-found">
+      A. いいえ。一度表示されるとhidden属性そのものが取り除かれます。閉じたい場合は、このトグルボタンのようにJS側であらためて hidden="until-found" を付け直す必要があります。
+    </div>
+  </section>
+
+  <p class="hint">💡 ブラウザの検索(Ctrl+F / Cmd+F)で「フラグメント」と入力してみてください。閉じたままの回答が自動的に開きます。</p>
+</div>`,
+    css: `.faq {
+  font-family: system-ui, sans-serif;
+  max-width: 480px;
+}
+
+.faq h2 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.faq-item {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: none;
+  background: #f6f7fb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.faq-toggle::after {
+  content: "▸";
+  position: absolute;
+  right: 14px;
+  transition: transform 0.2s ease;
+}
+
+.faq-toggle[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.faq-toggle.found-by-search {
+  background: #fff3cd;
+}
+
+.faq-answer {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #333;
+  border-top: 1px solid #eee;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: #666;
+}`,
+    js: `document.querySelectorAll(".faq-answer").forEach((answer) => {
+  const toggle = document.querySelector(\`[aria-controls="\${answer.id}"]\`);
+
+  // クリックでも開閉できるようにする(hidden="until-found" を付け外しする)
+  toggle.addEventListener("click", () => {
+    const isHidden = answer.hasAttribute("hidden");
+    if (isHidden) {
+      answer.removeAttribute("hidden");
+    } else {
+      answer.setAttribute("hidden", "until-found");
+    }
+    toggle.setAttribute("aria-expanded", String(isHidden));
+  });
+
+  // ページ内検索/フラグメントで見つかり、表示される直前に発火する
+  answer.addEventListener("beforematch", () => {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.classList.add("found-by-search");
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
