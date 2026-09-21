@@ -7239,6 +7239,159 @@ h2 { font-size: 15px; margin: 0 0 10px; }
   });
 });`,
   },
+  {
+    id: "js-array-copy-methods",
+    title: "配列を書き換えない新メソッド — toSorted / toReversed / with() / toSpliced",
+    category: "JS",
+    level: "応用",
+    modern: true,
+    date: "2026-09-21",
+    summary:
+      "sort()やreverse()やsplice()は元の配列そのものを書き換えてしまうが、toSorted()・toReversed()・with()・toSpliced()は元の配列に一切手を触れず、変更後の新しい配列だけを返す。プレイリストの並び替えを通して、ボタンを押すたびに「元の配列」が変わらないことを確認できる見本。",
+    description:
+      "JavaScriptの配列メソッドには、昔から2つの系統があります。sort()・reverse()・splice()のように呼び出した配列そのものを直接書き換える「破壊的(mutating)」なメソッドと、map()・filter()・concat()のように元の配列はそのままに新しい配列を作って返す「非破壊的(copying)」なメソッドです。長らく、並び替えや削除・挿入といった操作は破壊的なメソッドしか用意されておらず、元の配列を保持しておきたい場合はslice()などで手動コピーしてから操作する必要がありました。ES2023(2023年)で追加されたtoSorted()・toReversed()・toSpliced()・with()は、それぞれsort()・reverse()・splice()・インデックスへの直接代入に対応する「コピー版」で、呼び出し元の配列を変更せずに結果だけを新しい配列として返します。toSorted(比較関数)は並び替え済みの新しい配列を、toReversed()は逆順の新しい配列を、with(インデックス, 新しい値)は指定位置だけを差し替えた新しい配列を、toSpliced(開始位置, 削除件数, ...追加要素)は要素の削除・挿入を行った新しい配列を返します。これら4つのメソッドは2023年7月には主要ブラウザ全てで動くようになっており、2026年9月時点でBaseline「Widely available(十分に普及)」の対応状況です。Reactなど「状態を直接書き換えない」設計を前提にしたUIフレームワークと特に相性がよく、うっかり元の配列を書き換えて再描画が起きない、といった副作用によるバグを防ぎやすくなります。",
+    points: [
+      "toSorted() / toReversed() / toSpliced() / with() は、それぞれ sort() / reverse() / splice() / 直接代入の「コピー版」。元の配列は書き換えず、結果を新しい配列として返す",
+      "ES2023で追加され、2023年7月には主要ブラウザ全てで動作。2026年9月時点でBaseline「Widely available」の対応状況(非常に古い環境ではポリフィルが必要)",
+      "元の配列を保持したまま新しい状態を作れるため、Reactなど「状態を直接書き換えない」設計のフレームワークと相性がよく、意図しない副作用によるバグを防ぎやすい",
+    ],
+    html: `<div class="copy-demo">
+  <h2>🎵 プレイリストを書き換えずに並び替える</h2>
+
+  <div class="list-box">
+    <p class="box-label">元の配列(originalPlaylist)</p>
+    <ol id="originalList" class="track-list"></ol>
+  </div>
+
+  <div class="buttons">
+    <button data-action="sorted" type="button">toSorted() で曲名順に</button>
+    <button data-action="reversed" type="button">toReversed() で逆順に</button>
+    <button data-action="with" type="button">with(0, "深夜のドライブ")</button>
+    <button data-action="spliced" type="button">toSpliced(1, 2, "新曲A")</button>
+  </div>
+
+  <div class="list-box result-box">
+    <p class="box-label">結果(新しく作られた配列)</p>
+    <ol id="resultList" class="track-list result"></ol>
+    <p id="checkMsg" class="check-msg">ボタンを押すと、ここに新しい配列が表示されます。</p>
+  </div>
+</div>`,
+    css: `.copy-demo {
+  font-family: system-ui, sans-serif;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.copy-demo h2 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.box-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6366f1;
+  margin: 0 0 6px;
+}
+
+.list-box {
+  background: #f4f4f8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.result-box {
+  background: #eef9f0;
+}
+
+.track-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.buttons button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #6366f1;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  background: #4f46e5;
+}
+
+.check-msg {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: #16803c;
+}`,
+    js: `const originalPlaylist = [
+  "朝焼けのメロディ",
+  "真夜中のワルツ",
+  "雨音のバラード",
+  "夏の終わりに",
+  "静かな決意",
+];
+
+function renderList(listId, tracks) {
+  const el = document.getElementById(listId);
+  el.innerHTML = tracks.map((track) => "<li>" + track + "</li>").join("");
+}
+
+function renderOriginal() {
+  renderList("originalList", originalPlaylist);
+}
+
+renderOriginal();
+
+document.querySelectorAll("[data-action]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    let result;
+    let note;
+
+    switch (btn.dataset.action) {
+      case "sorted":
+        // 元のoriginalPlaylistは変えず、曲名順に並べた新しい配列を作る
+        result = originalPlaylist.toSorted((a, b) => a.localeCompare(b, "ja"));
+        note = "toSorted() は新しい配列を返すだけで、元の並び順はそのまま。";
+        break;
+      case "reversed":
+        result = originalPlaylist.toReversed();
+        note = "toReversed() も同じく、逆順にした新しい配列を作って返す。";
+        break;
+      case "with":
+        // インデックス0だけを差し替えた新しい配列を作る
+        result = originalPlaylist.with(0, "深夜のドライブ");
+        note = 'with(0, "...") はインデックス0だけを差し替えた新しい配列を作る。';
+        break;
+      case "spliced":
+        // インデックス1から2件を取り除き、そこに"新曲A"を挿入した新しい配列を作る
+        result = originalPlaylist.toSpliced(1, 2, "新曲A");
+        note = "toSpliced(1, 2, ...) は2件取り除いて新曲を挿入した新しい配列を作る。";
+        break;
+    }
+
+    renderList("resultList", result);
+    renderOriginal(); // 元の配列を再表示し、本当に変わっていないことを見せる
+    document.getElementById("checkMsg").textContent =
+      "✅ " + note + "(元の配列.length: " + originalPlaylist.length + " → 変化なし)";
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

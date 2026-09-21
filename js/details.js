@@ -538,4 +538,19 @@ const SAMPLE_DETAILS = {
 <p>ユーザーがクリックでアコーディオンを開閉する場合、単純に<code>hidden</code>属性の有無を切り替えるだけでよく、閉じるときは<code>hidden</code>ではなく<code>hidden="until-found"</code>を指定し直す必要があります(そうしないと再度ページ内検索で見つけられなくなってしまいます)。この見本のJSでも、クリック時とbeforematch時で処理を分けてこの点を扱っています。</p>
 <h4>対応状況について</h4>
 <p><code>beforematch</code>イベント自体は2025年12月にBaseline入りしましたが、<code>hidden="until-found"</code>属性を含めた機能全体は、2026年9月時点でSafariの対応が済んでいないため「Widely available」の表示には至っていません。ただし<code>hidden</code>属性自体は古いブラウザにも昔からある属性なので、未対応環境では単に「ずっと非表示のまま」というだけの、安全なフォールバックになります。</p>`,
+
+  "js-array-copy-methods": `
+<h4>「破壊的」と「非破壊的」という2系統</h4>
+<p>JavaScriptの配列メソッドは昔から、<code>sort()</code>・<code>reverse()</code>・<code>splice()</code>のように呼び出した配列そのものを直接書き換える「破壊的(mutating)」なものと、<code>map()</code>・<code>filter()</code>・<code>concat()</code>のように元の配列はそのままに新しい配列を返す「非破壊的(copying)」なものに分かれていました。並び替えや削除・挿入は破壊的な方法しかなく、元の配列を残したいときは<code>slice()</code>で手動コピーしてから操作するのが定番のテクニックでした。</p>
+<h4>ES2023で追加された4つのコピー版</h4>
+<ul>
+<li><code>toSorted(比較関数)</code> — <code>sort()</code>のコピー版。並び替え済みの新しい配列を返す</li>
+<li><code>toReversed()</code> — <code>reverse()</code>のコピー版。逆順にした新しい配列を返す</li>
+<li><code>with(インデックス, 値)</code> — 指定した位置だけを差し替えた新しい配列を返す</li>
+<li><code>toSpliced(開始位置, 削除件数, ...追加要素)</code> — <code>splice()</code>のコピー版。削除や挿入をした新しい配列を返す</li>
+</ul>
+<h4>対応状況</h4>
+<p>4つとも2023年7月には主要ブラウザすべてで動作するようになっており、2026年9月時点でBaseline「Widely available(十分に普及)」の対応状況です。非常に古いブラウザしかサポートしない場合はcore-jsなどのポリフィルで補えます。</p>
+<h4>なぜReactなどと相性がよいのか</h4>
+<p>ReactやRedux、Vueのリアクティブなstateのように「同じ参照のまま中身だけ変える」のではなく「新しいオブジェクト/配列を作って置き換える」ことで変更を検知する仕組みでは、<code>sort()</code>のような破壊的メソッドをうっかり使うと、参照が変わらないために再描画が起きない、意図せず他の場所で参照している配列まで変わってしまう、といったバグの原因になりがちです。<code>toSorted()</code>などのコピー版を使えば、元のデータを安全に残したまま新しい状態を作れます。</p>`,
 };
