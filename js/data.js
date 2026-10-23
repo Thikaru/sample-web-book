@@ -7392,6 +7392,961 @@ document.querySelectorAll("[data-action]").forEach((btn) => {
   });
 });`,
   },
+  {
+    id: "css-focus-visible",
+    title: ":focus-visible — マウスクリックではなく、キーボード操作のときだけフォーカスリングを出す",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-09-22",
+    summary:
+      "マウスでボタンをクリックしたときは目立つ枠(フォーカスリング)を出さず、キーボードのTabキーで移動したときだけ出す:focus-visibleの使い方。実際にクリックとTab移動を試して違いを体感できる見本。",
+    description:
+      "フォーカスリング(要素に色付きの枠線が表示される、あの見た目)は、キーボードのTabキーでページを移動している人にとって「今どの要素にいるか」を示す重要な手がかりです。しかし従来の:focusは、マウスでボタンをクリックしただけでも同じように枠が出てしまうため、見た目を気にして outline: none で一律に消してしまうサイトがよくありました。これはキーボード操作者にとって「どこにフォーカスがあるか分からなくなる」致命的なアクセシビリティの低下につながります。:focus-visibleは、ブラウザ自身が「今回のフォーカスは視覚的に示すべきか」をヒューリスティックで判断し、その結果に応じてマッチする擬似クラスです。典型的にはTabキーなどキーボードでの移動時にマッチし、マウスクリックでの移動時にはマッチしません(要素の種類や状況によってブラウザの判断は変わることがあります)。MDNによれば:focus-visibleは2022年3月時点で主要ブラウザすべてで安定して動作するようになっており、2026年9月現在は広く使える機能です。outline: noneで一律に消すのではなく、:focus-visibleにだけスタイルを当てることで「マウス操作ではすっきり見せつつ、キーボード操作では確実に見せる」という両立ができます。",
+    points: [
+      ":focus はフォーカスが当たった要素に常にマッチするが、:focus-visible はブラウザが「視覚的に示すべき」と判断したときだけマッチする",
+      "典型的にはTabキーでの移動時にマッチし、マウスクリックでの移動時にはマッチしない(要素や状況によってブラウザの判断は変わりうる)",
+      "outline: none で一律に消すとキーボード操作者のアクセシビリティを損なう。:focus-visible にだけスタイルを当てれば見た目とアクセシビリティを両立できる",
+    ],
+    html: `<div class="demo-wrap">
+  <h2>🎯 :focus-visible 体験</h2>
+  <p class="lead">各ボタンをまず<strong>マウスでクリック</strong>し、次に<kbd>Tab</kbd>キーで移動してみてください。</p>
+
+  <section>
+    <h3>グループA: :focus(クリックでも常に枠が出る)</h3>
+    <div class="row">
+      <button class="btn focus-always" type="button">ボタン1</button>
+      <button class="btn focus-always" type="button">ボタン2</button>
+    </div>
+  </section>
+
+  <section>
+    <h3>グループB: :focus-visible(キーボード操作時だけ枠が出る)</h3>
+    <div class="row">
+      <button class="btn focus-smart" type="button">ボタン1</button>
+      <button class="btn focus-smart" type="button">ボタン2</button>
+    </div>
+  </section>
+
+  <p id="log" class="log">ボタンを操作すると、ここに判定結果が表示されます。</p>
+</div>`,
+    css: `.demo-wrap {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 520px;
+}
+h2 { font-size: 20px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: #334; }
+.lead { font-size: 13px; color: #556; line-height: 1.6; }
+kbd {
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: monospace;
+}
+
+.row { display: flex; gap: 10px; }
+.btn {
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* グループA: :focus は常にマッチする。マウスでクリックしただけでも枠が出る */
+.focus-always:focus {
+  outline: 3px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* グループB: :focus-visible はブラウザが「見せるべき」と判断したときだけマッチする。
+   Tabキーでの移動時には出るが、マウスクリックでは基本的に出ない */
+.focus-smart:focus-visible {
+  outline: 3px solid #4a6cf7;
+  outline-offset: 2px;
+}
+/* .focus-smart:focus には何も指定しない → マウスクリック時は枠が出ない */
+
+.log {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #f4f6fb;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #334;
+  min-height: 20px;
+}`,
+    js: `document.querySelectorAll(".btn").forEach((btn) => {
+  btn.addEventListener("focus", () => {
+    // matches(":focus-visible") で、今回のフォーカスがブラウザの目に
+    // 「視覚的に示すべき」と映っているかどうかを直接確認できる
+    const visible = btn.matches(":focus-visible");
+    const log = document.getElementById("log");
+    log.textContent = \`「\${btn.textContent}」にフォーカス → :focus-visible は \${
+      visible ? "◯ マッチした(枠が出ます)" : "✕ マッチしなかった(枠は出ません)"
+    }\`;
+  });
+});`,
+  },
+  {
+    id: "js-template-literals",
+    title: "テンプレートリテラル — バッククォートと ${ } で文字列を読みやすく組み立てる",
+    category: "JS",
+    level: "基礎",
+    date: "2026-09-29",
+    summary:
+      "「+」で文字列をつなぐ代わりに、バッククォートで囲んで ${変数} や ${式} を直接埋め込めるテンプレートリテラルの入門。複数行の文字列やHTML生成、エスケープの注意点まで、入力欄を触りながら確認できる見本。",
+    description:
+      "テンプレートリテラルは、ダブルクォートやシングルクォートの代わりにバッククォート(`)で文字列を囲む書き方です。文字列の途中に ${ } を書くと、その中の変数や式(計算、関数呼び出し、三項演算子など)が評価され、結果が文字列として埋め込まれます。従来の「'こんにちは、' + name + 'さん'」のような連結より読みやすく、引用符や+の付け忘れも減ります。また、バッククォートで囲んだ文字列は改行をそのまま含められるため、複数行のテキストやHTMLの断片も自然に書けます。ES2015(ES6)で導入された機能で、現在のブラウザでは問題なく使えます。一方で注意点もあります。ユーザーが入力した文字列をテンプレートリテラルでHTMLに組み立てて innerHTML に入れると、そのまま埋め込まれるためXSS(スクリプト注入)の原因になります。入力値は textContent で表示するか、エスケープしてから埋め込みましょう。また、バッククォート自体や ${ を文字として書きたいときは、バックスラッシュでエスケープします。",
+    points: [
+      "バッククォート(`)で囲むと、${ } の中に変数や式を直接書ける(計算・関数呼び出し・三項演算子もOK)",
+      "改行がそのまま文字列に含まれるので、複数行のテキストやHTMLの断片を読みやすく書ける",
+      "ユーザー入力を innerHTML に埋め込むときはエスケープが必須。バッククォートや ${ を文字として使うときは \ でエスケープする",
+    ],
+    html: `<div class="wrap">
+  <h2>🧩 テンプレートリテラル体験</h2>
+  <label>名前 <input id="name" value="ひかる"></label>
+  <label>数量 <input id="qty" type="number" min="0" value="3"></label>
+  <label>単価(円) <input id="price" type="number" min="0" value="480"></label>
+
+  <h3>① 従来の「+」連結</h3>
+  <pre id="old"></pre>
+  <h3>② テンプレートリテラル(バッククォート)</h3>
+  <pre id="new"></pre>
+  <h3>③ 式の埋め込み・複数行・HTML生成</h3>
+  <div id="card" class="card"></div>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 16px; background: #f6f8fb; color: #223; }
+.wrap { max-width: 520px; margin: 0 auto; }
+label { display: block; margin: 6px 0; }
+input { padding: 4px 8px; border: 1px solid #99a; border-radius: 6px; }
+pre { background: #fff; border: 1px solid #ccd; border-radius: 8px; padding: 10px; white-space: pre-wrap; }
+.card { background: #fff; border-left: 6px solid #4f7cff; border-radius: 8px; padding: 10px 14px; }
+.card .total { font-weight: bold; color: #c2410c; }`,
+    js: `const $ = (id) => document.getElementById(id);
+const escapeHtml = (s) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function render() {
+  const name = $("name").value;
+  const qty = Number($("qty").value);
+  const price = Number($("price").value);
+
+  // ① 従来の書き方:「+」と引用符だらけで読みにくい
+  $("old").textContent =
+    name + "さん、" + qty + "個で合計" + (qty * price).toLocaleString() + "円です。";
+
+  // ② テンプレートリテラル:\${ } の中に変数や式をそのまま書ける
+  $("new").textContent =
+    \`\${name}さん、\${qty}個で合計\${(qty * price).toLocaleString()}円です。\`;
+
+  // ③ 複数行の文字列もそのまま書ける。式の中では三項演算子も使える
+  //    ユーザー入力をHTMLに入れるときは必ずエスケープする
+  $("card").innerHTML = \`
+    <p>お客様: <strong>\${escapeHtml(name)}</strong></p>
+    <p>\${qty}個 × \${price.toLocaleString()}円</p>
+    <p class="total">合計: \${(qty * price).toLocaleString()}円
+      \${qty >= 5 ? "(まとめ買い割引の対象です!)" : ""}</p>
+  \`;
+}
+
+document.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+render();`,
+  },
+  {
+    id: "css-is-where-selectors",
+    title: ":is() と :where() — 複数のセレクタをすっきりまとめる",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-10-04",
+    summary:
+      "article h2, section h2, aside h2 のような繰り返しを :is(article, section, aside) h2 の1行にまとめられる擬似クラス。詳細度が「最大のものを引き継ぐ :is()」と「常に0の :where()」の違いを、ボタンで切り替えて体験できる見本。",
+    description:
+      ":is() と :where() は、カンマ区切りで複数のセレクタを渡し、そのどれかにマッチする要素を選べる擬似クラスです。たとえば「article・section・aside の中の h2」を選びたいとき、従来は article h2, section h2, aside h2 と親ごとに書き直す必要がありましたが、:is(article, section, aside) h2 と1行で書けます。2つの違いは詳細度(スタイルの強さ)の扱いです。:is() は引数の中でいちばん詳細度の高いセレクタの値をそのまま引き継ぎますが、:where() は何を書いても詳細度が常に0になります。そのため、あとから別のルールで簡単に上書きできる「土台のスタイル」には :where()、しっかり効かせたいスタイルには :is() を使い分けると、詳細度の競合に悩まされにくくなります。なお、引数のリストに無効なセレクタが混ざっていても、その部分だけが無視されて残りは有効なままになる(寛容なセレクタリスト)のも特徴です。この見本では、:where() で書いた土台のスタイルが、単純なクラスセレクタ1つで上書きできることを確認できます。",
+    points: [
+      ":is(a, b, c) x で「a・b・c のいずれかの中の x」を1行で書ける。ネストした見た目の繰り返しが減る",
+      ":is() は引数のうち最大の詳細度を引き継ぎ、:where() は常に詳細度0。上書きされたくないなら :is()、上書き前提の土台なら :where()",
+      "引数リストは寛容に解釈され、未対応や無効なセレクタが混ざってもルール全体が無効にならない",
+    ],
+    html: `<div class="wrap">
+  <h2>🎯 :is() と :where() の違い</h2>
+  <p>チェックを入れると、段落(p)だけ赤くなり、見出し(h3)は青のまま。詳細度の差を観察しましょう。</p>
+  <label><input type="checkbox" id="override"> 後ろに書いた単純な上書きルール <code>h3, p { color: red }</code>(詳細度 0,0,1)を有効にする</label>
+
+  <div class="boxes">
+    <article class="note"><h3>article の見出し</h3><p>:is() も :where() も効く</p></article>
+    <section class="note"><h3>section の見出し</h3><p>同じスタイルが当たる</p></section>
+    <aside class="note"><h3>aside の見出し</h3><p>1行でまとめて指定</p></aside>
+  </div>
+
+  <ul class="legend">
+    <li><span class="dot is"></span><code>:is(article, section, aside) h3</code> → 青(詳細度 0,0,2)</li>
+    <li><span class="dot where"></span><code>:where(article, section, aside) p</code> → 緑(詳細度 0,0,1。常に最弱)</li>
+  </ul>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 16px; background: #f6f8fb; color: #223; }
+.wrap { max-width: 560px; margin: 0 auto; }
+.boxes { display: grid; gap: 10px; margin: 14px 0; }
+.note { background: #fff; border: 1px solid #ccd; border-radius: 8px; padding: 8px 14px; margin: 0; }
+
+/* :is() は引数のうち最大の詳細度(ここでは要素セレクタ+要素セレクタ)を引き継ぐ */
+:is(article, section, aside) h3 { color: #2563eb; }
+
+/* :where() は引数ぶんの詳細度が0(p 1つ分の (0,0,1) だけ) */
+:where(article, section, aside) p { color: #15803d; }
+
+.legend { list-style: none; padding: 0; font-size: 14px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+.dot.is { background: #2563eb; }
+.dot.where { background: #15803d; }`,
+    js: `const checkbox = document.getElementById("override");
+
+// 「後ろに書いた単純な上書きルール」を <style> として末尾に追加/削除する
+// 要素セレクタだけなので詳細度は (0,0,1)。同じ詳細度なら後ろが勝つ
+const extra = document.createElement("style");
+extra.textContent = "h3, p { color: #dc2626; }";
+
+checkbox.addEventListener("change", () => {
+  if (checkbox.checked) {
+    document.head.append(extra);
+  } else {
+    extra.remove();
+  }
+});`,
+  },
+  {
+    id: "css-starting-style",
+    title: "@starting-style — display:none からふわっと登場するアニメーション",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-10-06",
+    summary:
+      "要素が表示された「最初の1フレーム」の見た目を @starting-style で指定すると、JSなしで登場アニメーション(フェードイン等)がCSSだけで書けます。",
+    description:
+      "これまでCSSトランジションは「すでに表示されている要素の値の変化」にしか効かず、display:none から表示される要素や、DOMに追加された直後の要素は、変化前の状態が存在しないためアニメーションしませんでした。@starting-style を使うと、要素が最初にスタイルを受け取る瞬間の「開始値」を明示できるため、通常のトランジションがそこから本来の値へ動いてくれます。さらに、display や overlay のような離散的(補間できない)プロパティを transition-behavior: allow-discrete でトランジション対象にすれば、閉じるときの退場アニメーションが終わるまで display:none を遅らせることもできます。これらは2024年に主要ブラウザで利用可能になりBaselineに入った機能ですが、ご自身の対象ブラウザでの対応は MDN や web.dev の最新情報で確認してください。",
+    points: [
+      "@starting-style { ... } に「登場直前の見た目」(例: opacity:0)を書くと、通常の transition がそこから動く",
+      "display:none ⇄ 表示の切り替えは transition-behavior: allow-discrete(または transition の中に display を書く)で退場アニメーションも可能",
+      "[popover] や <dialog> の open 状態と組み合わせると、JSなしでふわっと開くUIが作れる",
+    ],
+    html: `<div class="wrap">
+  <h2>✨ @starting-style の見本</h2>
+  <p>ボタンでカードの表示/非表示を切り替えます。表示するたびに、ふわっと下から登場します。</p>
+  <button id="toggle">カードを切り替える</button>
+  <div id="card" class="card">
+    <strong>こんにちは!</strong>
+    <p>display:none から表示された瞬間でも、CSSだけでアニメーションしています。</p>
+  </div>
+  <p class="note">※ 非対応ブラウザでは、アニメーションなしで普通に表示/非表示されます。</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; padding: 16px; }
+button { padding: 8px 14px; border: none; border-radius: 8px; background: #6366f1; color: #fff; cursor: pointer; }
+.card {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  /* 表示中の「ゴール」の見た目 */
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    display 0.5s allow-discrete; /* display もトランジション対象にする */
+}
+/* 表示された最初のフレームの見た目(ここから上の値へ動く) */
+@starting-style {
+  .card {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* 非表示状態:退場アニメーションが終わるまで display:none を待たせる */
+.card.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(-24px);
+}
+.note { font-size: 12px; color: #666; }`,
+    js: `const card = document.getElementById("card");
+document.getElementById("toggle").addEventListener("click", () => {
+  card.classList.toggle("hidden");
+});`,
+  },
+  {
+    id: "js-destructuring-spread",
+    title: "分割代入とスプレッド構文 — オブジェクトや配列を一行で取り出す・コピーする",
+    category: "JS",
+    level: "基礎",
+    date: "2026-10-09",
+    summary:
+      "const { name, age } = user; のように、オブジェクトや配列から必要な値だけを取り出す「分割代入」と、... で中身を展開・コピーする「スプレッド構文」の基本を触って学びます。",
+    description:
+      "分割代入(destructuring)は、オブジェクトや配列の中身を、変数へ一度にまとめて取り出す構文です。オブジェクトでは波かっこ { } でプロパティ名を指定し、配列では角かっこ [ ] で順番に取り出します。「別名をつける」「デフォルト値を指定する」「残りをまとめて受け取る(...rest)」といった書き方もできます。スプレッド構文(...)は、配列やオブジェクトの中身をその場に展開する構文で、コピーや結合、一部のプロパティだけを上書きした新しいオブジェクトを作る場面でよく使われます。どちらもES2015(ES6)で導入された基本構文で、関数の引数の受け取り方や、状態を書き換えずに更新する書き方など、現代のJavaScriptのあちこちで登場します。ただしスプレッドによるコピーは「浅いコピー」で、ネストしたオブジェクトは同じ参照を共有する点に注意しましょう。",
+    points: [
+      "オブジェクトの分割代入は { name, age } = user のようにプロパティ名で取り出し、{ name: userName } で別名、{ role = \"guest\" } でデフォルト値を指定できる",
+      "配列の分割代入は [first, second] = list のように順番で取り出し、[a, , c] で要素を飛ばしたり、[head, ...rest] で残りをまとめて受け取れる",
+      "スプレッド構文 { ...user, age: 21 } は元のオブジェクトを変えずに新しいオブジェクトを作れるが、コピーは浅い(ネストした中身は共有される)ので注意",
+    ],
+    html: `<div class="wrap">
+  <h2>🎁 分割代入 &amp; スプレッド</h2>
+  <p>名前・年齢・ロールを入力して「実行」を押すと、コードの結果が下に出ます。</p>
+  <div class="row">
+    <input id="name" value="ひかる" placeholder="名前" />
+    <input id="age" type="number" value="20" placeholder="年齢" />
+    <input id="role" placeholder="ロール(空ならデフォルト)" />
+  </div>
+  <button id="run">実行</button>
+  <pre id="out"></pre>
+</div>`,
+    css: `.wrap { font-family: sans-serif; padding: 16px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+button { padding: 8px 16px; border: none; border-radius: 8px; background: #f59e0b; color: #fff; cursor: pointer; }
+pre { margin-top: 12px; padding: 12px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; white-space: pre-wrap; line-height: 1.6; }`,
+    js: `document.getElementById("run").addEventListener("click", () => {
+  const user = {
+    name: document.getElementById("name").value,
+    age: Number(document.getElementById("age").value),
+    role: document.getElementById("role").value || undefined,
+    tags: ["html", "css"],
+  };
+
+  // ① オブジェクトの分割代入(別名・デフォルト値つき)
+  const { name: userName, age, role = "guest" } = user;
+
+  // ② 配列の分割代入 + 残りをまとめる
+  const [firstTag, ...otherTags] = ["html", "css", "js", "web"];
+
+  // ③ スプレッドで「年齢だけ上書きした新しいオブジェクト」を作る
+  const older = { ...user, age: age + 1 };
+
+  // ④ 浅いコピーの注意: tags は同じ配列を共有している
+  older.tags.push("js");
+
+  document.getElementById("out").textContent =
+    "① userName = " + userName + ", age = " + age + ", role = " + role + "\\n" +
+    "② firstTag = " + firstTag + ", otherTags = " + JSON.stringify(otherTags) + "\\n" +
+    "③ older.age = " + older.age + " / 元のuser.age = " + user.age + "\\n" +
+    "④ 元のuser.tags も変わった → " + JSON.stringify(user.tags);
+});`,
+  },
+  {
+    id: "html-inline-text-semantics",
+    title: "文章の中身に意味をつけるタグ — mark / abbr / kbd / q / sub / sup / del / ins",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-10-13",
+    summary:
+      "太字や斜体の見た目ではなく「この語句は何なのか」を伝えるインライン要素(mark・abbr・kbd・q・cite・sub・sup・del・ins)を、実際に表示を見ながら使い分けて学びます。",
+    description:
+      "HTMLには、文章の途中にある語句に「意味」を与えるための要素がたくさんあります。たとえば <mark> は「強調して目立たせたい(ハイライトしたい)語句」、<abbr title=\"...\"> は略語や頭字語とその正式名称、<kbd> はキーボードから入力するキー、<q> は短い引用、<cite> は作品などのタイトル、<sub>・<sup> は下付き・上付き文字、<del>・<ins> は削除された内容と追加された内容を表します。ブラウザは既定でこれらに見た目(黄色い背景、等幅フォント、斜体、取り消し線など)をつけますが、本来の目的は見た目ではなく意味を伝えることです。意味を持ったタグを使うことで、スクリーンリーダーや検索エンジンなどが内容を正しく理解しやすくなります。見た目だけを変えたいときはCSSを使い、意味があるときにこれらの要素を選ぶ、という使い分けがポイントです。",
+    points: [
+      "<b>や<i>などの見た目目的のタグではなく、<mark>・<abbr>・<kbd>・<q>のように「その語句が何か」を表す要素を選ぶ",
+      "<abbr title=\"HyperText Markup Language\">HTML</abbr> のようにtitle属性で正式名称を添えると、マウスを重ねたときに表示される",
+      "<del>と<ins>は編集の差分を、<sub>と<sup>は化学式(H₂O)や累乗(m²)などの下付き・上付きを表す。見た目はCSSで自由に変えられる",
+    ],
+    html: `<div class="wrap">
+  <h2>🔤 インライン要素で意味をつけよう</h2>
+  <label class="toggle"><input type="checkbox" id="showTags" /> タグの種類をラベルで表示する</label>
+
+  <p>
+    <abbr title="HyperText Markup Language">HTML</abbr>は、ウェブページの
+    <mark>構造</mark>を表す言語です。
+  </p>
+  <p>
+    保存するには <kbd>Ctrl</kbd> + <kbd>S</kbd> を押します。
+  </p>
+  <p>
+    先生は<q>まずは動かしてみよう</q>と言いました。出典:<cite>はじめてのWeb制作</cite>
+  </p>
+  <p>
+    水の化学式は H<sub>2</sub>O、面積の単位は m<sup>2</sup> です。
+  </p>
+  <p>
+    参加費は <del>1,000円</del> <ins>800円</ins> になりました。
+  </p>
+</div>`,
+    css: `.wrap {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 520px;
+  line-height: 1.9;
+}
+h2 { font-size: 20px; margin: 0 0 8px; }
+.toggle { font-size: 13px; color: #556; display: block; margin-bottom: 12px; }
+p { margin: 8px 0; }
+mark { background: #fff3a3; padding: 0 3px; border-radius: 3px; }
+abbr { text-decoration: underline dotted; cursor: help; }
+kbd {
+  background: #f1f3f5;
+  border: 1px solid #ccd;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+q { color: #0b6b4d; }
+cite { color: #6a4bb5; }
+del { color: #c0392b; }
+ins { color: #1b7f3b; text-decoration: none; background: #e6f6ea; }
+
+/* チェックを入れるとタグ名のラベルを表示 */
+.show-tags :is(mark, abbr, kbd, q, cite, sub, sup, del, ins)::after {
+  content: " <" attr(data-tag) ">";
+  font-size: 10px;
+  color: #888;
+  font-family: monospace;
+  vertical-align: super;
+}`,
+    js: `// 各要素に自分のタグ名を data-tag として持たせ、CSSのラベル表示に使う
+document.querySelectorAll("mark, abbr, kbd, q, cite, sub, sup, del, ins").forEach((el) => {
+  el.dataset.tag = el.tagName.toLowerCase();
+});
+
+const wrap = document.querySelector(".wrap");
+document.getElementById("showTags").addEventListener("change", (e) => {
+  wrap.classList.toggle("show-tags", e.target.checked);
+});`,
+  },
+  {
+    id: "html-inputmode-autocomplete",
+    title: "inputmode / enterkeyhint / autocomplete — スマホの入力をラクにする属性",
+    category: "HTML",
+    level: "応用",
+    date: "2026-10-14",
+    summary:
+      "type属性だけでは決まらない「スマホのキーボードの種類」「Enterキーの表示」「ブラウザの自動入力」を、inputmode・enterkeyhint・autocompleteで指定する方法。属性を切り替えて、書き換えながら試せる見本。",
+    description:
+      "フォームの使いやすさは、入力欄の type だけでは決まりません。たとえば電話番号や郵便番号は数字だけ打てれば十分ですが、type=\"number\" にすると先頭の0が消えたり、スピンボタンが付いたりして不向きです。そこで、見た目や検証の仕様は type=\"text\" のままにして、スマホに出すキーボードだけを変えられるのが inputmode 属性です(numeric / tel / email / url / decimal / search など)。enterkeyhint はソフトウェアキーボードのEnterキーのラベル(search / send / next / done / go など)を指定する属性で、ユーザーに「押すと何が起こるか」を伝えられます。さらに autocomplete は、ブラウザやパスワードマネージャーが住所・氏名・メールアドレス・ワンタイムコードなどを自動入力するための手がかりを与える属性で、email、tel、postal-code、one-time-code、current-password、new-password のような決まった値を使います。これらは正しく付けるだけでユーザーの入力の手間が大きく減り、アクセシビリティの面でも有益です。なお、キーボードの表示はOSや端末、ブラウザによって異なるため、PCでは見た目が変わらないことがあります。対応状況の詳細はMDNなどで確認してください。",
+    points: [
+      "inputmode は「どのキーボードを出すか」のヒント。type=\"text\" のままでも、数字キーボードなどを出せる(先頭の0が消える type=\"number\" を避けられる)",
+      "enterkeyhint はEnterキーの表示(search / send / next / done など)を指定する。何が起こるかをユーザーに伝えられる",
+      "autocomplete に email・tel・postal-code・one-time-code など決まった値を入れると、ブラウザが正しく自動入力できる。キーボードの表示はOS・端末によって異なる",
+    ],
+    html: `<div class="wrap">
+  <h2>📱 スマホの入力をラクにする属性</h2>
+  <p class="lead">スマホで開くと、欄ごとにキーボードが変わります。PCでは右の「属性」表示で確認できます。</p>
+
+  <form id="demoForm" autocomplete="on">
+    <label>
+      郵便番号
+      <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" enterkeyhint="next" placeholder="例: 1000001" />
+      <small>inputmode="numeric" / autocomplete="postal-code"</small>
+    </label>
+
+    <label>
+      電話番号
+      <input type="text" name="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="例: 09012345678" />
+      <small>inputmode="tel" / autocomplete="tel"</small>
+    </label>
+
+    <label>
+      メールアドレス
+      <input type="text" name="mail" inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="you@example.com" />
+      <small>inputmode="email" / autocomplete="email"</small>
+    </label>
+
+    <label>
+      認証コード(6けた)
+      <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done" maxlength="6" placeholder="123456" />
+      <small>autocomplete="one-time-code" / enterkeyhint="done"</small>
+    </label>
+
+    <label>
+      検索
+      <input type="text" name="q" inputmode="search" enterkeyhint="search" placeholder="キーワード" />
+      <small>enterkeyhint="search"</small>
+    </label>
+  </form>
+
+  <button type="button" id="showAttrs">各欄の属性を一覧表示</button>
+  <pre id="out" class="out">ボタンを押すと、属性の一覧が表示されます。</pre>
+</div>`,
+    css: `.wrap {
+  font-family: sans-serif;
+  max-width: 480px;
+  padding: 20px;
+}
+h2 { font-size: 20px; margin: 0 0 4px; }
+.lead { font-size: 13px; color: #556; line-height: 1.6; }
+label {
+  display: block;
+  margin: 14px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #aab;
+  border-radius: 8px;
+  font-size: 16px; /* 16px未満だとiOSで拡大されやすい */
+}
+input:focus-visible {
+  outline: 3px solid #6c8cff;
+  outline-offset: 1px;
+}
+small {
+  display: block;
+  margin-top: 3px;
+  font-weight: normal;
+  color: #778;
+  font-family: monospace;
+  font-size: 11px;
+}
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4b6bfb;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.out {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f4f5fa;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}`,
+    js: `// 各入力欄に付いている属性を読み取って一覧にする
+document.getElementById("showAttrs").addEventListener("click", () => {
+  const lines = [...document.querySelectorAll("#demoForm input")].map((input) => {
+    const mode = input.getAttribute("inputmode") || "-";
+    const hint = input.getAttribute("enterkeyhint") || "-";
+    const auto = input.getAttribute("autocomplete") || "-";
+    return input.name + "  inputmode=" + mode + "  enterkeyhint=" + hint + "  autocomplete=" + auto;
+  });
+  document.getElementById("out").textContent = lines.join("\\n");
+});`,
+  },
+  {
+    id: "css-pseudo-elements",
+    title: "::before / ::after / ::marker / ::selection — HTMLを増やさず飾る疑似要素",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-10-15",
+    summary:
+      "HTMLに要素を足さなくても、CSSだけで「前後の飾り」「リストの印」「選択範囲の色」を作れる疑似要素の入門見本。::before・::after・::marker・::selection・::first-letter を並べて体験できる。",
+    description:
+      "疑似要素(pseudo-element)は、要素の「一部分」や「仮想的な位置」にスタイルを当てるための仕組みで、セレクタの後ろに「::」を付けて書きます。::before と ::after は、要素の中身の前後に仮想の子要素を作ります。content プロパティを書いたときだけ表示されるのがポイントで、バッジ、装飾の線、引用符、アイコンなどをHTMLを汚さずに足せます。::marker はリスト項目の先頭の印(・や数字)の色や大きさを変え、::selection はユーザーがマウスでなぞって選択した範囲の見た目を変え、::first-letter は段落の最初の1文字だけを装飾します。なお、疑似要素の content で入れた文字は意味のある内容ではなく装飾として扱うのが基本です。大事な情報は必ずHTML側に書き、疑似要素は見た目の補助に使いましょう。また、疑似クラス(:hover など、コロン1つ)と疑似要素(コロン2つ)は別物なので、混同しないようにしましょう。",
+    points: [
+      "::before / ::after は content を書かないと何も表示されない(空文字 \"\" でもOK)",
+      "疑似要素の文字は装飾用。大事な情報はHTMLに書く",
+      "::marker でリストの印、::selection で選択範囲、::first-letter で頭文字を装飾できる",
+      "コロン1つは疑似クラス(:hover)、コロン2つは疑似要素(::before)",
+    ],
+    html: `<h3 class="title">疑似要素ツアー</h3>
+
+<p class="lead">この段落の頭文字は大きく飾られています。マウスでなぞって文字を選択してみてください。選択範囲の色が変わります。</p>
+
+<ul class="list">
+  <li>::marker でリストの印を変える</li>
+  <li>::before でバッジを足す</li>
+  <li>::after で矢印を足す</li>
+</ul>
+
+<a class="link" href="#">リンクの後ろに矢印が付く</a>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  line-height: 1.8;
+}
+
+/* ::before / ::after でタイトルの両側を飾る */
+.title::before,
+.title::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  background: #3b82f6;
+  vertical-align: middle;
+  margin: 0 10px;
+}
+
+/* ::first-letter で最初の1文字だけ装飾 */
+.lead::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+  color: #e11d48;
+}
+
+/* ::selection で選択範囲の色を変える */
+.lead::selection {
+  background: #fde047;
+  color: #1e293b;
+}
+
+/* ::marker でリストの印を変える */
+.list li::marker {
+  color: #16a34a;
+  font-size: 1.2em;
+}
+
+/* ::before でバッジを足す(HTMLは変えない) */
+.list li:nth-child(2)::before {
+  content: "NEW";
+  background: #e11d48;
+  color: #fff;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+/* ::after で矢印を足し、ホバーで動かす */
+.link::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.2s;
+}
+
+.link:hover::after {
+  transform: translateX(6px);
+}`,
+    js: ``,
+  },
+  {
+    id: "js-promise-combinators",
+    title: "Promise.all / allSettled / race — 複数の非同期処理をまとめて待つ",
+    category: "JS",
+    level: "応用",
+    date: "2026-10-18",
+    summary:
+      "複数の非同期処理を「全部成功したら」「成功も失敗も全部知りたい」「一番早いものだけ欲しい」と目的別にまとめて扱える Promise のコンビネータ。3つの違いをボタンで見比べられる見本。",
+    description:
+      "Promise には、複数の Promise をひとつにまとめる静的メソッドがあります。Promise.all は全部成功すると結果の配列を返し、1つでも失敗した時点で即座に失敗します。Promise.allSettled は成功・失敗にかかわらず全部が終わるのを待ち、それぞれの結果を {status, value / reason} という形で返すので、失敗が混ざっても残りの結果を使いたい場面に向いています。Promise.race は最初に決着した(成功でも失敗でも)ものの結果だけを採用し、タイムアウト処理に便利です。Promise.any は最初に「成功」したものを採用します。順番に await するより並列で待てるため、独立した複数のAPI呼び出しをまとめるときに全体の待ち時間を短縮できます。どれを選ぶかは「失敗をどう扱いたいか」で決まります。",
+    points: [
+      "Promise.all は全部成功で配列、1つ失敗で即失敗(Fail-fast)",
+      "Promise.allSettled は全部の結果を status 付きで受け取れる",
+      "Promise.race は最初に決着したもの1つだけ。タイムアウト実装に使える",
+      "独立した処理は1つずつ await せず、まとめて並列に待つと速い",
+    ],
+    html: `<h3 class="title">Promiseコンビネータ</h3>
+<p class="lead">3つのタスク(A:0.5秒 / B:1秒 / C:1.5秒で失敗)を同時に走らせます。</p>
+<div class="btns">
+  <button data-mode="all">Promise.all</button>
+  <button data-mode="allSettled">Promise.allSettled</button>
+  <button data-mode="race">Promise.race</button>
+</div>
+<pre id="log" class="log">ボタンを押してください</pre>`,
+    css: `body { font-family: system-ui, sans-serif; padding: 16px; color: #1e293b; }
+.lead { color: #475569; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+button {
+  padding: 8px 12px; border: 0; border-radius: 8px;
+  background: #4f46e5; color: #fff; cursor: pointer;
+}
+button:hover { background: #4338ca; }
+.log {
+  background: #0f172a; color: #e2e8f0; padding: 12px;
+  border-radius: 8px; min-height: 120px; white-space: pre-wrap;
+}`,
+    js: `const log = document.getElementById("log");
+
+// ms ミリ秒後に成功 / 失敗する Promise を作る
+function task(name, ms, fail = false) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      fail ? reject(new Error(name + " が失敗")) : resolve(name + " 完了");
+    }, ms);
+  });
+}
+
+function tasks() {
+  return [task("A", 500), task("B", 1000), task("C", 1500, true)];
+}
+
+async function run(mode) {
+  log.textContent = mode + " を実行中...";
+  const start = performance.now();
+  try {
+    const result = await Promise[mode](tasks());
+    log.textContent = mode + " の結果:\\n" + JSON.stringify(result, (k, v) => (v instanceof Error ? v.message : v), 2);
+  } catch (err) {
+    log.textContent = mode + " は失敗: " + err.message;
+  }
+  const sec = ((performance.now() - start) / 1000).toFixed(1);
+  log.textContent += "\\n\\n経過時間: " + sec + "秒";
+}
+
+document.querySelectorAll("button[data-mode]").forEach((btn) => {
+  btn.addEventListener("click", () => run(btn.dataset.mode));
+});`,
+  },
+  {
+    id: "css-object-fit",
+    title: "object-fit / object-position — 画像を枠にきれいに収める",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-10-21",
+    summary:
+      "縦横比が違う画像を固定サイズの枠に入れると、そのままでは引き伸ばされてしまいます。object-fit の5つの値と object-position で、トリミングや余白の出し方を自在に切り替える見本です。",
+    description:
+      "img や video は、width と height を両方指定して元の縦横比と違う枠に入れると、既定ではぐにゃっと引き伸ばされます。object-fit は、こうした「置換要素」の中身を枠の中でどうフィットさせるかを決めるプロパティです。fill(既定:枠いっぱいに引き伸ばす)、contain(縦横比を保ったまま全体が収まる最大サイズ。余白が出る)、cover(縦横比を保ったまま枠を埋める。はみ出した部分はトリミングされる)、none(元のサイズのまま)、scale-down(none と contain のうち小さくなるほう)の5つがあります。カード型UIのサムネイルのように、写真の比率がバラバラでも枠をそろえたいときは cover が定番です。さらに object-position で、トリミングするときにどこを基準に見せるか(例: 顔が上のほうにある写真なら center top)を指定できます。背景画像の background-size / background-position と似た考え方ですが、img 要素のまま使えるので alt テキストなどの意味情報を保てるのが利点です。object-fit は古くから主要ブラウザで使われている実績のあるプロパティですが、対応状況を確認したいときは MDN や Can I use で最新情報を見てください。",
+    points: [
+      "object-fit は img / video など置換要素の中身を枠にどう収めるかを決める。既定値は fill(引き伸ばし)",
+      "cover は枠を埋めてはみ出し部分をトリミング、contain は全体を見せて余白が出る。サムネイルでは cover が定番",
+      "cover でトリミングされるとき、object-position で見せたい位置(center top など)を指定できる",
+    ],
+    html: `<div class="wrap">
+  <h2>🖼️ object-fit を比べよう</h2>
+  <p class="lead">同じ画像(横長 300×150)を、同じ 140×140 の枠に入れています。</p>
+
+  <div class="grid" id="grid">
+    <figure><img class="demo" src="" alt="サンプル画像" /><figcaption>fill</figcaption></figure>
+    <figure><img class="demo" src="" alt="サンプル画像" /><figcaption>contain</figcaption></figure>
+    <figure><img class="demo" src="" alt="サンプル画像" /><figcaption>cover</figcaption></figure>
+    <figure><img class="demo" src="" alt="サンプル画像" /><figcaption>none</figcaption></figure>
+    <figure><img class="demo" src="" alt="サンプル画像" /><figcaption>scale-down</figcaption></figure>
+  </div>
+
+  <h3>cover + object-position</h3>
+  <label>位置:
+    <select id="pos">
+      <option>center</option>
+      <option>left</option>
+      <option>right</option>
+    </select>
+  </label>
+  <img class="demo big" id="posImg" src="" alt="サンプル画像" />
+</div>`,
+    css: `.wrap { font-family: sans-serif; padding: 16px; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 16px 0 6px; }
+.lead { font-size: 13px; color: #556; }
+.grid { display: flex; flex-wrap: wrap; gap: 12px; }
+figure { margin: 0; text-align: center; font-size: 12px; }
+.demo {
+  width: 140px;
+  height: 140px;
+  background: #eef2ff;
+  border: 2px dashed #6366f1;
+  display: block;
+}
+figure:nth-child(1) .demo { object-fit: fill; }
+figure:nth-child(2) .demo { object-fit: contain; }
+figure:nth-child(3) .demo { object-fit: cover; }
+figure:nth-child(4) .demo { object-fit: none; }
+figure:nth-child(5) .demo { object-fit: scale-down; }
+.big { object-fit: cover; object-position: center; margin-top: 8px; }`,
+    js: `// 外部画像を使わず、SVGでその場で横長画像を作る(左=赤 / 中央=緑 / 右=青)
+const svg =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150">' +
+  '<rect width="100" height="150" fill="#f87171"/>' +
+  '<rect x="100" width="100" height="150" fill="#4ade80"/>' +
+  '<rect x="200" width="100" height="150" fill="#60a5fa"/>' +
+  '<text x="150" y="85" font-size="28" text-anchor="middle" fill="#fff">300x150</text>' +
+  '</svg>';
+const src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+document.querySelectorAll("img.demo").forEach((img) => (img.src = src));
+
+// object-position を切り替えて、cover のトリミング位置を変える
+const posImg = document.getElementById("posImg");
+document.getElementById("pos").addEventListener("change", (e) => {
+  posImg.style.objectPosition = e.target.value;
+});`,
+  },
+  {
+    id: "html-lazy-loading",
+    title: "loading=\"lazy\" — 画面に近づくまで画像を読み込まない",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-10-22",
+    summary:
+      "img や iframe に loading=\"lazy\" を付けるだけで、画面外の画像の読み込みを後回しにできます。width / height とセットで使うのがコツ。",
+    description:
+      "ページの下のほうにある画像まで最初に全部ダウンロードすると、通信量も表示までの時間もムダになります。img 要素や iframe 要素に loading=\"lazy\" と書くと、ブラウザが「画面（ビューポート）に近づいたら読み込む」という判断を代わりにやってくれます。JavaScript のライブラリは不要です。ただしファーストビューに表示される画像（特にメインビジュアル）まで lazy にすると表示が遅れることがあるので、そこは既定値の eager（すぐ読み込む）のままにします。また、読み込み前に場所を確保するため width と height（または CSS の aspect-ratio）を必ず指定して、読み込み後にレイアウトがガタッとずれる現象を防ぎましょう。どのくらい手前から読み込みを始めるかは仕様で決まっておらず、ブラウザや通信状況で変わります。対応状況の最新情報は MDN などで確認してください。",
+    points: [
+      "画像は <img src=\"...\" loading=\"lazy\">、埋め込みは <iframe loading=\"lazy\"> のように属性を1つ足すだけ",
+      "ファーストビューの画像は lazy にしない（既定の eager のままにして素早く表示する）",
+      "width / height（または aspect-ratio）を指定して、読み込み前に場所を確保する",
+      "読み込みを始める距離はブラウザ任せ。「画面に入る少し手前」で始まるのでスクロールしても待たされにくい",
+    ],
+    html: `<div class="bar">
+  <label><input type="checkbox" id="lazy" checked> loading="lazy" を使う</label>
+  <span id="status">読み込み済み: 0 / 8</span>
+</div>
+
+<p class="hint">下にスクロールすると、画像が近づいたときに読み込まれていきます。</p>
+
+<div id="list"></div>`,
+    css: `body { font-family: sans-serif; margin: 0; padding: 0 12px 24px; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.hint { font-size: 13px; color: #555; }
+
+#list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 読み込み前から縦横比で場所を確保（レイアウトのズレ防止） */
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #eee;
+}`,
+    js: `const list = document.getElementById("list");
+const lazy = document.getElementById("lazy");
+const status = document.getElementById("status");
+const COUNT = 8;
+let loaded = 0;
+
+// 番号入りのSVG画像をその場で作る（外部通信なしで動く見本にするため）
+function makeImageUrl(n) {
+  const hue = n * 40;
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+    '<rect width="100%" height="100%" fill="hsl(' + hue + ',70%,60%)"/>' +
+    '<text x="50%" y="50%" font-size="160" font-family="sans-serif" fill="#fff" ' +
+    'text-anchor="middle" dominant-baseline="middle">' + n + '</text></svg>';
+  return URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+}
+
+function render() {
+  list.textContent = "";
+  loaded = 0;
+  status.textContent = "読み込み済み: 0 / " + COUNT;
+
+  for (let i = 1; i <= COUNT; i++) {
+    const img = document.createElement("img");
+    img.width = 800;   // 元画像のサイズを伝えて場所を確保
+    img.height = 600;
+    img.alt = "サンプル画像 " + i;
+    // loading は src より先にセットするのが確実
+    img.loading = lazy.checked ? "lazy" : "eager";
+    img.addEventListener("load", () => {
+      loaded++;
+      status.textContent = "読み込み済み: " + loaded + " / " + COUNT;
+    });
+    img.src = makeImageUrl(i);
+    list.append(img);
+  }
+}
+
+lazy.addEventListener("change", render);
+render();`,
+  },
+  {
+    id: "css-subgrid",
+    title: "subgrid — 親グリッドの線を子グリッドに引き継ぐ",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-10-23",
+    summary:
+      "grid-template-rows: subgrid を使うと、カードの中身（見出し・本文・ボタン）の高さが隣のカードとぴったり揃います。",
+    description:
+      "CSS Grid でカードを横に並べたとき、カードごとに本文の長さが違うと、見出しの高さやボタンの位置がバラバラになりがちです。サブグリッド（subgrid）は、子要素のグリッドが親グリッドの行や列の線をそのまま共有できる仕組みです。親側で grid-template-rows: auto 1fr auto のように行を定義し、各カードに grid-row: span 3 と grid-template-rows: subgrid を指定すると、3つの行が全カードで共通になり、見出し・本文・フッターの位置が自動で揃います。通常のネストしたグリッドは親とは独立した別の格子ですが、subgrid は親の格子を「借りる」イメージです。行方向は grid-template-rows、列方向は grid-template-columns に subgrid を指定できます。親の gap は引き継がれ、子側で gap を指定すれば上書きもできます。対応ブラウザは主要ブラウザの現行版で広がっていますが、正確な対応状況は MDN や Can I use で確認してください。",
+    points: [
+      "親で行（または列）を定義し、子に grid-row: span N と grid-template-rows: subgrid を指定する",
+      "カードの中身の高さが、隣のカードの内容に関係なく行ごとに揃う",
+      "親の gap は引き継がれる。子で gap を指定すれば上書きできる",
+      "行と列の両方に subgrid を指定することもできる（それぞれ別々に指定）",
+    ],
+    html: `<div class="controls">
+  <label><input type="checkbox" id="useSubgrid" checked> subgrid を使う</label>
+</div>
+
+<div class="grid" id="grid">
+  <article class="card">
+    <h3>短い見出し</h3>
+    <p>本文は短めです。</p>
+    <a href="#" class="btn">詳しく見る</a>
+  </article>
+  <article class="card">
+    <h3>少し長めの見出しが2行になるケース</h3>
+    <p>こちらの本文は長めです。カードごとに文章の量が違っても、下のボタンの位置は揃ってほしいですよね。行の高さを親のグリッドで共有すると、それが実現できます。</p>
+    <a href="#" class="btn">詳しく見る</a>
+  </article>
+  <article class="card">
+    <h3>中くらいの見出し</h3>
+    <p>ふつうの長さの本文です。ふつうの長さ。</p>
+    <a href="#" class="btn">詳しく見る</a>
+  </article>
+</div>`,
+    css: `body { font-family: sans-serif; margin: 0; padding: 16px; }
+
+.controls { margin-bottom: 12px; font-size: 14px; }
+
+/* 親グリッド: 3列。行は「見出し / 本文 / ボタン」の3本をカード側に借りさせる */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-rows: auto 1fr auto; /* 見出し=内容なり、本文=余りを吸収、ボタン=内容なり */
+  gap: 8px 16px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fafafa;
+}
+
+/* subgrid ON: カードは親の行3本を共有 */
+.grid.use-subgrid .card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 8px;
+}
+
+/* subgrid OFF: ふつうの積み重ね（ボタンの位置がバラバラになる） */
+.grid:not(.use-subgrid) .card {
+  display: block;
+}
+
+h3 { margin: 0; font-size: 16px; color: #1a4fa3; }
+p { margin: 0; font-size: 14px; line-height: 1.6; }
+
+.btn {
+  align-self: end;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1a4fa3;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: center;
+}
+
+.grid:not(.use-subgrid) .btn { margin-top: 8px; }`,
+    js: `const grid = document.getElementById("grid");
+const check = document.getElementById("useSubgrid");
+
+function update() {
+  grid.classList.toggle("use-subgrid", check.checked);
+}
+
+check.addEventListener("change", update);
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------
