@@ -8347,6 +8347,91 @@ function update() {
 check.addEventListener("change", update);
 update();`,
   },
+  {
+    id: "js-nullish-coalescing",
+    title: "?? と ??= — 「空っぽ」と「0・空文字」を区別する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-10-24",
+    summary:
+      "初期値を決めるとき || だと 0 や空文字まで置き換わってしまいます。?? なら null と undefined のときだけ置き換えられます。",
+    description:
+      "設定値や入力値に「未指定のときだけ初期値を使いたい」場面はよくあります。昔からの書き方である || は、左側が falsy（false・0・空文字・NaN・null・undefined など）なら右側を返すため、数量の 0 や空文字の入力まで初期値に置き換わってしまうことがあります。ES2020 で追加された Null 合体演算子（??）は、左側が null か undefined のときだけ右側を返します。0 や空文字、false は「ちゃんとした値」としてそのまま残ります。さらに ES2021 の論理代入演算子 ??= を使うと、a ??= 10 のように「a が null / undefined のときだけ代入する」と短く書けます。オプショナルチェイニング（?.）と組み合わせて user?.name ?? \"名無し\" のように使うのが定番です。なお、?? を && や || と同じ式の中で括弧なしに混ぜて書くと構文エラーになるので、括弧で順序をはっきりさせましょう。",
+    points: [
+      "|| は falsy 全般（0・空文字・false など）で右側に切り替わる",
+      "?? は null と undefined のときだけ右側に切り替わる",
+      "a ??= b は「a が null / undefined のときだけ b を代入する」短縮形",
+      "?. と組み合わせて user?.name ?? \"名無し\" と書くのが定番",
+      "?? と || / && を括弧なしで混ぜるとエラーになるので、括弧を付ける",
+    ],
+    html: `<div class="wrap">
+  <p>値を選んで、<code>||</code> と <code>??</code> の結果を見比べよう（初期値は 10）</p>
+  <label>
+    値:
+    <select id="valueSelect">
+      <option value="undefined">undefined</option>
+      <option value="null">null</option>
+      <option value="zero">0</option>
+      <option value="empty">"" (空文字)</option>
+      <option value="false">false</option>
+      <option value="five">5</option>
+    </select>
+  </label>
+  <table>
+    <tr><th>式</th><th>結果</th></tr>
+    <tr><td><code>value || 10</code></td><td id="orResult"></td></tr>
+    <tr><td><code>value ?? 10</code></td><td id="nullishResult"></td></tr>
+  </table>
+  <p id="note"></p>
+</div>`,
+    css: `body { font-family: sans-serif; margin: 0; padding: 16px; }
+.wrap { max-width: 420px; }
+select { font-size: 16px; padding: 4px 8px; }
+table { border-collapse: collapse; margin: 12px 0; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background: #eef3fb; }
+code { background: #f1f1f1; padding: 1px 4px; border-radius: 4px; }
+#orResult, #nullishResult { font-weight: bold; font-size: 18px; }
+#note { font-size: 14px; color: #1a4fa3; min-height: 1.5em; }`,
+    js: `const values = {
+  undefined: undefined,
+  null: null,
+  zero: 0,
+  empty: "",
+  false: false,
+  five: 5,
+};
+
+const select = document.getElementById("valueSelect");
+const orResult = document.getElementById("orResult");
+const nullishResult = document.getElementById("nullishResult");
+const note = document.getElementById("note");
+
+function show(v) {
+  return v === "" ? '"" (空文字)' : String(v);
+}
+
+function update() {
+  const value = values[select.value];
+  const a = value || 10;
+  const b = value ?? 10;
+  orResult.textContent = show(a);
+  nullishResult.textContent = show(b);
+  note.textContent =
+    a !== b
+      ? "|| は falsy な値を初期値に置き換えてしまいました。?? は元の値を残しています。"
+      : "この値では || と ?? の結果は同じです。";
+}
+
+select.addEventListener("change", update);
+update();
+
+// 論理代入 ??= の例（コンソールで確認できます）
+const config = { volume: 0, theme: null };
+config.volume ??= 50;   // 0 は null/undefined ではないので変わらない
+config.theme ??= "light"; // null なので "light" が入る
+console.log(config);`,
+  },
 ];
 
 /* ---------------------------------------------------------
