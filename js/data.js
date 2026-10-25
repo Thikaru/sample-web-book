@@ -8432,6 +8432,97 @@ config.volume ??= 50;   // 0 は null/undefined ではないので変わらな�
 config.theme ??= "light"; // null なので "light" が入る
 console.log(config);`,
   },
+  {
+    id: "css-smooth-scroll-target",
+    title: "scroll-behavior と :target — ページ内リンクをなめらかに",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-10-25",
+    summary:
+      "scroll-behavior: smooth でページ内リンクの移動がなめらかに。scroll-margin-top で固定ヘッダーに隠れる問題を防ぎ、:target で移動先を強調します。",
+    description:
+      "ページ内リンク(href=\"#section\")は、そのままだと一瞬で目的地へジャンプします。html に scroll-behavior: smooth を指定するだけで、JavaScriptなしでなめらかなスクロールになります。ただし固定(sticky/fixed)ヘッダーがあると、移動先の見出しがヘッダーの裏に隠れがちです。そこで見出し側に scroll-margin-top を指定し、スクロール停止位置に余白を作ります。さらに :target 疑似クラスは「URLの#に一致している要素」にマッチするため、今ジャンプしてきた場所を CSS だけで強調できます。動きを苦手とする人のために、prefers-reduced-motion: reduce のときは scroll-behavior を auto に戻す配慮も合わせて覚えましょう。",
+    points: [
+      "scroll-behavior: smooth は html(スクロールするコンテナ)に指定する。リンクごとに書く必要はない",
+      "固定ヘッダーの裏に隠れる問題は、移動先の要素に scroll-margin-top を付けて解決する",
+      ":target はURLのフラグメント(#id)と一致する要素にマッチする。JSなしで「いまここ」を強調できる",
+      "prefers-reduced-motion: reduce のときは scroll-behavior: auto に戻して、動きが苦手な人に配慮する",
+    ],
+    html: `<header class="top">
+  <strong>目次</strong>
+  <nav>
+    <a href="#s1">1. はじめに</a>
+    <a href="#s2">2. 使い方</a>
+    <a href="#s3">3. まとめ</a>
+  </nav>
+</header>
+
+<main>
+  <section id="s1">
+    <h2>1. はじめに</h2>
+    <p>上のリンクをクリックすると、なめらかにスクロールします。</p>
+  </section>
+  <section id="s2">
+    <h2>2. 使い方</h2>
+    <p>見出しが固定ヘッダーに隠れず、少し余白を空けて止まります。</p>
+  </section>
+  <section id="s3">
+    <h2>3. まとめ</h2>
+    <p>移動してきたセクションは :target で色が変わります。</p>
+  </section>
+</main>`,
+    css: `html {
+  scroll-behavior: smooth; /* ページ内リンクをなめらかに */
+}
+
+/* 動きが苦手な人にはジャンプ移動に戻す */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.8;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1e293b;
+  color: #fff;
+}
+
+.top a {
+  color: #93c5fd;
+  margin-right: 12px;
+}
+
+section {
+  min-height: 80vh;
+  padding: 16px;
+  /* 固定ヘッダー(約48px)の分だけ余白を空けて止める */
+  scroll-margin-top: 64px;
+  border-bottom: 1px dashed #cbd5e1;
+  transition: background 0.4s;
+}
+
+/* URLの #id と一致している要素 */
+section:target {
+  background: #fef9c3;
+}
+
+section:target h2 {
+  color: #b45309;
+}`,
+    js: ``,
+  },
 ];
 
 /* ---------------------------------------------------------
