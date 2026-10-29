@@ -8620,6 +8620,91 @@ document.getElementById("incB").addEventListener("click", () => {
   document.getElementById("numB").textContent = counterB();
 });`,
   },
+  {
+    id: "css-accent-color",
+    title: "accent-color — フォーム部品の色を1行で変える",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-10-29",
+    summary:
+      "チェックボックス・ラジオボタン・スライダー・progress などの標準部品の色を、accent-color の1行でサイトのブランドカラーに揃えられます。",
+    description:
+      "accent-color は、ブラウザ標準のフォーム部品(チェックボックス、ラジオボタン、range、progress など)の「強調色」を指定するプロパティです。以前は標準の見た目を消して appearance: none で自作するか、疑似要素で大がかりに作り直す必要がありましたが、accent-color なら標準部品の使いやすさ(キーボード操作やアクセシビリティ)を保ったまま色だけを変えられます。値には色を指定し、auto に戻すとブラウザ既定の色になります。親要素で指定すると子孫に継承されるため、:root や form に1回書くだけでサイト全体の部品を統一できます。ただし、チェックマークの色などはブラウザが背景色とのコントラストを見て自動で決めるため、細かい見た目までは制御できません。完全にデザインを作り込みたい場合は appearance: none を使った自作が必要になります。色を選ぶときは、背景とのコントラスト比が十分に取れているかも確認しましょう。",
+    points: [
+      "accent-color: 色; を書くだけで、チェックボックス・ラジオ・range・progress の色が変わる",
+      "標準部品のままなのでキーボード操作やスクリーンリーダー対応など、アクセシビリティがそのまま保たれる",
+      "親要素に指定すると継承されるので、:root や form に1回書けばサイト全体に効く",
+      "チェックマークの色などはブラウザが自動調整する。細かく作り込みたいときは appearance: none で自作する",
+    ],
+    html: `<form class="panel">
+  <h2>好きな色を選ぼう</h2>
+  <label class="color-pick">
+    アクセントカラー:
+    <input type="color" id="picker" value="#7c3aed" />
+  </label>
+
+  <fieldset>
+    <legend>好きな言語(複数可)</legend>
+    <label><input type="checkbox" checked /> HTML</label>
+    <label><input type="checkbox" checked /> CSS</label>
+    <label><input type="checkbox" /> JavaScript</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>学習ペース</legend>
+    <label><input type="radio" name="pace" checked /> 毎日</label>
+    <label><input type="radio" name="pace" /> 週末だけ</label>
+  </fieldset>
+
+  <label class="row">
+    やる気: <input type="range" min="0" max="100" value="70" />
+  </label>
+  <label class="row">
+    進捗: <progress max="100" value="60"></progress>
+  </label>
+</form>`,
+    css: `.panel {
+  /* ここで指定した色が、中の標準部品すべてに継承される */
+  accent-color: #7c3aed;
+  font-family: sans-serif;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+fieldset {
+  margin: 12px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+label {
+  display: inline-block;
+  margin-right: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+}`,
+    js: `const picker = document.getElementById("picker");
+const panel = document.querySelector(".panel");
+
+// 選んだ色を accent-color に反映するだけ
+picker.addEventListener("input", () => {
+  panel.style.accentColor = picker.value;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
