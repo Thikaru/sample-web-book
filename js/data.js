@@ -8523,6 +8523,103 @@ section:target h2 {
 }`,
     js: ``,
   },
+  {
+    id: "js-closure",
+    title: "クロージャ — 関数が「自分の生まれた場所の変数」を覚えている仕組み",
+    category: "JS",
+    level: "基礎",
+    date: "2026-10-26",
+    summary:
+      "関数は、自分が作られたときの外側の変数を覚えたまま使えます。これがクロージャ。外から触れない「private な状態」を作る定番テクニックです。",
+    description:
+      "クロージャとは、関数とその関数が作られた場所(レキシカルスコープ)の変数がセットになったものです。関数の中で別の関数を返すと、外側の関数がすでに終了していても、内側の関数は外側の変数にアクセスし続けられます。たとえば makeCounter() を呼ぶたびに独立した count が生まれ、返された関数を通してしか読み書きできません。グローバル変数を使わずに状態を持てるため、カウンター、設定の保持、once(1回だけ実行)、debounce などさまざまな場面で使われます。呼ぶたびに別々の変数が作られる点がポイントで、makeCounter() を2回呼べば2つのカウンターは互いに影響しません。ループ内で var を使うとクロージャが同じ変数を共有してしまう典型的な落とし穴もあるので、let を使うことで回避できる点もあわせて覚えましょう。",
+    points: [
+      "クロージャ = 関数 + その関数が作られた場所の変数。外側の関数が終わっても変数は生き続ける",
+      "makeCounter() を呼ぶたびに独立した変数が作られるので、複数のカウンターは互いに干渉しない",
+      "返された関数を通してしか変数に触れないため、外から直接書き換えられない「private な状態」になる",
+      "ループ内でクロージャを作るときは var ではなく let を使う(let は反復ごとに新しい変数になる)",
+    ],
+    html: `<div class="wrap">
+  <h2>クロージャのカウンター</h2>
+  <p>A と B は別々の count を持っています。</p>
+  <div class="row">
+    <div class="box">
+      <h3>カウンター A</h3>
+      <p class="num" id="numA">0</p>
+      <button id="incA">+1</button>
+    </div>
+    <div class="box">
+      <h3>カウンター B</h3>
+      <p class="num" id="numB">0</p>
+      <button id="incB">+1</button>
+    </div>
+  </div>
+  <p class="note">どちらの count もグローバル変数ではなく、関数の中に隠れています。</p>
+</div>`,
+    css: `.wrap {
+  font-family: sans-serif;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.row {
+  display: flex;
+  gap: 12px;
+}
+.box {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px;
+}
+.box h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.num {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 4px 0 8px;
+  color: #2563eb;
+}
+button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover {
+  background: #1d4ed8;
+}
+.note {
+  font-size: 0.85rem;
+  color: #64748b;
+}`,
+    js: `// makeCounter() を呼ぶたびに、独立した count が作られる
+function makeCounter() {
+  let count = 0; // 外からは直接触れない
+
+  return function () {
+    count += 1;
+    return count; // 外側の count を覚えている(クロージャ)
+  };
+}
+
+const counterA = makeCounter();
+const counterB = makeCounter();
+
+document.getElementById("incA").addEventListener("click", () => {
+  document.getElementById("numA").textContent = counterA();
+});
+
+document.getElementById("incB").addEventListener("click", () => {
+  document.getElementById("numB").textContent = counterB();
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
