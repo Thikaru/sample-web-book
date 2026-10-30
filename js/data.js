@@ -8705,6 +8705,117 @@ picker.addEventListener("input", () => {
   panel.style.accentColor = picker.value;
 });`,
   },
+  {
+    id: "js-url-searchparams",
+    title: "URL と URLSearchParams — クエリ文字列を安全に読み書きする",
+    category: "JS",
+    level: "基礎",
+    date: "2026-10-30",
+    summary:
+      "URL の ?key=value 部分を文字列操作で切り刻む代わりに、URL と URLSearchParams で読み取り・追加・削除をスマートに行えます。",
+    description:
+      "URL の「?」以降(クエリ文字列)は、検索条件やページ番号などを受け渡すのによく使われます。これを split('&') などで自力で分解すると、日本語や記号のエンコード漏れ、同じキーが複数ある場合の扱いなどでバグの元になります。URL オブジェクトを使うと、文字列を渡すだけで protocol・hostname・pathname・searchParams などの部品に分解でき、searchParams(URLSearchParams)の get / getAll / set / append / delete / has といったメソッドで値を安全に扱えます。値の追加時には日本語や空白が自動で正しくエンコードされ、toString() や url.href で完成した URL 文字列を取り出せます。なお、get は値が無いとき null を返し、取り出した値は常に文字列である点に注意しましょう(数値として使うなら Number() で変換します)。相対パスだけを new URL() に渡すとエラーになるため、第2引数に基準となる URL を渡す必要があります。",
+    points: [
+      "new URL(文字列) で URL を部品(hostname / pathname / searchParams など)に分解できる",
+      "searchParams.get('キー') は値が無いと null、取り出した値は常に文字列",
+      "set は上書き、append は同じキーを追加、delete は削除。日本語や空白は自動でエンコードされる",
+      "相対パスを渡すときは new URL('/path', 'https://example.com') のように基準 URL が必要",
+    ],
+    html: `<div class="box">
+  <h2>URL をいじってみよう</h2>
+  <p>元の URL:</p>
+  <code id="original"></code>
+
+  <div class="form">
+    <input id="keyword" placeholder="検索ワード(日本語OK)" value="日本語 検索" />
+    <button id="setBtn">q を set</button>
+    <button id="addBtn">tag を append</button>
+    <button id="delBtn">page を delete</button>
+  </div>
+
+  <p>結果の URL:</p>
+  <code id="result"></code>
+  <ul id="list"></ul>
+</div>`,
+    css: `.box {
+  font-family: sans-serif;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+h2 { margin: 0 0 8px; font-size: 1.1rem; }
+code {
+  display: block;
+  padding: 8px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  word-break: break-all;
+  font-size: 0.85rem;
+}
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+input { flex: 1 1 100%; padding: 6px; }
+button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+}
+ul { margin: 8px 0 0; padding-left: 20px; font-size: 0.9rem; }`,
+    js: `// 文字列から URL オブジェクトを作る
+const url = new URL("https://example.com/search?q=html&page=2&tag=a&tag=b");
+
+const original = document.getElementById("original");
+const result = document.getElementById("result");
+const list = document.getElementById("list");
+const keyword = document.getElementById("keyword");
+
+original.textContent = url.href;
+
+// 現在の searchParams を一覧表示して、結果の URL も更新する
+function render() {
+  result.textContent = url.href;
+  list.innerHTML = "";
+  for (const [key, value] of url.searchParams) {
+    const li = document.createElement("li");
+    li.textContent = key + " = " + value;
+    list.appendChild(li);
+  }
+}
+
+document.getElementById("setBtn").addEventListener("click", () => {
+  // set: 同じキーがあれば上書き。日本語は自動でエンコードされる
+  url.searchParams.set("q", keyword.value);
+  render();
+});
+
+document.getElementById("addBtn").addEventListener("click", () => {
+  // append: 同じキーでも追加できる
+  url.searchParams.append("tag", "c");
+  render();
+});
+
+document.getElementById("delBtn").addEventListener("click", () => {
+  url.searchParams.delete("page");
+  render();
+});
+
+// 読み取りの例: 値は文字列で、無ければ null
+console.log(url.hostname);                    // "example.com"
+console.log(url.searchParams.get("page"));    // "2"(文字列)
+console.log(url.searchParams.getAll("tag"));  // ["a", "b"]
+console.log(url.searchParams.get("nothing")); // null
+
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
