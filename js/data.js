@@ -8816,6 +8816,82 @@ console.log(url.searchParams.get("nothing")); // null
 
 render();`,
   },
+  {
+    id: "css-cascade-layers",
+    title: "@layer — カスケードレイヤーで CSS の優先順位を設計する",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-10-31",
+    summary:
+      "@layer を使うと、セレクタの強さ(詳細度)に頼らず「どのグループのCSSが勝つか」を順番で決められます。",
+    description:
+      "CSS が衝突したとき、通常は詳細度(セレクタの強さ)や記述順で勝敗が決まります。そのため、ライブラリのCSSを上書きするために !important やセレクタの水増しをしがちでした。@layer(カスケードレイヤー)を使うと、CSS を名前付きの層にまとめ、「@layer base, components, utilities;」のように先頭で順番を宣言できます。後ろに宣言した層ほど優先され、層の優先順位は詳細度より先に判定されるため、前の層でどれだけ強いセレクタを書いても、後ろの層の単純なセレクタが勝ちます。なお、@layer に入っていない通常のスタイルは「最も後ろの層」として扱われ、どのレイヤー内のスタイルよりも優先されます。ただし !important を付けた宣言だけは順序が逆転し、前の層ほど強くなる点に注意しましょう。@layer は2022年ごろから主要ブラウザで使えるようになった機能です(詳しい対応状況は MDN や Can I use で確認してください)。",
+    points: [
+      "@layer 名前1, 名前2; と先頭で宣言すると、後ろの層ほど優先される",
+      "層の優先順位は詳細度より先に判定される(強いセレクタでも前の層なら負ける)",
+      "@layer に入れていない通常のスタイルは、どの層よりも優先される",
+      "!important だけは順序が逆転し、前の層ほど強くなる",
+    ],
+    html: `<div class="demo">
+  <h2>@layer の優先順位</h2>
+  <p class="note">ボタンを押して、スタイルの勝敗を見てみよう。</p>
+  <button class="btn" id="btn">レイヤー外のスタイルを切り替え</button>
+  <p>このボタンは、base 層の <code>#btn.btn</code>(詳細度が高い)と
+  utilities 層の <code>.btn</code>(詳細度が低い)が衝突しています。</p>
+</div>`,
+    css: `/* 1. 層の順番を先に宣言(後ろほど強い) */
+@layer base, components, utilities;
+
+@layer base {
+  /* 詳細度が高い(ID + クラス)けれど、前の層なので負ける */
+  #btn.btn {
+    background: crimson;
+    color: white;
+  }
+}
+
+@layer components {
+  .btn {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+}
+
+@layer utilities {
+  /* 詳細度は低いけれど、後ろの層なので勝つ → 青になる */
+  .btn {
+    background: royalblue;
+    color: white;
+  }
+}
+
+/* レイヤー外のスタイルは、どの層よりも優先される */
+.btn.unlayered {
+  background: seagreen;
+}
+
+.demo {
+  font-family: sans-serif;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+.note { color: #64748b; }
+code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; }`,
+    js: `const btn = document.getElementById("btn");
+
+// クラスを付け外しして、レイヤー外のスタイルの効果を確かめる
+btn.addEventListener("click", () => {
+  btn.classList.toggle("unlayered");
+  console.log("unlayered:", btn.classList.contains("unlayered"));
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
