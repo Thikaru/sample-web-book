@@ -8892,6 +8892,51 @@ btn.addEventListener("click", () => {
   console.log("unlayered:", btn.classList.contains("unlayered"));
 });`,
   },
+  {
+    id: "html-links-anchor",
+    title: "リンクの基本 — <a> の href・target・rel・download を使い分ける",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-11-01",
+    summary:
+      "<a> タグは href の書き方ひとつで、ページ内ジャンプ・メール・電話・ファイル保存まで使い分けられます。",
+    description:
+      "<a>(アンカー)要素は Web の基本であるリンクを作る要素で、行き先は href 属性で指定します。href に「#id名」を書くとページ内の該当 id の要素へジャンプし、「mailto:」ならメールアプリ、「tel:」なら電話アプリを起動できます(動作は端末や設定によります)。target=\"_blank\" を付けると新しいタブで開きますが、開いた先のページから元ページを操作される恐れがあるため、rel=\"noopener\" を添えるのが定番です(最近のブラウザでは target=\"_blank\" のリンクに暗黙で効く扱いですが、明示しておくと意図が伝わります)。外部サイトに評判の保証を与えたくないときは rel=\"nofollow\" なども使われます。また download 属性を付けると、リンク先を開かずファイルとして保存するよう促せます(同一オリジンのファイルが対象です)。リンク文字は「こちら」ではなく、行き先が分かる言葉にするとスクリーンリーダーの利用者にも親切です。",
+    points: [
+      "href=\"#id名\" でページ内ジャンプ、mailto: / tel: でアプリ連携ができる",
+      "target=\"_blank\" を使うときは rel=\"noopener\" を添えて意図を明示する",
+      "download 属性はリンク先を開かず保存を促す(同一オリジンのファイルが対象)",
+      "リンク文字は「こちら」ではなく、行き先が分かる言葉にする",
+    ],
+    html: `<nav class="toc">
+  <a href="#sec-a">セクションAへ</a>
+  <a href="#sec-b">セクションBへ</a>
+</nav>
+
+<ul class="links">
+  <li><a href="mailto:hello@example.com">メールを送る (mailto:)</a></li>
+  <li><a href="tel:+81312345678">電話をかける (tel:)</a></li>
+  <li><a href="https://developer.mozilla.org/ja/" target="_blank" rel="noopener noreferrer">MDN を新しいタブで開く</a></li>
+  <li><a id="dl" href="#" download="memo.txt">memo.txt を保存する (download)</a></li>
+</ul>
+
+<section id="sec-a" class="sec"><h2>セクションA</h2><p>href="#sec-a" の行き先です。</p></section>
+<section id="sec-b" class="sec"><h2>セクションB</h2><p>href="#sec-b" の行き先です。</p></section>`,
+    css: `body { font-family: sans-serif; line-height: 1.7; padding: 12px; }
+.toc { display: flex; gap: 12px; margin-bottom: 12px; }
+a { color: #0b66d0; }
+a:hover { text-decoration-thickness: 2px; }
+a[target="_blank"]::after { content: " ↗"; font-size: 0.8em; }
+.links { padding-left: 1.2em; }
+.sec { height: 160px; margin: 12px 0; padding: 8px 12px; background: #eef4ff; border-radius: 8px; }
+.sec:target { background: #fff3c4; outline: 2px solid #f0a500; }`,
+    js: `// download リンクに、その場で作ったテキストファイルを割り当てる
+const dl = document.getElementById("dl");
+const blob = new Blob(["Web Stack Lab のメモです\\n"], { type: "text/plain" });
+dl.href = URL.createObjectURL(blob);
+
+console.log("href:", dl.getAttribute("download"));`,
+  },
 ];
 
 /* ---------------------------------------------------------
