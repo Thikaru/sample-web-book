@@ -8937,6 +8937,342 @@ dl.href = URL.createObjectURL(blob);
 
 console.log("href:", dl.getAttribute("download"));`,
   },
+  {
+    id: "js-object-entries",
+    title: "Object.entries と Object.fromEntries — オブジェクトを配列のように加工する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-11-02",
+    summary:
+      "Object.entries でオブジェクトを [キー, 値] の配列に変換し、map / filter で加工して Object.fromEntries で元に戻せます。",
+    description:
+      "オブジェクトには配列のような map や filter がありませんが、Object.entries(obj) を使うと [キー, 値] のペアの配列に変換できます(ES2017)。配列になれば map / filter / sort などの配列メソッドがそのまま使え、加工したあとは Object.fromEntries(配列)(ES2019)で再びオブジェクトに戻せます。この「entries → 加工 → fromEntries」の流れは、価格の一括変更や条件に合う項目だけの抽出などでよく使われます。for...of と分割代入を組み合わせて for (const [key, value] of Object.entries(obj)) と書くのも定番です。なお、順序は整数のようなキーが先に昇順で並び、そのあとに文字列キーが追加順で並ぶ決まりがあるため、キーの並びに頼る場合は注意しましょう。また Object.entries は自分自身の列挙可能なプロパティだけを対象にします。",
+    points: [
+      "Object.entries(obj) で [キー, 値] の配列に変換できる",
+      "map / filter で加工したあと Object.fromEntries(配列) でオブジェクトに戻せる",
+      "for (const [key, value] of Object.entries(obj)) が定番の書き方",
+      "整数のようなキーは先に昇順で並ぶなど、プロパティの順序には決まりがある",
+    ],
+    html: `<div class="wrap">
+  <h2>🛒 メニューの価格表</h2>
+  <label>税込にする倍率:
+    <select id="rate">
+      <option value="1">そのまま (×1)</option>
+      <option value="1.1" selected>10% 上乗せ (×1.1)</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="cheapOnly"> 500円以下だけ表示</label>
+  <h3>元のオブジェクト</h3>
+  <pre id="before"></pre>
+  <h3>加工後のオブジェクト</h3>
+  <pre id="after"></pre>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.6; }
+.wrap { max-width: 480px; }
+label { display: block; margin: 4px 0; }
+pre { background: #f4f6fa; border-radius: 8px; padding: 10px; margin: 4px 0 12px; overflow: auto; }
+h3 { margin: 12px 0 0; font-size: 1em; color: #555; }`,
+    js: `const menu = { コーヒー: 450, 紅茶: 400, ケーキ: 620, サンド: 780 };
+
+const rate = document.getElementById("rate");
+const cheapOnly = document.getElementById("cheapOnly");
+const before = document.getElementById("before");
+const after = document.getElementById("after");
+
+function render() {
+  const r = Number(rate.value);
+
+  // entries → 加工 → fromEntries
+  let pairs = Object.entries(menu); // [["コーヒー", 450], ...]
+  if (cheapOnly.checked) {
+    pairs = pairs.filter(([name, price]) => price <= 500);
+  }
+  const result = Object.fromEntries(
+    pairs.map(([name, price]) => [name, Math.round(price * r)])
+  );
+
+  before.textContent = JSON.stringify(menu, null, 2);
+  after.textContent = JSON.stringify(result, null, 2);
+
+  // for...of + 分割代入でも書ける
+  for (const [name, price] of Object.entries(result)) {
+    console.log(name + ": " + price + "円");
+  }
+}
+
+rate.addEventListener("change", render);
+cheapOnly.addEventListener("change", render);
+render();`,
+  },
+  {
+    id: "js-debounce-throttle",
+    title: "debounce と throttle — 連続イベントの実行回数をコントロールする",
+    category: "JS",
+    level: "応用",
+    date: "2026-11-03",
+    summary:
+      "入力やスクロールのように大量に発生するイベントを、debounce(落ち着くまで待つ)と throttle(一定間隔に間引く)で整理する方法です。",
+    description:
+      "input・scroll・resize・mousemove などのイベントは、1秒間に何十回も発生します。そのたびに重い処理(検索APIの呼び出しやレイアウト計算)を走らせると、画面がカクついたり通信が無駄に増えたりします。そこで使うのが debounce と throttle です。debounce は「最後のイベントから一定時間が経つまで実行を待つ」仕組みで、検索ボックスの入力補完のように「入力が落ち着いたら1回だけ実行したい」場面に向きます。throttle は「一定時間に最大1回だけ実行する」仕組みで、スクロール位置の追跡のように「動いている間も定期的に実行したい」場面に向きます。どちらも setTimeout と clearTimeout、そしてクロージャ(タイマーIDや前回実行時刻を関数の外に覚えておく仕組み)で実装できます。標準APIには含まれないため、自分で書くかライブラリ(Lodash の debounce / throttle など)を使います。",
+    points: [
+      "debounce は最後のイベントから一定時間が経ってから1回だけ実行する(検索ボックス向き)",
+      "throttle は一定時間に最大1回だけ実行する(スクロール・マウス移動向き)",
+      "どちらも setTimeout / clearTimeout とクロージャで実装できる",
+      "待ち時間(ミリ秒)は短すぎると効果が薄く、長すぎると反応が鈍くなる",
+    ],
+    html: `<div class="wrap">
+  <h2>⏱ debounce と throttle</h2>
+  <label>ここに素早く入力してみよう
+    <input id="box" type="text" placeholder="たくさん打ってみる">
+  </label>
+  <div class="grid">
+    <div class="cell"><b>通常</b><span id="raw">0</span> 回</div>
+    <div class="cell"><b>debounce (500ms)</b><span id="deb">0</span> 回</div>
+    <div class="cell"><b>throttle (500ms)</b><span id="thr">0</span> 回</div>
+  </div>
+  <button id="reset" type="button">カウンターをリセット</button>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.6; }
+.wrap { max-width: 480px; }
+input { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; font-size: 1em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.cell { background: #f4f6fa; border-radius: 8px; padding: 10px; text-align: center; }
+.cell b { display: block; font-size: 0.8em; color: #555; }
+.cell span { font-size: 1.6em; font-weight: bold; }
+button { padding: 6px 12px; }`,
+    js: `const box = document.getElementById("box");
+const rawEl = document.getElementById("raw");
+const debEl = document.getElementById("deb");
+const thrEl = document.getElementById("thr");
+
+// debounce: 最後の呼び出しから wait ミリ秒たったら1回だけ実行
+function debounce(fn, wait) {
+  let timerId; // クロージャでタイマーIDを覚えておく
+  return function (...args) {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+
+// throttle: wait ミリ秒に最大1回だけ実行
+function throttle(fn, wait) {
+  let last = 0; // 前回実行した時刻
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= wait) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+let raw = 0, deb = 0, thr = 0;
+
+box.addEventListener("input", () => {
+  rawEl.textContent = ++raw;
+});
+box.addEventListener("input", debounce(() => {
+  debEl.textContent = ++deb;
+  console.log("debounce 実行:", box.value);
+}, 500));
+box.addEventListener("input", throttle(() => {
+  thrEl.textContent = ++thr;
+}, 500));
+
+document.getElementById("reset").addEventListener("click", () => {
+  raw = deb = thr = 0;
+  rawEl.textContent = debEl.textContent = thrEl.textContent = 0;
+});`,
+  },
+  {
+    id: "css-line-clamp",
+    title: "line-clamp — 長い文章を数行で省略して「…」を付ける",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-11-04",
+    summary:
+      "-webkit-line-clamp を使うと、カード内の説明文などを指定した行数で切り詰めて末尾に「…」を表示できます。",
+    description:
+      "1行だけの省略なら text-overflow: ellipsis で足りますが、複数行を省略したいときは line-clamp を使います。定番の書き方は display: -webkit-box、-webkit-box-orient: vertical、-webkit-line-clamp: 行数、overflow: hidden の4点セットです。接頭辞(-webkit-)付きですが、主要なブラウザで広く使われてきた書き方です。標準仕様の line-clamp プロパティも策定されているため、将来使う場合は MDN などで対応状況を確認してから使いましょう。注意点は、省略されるのは見た目だけで、HTML 上のテキストは全部残っていることです。そのため、全文を読ませたい場合は「続きを読む」ボタンで切り詰めを解除する、title 属性や詳細ページへのリンクを用意する、といった工夫が必要です。また、行数で切るので、フォントサイズや画面幅によって切れる位置が変わります。",
+    points: [
+      "複数行の省略は display: -webkit-box + -webkit-box-orient: vertical + -webkit-line-clamp + overflow: hidden の4点セット",
+      "省略は見た目だけで、DOM のテキストは全部残っている(スクリーンリーダーは全文を読める場合がある)",
+      "「続きを読む」はクラスの付け外しで -webkit-line-clamp を解除すれば実装できる",
+      "1行だけなら white-space: nowrap と text-overflow: ellipsis で十分",
+    ],
+    html: `<div class="wrap">
+  <h2>📰 ニュースカード</h2>
+  <label>表示する行数:
+    <select id="lines">
+      <option value="2">2行</option>
+      <option value="3" selected>3行</option>
+      <option value="4">4行</option>
+    </select>
+  </label>
+  <article class="card">
+    <h3>CSS で文章を上手に省略する</h3>
+    <p id="text" class="clamp">
+      カードの説明文は長さがバラバラになりがちです。文章の長さに合わせてカードの高さが変わると、一覧がガタガタになって見づらくなります。そこで line-clamp を使い、あらかじめ決めた行数で文章を切り詰めると、どのカードも同じ高さにそろえられます。省略された部分は見た目から消えるだけで、HTML にはちゃんと残っています。
+    </p>
+    <button id="toggle" type="button">続きを読む</button>
+  </article>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.6; }
+.wrap { max-width: 420px; }
+label { display: block; margin-bottom: 8px; }
+.card { border: 1px solid #d0d7e2; border-radius: 12px; padding: 14px 16px; background: #fff; }
+.card h3 { margin: 0 0 6px; }
+.card p { margin: 0 0 10px; }
+button { cursor: pointer; padding: 6px 12px; border-radius: 8px; border: 1px solid #8aa; background: #f4f6fa; }
+
+/* 複数行の省略 4点セット */
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 3);
+  overflow: hidden;
+}
+/* 解除すると全文表示 */
+.clamp.open {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}`,
+    js: `const text = document.getElementById("text");
+const toggle = document.getElementById("toggle");
+const lines = document.getElementById("lines");
+
+// 行数は CSS 変数で切り替える
+lines.addEventListener("change", () => {
+  text.style.setProperty("--lines", lines.value);
+  console.log("行数:", lines.value);
+});
+
+// 「続きを読む」で省略を解除
+toggle.addEventListener("click", () => {
+  const open = text.classList.toggle("open");
+  toggle.textContent = open ? "閉じる" : "続きを読む";
+  lines.disabled = open;
+  console.log("全文表示:", open);
+});`,
+  },
+  {
+    id: "js-try-catch-error",
+    title: "try...catch — エラーが起きてもアプリを止めない",
+    category: "JS",
+    level: "基礎",
+    date: "2026-11-05",
+    summary:
+      "try...catch...finally でエラーを受け止め、画面にやさしいメッセージを出す書き方を体験します。",
+    description:
+      "JavaScript は実行中にエラー(例外)が起きると、その場で処理が止まってしまいます。try { ... } catch (error) { ... } を使うと、try の中で起きたエラーを catch で受け止め、アプリ全体を止めずに代わりの処理(メッセージ表示など)ができます。finally { ... } は成功しても失敗しても最後に必ず実行されるので、「読み込み中…」表示を消す後始末に便利です。自分でエラーを起こしたいときは throw new Error(\"メッセージ\") を使い、catch 側では error.name(種類)と error.message(内容)を取り出せます。JSON.parse に不正な文字列を渡すと SyntaxError が発生するため、入力チェックの練習題材としてよく使われます。なお、catch は「想定外を握りつぶす場所」ではなく、原因が分かるようにメッセージやログを残すのが基本です。",
+    points: [
+      "try の中でエラーが起きると、残りをスキップして catch に処理が移る",
+      "catch (error) では error.name と error.message で原因を確認できる",
+      "finally は成功・失敗どちらでも最後に必ず実行される(後始末向き)",
+      "throw new Error(\"...\") で自分からエラーを発生させられる",
+    ],
+    html: `<div class="wrap">
+  <h2>🧯 JSON チェッカー</h2>
+  <p>JSON を入力して「チェック」を押してみましょう。</p>
+  <textarea id="input" rows="4">{ "name": "Hikaru", "age": 20 }</textarea>
+  <button id="check">チェック</button>
+  <p id="status" class="status">待機中</p>
+  <pre id="result"></pre>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.6; }
+.wrap { max-width: 480px; }
+textarea { width: 100%; box-sizing: border-box; font-family: monospace; padding: 8px; }
+button { margin-top: 6px; padding: 6px 16px; cursor: pointer; }
+.status { font-weight: bold; }
+.status.ok { color: #1a7f37; }
+.status.ng { color: #c62828; }
+pre { background: #f4f6fa; border-radius: 8px; padding: 10px; min-height: 2em; white-space: pre-wrap; }`,
+    js: `const input = document.getElementById("input");
+const status = document.getElementById("status");
+const result = document.getElementById("result");
+
+function check() {
+  status.className = "status";
+  status.textContent = "チェック中…";
+  try {
+    if (input.value.trim() === "") {
+      throw new Error("空っぽです。JSON を入力してください");
+    }
+    const data = JSON.parse(input.value); // 不正だと SyntaxError
+    status.textContent = "✅ 正しい JSON です";
+    status.classList.add("ok");
+    result.textContent = "キー: " + Object.keys(data).join(", ");
+  } catch (error) {
+    status.textContent = "❌ エラー (" + error.name + ")";
+    status.classList.add("ng");
+    result.textContent = error.message;
+  } finally {
+    console.log("チェック完了 (成功でも失敗でも実行されます)");
+  }
+}
+
+document.getElementById("check").addEventListener("click", check);
+check();`,
+  },
+  {
+    id: "css-clip-path",
+    title: "clip-path — 要素を好きな形に切り抜く",
+    category: "CSS",
+    level: "応用",
+    date: "2026-11-06",
+    summary:
+      "clip-path の circle() や polygon() で、画像やボックスを円・三角形・矢印などの形に切り抜く方法を体験します。",
+    description:
+      "clip-path は、要素の表示領域を指定した形で切り抜くプロパティです。circle() / ellipse() / inset() / polygon() といった基本図形が使え、polygon() では頂点を「x座標 y座標」のペアで並べるだけで三角形や矢印、吹き出しのような多角形が作れます。切り抜かれた外側の部分は表示されないだけでなく、クリックなどのポインター操作の対象からも外れます。また、border や box-shadow も切り抜きの対象になるため、枠線や影を付けたい場合は親要素に filter: drop-shadow() を使うのが定番です。値は transition で補間できますが、頂点の数と種類が同じ図形どうしでなければなめらかに変化しません。画像を使わずにCSSだけで形を作れるため、アイコンの背景やセクションの区切りなどに便利です。",
+    points: [
+      "circle() / inset() / polygon() などの基本図形で切り抜ける",
+      "polygon() は頂点を「x座標 y座標」のペアで並べて多角形を作る",
+      "切り抜かれた外側は表示もクリックも対象外になる",
+      "影をつけたいときは親要素に filter: drop-shadow() を使う",
+      "頂点の数が同じ polygon どうしなら transition でなめらかに変形できる",
+    ],
+    html: `<div class="wrap">
+  <h2>✂️ clip-path で切り抜こう</h2>
+  <div class="row">
+    <div class="shape circle">circle</div>
+    <div class="shape triangle">polygon</div>
+    <div class="shape arrow">arrow</div>
+  </div>
+  <h3>ホバーで形が変わる</h3>
+  <div class="morph">マウスを乗せてね</div>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.6; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.shape {
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(135deg, #4f8cff, #8a5cff);
+}
+.circle { clip-path: circle(50%); }
+.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.arrow { clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%); }
+
+/* 頂点の数をそろえると transition でなめらかに変形する */
+.morph {
+  width: 220px;
+  padding: 36px 0;
+  text-align: center;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff7a59, #ffb84d);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 0.5s ease;
+}
+.morph:hover {
+  clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%);
+}`,
+    js: ``,
+  },
 ];
 
 /* ---------------------------------------------------------
