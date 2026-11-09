@@ -9273,6 +9273,237 @@ check();`,
 }`,
     js: ``,
   },
+  {
+    id: "html-list-basics",
+    title: "リスト — ul / ol / li で項目を正しく並べる",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-11-07",
+    summary:
+      "順序なしリスト <ul> と順序付きリスト <ol> の使い分け、ol の start / reversed / type 属性、入れ子リストを触って確かめます。",
+    description:
+      "リストは「同じ種類の項目の集まり」を表すHTMLの基本要素です。順序に意味がないものは <ul>(unordered list)、手順やランキングのように順番に意味があるものは <ol>(ordered list) を使い、各項目は <li> で囲みます。見た目の整形だけが目的なら CSS の list-style を使い、HTMLでは「意味」に合った要素を選ぶのがポイントです。<ol> には start(開始番号)・reversed(降順)・type(番号の種類:1 / a / A / i / I)といった属性があり、個々の <li> には value 属性で番号を指定することもできます。また <ul> や <ol> の中に <li> を置き、その中にさらにリストを入れる「入れ子」もよく使われます。この場合、子のリストは <ul> / <ol> の直下ではなく <li> の中に書く点に注意しましょう。",
+    points: [
+      "順番に意味がなければ <ul>、手順や順位など順序に意味があれば <ol> を使う",
+      "<ul> / <ol> の直接の子は <li> だけにする(ほかの要素を直下に置かない)",
+      "<ol> の start / reversed / type 属性で番号の開始値・降順・種類を変えられる",
+      "入れ子にするときは、子のリストを <li> の中に書く",
+      "見た目だけ変えたいときは CSS の list-style を使う",
+    ],
+    html: `<div class="wrap">
+  <h2>📋 リストの基本</h2>
+
+  <h3>&lt;ul&gt; 順序なし</h3>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+
+  <h3>&lt;ol&gt; 順序あり</h3>
+  <ol id="demo-ol">
+    <li>材料を用意する</li>
+    <li>お湯を沸かす</li>
+    <li>3分待つ</li>
+  </ol>
+
+  <div class="controls">
+    <label>start:
+      <input id="start" type="number" value="1" min="0" style="width:4em">
+    </label>
+    <label>type:
+      <select id="type">
+        <option value="1">1 (数字)</option>
+        <option value="a">a (小文字)</option>
+        <option value="A">A (大文字)</option>
+        <option value="i">i (ローマ小)</option>
+        <option value="I">I (ローマ大)</option>
+      </select>
+    </label>
+    <label><input id="rev" type="checkbox"> reversed</label>
+  </div>
+
+  <h3>入れ子のリスト</h3>
+  <ul>
+    <li>フロントエンド
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </li>
+    <li>バックエンド</li>
+  </ul>
+</div>`,
+    css: `body { font-family: sans-serif; padding: 12px; line-height: 1.7; }
+h3 { margin: 16px 0 4px; font-size: 1rem; color: #4f6bff; }
+.controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f1f4ff;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+li::marker { color: #ff7a59; font-weight: bold; }`,
+    js: `const ol = document.getElementById("demo-ol");
+const start = document.getElementById("start");
+const type = document.getElementById("type");
+const rev = document.getElementById("rev");
+
+function update() {
+  ol.start = Number(start.value);
+  ol.type = type.value;
+  ol.reversed = rev.checked;
+}
+
+[start, type, rev].forEach((el) => el.addEventListener("input", update));
+update();`,
+  },
+  {
+    id: "css-grid-template-areas",
+    title: "grid-template-areas — 名前でページレイアウトを組む",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-11-08",
+    summary:
+      "grid-template-areas と grid-area を使い、header / sidebar / main / footer を「絵を描くように」配置します。メディアクエリ無しで並び替えも体験できます。",
+    description:
+      "CSS Grid の grid-template-areas は、グリッドの各マスに名前を付けて、文字列で「間取り図」を書くようにレイアウトを定義できるプロパティです。親要素に grid-template-areas で領域名を並べ、子要素には grid-area: 領域名 を指定するだけで配置が決まります。同じ名前を横・縦に連続して書くと、その領域が複数のマスにまたがります。ドット( . )を書くと空きマスになります。ただし領域は必ず長方形になる必要があり、L字型などは作れません。また、各行の列数をそろえる必要があります。レスポンシブ対応では、メディアクエリの中で grid-template-areas を書き換えるだけで、HTMLを変えずに並び順を入れ替えられるのが大きな利点です。",
+    points: [
+      "親に grid-template-areas、子に grid-area: 名前 を指定すると配置が決まる",
+      "同じ名前を連続して書くとその領域が複数マスにまたがる(領域は長方形のみ)",
+      "ドット( . )は空きマス。各行の列数は必ずそろえる",
+      "メディアクエリで areas を書き換えるだけで、HTMLを変えずにレイアウトを入れ替えられる",
+    ],
+    html: `<div class="page" id="page">
+  <header>header</header>
+  <nav>sidebar</nav>
+  <main>main</main>
+  <footer>footer</footer>
+</div>
+
+<div class="ctrl">
+  <button data-layout="a">レイアウトA(左サイドバー)</button>
+  <button data-layout="b">レイアウトB(右サイドバー)</button>
+  <button data-layout="c">レイアウトC(1カラム)</button>
+</div>`,
+    css: `.page {
+  display: grid;
+  gap: 8px;
+  min-height: 260px;
+  grid-template-columns: 120px 1fr;
+  grid-template-rows: 50px 1fr 40px;
+  grid-template-areas:
+    "head head"
+    "side main"
+    "foot foot";
+}
+.page.b {
+  grid-template-columns: 1fr 120px;
+  grid-template-areas:
+    "head head"
+    "main side"
+    "foot foot";
+}
+.page.c {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "head"
+    "main"
+    "side"
+    "foot";
+}
+header { grid-area: head; background: #ffb4a2; }
+nav    { grid-area: side; background: #a8dadc; }
+main   { grid-area: main; background: #ffe8a3; }
+footer { grid-area: foot; background: #cdb4db; }
+.page > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #333;
+}
+.ctrl { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ctrl button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}`,
+    js: `const page = document.getElementById("page");
+document.querySelectorAll("[data-layout]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.layout;
+    page.className = "page" + (v === "a" ? "" : " " + v);
+  });
+});`,
+  },
+  {
+    id: "js-date-basics",
+    title: "Date オブジェクト — 日付の作成・取得・日数計算",
+    category: "JS",
+    level: "基礎",
+    date: "2026-11-09",
+    summary:
+      "new Date() で日付を作り、年月日・曜日を取り出し、2つの日付の差(日数)を計算します。月が0始まりな点も体験で確認します。",
+    description:
+      "JavaScript の Date オブジェクトは、日付と時刻を扱う標準の仕組みです。new Date() で現在時刻、new Date(2026, 10, 9) のように年・月・日を渡して任意の日付を作れます。ここで最大の落とし穴が「月は0始まり」で、0が1月、11が12月を表します。getFullYear() / getMonth() / getDate() / getDay() で年・月・日・曜日(0が日曜)を取り出せます。2つの Date は引き算すると差がミリ秒の数値で返るため、1日のミリ秒数(1000×60×60×24)で割れば日数の差が計算できます。ただし夏時間のある地域では1日が24時間とは限らない点に注意が必要です。表示には toLocaleDateString('ja-JP', {...}) を使うと、書式を自分で組み立てずに日本語の日付表記にできます。",
+    points: [
+      "new Date(年, 月, 日) の月は 0 始まり(0 = 1月、11 = 12月)",
+      "getDay() は曜日を 0(日曜)〜6(土曜)で返す",
+      "Date どうしを引き算するとミリ秒の差になるので、日数にするには 86400000 で割る",
+      "存在しない日付(例: 2月30日)を渡すと、自動で翌月に繰り越される",
+      "表示の整形は toLocaleDateString('ja-JP', オプション) が手軽",
+    ],
+    html: `<div class="wrap">
+  <h2>📅 Date を触ってみよう</h2>
+  <label>日付を選ぶ:
+    <input type="date" id="pick" value="2026-12-25">
+  </label>
+  <ul id="out"></ul>
+  <p class="note">※ 「月(getMonth)」は 0 始まりなので、表示では +1 しています。</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 420px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; }
+input { font-size: 1rem; padding: 4px 8px; }
+ul { line-height: 1.9; padding-left: 1.2rem; }
+li b { color: #3b5bdb; }
+.note { font-size: 0.85rem; color: #666; }`,
+    js: `const pick = document.getElementById("pick");
+const out = document.getElementById("out");
+const weekNames = ["日", "月", "火", "水", "木", "金", "土"];
+
+function render() {
+  if (!pick.value) { out.innerHTML = "<li>日付を選んでください</li>"; return; }
+  // "YYYY-MM-DD" を分解して、ローカル時刻の Date を作る(月は -1 して 0 始まりに)
+  const [y, m, d] = pick.value.split("-").map(Number);
+  const target = new Date(y, m - 1, d);
+
+  // 今日の 0 時と比べる(時刻のズレで日数がずれないように)
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  // Date 同士の引き算はミリ秒。1日 = 1000 * 60 * 60 * 24 ミリ秒
+  const diff = Math.round((target - today) / 86400000);
+  const label = diff === 0 ? "今日です" : diff > 0 ? "あと " + diff + " 日" : Math.abs(diff) + " 日前";
+
+  out.innerHTML =
+    "<li>年: <b>" + target.getFullYear() + "</b></li>" +
+    "<li>月: <b>" + (target.getMonth() + 1) + "</b>(getMonth は " + target.getMonth() + ")</li>" +
+    "<li>日: <b>" + target.getDate() + "</b></li>" +
+    "<li>曜日: <b>" + weekNames[target.getDay()] + "</b>(getDay は " + target.getDay() + ")</li>" +
+    "<li>今日から: <b>" + label + "</b></li>" +
+    "<li>整形: <b>" + target.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric", weekday: "long" }) + "</b></li>";
+}
+
+pick.addEventListener("input", render);
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
