@@ -9504,6 +9504,70 @@ function render() {
 pick.addEventListener("input", render);
 render();`,
   },
+  {
+    id: "css-overflow",
+    title: "overflow — はみ出した中身をどう扱うか決める",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-11-10",
+    summary:
+      "高さを決めた箱に中身が入りきらないとき、overflow の値(visible / hidden / scroll / auto / clip)で見た目がどう変わるかを切り替えて確かめます。",
+    description:
+      "overflow は、箱(ボックス)の中身が箱のサイズに収まらず「はみ出した」ときの扱いを決めるプロパティです。初期値の visible ははみ出した部分をそのまま外側に表示します。hidden ははみ出した部分を切り取って見えなくし、scroll は常にスクロールバーを出してスクロールできるようにします。auto は「はみ出したときだけ」スクロールバーを出すので、実務ではいちばんよく使われます。clip は hidden と似ていますが、プログラムからのスクロールも含めて一切スクロールさせない点が違います。縦横を別々に指定したいときは overflow-x / overflow-y を使います。なお、overflow を visible 以外にすると、その要素はスクロールの基準になる箱(スクロールコンテナ)になります。また、高さを固定していない箱は中身に合わせて伸びるため、そもそもはみ出しは起きません。overflow が効くのは、height や max-height などでサイズに上限があるときだと覚えておきましょう。",
+    points: [
+      "overflow が効くのは、height / max-height などで箱の大きさに上限があるとき",
+      "visible(初期値)は外にはみ出して表示、hidden は切り取り、scroll は常にバーを表示",
+      "auto は「はみ出したときだけ」スクロールバーを出すので、ほとんどの場面でこれが無難",
+      "clip は hidden と似ているが、スクロールを一切許さない",
+      "縦横を別々に指定するなら overflow-x / overflow-y",
+    ],
+    html: `<div class="wrap">
+  <h2>📦 overflow を切り替えてみよう</h2>
+  <div class="ctrl" id="ctrl">
+    <button data-v="visible" class="on">visible</button>
+    <button data-v="hidden">hidden</button>
+    <button data-v="scroll">scroll</button>
+    <button data-v="auto">auto</button>
+    <button data-v="clip">clip</button>
+  </div>
+  <p>現在の指定: <code id="now">overflow: visible;</code></p>
+  <div class="box" id="box">
+    <p>この箱は高さが 110px に固定されています。中身がこの高さより長いと「はみ出し」が起きます。overflow の値によって、はみ出した部分が見えたり、切られたり、スクロールできたりします。</p>
+    <p>2つ目の段落です。はみ出しているのはどのあたりからでしょうか?</p>
+    <p>3つ目の段落です。さらに下に続きます。</p>
+  </div>
+  <p class="after">▲ この文は箱のすぐ下にある文です。visible のとき、はみ出した文字がこの文に重なります。</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 440px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 6px; }
+.ctrl button { padding: 6px 12px; border: 1px solid #99a; border-radius: 999px; background: #fff; cursor: pointer; }
+.ctrl button.on { background: #3b5bdb; color: #fff; border-color: #3b5bdb; }
+code { background: #eef; padding: 2px 6px; border-radius: 4px; }
+.box {
+  height: 110px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 2px dashed #3b5bdb;
+  background: #f4f6ff;
+  overflow: visible;
+}
+.box p { margin: 0 0 8px; line-height: 1.6; }
+.after { margin-top: 8px; color: #555; font-size: 0.9rem; }`,
+    js: `const box = document.getElementById("box");
+const now = document.getElementById("now");
+const ctrl = document.getElementById("ctrl");
+
+ctrl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  // 押したボタンの値を overflow にそのまま設定する
+  box.style.overflow = btn.dataset.v;
+  now.textContent = "overflow: " + btn.dataset.v + ";";
+  ctrl.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
