@@ -9568,6 +9568,123 @@ ctrl.addEventListener("click", (e) => {
   ctrl.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
 });`,
   },
+  {
+    id: "html-data-attributes",
+    title: "data-* 属性 — HTMLに独自の情報を持たせて CSS と JS から読む",
+    category: "HTML",
+    level: "応用",
+    date: "2026-11-11",
+    summary:
+      "data-price や data-category のように、自分で名前を決められる data-* 属性を商品リストに付け、JS の dataset と CSS の属性セレクタ・attr() から読み取って絞り込みや表示に使います。",
+    description:
+      "data-* 属性(カスタムデータ属性)は、HTML の要素に「自分で決めた名前の情報」を持たせるための仕組みです。data- のあとに好きな名前を続けて、data-price=\"120\" のように書きます。名前には大文字を使えないので、単語の区切りはハイフンにします。JavaScript からは要素の dataset プロパティで読み書きでき、このとき data-item-id は dataset.itemId のように、ハイフン区切りがキャメルケースに変換されます。値はすべて文字列として取り出されるので、計算に使うときは Number() などで数値に変換します。CSS からは [data-stock=\"0\"] のような属性セレクタで見た目を切り替えたり、content: attr(data-price) で値を疑似要素に表示したりできます。「状態は data-* 属性に書き、見た目は CSS の属性セレクタに任せる」という分担にすると、JS は属性を書き換えるだけで済みます。注意点として、data-* はページを見る人なら誰でも開発者ツールで読めるので、秘密にしたい情報は置けません。また、支援技術(スクリーンリーダーなど)が読み上げるとは限らないため、ユーザーに必ず伝えたい内容は data-* だけに入れず、ふつうのテキストとしても書いておきましょう。すでに専用の要素や属性があるもの(日時なら time 要素の datetime 属性など)は、そちらを使うのが基本です。",
+    points: [
+      "data- のあとに自分で決めた名前を付けられる。名前は小文字とハイフンで書く",
+      "JS では dataset で読み書きする。data-item-id は dataset.itemId(キャメルケース)になる",
+      "dataset の値はすべて文字列。計算するときは Number() で数値に変換する",
+      "CSS では [data-stock=\"0\"] のような属性セレクタと、content: attr(data-price) で利用できる",
+      "誰でも読める場所なので秘密の情報は置かない。必ず伝えたい内容はテキストでも書く",
+    ],
+    html: `<div class="wrap">
+  <h2>🏷️ data-* 属性で情報を持たせる</h2>
+
+  <!-- ボタンにも data-filter で「絞り込む分類」を持たせる -->
+  <div class="filters" id="filters">
+    <button data-filter="all" class="on">すべて</button>
+    <button data-filter="fruit">くだもの</button>
+    <button data-filter="veggie">やさい</button>
+  </div>
+
+  <!-- 商品ごとに ID・分類・価格・在庫を data-* で持たせる -->
+  <ul class="items" id="items">
+    <li data-item-id="a01" data-category="fruit" data-price="120" data-stock="5">🍎 りんご</li>
+    <li data-item-id="a02" data-category="fruit" data-price="98" data-stock="0">🍌 バナナ</li>
+    <li data-item-id="b01" data-category="veggie" data-price="150" data-stock="3">🥕 にんじん</li>
+    <li data-item-id="b02" data-category="veggie" data-price="210" data-stock="0">🥦 ブロッコリー</li>
+    <li data-item-id="a03" data-category="fruit" data-price="380" data-stock="2">🍇 ぶどう</li>
+  </ul>
+
+  <p class="out" id="out">商品をクリックすると、data-* の中身を表示します。</p>
+  <p class="sum">選んだ商品の合計: <strong id="total">0</strong> 円</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 440px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; font-size: 1.2rem; }
+.filters { display: flex; gap: 6px; }
+.filters button { padding: 6px 12px; border: 1px solid #99a; border-radius: 999px; background: #fff; cursor: pointer; }
+.filters button.on { background: #2f9e44; color: #fff; border-color: #2f9e44; }
+.items { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 2px solid #dde;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.items li.hide { display: none; }
+
+/* attr() で data-price の値をそのまま表示する */
+.items li::after { content: attr(data-price) "円"; color: #555; font-size: 0.9rem; }
+
+/* 属性セレクタ: 在庫が 0 の商品だけ見た目を変える */
+.items li[data-stock="0"] { background: #f1f3f5; color: #868e96; cursor: not-allowed; }
+.items li[data-stock="0"]::after { content: "売り切れ"; color: #e03131; }
+
+/* JS が data-selected="true" を付けた商品だけ強調する */
+.items li[data-selected="true"] { border-color: #2f9e44; background: #ebfbee; }
+
+.out { min-height: 3em; padding: 8px 12px; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem; line-height: 1.6; }
+.sum { margin-bottom: 0; }`,
+    js: `const filters = document.getElementById("filters");
+const items = document.getElementById("items");
+const out = document.getElementById("out");
+const total = document.getElementById("total");
+
+// 分類ボタン: data-filter の値と、商品の data-category を比べて絞り込む
+filters.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const filter = btn.dataset.filter;
+  items.querySelectorAll("li").forEach((li) => {
+    const show = filter === "all" || li.dataset.category === filter;
+    li.classList.toggle("hide", !show);
+  });
+  filters.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+});
+
+// 商品クリック: dataset から情報を読み取り、選択状態を data-selected に書き込む
+items.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+
+  // data-item-id は dataset.itemId(キャメルケース)で読める
+  const { itemId, category, price, stock } = li.dataset;
+
+  if (stock === "0") {
+    out.textContent = "ID: " + itemId + " は売り切れです(data-stock が \\"0\\")。";
+    return;
+  }
+
+  // dataset に代入すると、HTML の data-selected 属性が書き換わる
+  if (li.dataset.selected === "true") {
+    delete li.dataset.selected; // delete で属性ごと取り除ける
+  } else {
+    li.dataset.selected = "true";
+  }
+
+  out.textContent =
+    "ID: " + itemId + " / 分類: " + category + " / 価格: " + price + "円 / 在庫: " + stock +
+    "個(price の型は " + typeof price + ")";
+
+  // 値は文字列なので、Number() で数値に変換してから合計する
+  let sum = 0;
+  items.querySelectorAll('li[data-selected="true"]').forEach((el) => {
+    sum += Number(el.dataset.price);
+  });
+  total.textContent = sum;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
