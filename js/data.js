@@ -9685,6 +9685,98 @@ items.addEventListener("click", (e) => {
   total.textContent = sum;
 });`,
   },
+  {
+    id: "js-object-groupby",
+    title: "Object.groupBy / Map.groupBy — 配列を条件ごとにグループ分けする",
+    category: "JS",
+    level: "応用",
+    modern: true,
+    date: "2026-11-13",
+    summary:
+      "商品リストを「分類」「価格帯」「在庫」などの条件でグループ分けします。reduce で自作していた定番処理が、Object.groupBy なら1行で書けます。",
+    description:
+      "Object.groupBy(配列, 関数) は、配列の要素を「関数が返した値」ごとにまとめて、{ グループ名: [要素, ...] } というオブジェクトを返す静的メソッドです。以前は reduce で「キーがまだ無ければ空配列を作って push する」処理を毎回手書きするか、ライブラリ(lodash の groupBy など)に頼るのが定番でした。Object.groupBy のキーは文字列(またはシンボル)に変換されるため、数値やオブジェクトそのものをキーにしたいときは、Map を返す Map.groupBy(配列, 関数) を使います。注意点が3つあります。(1) 元の配列は変更されませんが、グループの中身は元の要素と同じ参照です(コピーではありません)。(2) 返ってくるオブジェクトはプロトタイプを持たない(null プロトタイプ)ため、hasOwnProperty などのメソッドは直接呼べません。Object.keys / Object.entries で扱いましょう。(3) 該当する要素が1つも無いグループはキー自体が作られません。対応ブラウザは Chrome 117(2023年9月)、Firefox 119(2023年10月)、Safari 17.4(2024年3月)以降で、web-features のデータでは 2026年9月から Baseline「Widely available」の扱いになっています。古いブラウザも対象にする場合は、見本のように機能の有無を確認してから使うと安全です。",
+    points: [
+      "Object.groupBy(配列, 関数) は、関数の戻り値をキーにして要素を配列にまとめたオブジェクトを返す",
+      "配列のメソッドではなく静的メソッド。items.groupBy(...) ではなく Object.groupBy(items, ...) と書く",
+      "キーは文字列に変換される。数値やオブジェクトをそのままキーにしたいなら Map.groupBy を使う",
+      "戻り値は null プロトタイプのオブジェクト。Object.entries() で [キー, 配列] のペアにして回すのが定番",
+      "元の配列は変更されないが、グループ内の要素は元と同じ参照(コピーではない)",
+    ],
+    html: `<div class="wrap">
+  <h2>🧺 商品をグループ分け</h2>
+  <label>分け方:
+    <select id="rule">
+      <option value="type">分類ごと</option>
+      <option value="price">価格帯ごと</option>
+      <option value="stock">在庫のあり・なし</option>
+    </select>
+  </label>
+  <div id="out" class="groups"></div>
+  <p id="mapOut" class="note"></p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 460px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; }
+select { font-size: 1rem; padding: 4px 8px; }
+.groups { display: grid; gap: 10px; margin-top: 14px; }
+.group { border: 1px solid #dde; border-radius: 10px; padding: 8px 12px; background: #f8f9ff; }
+.group h3 { margin: 0 0 6px; font-size: 0.95rem; color: #3b5bdb; }
+.group h3 small { color: #666; font-weight: normal; }
+.group ul { margin: 0; padding-left: 1.2rem; line-height: 1.7; }
+.note { font-size: 0.85rem; color: #555; line-height: 1.6; }`,
+    js: `const items = [
+  { name: "りんご", type: "果物", price: 180, stock: 12 },
+  { name: "バナナ", type: "果物", price: 120, stock: 0 },
+  { name: "メロン", type: "果物", price: 980, stock: 2 },
+  { name: "にんじん", type: "野菜", price: 90, stock: 30 },
+  { name: "かぼちゃ", type: "野菜", price: 320, stock: 0 },
+  { name: "牛乳", type: "飲み物", price: 240, stock: 8 },
+  { name: "緑茶", type: "飲み物", price: 150, stock: 5 },
+];
+
+// 「どのグループに入れるか」を返す関数を、分け方ごとに用意する
+const rules = {
+  type: (item) => item.type,
+  price: (item) =>
+    item.price < 200 ? "200円未満" : item.price < 500 ? "200〜499円" : "500円以上",
+  stock: (item) => (item.stock > 0 ? "在庫あり" : "売り切れ"),
+};
+
+const ruleSelect = document.getElementById("rule");
+const out = document.getElementById("out");
+const mapOut = document.getElementById("mapOut");
+
+function render() {
+  // 古いブラウザでは使えないので、機能があるか確認する
+  if (typeof Object.groupBy !== "function") {
+    out.textContent = "このブラウザは Object.groupBy に対応していません。";
+    return;
+  }
+
+  // ★ これだけでグループ分け完了。結果は { グループ名: [商品, ...] }
+  const groups = Object.groupBy(items, rules[ruleSelect.value]);
+
+  // Object.entries で [グループ名, 配列] のペアにして表示する
+  out.innerHTML = Object.entries(groups)
+    .map(([label, list]) =>
+      '<section class="group"><h3>' + label + " <small>(" + list.length + "件)</small></h3><ul>" +
+      list.map((item) => "<li>" + item.name + " — " + item.price + "円</li>").join("") +
+      "</ul></section>"
+    )
+    .join("");
+
+  // Map.groupBy はキーを文字列にせず、そのままの型で持てる(ここでは数値)
+  const byHundred = Map.groupBy(items, (item) => Math.floor(item.price / 100) * 100);
+  const parts = [];
+  byHundred.forEach((list, key) => {
+    parts.push(key + "円台: " + list.length + "件(キーの型は " + typeof key + ")");
+  });
+  mapOut.textContent = "Map.groupBy の例 → " + parts.join(" / ");
+}
+
+ruleSelect.addEventListener("change", render);
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
