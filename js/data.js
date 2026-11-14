@@ -9777,6 +9777,110 @@ function render() {
 ruleSelect.addEventListener("change", render);
 render();`,
   },
+  {
+    id: "css-transform-basics",
+    title: "transform — 要素を動かす・回す・拡大する・傾ける",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-11-14",
+    summary:
+      "スライダーで translate / rotate / scale / skew を動かして、transform の効き方を体験します。transform-origin(変形の中心)や関数の順番による違いも確認できます。",
+    description:
+      "transform は、要素の見た目を「移動(translate)」「回転(rotate)」「拡大縮小(scale)」「傾け(skew)」で変形するプロパティです。大事なポイントは、transform は見た目だけを変えて、レイアウト上の場所(周りの要素が避けるスペース)は元のまま残るということ。margin や top を変えると周りの要素も押されて動きますが、transform で動かしても周りは動きません。そのため描画の負担が小さく、ホバー演出やアニメーションでよく使われます。transform: translate(20px, 0) rotate(30deg) のように関数を空白区切りで並べると、まとめて適用されます。このとき「書いた順番」で結果が変わる点に注意しましょう(先に回すと、その後の移動は回転した向きに進みます)。変形の中心は transform-origin で決まり、初期値は要素の中央(center)です。左上(top left)に変えると、回転や拡大の支点が角に移ります。なお、最近は transform の代わりに translate / rotate / scale を個別のプロパティとして書くこともでき、主要ブラウザで使えます。個別プロパティは「translate → rotate → scale」の決まった順番で適用され、transform と同時に指定した場合はそれらが先に、transform が最後に適用されます。",
+    points: [
+      "transform は見た目だけを変える。元の場所はレイアウト上そのまま残り、周りの要素は動かない",
+      "translate(移動)・rotate(回転)・scale(拡大縮小)・skew(傾け)を空白区切りで組み合わせられる",
+      "関数を書く順番で結果が変わる。「回してから動かす」と「動かしてから回す」は別物",
+      "transform-origin で変形の中心(支点)を変えられる。初期値は center",
+      "translate / rotate / scale は個別プロパティとしても書ける(適用順は translate → rotate → scale で固定)",
+    ],
+    html: `<div class="wrap">
+  <h2>🔧 transform を動かしてみよう</h2>
+
+  <div class="stage">
+    <div class="ghost">元の位置</div>
+    <div class="box" id="box">BOX</div>
+    <div class="neighbor">となりの要素(動かない)</div>
+  </div>
+
+  <div class="controls">
+    <label>translateX <input type="range" id="tx" min="-80" max="80" value="0"> <span></span></label>
+    <label>translateY <input type="range" id="ty" min="-60" max="60" value="0"> <span></span></label>
+    <label>rotate <input type="range" id="rot" min="-180" max="180" value="0"> <span></span></label>
+    <label>scale <input type="range" id="sc" min="50" max="150" value="100"> <span></span></label>
+    <label>skewX <input type="range" id="sk" min="-40" max="40" value="0"> <span></span></label>
+    <label>transform-origin
+      <select id="origin">
+        <option value="center">center(中央)</option>
+        <option value="top left">top left(左上)</option>
+        <option value="bottom right">bottom right(右下)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="order"> 順番を逆にする(rotate を先に書く)</label>
+  </div>
+
+  <pre id="code"></pre>
+  <button id="reset">リセット</button>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 460px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+.stage { position: relative; height: 170px; display: flex; align-items: center; gap: 16px; padding: 0 70px; background: repeating-linear-gradient(0deg, #f4f6ff 0 19px, #e6e9f8 19px 20px), #f4f6ff; border-radius: 10px; overflow: hidden; }
+.box, .ghost { width: 80px; height: 80px; border-radius: 10px; display: grid; place-items: center; font-weight: bold; flex-shrink: 0; }
+.ghost { position: absolute; left: 70px; border: 2px dashed #99a; color: #889; font-size: 0.75rem; font-weight: normal; }
+.box { position: relative; background: linear-gradient(135deg, #5c7cfa, #845ef7); color: #fff; box-shadow: 0 4px 12px rgba(80, 80, 160, 0.3); transition: transform 0.2s ease; }
+.neighbor { padding: 8px 10px; background: #fff3bf; border-radius: 8px; font-size: 0.8rem; }
+.controls { display: grid; gap: 6px; margin-top: 12px; font-size: 0.9rem; }
+.controls label { display: grid; grid-template-columns: 7.5em 1fr 3.5em; align-items: center; gap: 8px; }
+.controls label.check { grid-template-columns: auto 1fr; }
+.controls span { font-family: monospace; text-align: right; color: #555; }
+pre { background: #1e1e2e; color: #cdd6f4; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; white-space: pre-wrap; }
+button { padding: 6px 14px; border: none; border-radius: 8px; background: #5c7cfa; color: #fff; cursor: pointer; }`,
+    js: `const box = document.getElementById("box");
+const code = document.getElementById("code");
+const origin = document.getElementById("origin");
+const order = document.getElementById("order");
+const ids = ["tx", "ty", "rot", "sc", "sk"];
+const inputs = ids.map((id) => document.getElementById(id));
+
+function update() {
+  const [tx, ty, rot, sc, sk] = inputs.map((el) => Number(el.value));
+
+  // それぞれの関数を文字列にする
+  const move = "translate(" + tx + "px, " + ty + "px)";
+  const turn = "rotate(" + rot + "deg)";
+  const size = "scale(" + (sc / 100).toFixed(2) + ")";
+  const lean = "skewX(" + sk + "deg)";
+
+  // 書く順番で結果が変わる!チェックで並びを入れ替える
+  const parts = order.checked ? [turn, move, size, lean] : [move, turn, size, lean];
+  const value = parts.join(" ");
+
+  box.style.transform = value;
+  box.style.transformOrigin = origin.value;
+
+  // スライダー横の数値表示
+  const units = ["px", "px", "°", "%", "°"];
+  inputs.forEach((el, i) => {
+    el.nextElementSibling.textContent = el.value + units[i];
+  });
+
+  code.textContent =
+    ".box {\\n  transform: " + value + ";\\n  transform-origin: " + origin.value + ";\\n}";
+}
+
+inputs.forEach((el) => el.addEventListener("input", update));
+origin.addEventListener("change", update);
+order.addEventListener("change", update);
+
+document.getElementById("reset").addEventListener("click", () => {
+  inputs.forEach((el) => (el.value = el.id === "sc" ? 100 : 0));
+  origin.value = "center";
+  order.checked = false;
+  update();
+});
+
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------
