@@ -9881,6 +9881,123 @@ document.getElementById("reset").addEventListener("click", () => {
 
 update();`,
   },
+  {
+    id: "html-declarative-shadow-dom",
+    title: "宣言型 Shadow DOM — template shadowrootmode でスタイルを閉じ込める",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    date: "2026-11-15",
+    summary:
+      "<template shadowrootmode=\"open\"> を書くだけで、JS なしで Shadow DOM を作ります。中のスタイルが外に漏れず、外のスタイルも入ってこない「カプセル化」と、<slot> による中身の差し込みを体験します。",
+    description:
+      "Shadow DOM は、要素の中に「外の世界から切り離された小さな DOM」を作る仕組みです。これまでは JS で element.attachShadow() を呼ばないと作れませんでしたが、宣言型 Shadow DOM(Declarative Shadow DOM)を使うと、HTML に <template shadowrootmode=\"open\"> を書くだけで作れます。ブラウザは HTML を読み込むときにこの template を見つけると、その中身を親要素(ホスト要素)の Shadow Root として取り付けます。Shadow Root の中に書いた <style> はその中だけに効き、ページ側の CSS(たとえば .title { color: red })も中には入ってきません。これを「スタイルのカプセル化」と呼び、部品ごとにクラス名の衝突を気にせずデザインできます。ホスト要素の普通の子要素は、Shadow Root の中の <slot> の位置に差し込まれて表示されます(slot=\"名前\" で差し込み先を選べます)。shadowrootmode=\"open\" なら JS から element.shadowRoot で中を触れ、\"closed\" なら外からは null になります。注意点として、この変換は HTML を「パース(読み込み)するとき」だけ行われるため、innerHTML で後から入れた template は Shadow Root になりません(その場合は setHTMLUnsafe() などを使います)。宣言型 Shadow DOM は 2024年2月に Firefox が対応したことで、主要ブラウザすべてで使える Baseline 機能になりました。サーバー側で HTML を生成する場合(SSR)でも、JS の読み込みを待たずに部品の見た目を表示できるのが大きな利点です。",
+    points: [
+      "<template shadowrootmode=\"open\"> を要素の最初の子に書くと、JS なしでその要素に Shadow Root が付く",
+      "Shadow Root 内の <style> は外に漏れず、ページ側の CSS も中には効かない(スタイルのカプセル化)",
+      "ホスト要素の子要素は <slot> の位置に表示される。slot=\"名前\" で差し込み先を指定できる",
+      ":host でホスト要素自身、::slotted() で差し込まれた要素をスタイルできる",
+      "変換は HTML パース時だけ。innerHTML で後から入れた template は Shadow Root にならない",
+    ],
+    html: `<div class="wrap">
+  <h2>🧩 宣言型 Shadow DOM を試そう</h2>
+  <p class="title">ページ側の .title(ページのCSSで赤くなる)</p>
+
+  <profile-card>
+    <template shadowrootmode="open">
+      <style>
+        :host {
+          display: block;
+          padding: 16px;
+          border-radius: 14px;
+          background: #f3efff;
+          border: 2px solid #b9a7ff;
+          margin-bottom: 12px;
+        }
+        /* ↓ ページ側にも .title があるけど、ここのスタイルは外に漏れない */
+        .title { margin: 0 0 6px; color: #6a4cff; font-size: 1.1rem; }
+        ::slotted([slot="name"]) { font-weight: bold; }
+        .role { color: #777; font-size: 0.9rem; }
+      </style>
+      <p class="title">Shadow DOM の中の .title(紫のまま)</p>
+      <div>👤 <slot name="name">名無しさん</slot></div>
+      <div class="role"><slot>(自己紹介はまだありません)</slot></div>
+    </template>
+    <span slot="name">ひかる</span>
+    Web Stack Lab で毎日1見本ずつ勉強中!
+  </profile-card>
+
+  <profile-card><template shadowrootmode="open">
+      <style>
+        :host { display: block; padding: 16px; border-radius: 14px;
+                background: #eafaf3; border: 2px solid #7fd8b0; }
+        .title { margin: 0 0 6px; color: #1f9d6b; font-size: 1.1rem; }
+      </style>
+      <p class="title">2枚目:中身を渡さないとき</p>
+      <div>👤 <slot name="name">名無しさん</slot></div>
+      <div><slot>(自己紹介はまだありません)</slot></div>
+    </template></profile-card>
+  <!-- ↑ <profile-card> の中に改行や空白があると、その空白が既定の slot に入って
+       フォールバック表示が出なくなるので、タグ同士をくっつけています -->
+
+  <button id="inspect">🔍 JS から shadowRoot を調べる</button>
+  <pre id="log">ここに結果が出ます</pre>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  background: #fffaf5;
+  color: #333;
+  padding: 16px;
+}
+.wrap { max-width: 520px; margin: 0 auto; }
+
+/* ページ側の CSS:Shadow DOM の中の .title には効かない */
+.title { color: crimson; font-weight: bold; }
+p { line-height: 1.6; }
+
+button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #ff7ab6;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+pre {
+  background: #2d2a3e;
+  color: #e8e6ff;
+  padding: 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+}`,
+    js: `const log = document.getElementById("log");
+
+document.getElementById("inspect").addEventListener("click", () => {
+  const cards = document.querySelectorAll("profile-card");
+  const lines = [];
+
+  cards.forEach((card, i) => {
+    const root = card.shadowRoot; // open なので取得できる(closed なら null)
+    if (!root) {
+      lines.push(\`\${i + 1}枚目: shadowRoot なし(未対応ブラウザ?)\`);
+      return;
+    }
+    const title = root.querySelector(".title");
+    lines.push(
+      \`\${i + 1}枚目: mode=\${root.mode} / 中の .title の色=\${getComputedStyle(title).color}\`
+    );
+  });
+
+  // ページ側から querySelectorAll しても、Shadow DOM の中の .title は見つからない
+  const found = document.querySelectorAll(".title").length;
+  lines.push(\`document から見える .title の数: \${found}個(ページ側の1個だけ)\`);
+
+  log.textContent = lines.join("\\n");
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
