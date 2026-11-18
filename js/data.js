@@ -9998,6 +9998,107 @@ document.getElementById("inspect").addEventListener("click", () => {
   log.textContent = lines.join("\\n");
 });`,
   },
+  {
+    id: "html-quote-cite",
+    title: "blockquote・q・cite — 「引用」を正しくマークアップする",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-11-18",
+    summary:
+      "長い引用は blockquote、文中の短い引用は q、作品名は cite。引用まわりの3つの要素と cite 属性の使い分けを、言語切り替えやカギかっこの変化を見ながら体験します。",
+    description:
+      "他の文章や発言を引用するとき、HTMLには専用の要素が用意されています。段落ごと引用するような長い引用には <blockquote> を使い、ブラウザは既定で左右に余白(インデント)を付けて表示します。文の途中に入る短い引用には <q> を使います。<q> はブラウザが自動で引用符を付けてくれるので、自分で「」や \"\" を書く必要はありません(自分でも書くと二重になります)。付く記号は CSS の quotes プロパティで決まり、lang 属性の言語に合わせて記号を変えるブラウザもあります。確実に「」にしたいときは q { quotes: \"「\" \"」\" \"『\" \"』\"; } のように明示しましょう。また、blockquote と q には cite 属性で「引用元のURL」を書けます。ただし cite 属性はブラウザの画面には表示されない(検索エンジンやスクリプト向けの情報)ため、読者に出典を見せたいときは本文側にリンクや説明を書く必要があります。<cite> 要素は少しまぎらわしく、HTML Living Standard では「作品のタイトル」(本・記事・映画・曲などの名前)を表す要素とされていて、人名そのものを囲む用途は想定されていません。blockquote に出典を添えるなら、<figure> で囲んで <figcaption> に「著者名と <cite>作品名</cite>」を書くのが仕様でも紹介されている書き方です。この見本では、JavaScript で cite 属性を読み取って出典リンクとして表示したり、lang を切り替えて q の引用符の変化を確かめたりできます。",
+    points: [
+      "長い・段落単位の引用は blockquote、文中の短い引用は q を使う",
+      "q の引用符はブラウザが自動で付ける。記号は CSS の quotes プロパティで変えられる",
+      "cite 属性は引用元のURL。画面には表示されないので、見せたいときは本文にリンクを書く",
+      "cite 要素は「作品のタイトル」を表す。人名だけを囲むのには使わない",
+      "出典を添えるなら figure + figcaption で blockquote とひとまとめにする",
+    ],
+    html: `<div class="wrap">
+  <h2>📚 引用をマークアップしてみよう</h2>
+
+  <figure class="quote-card">
+    <blockquote id="bq" cite="https://www.aozora.gr.jp/cards/000148/card789.html">
+      <p>吾輩は猫である。名前はまだ無い。</p>
+      <p>どこで生れたかとんと見当がつかぬ。</p>
+    </blockquote>
+    <figcaption>— 夏目漱石『<cite>吾輩は猫である</cite>』</figcaption>
+  </figure>
+  <p class="source" id="source"></p>
+
+  <p class="talk" id="talk" lang="ja">
+    先生は授業の最後に <q>引用は、出典とセットで書きましょう</q> と言いました。
+  </p>
+
+  <div class="controls">
+    <label>q の lang 属性
+      <select id="lang">
+        <option value="ja">ja(日本語)</option>
+        <option value="en">en(英語)</option>
+        <option value="fr">fr(フランス語)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="force" checked> CSS の quotes で「」を明示する</label>
+    <label class="check"><input type="checkbox" id="showCite"> cite 属性を出典リンクとして表示する(JS)</label>
+  </div>
+
+  <p class="note">💡 cite 属性はふだん画面に出ません。チェックを入れると JavaScript が読み取って表示します。</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 460px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; line-height: 1.7; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+
+/* figure で blockquote と出典をひとまとめにする */
+.quote-card { margin: 0; padding: 14px 16px; background: #f6f4ee; border-radius: 10px; }
+blockquote { margin: 0; padding-left: 14px; border-left: 4px solid #c9a96e; font-family: serif; font-size: 1.05rem; }
+blockquote p { margin: 0.2em 0; }
+figcaption { margin-top: 8px; text-align: right; font-size: 0.85rem; color: #665; }
+cite { font-style: normal; font-weight: bold; }
+
+.source { min-height: 1.2em; margin: 6px 0 0; font-size: 0.8rem; }
+.source a { color: #5c7cfa; word-break: break-all; }
+
+.talk { margin: 16px 0; padding: 10px 12px; background: #eef2ff; border-radius: 8px; }
+q { color: #4c6ef5; font-weight: bold; }
+/* チェックが入っているときだけ、引用符を「」『』に固定する */
+.talk.force-ja q { quotes: "「" "」" "『" "』"; }
+
+.controls { display: grid; gap: 8px; font-size: 0.9rem; }
+.controls label { display: flex; align-items: center; gap: 8px; }
+.note { font-size: 0.8rem; color: #666; margin-bottom: 0; }`,
+    js: `const bq = document.getElementById("bq");
+const source = document.getElementById("source");
+const talk = document.getElementById("talk");
+const lang = document.getElementById("lang");
+const force = document.getElementById("force");
+const showCite = document.getElementById("showCite");
+
+// lang を切り替えると、q に付く引用符が変わる(変化の仕方はブラウザによる)
+lang.addEventListener("change", () => {
+  talk.lang = lang.value;
+});
+
+// CSS の quotes プロパティで記号を明示するかどうか
+function updateQuotes() {
+  talk.classList.toggle("force-ja", force.checked);
+}
+force.addEventListener("change", updateQuotes);
+updateQuotes();
+
+// cite 属性は画面に出ないので、JS で読み取ってリンクとして表示する
+showCite.addEventListener("change", () => {
+  source.textContent = "";
+  if (!showCite.checked) return;
+
+  const url = bq.cite; // getAttribute("cite") でも読める
+  const a = document.createElement("a");
+  a.href = url;
+  a.textContent = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  source.append("出典: ", a);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
