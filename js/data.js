@@ -10099,6 +10099,159 @@ showCite.addEventListener("change", () => {
   source.append("出典: ", a);
 });`,
   },
+  {
+    id: "js-create-element",
+    title: "createElement と append — JavaScript で要素を作って追加・削除する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-11-19",
+    summary:
+      "document.createElement で要素を作り、append / prepend / before / after で好きな場所に差し込み、remove で消す。innerHTML の文字列連結に頼らない、安全な DOM 操作の基本を買い物リストで体験します。",
+    description:
+      "JavaScript で画面に新しい要素を足すとき、いちばん基本になるのが document.createElement(\"li\") のように「タグ名を指定して要素を作る」方法です。作った直後の要素はまだメモリ上にあるだけで、画面には表示されていません。textContent で中身の文字を入れ、classList や dataset で属性を整えたら、既にページにある要素に「差し込む」ことで初めて表示されます。差し込み方にはいくつか種類があり、parent.append(子) は親の中の最後に、parent.prepend(子) は親の中の最初に追加します。また el.before(新) / el.after(新) を使うと、ある要素の「直前・直後(兄弟の位置)」に挿入できます。append や prepend は一度に複数の要素や文字列を渡せる(文字列は自動でテキストとして入る)のが便利なところで、昔からある appendChild は要素を1つしか受け取れず、追加した要素を戻り値で返すという違いがあります。消したいときは el.remove() を呼ぶだけで、自分自身を親から取り外せます。似たことは innerHTML += \"<li>\" + 入力値 + \"</li>\" のように文字列を連結しても書けますが、この方法は入力値に < や > が含まれるとそれがタグとして解釈されてしまい、意図しない表示崩れやスクリプト注入(XSS)の原因になります。また innerHTML を書き換えると中身が丸ごと作り直されるため、既存の要素に付けたイベントや入力途中の状態も失われます。createElement + textContent で組み立てれば、入力値は必ず「ただの文字」として扱われるので安全です。なお、すでにページにある要素を append すると「コピー」ではなく「移動」になる点も覚えておきましょう(複製したいときは cloneNode(true) を使います)。この見本では、買い物リストに項目を末尾・先頭に追加したり、選んだ項目の前後に挿入したり、削除・並べ替えをしたりしながら、それぞれのメソッドの動きを確かめられます。",
+    points: [
+      "document.createElement(\"タグ名\") で作った要素は、差し込むまで画面に出ない",
+      "append は最後に、prepend は最初に追加。before / after は兄弟の位置に挿入する",
+      "append は複数の要素や文字列を一度に渡せる。appendChild は要素1つだけ",
+      "el.remove() で自分自身を削除できる",
+      "ユーザー入力は textContent で入れる。innerHTML の文字列連結は XSS の原因になる",
+      "既にある要素を append すると「移動」になる。複製は cloneNode(true)",
+    ],
+    html: `<div class="wrap">
+  <h2>🛒 買い物リストを DOM 操作で育てよう</h2>
+
+  <div class="add-row">
+    <input id="item" type="text" placeholder="例: たまご" value="牛乳">
+  </div>
+  <div class="buttons">
+    <button id="appendBtn">append(末尾に追加)</button>
+    <button id="prependBtn">prepend(先頭に追加)</button>
+    <button id="beforeBtn">before(選択中の前へ)</button>
+    <button id="afterBtn">after(選択中の後ろへ)</button>
+  </div>
+
+  <ul id="list">
+    <li>りんご</li>
+    <li>パン</li>
+  </ul>
+
+  <div class="buttons">
+    <button id="removeBtn" class="danger">remove(選択中を削除)</button>
+    <button id="moveBtn">選択中を先頭へ移動</button>
+  </div>
+
+  <p class="log" id="log">項目をクリックすると「選択中」になります。</p>
+  <p class="note">💡 「&lt;b&gt;太字&lt;/b&gt;」と入力して追加してみよう。textContent なのでタグにならず、そのまま文字として表示されます。</p>
+</div>`,
+    css: `.wrap { font-family: sans-serif; max-width: 460px; margin: 1rem auto; padding: 1rem; border: 1px solid #ccd; border-radius: 12px; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+
+.add-row input { width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 1rem; border: 1px solid #bbc; border-radius: 8px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+button { padding: 6px 10px; font-size: 0.8rem; border: 1px solid #5c7cfa; background: #eef2ff; color: #364fc7; border-radius: 6px; cursor: pointer; }
+button:hover { background: #dbe4ff; }
+button.danger { border-color: #e03131; background: #fff5f5; color: #c92a2a; }
+
+#list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+#list li { padding: 8px 12px; background: #f8f9fa; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+#list li.selected { border-color: #5c7cfa; background: #edf2ff; }
+/* 追加された直後だけ、ふわっと光らせる */
+#list li.new { animation: pop 0.6s ease-out; }
+@keyframes pop { from { background: #d3f9d8; transform: scale(1.04); } to { background: #f8f9fa; transform: scale(1); } }
+
+.log { min-height: 1.4em; font-size: 0.85rem; color: #364fc7; margin: 8px 0 0; }
+.note { font-size: 0.8rem; color: #666; margin-bottom: 0; }`,
+    js: `const input = document.getElementById("item");
+const list = document.getElementById("list");
+const log = document.getElementById("log");
+let selected = null; // いま選択中の li
+
+// ① 要素を「作る」だけの関数。この時点ではまだ画面に出ていない
+function createItem(text) {
+  const li = document.createElement("li");
+  li.textContent = text; // innerHTML ではなく textContent → タグとして解釈されない
+  li.classList.add("new");
+  li.addEventListener("animationend", () => li.classList.remove("new"));
+  return li;
+}
+
+function readInput() {
+  const text = input.value.trim();
+  if (!text) {
+    log.textContent = "⚠️ 品名を入力してください";
+    return null;
+  }
+  input.value = "";
+  input.focus();
+  return text;
+}
+
+// クリックで選択(li が後から増えても動くよう、親の ul でまとめて受け取る)
+list.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  selected?.classList.remove("selected");
+  selected = li;
+  li.classList.add("selected");
+  log.textContent = "選択中: " + li.textContent;
+});
+
+// ② 差し込む: append は親の最後、prepend は親の最初
+document.getElementById("appendBtn").addEventListener("click", () => {
+  const text = readInput();
+  if (!text) return;
+  list.append(createItem(text));
+  log.textContent = "list.append() で末尾に追加しました";
+});
+
+document.getElementById("prependBtn").addEventListener("click", () => {
+  const text = readInput();
+  if (!text) return;
+  list.prepend(createItem(text));
+  log.textContent = "list.prepend() で先頭に追加しました";
+});
+
+// ③ before / after は「選択中の li」の兄弟として前後に入れる
+function insertAround(method) {
+  if (!selected) {
+    log.textContent = "⚠️ 先に項目をクリックして選択してください";
+    return;
+  }
+  const text = readInput();
+  if (!text) return;
+  selected[method](createItem(text)); // selected.before(...) / selected.after(...)
+  log.textContent = "selected." + method + "() で挿入しました";
+}
+document.getElementById("beforeBtn").addEventListener("click", () => insertAround("before"));
+document.getElementById("afterBtn").addEventListener("click", () => insertAround("after"));
+
+// ④ remove は自分自身を親から取り外す
+document.getElementById("removeBtn").addEventListener("click", () => {
+  if (!selected) {
+    log.textContent = "⚠️ 削除する項目を選択してください";
+    return;
+  }
+  const name = selected.textContent;
+  selected.remove();
+  selected = null;
+  log.textContent = "「" + name + "」を remove() しました";
+});
+
+// ⑤ すでにある要素を prepend すると「コピー」ではなく「移動」になる
+document.getElementById("moveBtn").addEventListener("click", () => {
+  if (!selected) {
+    log.textContent = "⚠️ 移動する項目を選択してください";
+    return;
+  }
+  list.prepend(selected);
+  log.textContent = "既存の要素を prepend → 複製されずに先頭へ移動しました";
+});
+
+// Enter キーでも末尾に追加できるようにする
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("appendBtn").click();
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
