@@ -10252,6 +10252,182 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "Enter") document.getElementById("appendBtn").click();
 });`,
   },
+  {
+    id: "html-invoker-commands",
+    title: "command / commandfor — JS なしでボタンからダイアログやポップオーバーを操作する",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    date: "2026-11-20",
+    summary:
+      "<button commandfor=\"対象のid\" command=\"show-modal\"> と書くだけで、JS を1行も書かずにダイアログを開閉できます。独自コマンド(--名前)で自作の動きを呼び出す方法も体験します。",
+    description:
+      "Invoker Commands(呼び出しコマンド)は、<button> に2つの属性を付けるだけで「どの要素に」「何をさせるか」を宣言できる仕組みです。commandfor には操作したい要素の id を、command には命令の名前を書きます。たとえば <dialog> に対しては show-modal(モーダルとして開く)・close(閉じる)・request-close(閉じてよいか確認してから閉じる)、popover 属性の付いた要素に対しては toggle-popover・show-popover・hide-popover が組み込みで用意されています。これまでは「ボタンを探して addEventListener して dialog.showModal() を呼ぶ」という定番の JS が必要でしたが、その分がまるごと HTML だけで済むようになります。さらに command の値をハイフン2つで始めると(例: --rotate)独自コマンドになり、ブラウザは対象要素に command イベントを送ります。対象側で event.command を見て処理を分ければ、「どのボタンが押されたか」を気にせず、受け取る側に動きをまとめられます(event.source で押したボタンも分かります)。ボタンが <form> の中にあっても、command を付けたボタンは送信ボタンとしては動かないのも安心ポイントです。この機能は Chrome / Edge 135、Firefox 144 に続き、2025年12月の Safari 26.2 で対応したことで、主要ブラウザすべてで使える Baseline(Newly available)になりました。古いブラウザでは属性が無視されるだけなので、大事な操作には対応チェック(\"commandForElement\" in HTMLButtonElement.prototype)と JS のフォールバックを用意すると安心です。",
+    points: [
+      "commandfor=\"id\" で操作対象、command=\"命令\" で何をするかを HTML だけで指定できる",
+      "<dialog> には show-modal / close / request-close、popover には toggle-popover / show-popover / hide-popover が使える",
+      "command=\"--名前\" のようにハイフン2つで始めると独自コマンド。対象要素に command イベントが届く",
+      "command イベントでは event.command で命令名、event.source で押されたボタンが分かる",
+      "対応チェックは \"commandForElement\" in HTMLButtonElement.prototype。未対応ブラウザ向けにフォールバックも考える",
+    ],
+    html: `<div class="wrap">
+  <h2>🎛️ command / commandfor を試そう</h2>
+  <p id="support" class="support"></p>
+
+  <section class="card">
+    <h3>① ダイアログ(JS なし)</h3>
+    <button commandfor="myDialog" command="show-modal">ダイアログを開く</button>
+
+    <dialog id="myDialog">
+      <p>🎉 JS を書かずに開きました!</p>
+      <p class="small">このボタンにも JS はありません。</p>
+      <button commandfor="myDialog" command="close">閉じる</button>
+    </dialog>
+  </section>
+
+  <section class="card">
+    <h3>② ポップオーバー(JS なし)</h3>
+    <button commandfor="myPop" command="toggle-popover">ヒントを表示 / 非表示</button>
+    <div id="myPop" popover>
+      💡 command="toggle-popover" で開閉しています
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>③ 独自コマンド(--名前)</h3>
+    <div class="controls">
+      <button commandfor="box" command="--rotate">↻ 回す</button>
+      <button commandfor="box" command="--color">🎨 色を変える</button>
+      <button commandfor="box" command="--reset">リセット</button>
+    </div>
+    <div id="box" class="box">BOX</div>
+    <p id="log" class="log">ボタンを押すと、ここに event.command が表示されます</p>
+  </section>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  margin: 0;
+  padding: 16px;
+}
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+.support {
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #e8f5e9;
+}
+.support.ng {
+  background: #fdecea;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+}
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4f6bed;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: #3a55d4;
+}
+dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+dialog::backdrop {
+  background: rgb(20 30 60 / 0.45);
+}
+.small {
+  font-size: 0.85rem;
+  color: #666;
+}
+[popover] {
+  border: 1px solid #c9d3f5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: #fffbe6;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.box {
+  --angle: 0deg;
+  --bg: #ff8a65;
+  width: 90px;
+  height: 90px;
+  margin: 18px auto 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--bg);
+  transform: rotate(var(--angle));
+  transition: transform 0.4s, background 0.4s;
+}
+.log {
+  font-size: 0.85rem;
+  text-align: center;
+  color: #555;
+}`,
+    js: `// ①② は HTML だけで動いています。JS が必要なのは ③ の独自コマンドだけ!
+
+const support = document.getElementById("support");
+const ok = "commandForElement" in HTMLButtonElement.prototype;
+support.textContent = ok
+  ? "✅ このブラウザは command / commandfor に対応しています"
+  : "⚠️ このブラウザは未対応です(ボタンを押しても動きません)";
+if (!ok) support.classList.add("ng");
+
+const box = document.getElementById("box");
+const log = document.getElementById("log");
+const colors = ["#ff8a65", "#4db6ac", "#9575cd", "#f06292"];
+let angle = 0;
+let colorIndex = 0;
+
+// 対象要素に「command」イベントが届く。どのボタンかは気にしなくてよい
+box.addEventListener("command", (event) => {
+  if (event.command === "--rotate") {
+    angle += 45;
+    box.style.setProperty("--angle", angle + "deg");
+  } else if (event.command === "--color") {
+    colorIndex = (colorIndex + 1) % colors.length;
+    box.style.setProperty("--bg", colors[colorIndex]);
+  } else if (event.command === "--reset") {
+    angle = 0;
+    colorIndex = 0;
+    box.style.setProperty("--angle", "0deg");
+    box.style.setProperty("--bg", colors[0]);
+  }
+  log.textContent =
+    "event.command = \\"" + event.command + "\\"(押したボタン: " +
+    event.source.textContent.trim() + ")";
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
