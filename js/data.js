@@ -10428,6 +10428,249 @@ box.addEventListener("command", (event) => {
     event.source.textContent.trim() + ")";
 });`,
   },
+  {
+    id: "css-anchor-positioning",
+    title: "アンカー配置 — ツールチップを「基準の要素」にくっつける",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-11-23",
+    summary:
+      "anchor-name で基準になる要素に名前を付け、position-anchor と position-area でほかの要素をその隣にくっつけます。JS で座標を計算しなくても、ツールチップや下線インジケーターが作れます。",
+    description:
+      "CSS アンカー配置(Anchor Positioning)は、「ある要素(アンカー)を基準にして、別の要素をその周りに置く」ための仕組みです。これまでツールチップやドロップダウンを作るときは、getBoundingClientRect() でボタンの座標を測り、スクロールやリサイズのたびに JS で位置を計算し直すのが定番でした。アンカー配置では、まず基準にしたい要素に anchor-name: --名前 を付けます(名前はカスタムプロパティのようにハイフン2つで始めます)。次に、くっつけたい側の要素を position: absolute(または fixed)にして position-anchor: --名前 を指定すれば、その要素はアンカーとひも付きます。置き場所の指定方法は2つあり、手軽なのが position-area です。アンカーを中心とした3×3のマス目をイメージして、top / bottom / left / right / top span-right のようなキーワードで「どのマスに置くか」を書くだけで済みます。もっと細かく決めたいときは top: anchor(bottom) や left: anchor(center) のように anchor() 関数を使い、「自分の上端をアンカーの下端にそろえる」といった指定ができます。さらに position-try-fallbacks: flip-block を付けておくと、置いた場所が画面(包含ブロック)からはみ出すときにブラウザが自動で上下を反転してくれます。Chrome / Edge と Safari 26 が先に対応し、2026年1月の Firefox 147 で主要ブラウザがそろったことで Baseline(Newly available)になりました。ただし対応してから日が浅く、細かな挙動にブラウザ差が残っている場合もあるので、大事な UI では各ブラウザで実際に確認しましょう。",
+    points: [
+      "基準の要素に anchor-name: --名前、くっつける側に position-anchor: --名前 を書いてひも付ける",
+      "くっつける側は position: absolute か fixed にする",
+      "position-area: top / bottom span-right などのキーワードで、アンカーの周りの3×3マスのどこに置くかを指定できる",
+      "top: anchor(bottom) のように anchor() 関数を使うと、アンカーの辺に合わせて細かく位置を決められる",
+      "position-try-fallbacks: flip-block, flip-inline で、はみ出すときに自動で反対側へ逃がせる",
+      "対応チェックは CSS.supports(\"anchor-name: --a\")。2026年1月に Baseline(Newly available)入り",
+    ],
+    html: `<div class="wrap">
+  <h2>⚓ アンカー配置を試そう</h2>
+  <p id="support" class="support"></p>
+
+  <section class="card">
+    <h3>① ツールチップをボタンにくっつける</h3>
+    <div class="controls">
+      <label>横の位置
+        <input id="x" type="range" min="12" max="88" value="50">
+      </label>
+      <label>縦の位置
+        <input id="y" type="range" min="10" max="90" value="60">
+      </label>
+      <label>position-area
+        <select id="area">
+          <option value="top">top</option>
+          <option value="bottom">bottom</option>
+          <option value="left">left</option>
+          <option value="right">right</option>
+          <option value="top span-right">top span-right</option>
+          <option value="bottom span-left">bottom span-left</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="fallback" type="checkbox" checked>
+        はみ出したら反転(position-try-fallbacks)
+      </label>
+    </div>
+
+    <div class="stage">
+      <button id="anchorBtn" class="anchor-btn">⚓ アンカー</button>
+      <div id="tip" class="tip">わたしはアンカーにくっついています 👋</div>
+    </div>
+    <p class="hint">スライダーで動かしても、ツールチップは JS で座標計算せずについてきます。ボタンを端に寄せると反転するのも見てみましょう。</p>
+  </section>
+
+  <section class="card">
+    <h3>② anchor() 関数で下線インジケーター</h3>
+    <nav class="tabs" id="tabs">
+      <button class="tab active">ホーム</button>
+      <button class="tab">ドキュメント</button>
+      <button class="tab">ブログ</button>
+      <button class="tab">お問い合わせ</button>
+    </nav>
+    <p class="hint">選ばれたタブに anchor-name を付け替えるだけ。下線の位置と幅は anchor(left) / anchor(right) で決まります。</p>
+  </section>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  margin: 0;
+  padding: 16px;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+.support {
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #e8f5e9;
+}
+.support.ng {
+  background: #fdecea;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+}
+.controls {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hint {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 8px 0 0;
+}
+
+/* ---- ① ツールチップ ---- */
+.stage {
+  position: relative; /* はみ出し判定の基準(包含ブロック) */
+  height: 220px;
+  border: 2px dashed #c9d3f5;
+  border-radius: 10px;
+  background: #fafbff;
+  overflow: hidden;
+}
+.anchor-btn {
+  /* ① 基準にする要素に名前を付ける */
+  anchor-name: --my-anchor;
+
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  translate: -50% -50%;
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4f6bed;
+  color: #fff;
+}
+.tip {
+  /* ② くっつける側:absolute + position-anchor */
+  position: absolute;
+  position-anchor: --my-anchor;
+
+  /* ③ アンカーの「上のマス」に置く */
+  position-area: top;
+  margin: 8px;
+
+  /* ④ はみ出したら上下・左右を反転して逃げる */
+  position-try-fallbacks: flip-block, flip-inline;
+
+  width: max-content;
+  max-width: 180px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-size: 0.8rem;
+}
+.tip.no-fallback {
+  position-try-fallbacks: none;
+}
+
+/* ---- ② タブの下線 ---- */
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.tab {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.tab:hover {
+  background: #eef1fb;
+}
+.tab.active {
+  anchor-name: --active-tab; /* 選ばれたタブだけがアンカーになる */
+  color: #4f6bed;
+  font-weight: bold;
+}
+.tabs::after {
+  content: "";
+  position: absolute;
+  position-anchor: --active-tab;
+  /* anchor() で「アンカーのどの辺か」を指定する */
+  left: anchor(left);
+  right: anchor(right);
+  top: anchor(bottom);
+  height: 3px;
+  border-radius: 3px;
+  background: #4f6bed;
+}`,
+    js: `// ★ 位置の計算は CSS がやってくれます。JS は「入力を CSS に渡す」だけ!
+
+const support = document.getElementById("support");
+const ok = CSS.supports("anchor-name: --a");
+support.textContent = ok
+  ? "✅ このブラウザはアンカー配置に対応しています"
+  : "⚠️ このブラウザはアンカー配置に未対応です(ツールチップの位置がずれます)";
+if (!ok) support.classList.add("ng");
+
+// ① スライダーでアンカー(ボタン)を動かす
+const btn = document.getElementById("anchorBtn");
+const tip = document.getElementById("tip");
+const x = document.getElementById("x");
+const y = document.getElementById("y");
+
+function moveAnchor() {
+  btn.style.left = x.value + "%";
+  btn.style.top = y.value + "%";
+}
+x.addEventListener("input", moveAnchor);
+y.addEventListener("input", moveAnchor);
+
+// position-area を切り替える
+document.getElementById("area").addEventListener("change", (e) => {
+  tip.style.positionArea = e.target.value;
+});
+
+// フォールバック(反転)のオン・オフ
+document.getElementById("fallback").addEventListener("change", (e) => {
+  tip.classList.toggle("no-fallback", !e.target.checked);
+});
+
+// ② クリックされたタブに .active(= anchor-name)を付け替える
+const tabs = document.querySelectorAll(".tab");
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
