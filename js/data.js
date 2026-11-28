@@ -10671,6 +10671,287 @@ tabs.forEach((tab) => {
   });
 });`,
   },
+  {
+    id: "js-iterator-helpers",
+    title: "イテレータヘルパー — map・filter・take を「必要な分だけ」実行する",
+    category: "JS",
+    level: "応用",
+    modern: true,
+    date: "2026-11-28",
+    summary:
+      "Iterator.prototype に追加された map / filter / take などを使うと、配列に変換しなくても Map・Set・ジェネレーターを直接つないで処理できます。しかも値は1つずつ「必要になった分だけ」計算されます。",
+    description:
+      "イテレータとは「次の値をちょうだい」と頼むたびに値を1つずつ返してくれるオブジェクトのことです。配列の values()、Map の keys() / entries()、Set の values()、そして function* で作るジェネレーターは、どれもイテレータを返します。これまでイテレータを加工したいときは、いったん [...iter] や Array.from() で配列に変換してから配列の map / filter を使うのが定番でした。イテレータヘルパーでは、イテレータそのものに map()・filter()・take()・drop()・flatMap() と、reduce()・toArray()・forEach()・some()・every()・find() が使えるようになりました。最大の違いは「遅延評価(lazy)」であることです。配列の map / filter は呼んだ瞬間に全要素を処理して新しい配列を作りますが、イテレータの map() / filter() / take() は「加工の予約」をした新しいイテレータを返すだけで、まだ何も計算しません。toArray() や for...of で値を取り出したときに、はじめて1つずつ流れていきます。そのため、終わりのない無限ジェネレーターでも take(5) を付ければ5個で止まりますし、巨大なデータの先頭だけ欲しいときにムダな計算をしなくて済みます。ただし取り出しは一度きりで、使い終わったイテレータをもう一度回しても値は出てきません。また配列専用の length や添字アクセス、sort() などはないので、必要なら最後に toArray() で配列にします。自作のイテレータ(next() を持つだけのオブジェクト)には Iterator.from() を通すとヘルパーが使えるようになります。イテレータヘルパーは 2025年3月の Safari 18.4 で主要ブラウザがそろい、Baseline(Newly available)になりました。",
+    points: [
+      "Map・Set・配列の values()、ジェネレーターなどが返すイテレータに map / filter / take / drop / flatMap が直接使える",
+      "配列のメソッドと違い「遅延評価」。toArray() や for...of で取り出すまで1つも計算されない",
+      "無限ジェネレーターも take(n) で必要な数だけ取り出して止められる",
+      "結果を配列にしたいときは最後に toArray()。reduce / some / every / find / forEach も使える",
+      "イテレータは使い捨て。一度回し切ったら、もう一度回しても値は出てこない",
+      "next() だけ持つ自作イテレータは Iterator.from(obj) でヘルパー付きにできる。2025年3月に Baseline(Newly available)入り",
+    ],
+    html: `<div class="wrap">
+  <h2>🔁 イテレータヘルパーを試そう</h2>
+  <p id="support" class="support"></p>
+
+  <section class="card">
+    <h3>① 無限に続く数から「必要な分だけ」取り出す</h3>
+    <div class="controls">
+      <label>filter
+        <select id="filter">
+          <option value="all">すべて通す</option>
+          <option value="even">偶数だけ</option>
+          <option value="three">3の倍数だけ</option>
+          <option value="prime">素数だけ</option>
+        </select>
+      </label>
+      <label>map
+        <select id="map">
+          <option value="same">そのまま</option>
+          <option value="square">2乗する</option>
+          <option value="emoji">⭐ を並べる</option>
+        </select>
+      </label>
+      <label>take
+        <input id="take" type="range" min="1" max="10" value="5">
+        <span id="takeVal">5</span> 個
+      </label>
+    </div>
+    <pre class="code" id="code"></pre>
+    <button id="run" class="btn">▶ toArray() で取り出す</button>
+    <ul id="result" class="result"></ul>
+    <p id="count" class="count"></p>
+  </section>
+
+  <section class="card">
+    <h3>② Map を配列に変換せずに集計する</h3>
+    <ul class="stock" id="stock"></ul>
+    <p id="summary" class="summary"></p>
+  </section>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  margin: 0;
+  padding: 16px;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+.support {
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #e8f5e9;
+}
+.support.ng {
+  background: #fdecea;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+}
+.controls {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.code {
+  background: #1e2235;
+  color: #d6e0ff;
+  font-size: 0.8rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0 0 10px;
+}
+.btn {
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4f6bed;
+  color: #fff;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #3a55d6;
+}
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 6px;
+}
+.result li {
+  background: #eef1ff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  animation: pop 0.3s ease both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.count {
+  font-size: 0.8rem;
+  color: #555;
+  margin: 0;
+}
+.stock {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+.stock li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed #dde3f5;
+}
+.stock li.low {
+  color: #c62828;
+  font-weight: bold;
+}
+.summary {
+  font-size: 0.85rem;
+  background: #fff8e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0;
+}`,
+    js: `const $ = (id) => document.getElementById(id);
+
+// 対応チェック: イテレータに map 関数があるか
+const supported = typeof Iterator !== "undefined" && typeof Iterator.prototype.map === "function";
+$("support").textContent = supported
+  ? "✅ このブラウザはイテレータヘルパーに対応しています"
+  : "⚠️ このブラウザはイテレータヘルパーに未対応です(最新ブラウザで試してください)";
+if (!supported) $("support").classList.add("ng");
+
+// ---- ① 無限ジェネレーター ----
+let generated = 0; // 実際に作られた数を数える
+
+function* naturals() {
+  let n = 1;
+  while (true) {        // 終わりのない無限ループ!
+    generated++;
+    yield n++;
+  }
+}
+
+const isPrime = (n) => {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+};
+
+const filters = {
+  all:   { fn: () => true,            code: "() => true" },
+  even:  { fn: (n) => n % 2 === 0,    code: "(n) => n % 2 === 0" },
+  three: { fn: (n) => n % 3 === 0,    code: "(n) => n % 3 === 0" },
+  prime: { fn: isPrime,               code: "isPrime" },
+};
+const maps = {
+  same:   { fn: (n) => n,                 code: "(n) => n" },
+  square: { fn: (n) => n * n,             code: "(n) => n * n" },
+  emoji:  { fn: (n) => "⭐".repeat(Math.min(n, 12)), code: "(n) => \\"⭐\\".repeat(n)" },
+};
+
+function showCode() {
+  $("takeVal").textContent = $("take").value;
+  $("code").textContent =
+    "naturals()\\n" +
+    "  .filter(" + filters[$("filter").value].code + ")\\n" +
+    "  .map(" + maps[$("map").value].code + ")\\n" +
+    "  .take(" + $("take").value + ")\\n" +
+    "  .toArray();";
+}
+
+$("run").addEventListener("click", () => {
+  if (!supported) return;
+  generated = 0;
+
+  // ここまでは「予約」だけ。まだ1つも計算されていない
+  const pipeline = naturals()
+    .filter(filters[$("filter").value].fn)
+    .map(maps[$("map").value].fn)
+    .take(Number($("take").value));
+
+  const before = generated; // → 0
+  const values = pipeline.toArray(); // ここで初めて値が流れる
+
+  $("result").innerHTML = "";
+  values.forEach((v, i) => {
+    const li = document.createElement("li");
+    li.textContent = v;
+    li.style.animationDelay = i * 0.05 + "s";
+    $("result").append(li);
+  });
+  $("count").textContent =
+    "toArray() 前に作られた数: " + before + " 個 → 取り出し後: " + generated +
+    " 個。無限ジェネレーターでも必要な分だけで止まりました。";
+});
+
+["filter", "map", "take"].forEach((id) => $(id).addEventListener("input", showCode));
+showCode();
+
+// ---- ② Map をそのまま集計 ----
+const stock = new Map([
+  ["りんご", 12],
+  ["バナナ", 3],
+  ["みかん", 25],
+  ["ぶどう", 2],
+  ["もも", 8],
+]);
+
+stock.forEach((qty, name) => {
+  const li = document.createElement("li");
+  li.innerHTML = "<span>" + name + "</span><span>" + qty + " 個</span>";
+  if (qty < 5) li.classList.add("low");
+  $("stock").append(li);
+});
+
+if (supported) {
+  // stock.values() / entries() はイテレータ。配列に変換せず直接つなげる
+  const total = stock.values().reduce((sum, qty) => sum + qty, 0);
+  const lowItems = stock.entries()
+    .filter(([, qty]) => qty < 5)
+    .map(([name]) => name)
+    .toArray();
+  const hasMany = stock.values().some((qty) => qty >= 20);
+
+  $("summary").textContent =
+    "合計 " + total + " 個 / 在庫が少ない: " + lowItems.join("・") +
+    " / 20個以上ある品: " + (hasMany ? "あり" : "なし");
+} else {
+  $("summary").textContent = "未対応ブラウザのため集計はスキップしました。";
+}`,
+  },
 ];
 
 /* ---------------------------------------------------------
