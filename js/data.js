@@ -10952,6 +10952,190 @@ if (supported) {
   $("summary").textContent = "未対応ブラウザのため集計はスキップしました。";
 }`,
   },
+  {
+    id: "css-z-index-stacking",
+    title: "z-index と重ね合わせコンテキスト — 「9999 なのに前に出ない」の正体",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-11-29",
+    summary:
+      "要素が重なったとき、どれを手前に描くかを決めるのが z-index です。数値を大きくしても前に出ない「あるある」の原因、重ね合わせコンテキスト(stacking context)の仕組みをスライダーで体験します。",
+    description:
+      "要素どうしが重なったとき、ブラウザは基本的に「HTML で後に書かれた要素ほど手前」に描きます。この順番を変えるのが z-index で、数値が大きいほど手前(画面のこちら側)に来ます。ただし z-index は position が static(初期値)の要素には効きません。relative / absolute / fixed / sticky のいずれかを指定するか、Flexbox・Grid の子要素である必要があります。そして多くの人がつまずくのが「重ね合わせコンテキスト(stacking context)」です。position と z-index(auto 以外)を持つ要素や、opacity が 1 未満の要素、transform・filter を持つ要素などは、自分の中に独立した「重なりのグループ」を作ります。グループの中の子要素は、どれだけ z-index を大きくしても、そのグループの外の要素とは比べてもらえません。比べられるのはグループ同士、つまり親の z-index です。たとえば z-index: 1 の親の中にいる z-index: 9999 の子は、隣にいる z-index: 2 の要素より手前には出られません。「数字を増やしても前に出ない」ときは、まず祖先のどこかが重ね合わせコンテキストを作っていないか疑いましょう。逆に、部品の中の z-index を外に漏らしたくないときは isolation: isolate を指定すると、見た目を変えずに新しい重ね合わせコンテキストだけを作れます。",
+    points: [
+      "重なったときは、基本的に HTML で後に書いた要素ほど手前に描かれる",
+      "z-index は position が static の要素には効かない(relative などを付けるか、Flex / Grid の子要素にする)",
+      "z-index が大きいほど手前。マイナスの値を付けると親の背景より奥に回り込める",
+      "position + z-index、opacity < 1、transform、filter などは「重ね合わせコンテキスト」を作る",
+      "子の z-index はコンテキストの中だけで比べられる。外と比べられるのは親の z-index",
+      "isolation: isolate で、見た目を変えずに重ね合わせコンテキストを作って z-index を閉じ込められる",
+    ],
+    html: `<div class="wrap">
+  <h2>🥞 z-index と重ね合わせ</h2>
+
+  <section class="card">
+    <h3>① z-index で順番を入れ替える</h3>
+    <p class="note">スライダーで3枚の z-index を変えてみよう。同じ値のときは HTML で後に書いた方が手前です。</p>
+    <div class="stage">
+      <div class="box red" id="red">赤<br><span>z: 1</span></div>
+      <div class="box green" id="green">緑<br><span>z: 1</span></div>
+      <div class="box blue" id="blue">青<br><span>z: 1</span></div>
+    </div>
+    <div class="sliders">
+      <label>赤 <input type="range" min="0" max="5" value="1" data-target="red"></label>
+      <label>緑 <input type="range" min="0" max="5" value="1" data-target="green"></label>
+      <label>青 <input type="range" min="0" max="5" value="1" data-target="blue"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>② 「9999 なのに前に出ない」問題</h3>
+    <p class="note">黄色のバッジは z-index: 9999。でも親の箱が z-index: 1 なので、z-index: 2 の紫の箱より奥に描かれます。</p>
+    <div class="stage trap">
+      <div class="parent" id="parent">
+        親 (z: <b id="parentZ">1</b>)
+        <div class="badge">子 z: 9999</div>
+      </div>
+      <div class="rival">紫 (z: 2)</div>
+    </div>
+    <div class="buttons">
+      <button type="button" data-mode="1">親 z-index: 1</button>
+      <button type="button" data-mode="3">親 z-index: 3</button>
+      <button type="button" data-mode="auto">親 z-index: auto</button>
+    </div>
+    <p class="result" id="result"></p>
+  </section>
+</div>`,
+    css: `.wrap {
+  font-family: system-ui, sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #1f2937;
+}
+h2 { margin: 0 0 12px; }
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+h3 { margin: 0 0 6px; font-size: 1rem; }
+.note { margin: 0 0 12px; font-size: 0.85rem; color: #6b7280; }
+
+/* ① 3枚の箱 */
+.stage {
+  position: relative;
+  height: 170px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+.box {
+  position: absolute;      /* z-index を効かせるために position を指定 */
+  z-index: 1;
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s;
+}
+.box span { font-size: 0.8rem; font-weight: normal; }
+.red   { background: #ef4444; left: 30px;  top: 20px; }
+.green { background: #22c55e; left: 100px; top: 45px; }
+.blue  { background: #3b82f6; left: 170px; top: 20px; }
+
+.sliders { display: grid; gap: 6px; margin-top: 12px; }
+.sliders label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.sliders input { flex: 1; }
+
+/* ② 重ね合わせコンテキストの罠 */
+.parent {
+  position: absolute;
+  z-index: 1;              /* ← これが「重なりのグループ」を作る */
+  left: 20px;
+  top: 20px;
+  width: 170px;
+  height: 110px;
+  padding: 8px;
+  background: #fde68a;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.badge {
+  position: absolute;
+  z-index: 9999;           /* どんなに大きくても親のグループの中だけの話 */
+  right: -70px;
+  bottom: -20px;
+  padding: 8px 12px;
+  background: #facc15;
+  border: 2px solid #a16207;
+  border-radius: 999px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.rival {
+  position: absolute;
+  z-index: 2;
+  left: 150px;
+  top: 60px;
+  width: 170px;
+  height: 90px;
+  background: #a855f7cc;
+  color: #fff;
+  border-radius: 10px;
+  display: grid;
+  place-content: center;
+  font-weight: bold;
+}
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.buttons button {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.buttons button.active { background: #1f2937; color: #fff; }
+.result { margin: 10px 0 0; font-size: 0.85rem; line-height: 1.6; }`,
+    js: `// ① スライダーで z-index を書き換える
+document.querySelectorAll(".sliders input").forEach((input) => {
+  input.addEventListener("input", () => {
+    const box = document.getElementById(input.dataset.target);
+    box.style.zIndex = input.value;
+    box.querySelector("span").textContent = "z: " + input.value;
+  });
+});
+
+// ② 親の z-index を切り替えて、子バッジの見え方を比べる
+const parent = document.getElementById("parent");
+const parentZ = document.getElementById("parentZ");
+const result = document.getElementById("result");
+const messages = {
+  "1": "親(z: 1)のグループごと、紫(z: 2)より奥。子の 9999 は親の中でしか通用しません。",
+  "3": "親(z: 3)が紫(z: 2)に勝ったので、グループごと手前に出ました。",
+  "auto": "z-index: auto の親はグループを作りません。子の 9999 が紫(z: 2)と直接比べられ、手前に出ます。",
+};
+
+function setMode(mode) {
+  parent.style.zIndex = mode;
+  parentZ.textContent = mode;
+  result.textContent = messages[mode];
+  document.querySelectorAll(".buttons button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mode === mode);
+  });
+}
+
+document.querySelectorAll(".buttons button").forEach((b) => {
+  b.addEventListener("click", () => setMode(b.dataset.mode));
+});
+setMode("1");`,
+  },
 ];
 
 /* ---------------------------------------------------------
