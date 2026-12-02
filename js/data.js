@@ -11136,6 +11136,172 @@ document.querySelectorAll(".buttons button").forEach((b) => {
 });
 setMode("1");`,
   },
+  {
+    id: "html-button-type",
+    title: "button の type 属性 — submit・reset・button の違い",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-12-03",
+    summary:
+      "フォームの中の <button> は、何も書かないと「送信ボタン」になります。type=\"submit\" / \"reset\" / \"button\" の違いと、「押しただけなのにページが再読み込みされた!」の原因をログで確かめます。",
+    description:
+      "<button> 要素には type 属性があり、submit(送信)・reset(リセット)・button(何もしない普通のボタン)の3種類を指定できます。ここで大事なのは、type を省略したときの既定値が submit だということです。そのため、フォームの中に「入力欄をクリアする」「パスワードを表示する」などのつもりで type なしの <button> を置くと、押した瞬間にフォームが送信され、ページが再読み込みされてしまいます。JavaScript で動かすだけのボタンには、必ず type=\"button\" を書く習慣をつけましょう。type=\"reset\" はフォーム内の入力をすべて「HTML に書かれた初期値」に戻します。空にするのではなく value 属性や checked 属性の状態に戻る点、そして誤って押すと入力が消えてしまうため、使いどころは慎重に選ぶ点に注意してください。また、入力欄で Enter キーを押すと、フォーム内の最初の送信ボタンが押されたのと同じ扱いで送信されます(暗黙の送信)。送信時には submit イベントが発生し、event.preventDefault() でページ遷移を止めて JavaScript で処理できます。どのボタンで送信されたかは event.submitter で分かるので、「下書き保存」と「公開」のように複数の送信ボタンを使い分けることもできます。なお、<input type=\"submit\"> も送信ボタンになりますが、中にアイコンや強調などの HTML を入れられる <button> の方が柔軟です。",
+    points: [
+      "<button> の type を省略すると submit(送信ボタン)になる",
+      "JavaScript で動かすだけのボタンには type=\"button\" を必ず書く",
+      "type=\"reset\" は入力を「空」ではなく HTML に書いた初期値に戻す",
+      "入力欄で Enter を押すと、最初の送信ボタンで送信される(暗黙の送信)",
+      "submit イベントで preventDefault() すると、ページ遷移を止めて JS で処理できる",
+      "event.submitter で「どのボタンで送信されたか」が分かる",
+    ],
+    html: `<div class="wrap">
+  <h2>🔘 button の type 属性</h2>
+
+  <form id="form" class="card">
+    <label>
+      おなまえ
+      <input name="name" value="ゲスト" autocomplete="off">
+    </label>
+    <label class="check">
+      <input type="checkbox" name="news" checked>
+      お知らせを受け取る
+    </label>
+
+    <div class="buttons">
+      <button>type なし</button>
+      <button type="submit" name="action" value="publish">submit(公開)</button>
+      <button type="submit" name="action" value="draft">submit(下書き)</button>
+      <button type="reset">reset</button>
+      <button type="button" id="hello">button</button>
+    </div>
+    <p class="note">💡 入力欄で Enter キーを押しても送信されます(どのボタン扱いになるかログで確認!)。reset の後は「ゲスト」に戻るかな?</p>
+  </form>
+
+  <section class="card">
+    <h3>📜 何が起きた?</h3>
+    <ol id="log" class="log"></ol>
+    <button type="button" id="clear" class="small">ログを消す</button>
+  </section>
+</div>`,
+    css: `.wrap {
+  font-family: system-ui, sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #1f2937;
+}
+h2 { margin: 0 0 12px; }
+h3 { margin: 0 0 8px; font-size: 1rem; }
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+input[name="name"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.check { display: flex; align-items: center; gap: 6px; }
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  background: #6b7280;
+}
+/* 属性セレクタで type ごとに色分け */
+button:not([type])     { background: #f59e0b; }
+button[type="submit"]  { background: #2563eb; }
+button[type="reset"]   { background: #dc2626; }
+button[type="button"]  { background: #059669; }
+button:hover { filter: brightness(1.1); }
+button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.note { margin: 12px 0 0; font-size: 0.8rem; color: #6b7280; }
+.log {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  min-height: 2em;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.log li.submit { color: #1d4ed8; }
+.log li.reset  { color: #b91c1c; }
+.log li.button { color: #047857; }
+.card .small { font-size: 0.75rem; padding: 4px 10px; background: #9ca3af; }`,
+    js: `const form = document.getElementById("form");
+const log = document.getElementById("log");
+
+function addLog(text, kind) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  li.className = kind;
+  log.append(li);
+}
+
+// Enter キーで送信されたかを覚えておく
+let viaEnter = false;
+form.addEventListener("keydown", (event) => {
+  viaEnter = event.key === "Enter" && event.target.tagName === "INPUT";
+});
+form.addEventListener("pointerdown", () => { viaEnter = false; });
+
+// ① 送信されたとき(type なし / submit / Enter キー)
+form.addEventListener("submit", (event) => {
+  // これがないと、ページが再読み込みされて見本がリセットされてしまう
+  event.preventDefault();
+
+  // どのボタンで送信されたか
+  // (Enter キーのときは「最初の送信ボタン」が押された扱いになる)
+  const btn = event.submitter;
+  let who = btn ? "「" + btn.textContent.trim() + "」ボタン" : "(ボタンなし)";
+  if (viaEnter) who = "Enter キー → 最初の送信ボタン" + who + "の扱い";
+  viaEnter = false;
+
+  // 送信ボタンの name / value も送信データに含まれる
+  const data = new FormData(form, btn);
+  const pairs = [...data].map(([k, v]) => k + "=" + v).join(", ");
+  addLog("📨 送信! " + who + " → " + pairs, "submit");
+});
+
+// ② reset ボタンが押されたとき
+form.addEventListener("reset", () => {
+  // reset イベントは値が戻る「前」に起きるので、少し待ってから読む
+  setTimeout(() => {
+    addLog("🔄 リセット → name は「" + form.elements.name.value + "」に戻った", "reset");
+  });
+});
+
+// ③ type="button" は何もしないので、自分で処理を書く
+document.getElementById("hello").addEventListener("click", () => {
+  addLog("👋 type=\\"button\\" は送信しない。JS の処理だけが動く", "button");
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  log.replaceChildren();
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
