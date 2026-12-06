@@ -11302,6 +11302,211 @@ document.getElementById("clear").addEventListener("click", () => {
   log.replaceChildren();
 });`,
   },
+  {
+    id: "html-iframe-sandbox",
+    title: "iframe の sandbox 属性 — 埋め込みページの「できること」を絞る",
+    category: "HTML",
+    level: "応用",
+    date: "2026-12-06",
+    summary:
+      "他人が書いた HTML や広告・ウィジェットを iframe で埋め込むとき、sandbox 属性で「スクリプト禁止」「フォーム送信禁止」などの制限をかけられます。srcdoc で中身を直接書いた iframe を作り、許可トークンを切り替えて挙動の違いを確かめます。",
+    description:
+      "<iframe> は別の HTML ページをページの中に埋め込む要素です。src 属性で URL を指定するほか、srcdoc 属性を使うと HTML の文字列をそのまま中身として渡せます。埋め込むページが自分の管理外のもの(ユーザーが投稿した HTML、外部のウィジェットなど)だと、中で勝手にスクリプトを動かしたり、フォームを送信したり、ページ全体を別サイトへ移動させたりされる危険があります。そこで使うのが sandbox 属性です。sandbox を値なしで付けると「スクリプト実行・フォーム送信・ポップアップ・トップページの移動」などがまとめて禁止され、さらに中身は「どこのオリジンでもない(不透明なオリジン)」扱いになるので、親ページの DOM や Cookie にも触れなくなります。そこから必要な権限だけを allow-scripts・allow-forms・allow-popups・allow-same-origin のような許可トークンをスペース区切りで足して戻していく、という「最小権限」の考え方で使います。注意点として、同じオリジンのページに allow-scripts と allow-same-origin を両方与えると、中のスクリプトが親から自分の iframe の sandbox 属性を書き換えて制限を外せてしまうため、この組み合わせは安全とは言えません。また sandbox の制限は入れ子で引き継がれ、子の iframe が親より強い権限を持つことはできません。実はこのサイトのプレビュー自体が sandbox=\"allow-scripts\" の iframe なので、この見本の中では allow-forms や allow-same-origin を付けても効きません。その様子も含めて確かめてみてください(自分のパソコンで HTML ファイルとして開くと、すべてのトークンが効きます)。sandbox と srcdoc はどちらも主要ブラウザで長く使われている機能です。",
+    points: [
+      "srcdoc 属性で、URL の代わりに HTML 文字列をそのまま iframe の中身にできる",
+      "sandbox を値なしで付けると、スクリプト・フォーム送信・ポップアップなどがまとめて禁止される",
+      "必要な権限だけ allow-scripts / allow-forms などのトークンで足していく(最小権限)",
+      "sandbox された中身は別オリジン扱いになり、親の DOM に触れない(allow-same-origin で解除)",
+      "同じオリジンのページに allow-scripts と allow-same-origin を両方付けると、制限を自力で外されうる",
+      "制限は入れ子で引き継がれ、子が親より強い権限を持つことはできない",
+    ],
+    html: `<div class="wrap">
+  <h2>🧱 iframe の sandbox 属性</h2>
+
+  <section class="card">
+    <h3>① 許可する権限を選ぶ</h3>
+    <label class="check main">
+      <input type="checkbox" id="useSandbox" checked>
+      sandbox 属性を付ける
+    </label>
+    <div id="tokens" class="tokens">
+      <label class="check"><input type="checkbox" value="allow-scripts"> allow-scripts</label>
+      <label class="check"><input type="checkbox" value="allow-forms"> allow-forms</label>
+      <label class="check"><input type="checkbox" value="allow-same-origin"> allow-same-origin</label>
+    </div>
+    <pre class="code"><code id="code"></code></pre>
+  </section>
+
+  <section class="card">
+    <h3>② 埋め込まれたページ(srcdoc)</h3>
+    <div id="frameBox" class="frame-box"></div>
+    <p class="note">💡 中の「親に話しかける」「送信」ボタンも押してみましょう。何も起きないのも立派な結果です。</p>
+  </section>
+
+  <section class="card">
+    <h3>📜 iframe から届いた報告</h3>
+    <ol id="log" class="log"></ol>
+  </section>
+</div>
+
+<!-- iframe の中身(srcdoc に入れる HTML)。template の中なので、ここでは表示も実行もされない -->
+<template id="child">
+  <style>
+    body { margin: 0; padding: 12px; font: 14px system-ui, sans-serif; background: #fef3c7; color: #78350f; }
+    p { margin: 0 0 8px; }
+    button { font: inherit; padding: 4px 10px; cursor: pointer; }
+    form { display: flex; gap: 6px; margin-top: 8px; }
+  </style>
+  <p id="status">💤 スクリプトは動いていません</p>
+  <button type="button" id="ping">親に話しかける</button>
+  <form id="f" action="about:blank">
+    <input name="msg" value="こんにちは">
+    <button>送信</button>
+  </form>
+  <script>
+    // 親ページへメッセージを送る(postMessage はオリジンが違っても使える)
+    const send = (text) => parent.postMessage({ from: "sandbox-child", text }, "*");
+
+    document.getElementById("status").textContent = "⚡ スクリプトが動きました";
+    send("✅ スクリプトが実行された");
+
+    // 親の DOM に触れるか試す
+    try {
+      send("🔓 親の DOM に触れた(見出し: " + parent.document.querySelector("h2").textContent + ")");
+    } catch (e) {
+      send("🔒 親の DOM には触れない(別オリジン扱い: " + e.name + ")");
+    }
+
+    document.getElementById("ping").addEventListener("click", () => {
+      send("👋 ボタンのクリックが届いた");
+    });
+
+    // フォーム送信が許可されていないと、submit イベント自体が起きない
+    document.getElementById("f").addEventListener("submit", (event) => {
+      event.preventDefault();
+      send("📨 フォーム送信できた: msg=" + new FormData(event.target).get("msg"));
+    });
+  </script>
+</template>`,
+    css: `.wrap {
+  font-family: system-ui, sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #1f2937;
+}
+h2 { margin: 0 0 12px; }
+h3 { margin: 0 0 10px; font-size: 1rem; }
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.check.main { font-weight: bold; margin-bottom: 8px; }
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 8px 12px;
+  border-left: 3px solid #a78bfa;
+  font-family: ui-monospace, monospace;
+}
+/* sandbox を付けないときはトークンを薄く */
+.tokens.is-off { opacity: 0.35; pointer-events: none; }
+.code {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: #1f2937;
+  color: #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.frame-box iframe {
+  display: block;
+  width: 100%;
+  height: 130px;
+  border: 2px dashed #f59e0b;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.note { margin: 8px 0 0; font-size: 0.8rem; color: #6b7280; }
+.log {
+  margin: 0;
+  padding-left: 1.4em;
+  min-height: 2em;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.log .info { color: #6b7280; }`,
+    js: `const useSandbox = document.getElementById("useSandbox");
+const tokenBoxes = document.querySelectorAll("#tokens input");
+const frameBox = document.getElementById("frameBox");
+const code = document.getElementById("code");
+const log = document.getElementById("log");
+
+// template の中身を文字列として取り出す(これを srcdoc に渡す)
+const childHTML = document.getElementById("child").innerHTML;
+
+let frame = null;
+
+function addLog(text, className) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  if (className) li.className = className;
+  log.append(li);
+}
+
+// 選んだ設定で iframe を作り直す
+function render() {
+  const tokens = [...tokenBoxes].filter((b) => b.checked).map((b) => b.value);
+  document.getElementById("tokens").classList.toggle("is-off", !useSandbox.checked);
+
+  frame = document.createElement("iframe");
+  frame.title = "sandbox の見本";
+  if (useSandbox.checked) {
+    // 値が空文字でも「sandbox あり(全部禁止)」になる
+    frame.setAttribute("sandbox", tokens.join(" "));
+  }
+  frame.srcdoc = childHTML;
+
+  // 2回目以降の load は「iframe の中で別ページへ移動した」合図
+  let loads = 0;
+  frame.addEventListener("load", () => {
+    loads++;
+    if (loads > 1) addLog("🚚 iframe が別ページへ移動した(フォームが本当に送信された)");
+  });
+
+  frameBox.replaceChildren(frame);
+
+  const attr = useSandbox.checked ? ' sandbox="' + tokens.join(" ") + '"' : "";
+  code.textContent = "<iframe" + attr + ' srcdoc="…"></iframe>';
+
+  log.replaceChildren();
+  addLog("🔁 iframe を作り直しました", "info");
+}
+
+// iframe からのメッセージを受け取る
+window.addEventListener("message", (event) => {
+  // 自分が作った iframe 以外からのメッセージは無視する
+  if (!frame || event.source !== frame.contentWindow) return;
+  if (event.data && event.data.from === "sandbox-child") addLog(event.data.text);
+});
+
+useSandbox.addEventListener("change", render);
+tokenBoxes.forEach((b) => b.addEventListener("change", render));
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------
