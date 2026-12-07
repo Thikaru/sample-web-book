@@ -11507,6 +11507,150 @@ useSandbox.addEventListener("change", render);
 tokenBoxes.forEach((b) => b.addEventListener("change", render));
 render();`,
   },
+  {
+    id: "css-light-dark",
+    title: "light-dark() と color-scheme — 明暗2色を1行で書き分ける",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    date: "2026-12-07",
+    summary:
+      "light-dark(明るい時の色, 暗い時の色) と書くだけで、ダークモードの色を1行にまとめられます。切り替えスイッチは color-scheme プロパティ。ページの一部だけ暗くすることもできます。",
+    description:
+      "light-dark() は、「ライトモードの色」と「ダークモードの色」を2つ並べて書ける CSS 関数です。これまでのダークモード対応では、通常の色を書いたあとに @media (prefers-color-scheme: dark) の中で同じ変数をもう一度書く必要があり、2か所に分かれた色の管理が面倒でした。light-dark(#ffffff, #1c2333) なら、対になる色が同じ行に並びます。どちらの色が選ばれるかを決めるのは color-scheme プロパティです。:root に color-scheme: light dark と書くと「このページは明暗どちらにも対応しています」という宣言になり、OS やブラウザの設定に合わせて色が選ばれます。この宣言を忘れると、OS がダークモードでも1つ目の色のままなので注意しましょう。color-scheme: dark のように片方だけを書けば、OS の設定に関係なくその配色に固定できます。つまり、手動のテーマ切り替えは color-scheme の値を変えるだけで作れます。さらに color-scheme は子孫に継承され、途中の要素で上書きもできるので、「ページは明るいまま、このカードだけ暗く」も1行です。color-scheme はスクロールバーや入力欄など、ブラウザ標準の部品の配色も一緒に切り替えてくれます。色どうしの light-dark() は2024年5月に主要ブラウザの対応がそろい、2026年11月に Baseline の Widely available になりました。画像やグラデーションを渡す書き方は後から追加されたものなので、使う前に対応状況を確認してください。",
+    points: [
+      "light-dark(ライトの色, ダークの色) の順に、色を2つ書く",
+      ":root に color-scheme: light dark を書くのが前提。忘れるといつも1つ目の色になる",
+      "color-scheme: light / dark と片方だけ書くと、OS の設定に関係なく固定できる",
+      "color-scheme は要素ごとに上書きできるので、ページの一部だけ暗くするのも簡単",
+      "入力欄やスクロールバーなど、ブラウザ標準の部品の配色も color-scheme に合わせて変わる",
+      "切り替えられるのは色(と新しめのブラウザでは画像)だけ。余白や文字サイズも変えたいときは @media (prefers-color-scheme: dark) を使う",
+    ],
+    html: `<main class="wrap">
+  <h2>🌗 light-dark() を試そう</h2>
+
+  <fieldset class="switch">
+    <legend>ページ全体の color-scheme</legend>
+    <label><input type="radio" name="scheme" value="light dark" checked> OS に合わせる</label>
+    <label><input type="radio" name="scheme" value="light"> ☀️ ライト</label>
+    <label><input type="radio" name="scheme" value="dark"> 🌙 ダーク</label>
+  </fieldset>
+  <p class="now"><code id="code"></code></p>
+
+  <div class="cards">
+    <section class="card">
+      <h3>ふつうのカード</h3>
+      <p>ページ全体の設定についていきます。</p>
+      <input type="text" aria-label="ふつうのカードの入力欄" placeholder="入力欄の色も変わる">
+      <progress value="60" max="100" aria-label="進み具合の例"></progress>
+    </section>
+
+    <section class="card always-dark">
+      <h3>いつもダークなカード</h3>
+      <p>color-scheme: dark を上書きしています。</p>
+      <input type="text" aria-label="ダークなカードの入力欄" placeholder="ここはずっと暗い">
+      <progress value="60" max="100" aria-label="進み具合の例"></progress>
+    </section>
+  </div>
+</main>`,
+    css: `/* ① 明暗どちらにも対応していると宣言する */
+:root {
+  color-scheme: light dark;
+
+  /* ② 対になる色を1行に並べる(左がライト、右がダーク) */
+  --bg: light-dark(#f4f6fb, #10141f);
+  --surface: light-dark(#ffffff, #1c2333);
+  --text: light-dark(#1f2937, #e8ecf6);
+  --sub: light-dark(#566176, #a9b4ca);
+  --line: light-dark(#d5dbe8, #38425a);
+  --accent: light-dark(#3b5bdb, #9db2ff);
+}
+
+/* ③ 一部だけ固定したいときは color-scheme を上書き */
+.always-dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.switch label {
+  cursor: pointer;
+}
+.now {
+  margin: 12px 0;
+  color: var(--accent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.card {
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+.card p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--sub);
+}
+.card input,
+.card progress {
+  box-sizing: border-box;
+  width: 100%;
+}
+.card input {
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 0.88rem;
+}`,
+    js: `const root = document.documentElement;
+const code = document.getElementById("code");
+const radios = document.querySelectorAll('input[name="scheme"]');
+
+// JS の仕事は color-scheme の値を変えるだけ。色の計算は CSS におまかせ!
+function apply(value) {
+  root.style.colorScheme = value;
+  code.textContent = ":root { color-scheme: " + value + "; }";
+}
+
+radios.forEach((radio) => {
+  radio.addEventListener("change", () => apply(radio.value));
+});
+
+apply("light dark");`,
+  },
 ];
 
 /* ---------------------------------------------------------
