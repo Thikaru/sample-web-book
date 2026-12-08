@@ -12,6 +12,7 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 | `today.html` | 本日の見本 | 日替わりで見本を1つ表示(タイトル+説明+エディタ) |
 | `samples.html` | 見本一覧 | カード表示 + カテゴリ/学習済みフィルタ |
 | `sample.html?id=<見本id>` | 見本詳細 | タイトル+説明+ポイント+エディタ |
+| `terms.html` / `term.html?id=<用語id>` | 用語集 / 用語詳細 | Web開発の用語をカテゴリ・検索つきで解説 |
 | `playground.html` | 遊び場 | 自由なエディタ。見本コードの取り込み・自動保存つき |
 
 ## ファイル構成
@@ -20,6 +21,8 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 ├── css/style.css       … 全ページ共通スタイル(CSS変数でテーマ管理)
 ├── js/data.js          … ★見本データ。ここに追記すると見本が増える
 ├── js/details.js       … ★見本ごとの「もっとくわしい解説」(id をキーにしたHTML文字列)
+├── js/terms.js         … ★用語集データ。TERMS の末尾に追記すると用語が増える(形式はファイル冒頭)
+├── deploy.command      … Mac でダブルクリックすると main を push して公開する
 ├── js/editor.js        … タブ切替エディタ + ライブプレビューの共通部品
 └── js/sample-page.js   … today.html / sample.html の共通描画処理
 ```

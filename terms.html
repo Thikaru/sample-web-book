@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web用語集 — Web Stack Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html">🧪 Web Stack Lab</a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="terms.html" class="is-current">用語集</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">📗 Web用語集</h1>
+    <p class="page-lead">Web開発でよく出てくる言葉や技術を、ひとつずつやさしく解説します。</p>
+
+    <a class="term-today" id="termToday"></a>
+
+    <div class="filter-bar">
+      <label class="filter-label" for="termSearch">さがす:</label>
+      <input class="term-search" id="termSearch" type="search" placeholder="例:API、ドメイン">
+    </div>
+    <div class="filter-bar" id="categoryBar">
+      <span class="filter-label">カテゴリ:</span>
+    </div>
+
+    <p class="result-count" id="resultCount" role="status"></p>
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    用語は少しずつ増えていきます。お楽しみに!
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script>
+    const grid = document.getElementById("cardGrid");
+    const countEl = document.getElementById("resultCount");
+    const bar = document.getElementById("categoryBar");
+    const search = document.getElementById("termSearch");
+    const learnedIds = getLearnedTermIds();
+    let category = "all";
+
+    // 本日の用語
+    const today = getTodaysTerm();
+    const todayEl = document.getElementById("termToday");
+    todayEl.href = "term.html?id=" + today.id;
+    todayEl.innerHTML = `
+      <span class="term-today-label">✨ 本日の用語</span>
+      <strong>${escapeHtml(today.term)}</strong>
+      <span>${escapeHtml(today.summary)}</span>`;
+
+    // カテゴリのボタンは TERM_CATEGORIES から作る
+    const filters = [["all", "すべて"], ...TERM_CATEGORIES.map((c) => [c, c]), ["learned", "✔ おぼえたもの"]];
+    bar.insertAdjacentHTML(
+      "beforeend",
+      filters
+        .map(([value, label]) =>
+          `<button class="filter-btn${value === "all" ? " is-active" : ""}" data-filter="${value}">${label}</button>`)
+        .join("")
+    );
+
+    // 全角・半角、大文字・小文字の違いを気にせず検索できるようにする
+    const normalize = (text) => text.normalize("NFKC").toLowerCase();
+
+    function renderCards() {
+      const word = normalize(search.value.trim());
+      const list = [...TERMS]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter((t) => {
+          if (category === "learned" && !learnedIds.includes(t.id)) return false;
+          if (category !== "all" && category !== "learned" && t.category !== category) return false;
+          return normalize([t.term, t.reading, t.summary].join(" ")).includes(word);
+        });
+
+      countEl.textContent = `${list.length} 個の用語が見つかりました`;
+      grid.innerHTML = list.length
+        ? list
+            .map((t) => `
+        <a class="sample-card" href="term.html?id=${t.id}">
+          <div class="card-meta">
+            <span class="badge badge-term">${escapeHtml(t.category)}</span>
+            <span class="badge ${levelBadgeClass(t.level)}">${t.level === "応用" ? "🚀 応用" : "🌱 基礎"}</span>
+            ${learnedIds.includes(t.id) ? '<span class="badge badge-learned">✔ おぼえた</span>' : ""}
+          </div>
+          <h2>${escapeHtml(t.term)}</h2>
+          <p>${escapeHtml(t.summary)}</p>
+          <span class="card-date">${t.date} 追加</span>
+        </a>`)
+            .join("")
+        : `<p style="color: var(--text-dim);">該当する用語はまだありません。</p>`;
+    }
+
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      category = btn.dataset.filter;
+      renderCards();
+    });
+    search.addEventListener("input", renderCards);
+    renderCards();
+  </script>
+</body>
+</html>

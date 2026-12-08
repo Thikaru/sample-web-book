@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用語詳細 — Web Stack Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html">🧪 Web Stack Lab</a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="terms.html" class="is-current">用語集</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p style="margin: 0 0 16px;">
+      <a href="terms.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← 用語集へ戻る</a>
+    </p>
+    <div id="termBody"></div>
+  </main>
+
+  <footer class="site-footer">
+    言葉が分かると、調べものがぐっとラクになります。
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script>
+    // URLの ?id=xxx から表示する用語を決める
+    const term = findTerm(new URLSearchParams(location.search).get("id"));
+    const body = document.getElementById("termBody");
+
+    // 関連リンクの一覧
+    function linkList(heading, items, page, key) {
+      if (!items.length) return "";
+      const links = items
+        .map((x) => `<a class="term-link" href="${page}?id=${x.id}">${escapeHtml(x[key])}</a>`)
+        .join("");
+      return `<h2 class="term-heading">${heading}</h2><div class="term-links">${links}</div>`;
+    }
+
+    if (!term) {
+      body.innerHTML = `
+        <h1 class="page-title">用語が見つかりませんでした</h1>
+        <p class="page-lead">URLが間違っている可能性があります。</p>`;
+    } else {
+      document.title = term.term + " — Web Stack Lab";
+      // 存在しない id は無視する
+      const related = (term.related || []).map(findTerm).filter(Boolean);
+      const samples = (term.samples || []).map(findSample).filter(Boolean);
+
+      body.innerHTML = `
+        <div class="sample-head">
+          <div class="card-meta">
+            <span class="badge badge-term">${escapeHtml(term.category)}</span>
+            <span class="badge ${levelBadgeClass(term.level)}">${term.level === "応用" ? "🚀 応用" : "🌱 基礎"}</span>
+            <span class="card-date">${term.date} 追加</span>
+          </div>
+          <h1 class="page-title">${escapeHtml(term.term)}</h1>
+          <p class="page-lead">${escapeHtml(term.reading)}</p>
+        </div>
+        <p class="term-summary">${escapeHtml(term.summary)}</p>
+        <p class="sample-description">${escapeHtml(term.description)}</p>
+        <ul class="sample-points">${term.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+        ${term.example ? `<h2 class="term-heading">📝 例</h2><pre class="term-example"><code>${escapeHtml(term.example)}</code></pre>` : ""}
+        ${linkList("🔗 関連する用語", related, "term.html", "term")}
+        ${linkList("🧪 動く見本でためす", samples, "sample.html", "title")}
+        <p style="margin: 28px 0 0;"><button class="learned-btn" id="learnedBtn"></button></p>`;
+
+      const learnedBtn = document.getElementById("learnedBtn");
+      function paint(isLearned) {
+        learnedBtn.classList.toggle("is-learned", isLearned);
+        learnedBtn.textContent = isLearned ? "✔ おぼえた!" : "☐ おぼえたらチェック";
+      }
+      paint(getLearnedTermIds().includes(term.id));
+      learnedBtn.addEventListener("click", () => paint(toggleLearnedTerm(term.id)));
+    }
+  </script>
+</body>
+</html>

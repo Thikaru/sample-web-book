@@ -12,12 +12,15 @@
 | `today.html` | 本日の見本 | 日替わりで見本を1つ表示(タイトル+説明+エディタ) |
 | `samples.html` | 見本一覧 | カード表示 + カテゴリ/学習済みフィルタ |
 | `sample.html?id=<見本id>` | 見本詳細 | タイトル+説明+ポイント+エディタ |
+| `terms.html` / `term.html?id=<用語id>` | 用語集 / 用語詳細 | Web開発の用語をカテゴリ・検索つきで解説 |
 | `playground.html` | 遊び場 | 自由なエディタ。見本コードの取り込み・自動保存つき |
 
 ```
 ├── css/style.css       … 全ページ共通スタイル(CSS変数でテーマ管理)
 ├── js/data.js          … ★見本データ。ここに追記すると見本が増える
 ├── js/details.js       … ★見本ごとの「もっとくわしい解説」(idをキーにしたHTML文字列)
+├── js/terms.js         … ★用語集データ。TERMS の末尾に追記すると用語が増える(形式はファイル冒頭)
+├── deploy.command      … Mac でダブルクリックすると main を push して公開する
 ├── js/editor.js        … タブ切替エディタ + ライブプレビューの共通部品
 └── js/sample-page.js   … today.html / sample.html の共通描画処理
 ```
@@ -66,8 +69,9 @@
 1. `js/data.js` の既存 `id`/`title`/`category`/`date` を確認し、まだ無いテーマを1つ選ぶ
    (カテゴリ・レベルの偏りを避ける。事実確認せずBaseline対応時期などを断定しない)
 2. README/本ファイル記載の形式で `SAMPLES` 配列末尾に見本オブジェクトを1つ追記(既存分は改変しない)
+   あわせて `js/terms.js` の `TERMS` 末尾にも、まだ無い用語を1件追記する(形式はファイル冒頭)
 3. `node --check js/data.js` などで構文確認し、可能ならローカルで表示確認
-4. `js/data.js`(+必要なら`js/details.js`)のみをコミットし、`main` へ直接push
+4. `js/data.js` と `js/terms.js`(+必要なら`js/details.js`)のみをコミットし、`main` へ直接push
    (個人の学習用サイトのため確認不要・PR不要。ただし `git status` で意図しない変更混入がないか確認)
 5. 余裕があれば、学んだ技術をサイト本体に小さく反映してもよい(本筋を壊さない範囲で)
 

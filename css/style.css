@@ -791,6 +791,100 @@ a {
   color: var(--text-dim);
 }
 
+/* ---------- 用語集 ---------- */
+
+.badge-term { background: #ffe3f0; color: #c2447e; }
+
+.term-today {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 26px;
+  padding: 18px 22px;
+  background: var(--bg-card);
+  border: 2px solid #e5d9ff;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.term-today:hover {
+  box-shadow: var(--shadow);
+}
+
+.term-today strong {
+  font-size: 20px;
+}
+
+.term-today-label {
+  color: #8464e8;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.term-search {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+  padding: 8px 18px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+}
+
+.term-summary {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.term-heading {
+  margin: 28px 0 10px;
+  font-size: 17px;
+}
+
+.term-example {
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.term-example code {
+  font-family: inherit;
+}
+
+.term-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.term-link {
+  padding: 6px 16px;
+  border: 2px solid #e5d9ff;
+  border-radius: 18px;
+  background: #fff;
+  color: #8464e8;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.term-link:hover {
+  background: #f6f1ff;
+}
+
 /* ---------- フッター ---------- */
 
 .site-footer {
