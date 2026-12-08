@@ -78,7 +78,7 @@ Claude Code が読んで従うための指示書です。実行のたびに新�
 ### 3.5 用語を1件作成し `js/terms.js` に追記
 
 Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の末尾に追加する(形式はファイル冒頭のコメント参照)。
-既存の用語と重複させず、手薄なカテゴリを優先する。既存の用語は書き換えない・削除しない。
+題材は `docs/topics.md` から選び、書いたら `[x]` にする。前日と分類が続かないようにする。既存の入門記事を、1つずつ深掘りする内容にし、入門記事とは `related` でつなぐ。既存の用語は書き換えない・削除しない。
 `node --check js/terms.js` で構文を確認し、`knowledge.html` と `term.html?id=<新しいid>` の表示も確かめる。
 
 ### 3.6 説明を充実させる
@@ -102,7 +102,7 @@ Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の�
 
 ### 5. コミット & push
 
-- 変更ファイルは `js/data.js`・`js/terms.js`・`js/term-details.js`・`js/sample-page.js`・`js/advanced.js`・`js/glossary.js`・`js/details.js`・`img/guide/` に留める。
+- 変更ファイルは `js/data.js`・`js/terms.js`・`js/term-details.js`・`js/sample-page.js`・`js/advanced.js`・`js/glossary.js`・`js/details.js`・`docs/topics.md`・`img/guide/` に留める。
   無関係なファイルを触らない
 - コミットメッセージは内容が分かる形にする。例:
   `ADD: 見本追加「<title>」(<category>/<level>, YYYY-MM-DD)`

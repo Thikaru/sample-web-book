@@ -27,7 +27,10 @@ const TERM_CATEGORIES = [
   "バックエンド",
   "セキュリティ",
   "開発ツール",
+  "コマンド",
   "公開・運用",
+  "クラウド",
+  "CMS・EC",
 ];
 
 const TERMS = [
@@ -289,6 +292,448 @@ npm install dayjs`,
       "反映されないときは、デプロイの完了とブラウザのキャッシュを確認する",
     ],
     related: ["git-github", "dns"],
+  },
+  {
+    id: "shell",
+    difficulty: 1,
+    term: "シェルとコマンド",
+    reading: "Shell / ターミナル / bash / zsh",
+    category: "コマンド",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "文字で命令(コマンド)を打って PC を動かすとき、その命令を通訳してくれるプログラム。",
+    description:
+      "ふだんはマウスやタップで PC を操作しますが、文字で「このフォルダの中を見せて」とお願いすることもできます。命令を打ち込む窓がターミナル、その命令を読み取って PC に伝えるのがシェルです。Mac では zsh(ズィーシェル)、多くの Linux では bash(バッシュ)がよく使われます。",
+    points: [
+      "$ や % は「入力してよいですよ」の印。記事からコピーするときは、この印は入れない",
+      "同じ作業を何度もするなら、シェルスクリプト(コマンドを並べたファイル)にまとめられる",
+      "意味のわからないコマンドは実行しない。特に rm(削除)と sudo(管理者として実行)は注意する",
+    ],
+    example: `$ pwd               # 今いる場所を表示
+/Users/pika
+$ echo "こんにちは"   # 文字を表示
+こんにちは`,
+    related: ["linux-commands", "git-commands", "ssh"],
+  },
+  {
+    id: "linux-commands",
+    difficulty: 1,
+    term: "Linux の基本コマンド",
+    reading: "リナックス / ls / cd / pwd / grep",
+    category: "コマンド",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "Linux は、サーバーでとてもよく使われる OS(PC を動かす土台のソフト)。基本の命令は10個ほどから始められる。",
+    description:
+      "Web サイトを配るサーバーの多くは Linux で動いています。マウスで操作する画面がないことも多いので、文字の命令で中を見たり、ファイルを動かしたりします。Mac のターミナルでも、多くが同じように使えます。",
+    points: [
+      "迷ったら pwd(今どこ?)と ls(何がある?)で、場所を確かめる",
+      "Tab キーを押すと、ファイル名の続きを入れてくれる",
+      "rm で消したファイルはゴミ箱に入らない。消す前に ls で対象を確かめる",
+    ],
+    example: `pwd                 # 今いる場所
+ls -la              # 隠しファイルも含めて一覧
+cd photos           # photos へ移動
+cd ..               # 1つ上へ戻る
+cp a.txt b.txt      # コピー
+mv b.txt c.txt      # 名前を変える
+grep "error" app.log  # error を含む行を探す`,
+    related: ["shell", "file-permission", "ssh"],
+  },
+  {
+    id: "file-permission",
+    difficulty: 2,
+    term: "パーミッションと chmod",
+    reading: "ファイルの権限 / チェンジモード / 644 / 755",
+    category: "コマンド",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "ファイルごとに「誰が、読む・書く・実行できるか」を決める設定。chmod は、それを変える命令。",
+    description:
+      "サーバーには、いろいろな人やプログラムがいます。大事なファイルを勝手に書き換えられないように、持ち主・グループ・その他の人の3つに分けて、できることを決めます。644 のような3つの数字は、その順番で権限を表しています。",
+    points: [
+      "読む(r)は4、書く(w)は2、実行(x)は1。足した数で表す",
+      "Web のファイルは 644、フォルダは 755 がよく使われる目安",
+      "777(誰でも何でもできる)は、書き換えられる危険があるので使わない",
+    ],
+    example: `ls -l index.html
+-rw-r--r--  index.html   # 644
+
+chmod 644 index.html     # 権限を変える
+chmod +x deploy.sh       # 実行できるようにする`,
+    related: ["linux-commands", "htaccess"],
+  },
+  {
+    id: "ssh",
+    difficulty: 2,
+    term: "SSH",
+    reading: "エスエスエイチ / Secure Shell / 公開鍵 / 秘密鍵",
+    category: "コマンド",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "離れた場所にあるサーバーへ、暗号化した通信で安全に入り、操作するための仕組み。",
+    description:
+      "サーバーは、たいてい遠くのデータセンターにあります。SSH を使うと、自分の PC から安全につないで、目の前にあるように命令できます。パスワードの代わりに、対になる2つの鍵(秘密鍵と公開鍵)を使う方法がよく使われます。",
+    points: [
+      "秘密鍵(自分だけが持つ鍵)は、人に渡さない。サーバーに置くのは公開鍵だけ",
+      "はじめてつなぐときは、相手が本物かを示すフィンガープリント(指紋のような値)を確かめる",
+      "GitHub への push にも SSH を使える",
+    ],
+    example: `ssh-keygen -t ed25519          # 鍵を作る
+ssh user@example.com           # サーバーに入る
+scp index.html user@example.com:  # ファイルを送る`,
+    related: ["shell", "linux-commands", "hosting"],
+  },
+  {
+    id: "git-commands",
+    difficulty: 1,
+    term: "Git の基本コマンド",
+    reading: "git status / add / commit / push / pull",
+    category: "開発ツール",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "毎日の Git は「状態を見る・選ぶ・記録する・送る・取り込む」の5つで、ほとんど進められる。",
+    description:
+      "Git にはたくさんの命令がありますが、最初に覚えるのは status、add、commit、push、pull の5つです。慣れてきたら、別の道を作る switch と、合流する merge を足します。",
+    points: [
+      "困ったら、まず git status。今の状態と、次にできることを教えてくれる",
+      "commit する前に git diff で、変えたところを見直す",
+      "作業を始める前に git pull で、ほかの人の変更を取り込む",
+    ],
+    example: `git pull                      # 最新を取り込む
+git switch -c fix-title       # 新しい branch を作って移動
+git status                    # 状態を見る
+git add index.html            # 記録するものを選ぶ
+git commit -m "題名を修正"     # 記録する
+git push -u origin fix-title  # 送る`,
+    related: ["git-github", "git-trouble", "shell"],
+  },
+  {
+    id: "git-trouble",
+    difficulty: 2,
+    term: "Git で困ったとき",
+    reading: "amend / restore / stash / revert / reset",
+    category: "開発ツール",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "まちがえても、あわてない。「もう push したか」で、選ぶ直し方が変わる。",
+    description:
+      "Git は失敗に強い道具です。まだ手元だけなら、記録を作り直せます。もう push してみんなが使っているなら、履歴を消さずに「打ち消す記録」を足します。まず git status と git log で、今の状態を確かめましょう。",
+    points: [
+      "push する前なら amend(直前の記録を直す)、push した後なら revert(打ち消す記録を足す)が基本",
+      "git restore で捨てた編集は、基本的に戻せない。迷ったら stash(一時的にしまう)を使う",
+      "reset --hard と push --force は、変更を消すことがある。1人で判断しない",
+    ],
+    example: `# 直前の commit の言葉を直す(push 前)
+git commit --amend -m "正しい説明"
+
+# 編集を一時的にしまう → 戻す
+git stash
+git stash pop
+
+# 公開した変更を打ち消す
+git revert <commitの番号>`,
+    related: ["git-commands", "git-github"],
+  },
+  {
+    id: "sql-injection",
+    difficulty: 2,
+    term: "SQL インジェクション",
+    reading: "SQL Injection",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "入力欄に SQL(データベースへの命令)の一部を混ぜて、データを盗んだり壊したりする攻撃。",
+    description:
+      "名前を入れる欄に、名前ではなく命令の一部を入れられることがあります。プログラムがその文字を命令文にそのままつなげると、データベースは本物の命令だと思って実行してしまいます。",
+    points: [
+      "プレースホルダー(値を安全に渡す場所)を使い、命令と値を分けるのが基本の対策",
+      "アプリが使うデータベースの権限を、必要な分だけにしておく",
+      "くわしいエラー文を画面に出さない。攻撃の手がかりになる",
+    ],
+    example: `// 危険: 入力を命令文につなげている
+db.query("SELECT * FROM users WHERE name = '" + name + "'");
+
+// 安全: 値は別に渡す
+db.query("SELECT * FROM users WHERE name = ?", [name]);`,
+    related: ["database", "xss", "authentication"],
+  },
+  {
+    id: "csrf",
+    difficulty: 3,
+    term: "CSRF",
+    reading: "シーサーフ / Cross-Site Request Forgery",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "ログイン中の人にわなのページを開かせて、本物のサイトで勝手に操作をさせる攻撃。",
+    description:
+      "ブラウザは、サイトへの通信に Cookie(ログインの目印など)を自動で付けることがあります。攻撃者はこれを利用し、わなのページから本物のサイトへ「パスワード変更」などのお願いを送らせます。サイトが確認をしていないと、本人の操作だと思ってしまいます。",
+    points: [
+      "CSRF トークン(推測できない合言葉)をフォームに入れ、サーバーで確かめる",
+      "Cookie の SameSite(別サイトからの通信に付けるかを決める設定)も守りになる",
+      "データを変える操作に GET を使わない",
+    ],
+    related: ["xss", "authentication", "http-https"],
+  },
+  {
+    id: "authentication",
+    difficulty: 1,
+    term: "認証と認可",
+    reading: "Authentication / Authorization / 多要素認証 / パスキー",
+    category: "セキュリティ",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "認証は「あなたは誰?」の確認。認可は「何をしてよいか」の許可。",
+    description:
+      "ホテルで名前を確かめるのが認証、受け取った鍵で自分の部屋だけに入れるのが認可です。ログインできても、他人の情報まで見えてはいけません。この2つは、分けて考えます。",
+    points: [
+      "パスワードは使い回さず、パスワードマネージャー(安全に覚えてくれる道具)を使う",
+      "多要素認証(パスワードとスマホなど、種類のちがう方法を重ねること)で、盗まれたときの被害を減らせる",
+      "パスキー(端末の顔認証や指紋などを使うログイン方法)は、偽サイトにだまされにくい",
+    ],
+    related: ["csrf", "sql-injection", "secrets"],
+  },
+  {
+    id: "secrets",
+    difficulty: 2,
+    term: "環境変数と .env",
+    reading: "ドットエンブ / Environment Variables / API キー",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "API キーなどの秘密の値を、コードの外に置いておく方法。",
+    description:
+      "パスワードや API キーをコードに書くと、Git で共有したときに漏れてしまいます。そこで環境変数(プログラムの外から渡す設定)を使います。.env は、開発中の PC で環境変数をまとめておくファイルです。",
+    points: [
+      ".env は .gitignore(Git に記録しないもののリスト)に入れる",
+      "ブラウザに届くコードに入れた値は、誰でも見られる。.env を使っても秘密にはならない",
+      "漏れたら、消すより先に、そのキーを無効にする",
+    ],
+    example: `# .env(Git に入れない)
+WEATHER_API_KEY=ここに本物のキー
+
+# .env.example(見本。Git に入れてよい)
+WEATHER_API_KEY=`,
+    related: ["git-github", "api", "authentication"],
+  },
+  {
+    id: "htaccess",
+    difficulty: 2,
+    term: ".htaccess",
+    reading: "エイチティーアクセス / Apache",
+    category: "公開・運用",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "Apache(アパッチ。サイトを配るソフト)に、フォルダごとの動きを指示する設定ファイル。",
+    description:
+      "レンタルサーバーでよく使われます。「http で来た人を https へ案内する」「古い URL から新しい URL へ移す」「見つからないときに専用ページを出す」などを、文字で指示します。名前が . で始まるので、ふだんは見えない隠しファイルです。",
+    points: [
+      "1文字のまちがいで、サイト全体が 500 エラーになることがある。変える前に必ずコピーを取る",
+      "Apache などの対応したサーバー用。Nginx(エンジンエックス)や GitHub Pages では使えない",
+      "転送は、まず 302(一時的)で試し、正しく動いたら 301(恒久的)にすると安全",
+    ],
+    example: `# http を https へ移動
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# 見つからないときのページ
+ErrorDocument 404 /404.html
+
+# ファイルの一覧を見せない
+Options -Indexes`,
+    related: ["hosting", "public-files", "status-code"],
+  },
+  {
+    id: "dns-records",
+    difficulty: 2,
+    term: "CNAME などの DNS レコード",
+    reading: "シーネーム / A / AAAA / MX / TXT",
+    category: "公開・運用",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "ドメインの行き先などを書いた登録カード。CNAME は「この名前は、あちらの名前の別名」というカード。",
+    description:
+      "DNS には、目的のちがうカードを登録します。サイトの住所は A や AAAA、別名は CNAME、メールの届け先は MX、本人確認などは TXT です。独自ドメインでサイトを公開するとき、サービスの案内どおりに登録します。",
+    points: [
+      "www.example.com のようなサブドメイン(前に言葉を足した名前)には、CNAME をよく使う",
+      "example.com のような根元の名前には、ふつう CNAME を置けない。A レコードなどを使う",
+      "GitHub Pages の CNAME ファイルは、独自ドメインの名前を書いたファイル。DNS の登録も別に必要",
+    ],
+    example: `名前    種類    値
+@       A       192.0.2.10
+www     CNAME   pika.github.io
+@       MX      10 mail.example.com
+@       TXT     "v=spf1 include:_spf.example.com -all"`,
+    related: ["dns", "hosting", "deploy"],
+  },
+  {
+    id: "public-files",
+    difficulty: 1,
+    term: "公開に必要なファイル",
+    reading: "index.html / 404.html / robots.txt / sitemap.xml / favicon",
+    category: "公開・運用",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "サイトを公開するとき、ページ本体のほかに用意しておくとよいファイルたち。",
+    description:
+      "最低限必要なのは、最初に開く index.html です。そのほかに、見つからないときの 404.html、検索ロボット(ページを集めるプログラム)への案内、タブに出る小さな絵などを用意すると、使いやすく見つけやすいサイトになります。",
+    points: [
+      "robots.txt は「見に来ないで」というお願い。秘密のページを守る力はない",
+      "sitemap.xml(ページの一覧)は、検索エンジンにページを見つけてもらう助けになる",
+      "OGP 画像(SNS で共有したときに出る絵)は、自分で決めた場所に置き、HTML に URL を書く",
+    ],
+    example: `# robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml`,
+    related: ["deploy", "htaccess", "hosting"],
+  },
+  {
+    id: "hosting",
+    difficulty: 1,
+    term: "サーバーの種類とホスティング",
+    reading: "レンタルサーバー / VPS / Hosting",
+    category: "公開・運用",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "サイトを置く場所を借りること。部屋の借り方のように、手軽さと自由さがちがう。",
+    description:
+      "HTML などを置くだけなら、静的ホスティング(GitHub Pages など)が手軽です。WordPress を使うなら、設定ずみのレンタルサーバーがよく選ばれます。自由に作りたいなら VPS(仮想の専用サーバー)やクラウドですが、自分で守る範囲も広がります。",
+    points: [
+      "静的サイトなら、無料で始められるサービスも多い",
+      "自由に設定できるほど、更新や安全対策も自分の仕事になる",
+      "値段だけでなく、バックアップ(予備の保存)と問い合わせ先も確かめる",
+    ],
+    related: ["cloud", "deploy", "htaccess"],
+  },
+  {
+    id: "cloud",
+    difficulty: 1,
+    term: "クラウドサービス",
+    reading: "クラウドコンピューティング / IaaS / PaaS / SaaS",
+    category: "クラウド",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "コンピューターや保管場所を自分で買わず、インターネット越しに必要な分だけ借りる仕組み。",
+    description:
+      "電気を発電所から買うように、コンピューターの力を必要なだけ使います。人が増えたら台数を増やし、減ったら返せます。大きなサービスには AWS(アマゾン)、Google Cloud、Microsoft Azure(マイクロソフト)があります。",
+    points: [
+      "IaaS は機械を、PaaS は動かす環境を、SaaS は完成したソフトを借りる形",
+      "使った分だけ払うことが多い。止め忘れにも料金がかかる",
+      "安全はクラウド会社だけの仕事ではない。設定やデータを守るのは、使う側の責任",
+    ],
+    related: ["aws", "serverless", "hosting"],
+  },
+  {
+    id: "aws",
+    difficulty: 2,
+    term: "AWS",
+    reading: "エーダブリューエス / Amazon Web Services / EC2 / S3",
+    category: "クラウド",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "アマゾンのクラウドサービス。200以上の部品を、必要なものだけ組み合わせて使う。",
+    description:
+      "AWS は部品の大きなお店のようなものです。コンピューターを借りる EC2、ファイルを置く S3、データベースを借りる RDS などがあります。最初から全部を覚える必要はなく、作りたいものに合う部品から学びます。",
+    points: [
+      "S3 + CloudFront(世界中へ速く配る部品)は、静的サイトの公開によく使われる",
+      "ルートユーザー(何でもできる最初のアカウント)は多要素認証で守り、ふだんは使わない",
+      "無料で試せる範囲には条件がある。始める前に公式ページで確かめる",
+    ],
+    related: ["cloud", "serverless", "dns-records"],
+  },
+  {
+    id: "serverless",
+    difficulty: 3,
+    term: "サーバーレス",
+    reading: "Serverless / AWS Lambda / FaaS",
+    category: "クラウド",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "サーバーの世話をサービスに任せ、必要なときだけプログラムを動かす方法。",
+    description:
+      "名前は「サーバーなし」ですが、本当はサーバーがあります。準備や台数の調整を、クラウド会社が引き受けてくれるという意味です。人が来ると関数(小さなプログラム)が動き、終わると止まります。",
+    points: [
+      "使われない時間の料金をおさえやすい",
+      "久しぶりに動くときは、準備の時間だけ少し遅れることがある(コールドスタート)",
+      "長い時間がかかる処理には、向かないことがある",
+    ],
+    related: ["cloud", "aws", "api"],
+  },
+  {
+    id: "cms",
+    difficulty: 1,
+    term: "CMS",
+    reading: "シーエムエス / Contents Management System",
+    category: "CMS・EC",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "HTML を書かなくても、管理画面から文章や写真を入れてサイトを更新できる仕組み。",
+    description:
+      "ブログを書くような画面で文章を入れると、CMS が決まったデザインに当てはめてページを作ります。ニュースやお店のお知らせなど、よく更新するサイトに向いています。代表は WordPress で、世界でいちばん多く使われている CMS です。",
+    points: [
+      "WordPress は自由に広げやすく、Wix や Studio は画面上で作りやすい",
+      "ヘッドレス CMS(文章の管理だけを担当する CMS)には microCMS や Contentful がある",
+      "めったに更新しない小さなサイトなら、CMS がいらないこともある",
+    ],
+    related: ["wordpress", "ec-site", "database"],
+  },
+  {
+    id: "wordpress",
+    difficulty: 2,
+    term: "WordPress",
+    reading: "ワードプレス / テーマ / プラグイン",
+    category: "CMS・EC",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "世界でいちばん多く使われている CMS。テーマで見た目、プラグインで機能を足していく。",
+    description:
+      "WordPress は、無料で使えるオープンソース(中身が公開され、条件の中で自由に使えるソフト)です。PHP(サーバーで動くプログラミング言語)で作られ、文章はデータベースに保存されます。自分でサーバーに入れる WordPress.org 版と、おまかせの WordPress.com があります。",
+    points: [
+      "本体・テーマ・プラグインは、どれも更新が必要。古いままだと狙われやすい",
+      "プラグインは入れすぎない。重くなったり、ぶつかったりする",
+      "更新の前に、ファイルとデータベースの両方をバックアップする",
+    ],
+    related: ["cms", "hosting", "htaccess"],
+  },
+  {
+    id: "ec-site",
+    difficulty: 1,
+    term: "EC サイト",
+    reading: "イーシー / Electronic Commerce / ネットショップ / Shopify",
+    category: "CMS・EC",
+    level: "基礎",
+    date: "2026-12-08",
+    summary: "インターネットで商品を売り買いするサイト。画面の裏で、在庫・支払い・発送もつながっている。",
+    description:
+      "作り方は大きく3つあります。楽天市場や Amazon のようなモールに出す方法、Shopify・BASE・STORES などのサービスで自分の店を作る方法、EC-CUBE などを使って自由に作る方法です。手軽さ、料金、自由さがちがいます。",
+    points: [
+      "最初は、自分で一から作らず、実績のあるサービスを使うのが安全",
+      "日本で通信販売をするときは、特定商取引法にもとづく表記(販売者や返品の条件など)が必要",
+      "送料や返品の条件は、買う前にわかる場所に書く",
+    ],
+    related: ["payment", "cms", "database"],
+  },
+  {
+    id: "payment",
+    difficulty: 2,
+    term: "オンライン決済",
+    reading: "クレジットカード / Stripe / PayPay / 3Dセキュア",
+    category: "CMS・EC",
+    level: "応用",
+    date: "2026-12-08",
+    summary: "カードやスマホ決済を、決済会社に任せて安全に受け取る仕組み。",
+    description:
+      "お店のサーバーでカード番号を預かるのは、とても危険です。そこで Stripe などの決済会社の画面や部品を使い、カード番号は決済会社へ直接送ります。お店は「支払いが成功した」という結果だけを受け取ります。",
+    points: [
+      "カード番号を、自分のサーバーやログに残さない",
+      "3Dセキュア(カード会社による追加の本人確認)で、不正な利用を減らす",
+      "支払いの結果は、画面の移動だけで判断せず、Webhook(サーバーへの自動のお知らせ)で確かめる",
+    ],
+    related: ["ec-site", "api", "http-https"],
   },
 ];
 
