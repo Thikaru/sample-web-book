@@ -75,7 +75,11 @@
 - [ ] Amazon RDS
 - [ ] Google Cloud と Azure
 - [ ] Vercel・Netlify・Cloudflare
-- [ ] Docker
+- [x] Docker(しくみ)
+- [ ] docker run などの基本コマンド
+- [ ] Dockerfile
+- [ ] Docker Compose
+- [ ] Docker のボリュームとネットワーク
 - [ ] 料金の見方と予算アラート
 
 ## CMS・EC

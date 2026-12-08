@@ -2,6 +2,7 @@
  * 用語のくわしい説明(js/terms.js の id がキー)
  * ---------------------------------------------------------
  *   more    : くわしい説明 [[見出し, 段落, 段落...], ...]
+ *             段落の代わりに { image: "図のファイル名", alt: "図の内容" } も置ける
  *   uses    : どんなときに使われている?(文字の配列)
  *   figure  : 図 [img/guide/ のファイル名, 図の内容を言葉にしたもの]
  *   handson : 自分でたしかめる { title, steps: [...] }(省略可)
@@ -22,12 +23,12 @@ const TERM_DETAILS = {
   },
   "status-code": {
     more: [
-      ["最初の1桁で、だれの問題か分かる", "4xx は「URL がちがう」「ログインしていない」など、お願いした側に原因があることが多い番号です。5xx は、サーバーのプログラムが止まったなど、答える側の原因です。"],
+      ["最初の1桁で、種類が分かる", "4xx は「URL がちがう」「ログインしていない」など、クライアント(リクエストを送った側。ブラウザなど)に原因があると、サーバーが判断したときの番号です。5xx は、サーバーのプログラムが止まったなど、答える側の原因です。"],
       ["よく見る番号", "200 は成功。301 は「ずっと別の場所に引っこしました」。304 は「前と同じなので、手元のものを使ってください」。403 は「見せられません」。404 は「見つかりません」。500 は「サーバーの中でエラーが起きました」。503 は「今は対応できません」です。"],
       ["画面の文章より番号を見る", "見た目は「見つかりません」でも、番号が 200 になっているサイトもあります。検索エンジンやプログラムは番号で判断するので、正しい番号を返すことが大切です。"],
     ],
     uses: ["ページが表示されない原因を調べるとき", "API を使うプログラムで、成功と失敗を分けるとき", "サイトの引っこしで、新しい URL へ案内するとき(301)"],
-    figure: ["status-code.svg", "2xxは成功、3xxは別の場所へ案内、4xxはお願いの側の問題、5xxはサーバー側の問題"],
+    figure: ["status-code.svg", "1xxは情報、2xxは成功、3xxはリダイレクト、4xxはクライアントエラー、5xxはサーバーエラー"],
     handson: { title: "404 を出してみよう(PC)", steps: ["開発者ツールの「Network」タブを開く", "このサイトの URL の最後を「/nai.html」に変えて開く", "一覧の Status が 404 になっていることを確かめる"] },
     demo: {
       html: `<label>番号 <input id="code" type="number" value="404" min="100" max="599"></label>
@@ -40,7 +41,7 @@ const answer = document.getElementById("answer");
 
 function show() {
   const first = Math.floor(Number(input.value) / 100); // 最初の1桁
-  const meanings = { 1: "処理の途中", 2: "成功!", 3: "別の場所へ案内など", 4: "お願いの側に問題", 5: "サーバー側に問題" };
+  const meanings = { 1: "情報(処理を続けている)", 2: "成功", 3: "リダイレクト(別の URL へ移動するなど)", 4: "クライアントエラー(リクエスト側の問題)", 5: "サーバーエラー" };
   answer.textContent = meanings[first] || "ステータスコードではなさそう";
 }
 
@@ -55,7 +56,7 @@ show();`,
       ["設定を変えてもすぐ変わらない理由", "答えは、TTL という時間のあいだキャッシュされます。サーバーを引っこしても、しばらく古い住所に行く人がいるのはこのためです。"],
     ],
     uses: ["Web サイトを開くとき(毎回うらで使われている)", "独自ドメインを自分のサイトにつなぐとき", "メールの届け先のサーバーを調べるとき(MX レコード)"],
-    figure: ["page-load-flow.svg", "ブラウザがDNSに場所をたずね、教わった住所のサーバーからページを受け取る流れ"],
+    figure: ["page-load-flow.svg", "ブラウザがDNSリゾルバーでIPアドレスを調べ、Webサーバーに接続してHTMLを受け取る流れ"],
     handson: { title: "IP アドレスを調べてみよう(PC)", steps: ["Mac は「ターミナル」、Windows は「コマンドプロンプト」を開く", "nslookup example.com と入力して Enter を押す", "Address に出た番号が、example.com の IP アドレス"] },
   },
   dom: {
@@ -65,7 +66,7 @@ show();`,
       ["script を書く場所に注意", "ブラウザは HTML を上から読みます。まだ読んでいない要素を JavaScript で探すと、見つからず null になります。script を body の最後に書くか、defer を付けると安心です。"],
     ],
     uses: ["ボタンを押して文字や色を変えるとき", "「もっと見る」で一覧を増やすとき", "入力ミスのメッセージをその場で出すとき"],
-    figure: ["html-to-dom.svg", "HTMLの入れ子が、bodyの下にh1とul、ulの下にliがある木の形に変わる様子"],
+    figure: ["html-to-dom.svg", "HTMLが、Document、html、head、body、h1、ul、li、テキストノードの木になる様子"],
     handson: { title: "好きなサイトの文字を変えてみよう(PC)", steps: ["ページの見出しを右クリックして「検証」を選ぶ", "Elements に表示された文字をダブルクリックし、書き換えて Enter を押す", "画面の文字が変わったら、再読み込みして元に戻ることを確かめる"] },
     demo: {
       html: `<h1 id="title">こんにちは</h1>
@@ -133,7 +134,7 @@ document.querySelector("#add").addEventListener("click", () => {
   api: {
     more: [
       ["中身を知らなくても使える", "天気アプリを作る人は、気象の計算方法を知らなくてもかまいません。「東京の天気をください」と決められた形でお願いすれば、答えが返ってきます。"],
-      ["お願いの種類", "Web API では、やりたいことを HTTP のメソッドで表すことが多いです。GET は取得、POST は追加、PUT や PATCH は更新、DELETE は削除です。"],
+      ["HTTP メソッド(操作の種類)", "Web API では、やりたいことを HTTP のメソッドで表すことが多いです。GET は取得、POST は追加、PUT や PATCH は更新、DELETE は削除です。"],
       ["使うときの約束", "使うために API キーという合言葉が必要なことがあります。「1分に60回まで」のような回数の制限もあります。使う前に、公式の説明書(ドキュメント)を読みましょう。"],
     ],
     uses: ["地図や天気を自分のサイトに表示するとき", "「Google でログイン」のように、他のサービスの機能を使うとき", "スマホアプリと Web サイトで、同じデータを使うとき"],
@@ -157,7 +158,7 @@ document.querySelector("#add").addEventListener("click", () => {
       ["守りを重ねる", "まず、文字として表示すること。次に、Cookie に HttpOnly を付けて JavaScript から読めなくすること。さらに CSP で、動かしてよいスクリプトを限定します。1つが破られても、ほかが守ってくれます。"],
     ],
     uses: ["コメント欄や掲示板を作るとき", "検索した言葉を「〇〇の検索結果」と表示するとき", "プロフィールのように、他の人が書いた文章を表示するとき"],
-    figure: ["xss-flow.svg", "悪い人が投稿したわなを、サイトがHTMLとして表示すると、見た人のブラウザで動いてしまう流れ"],
+    figure: ["xss-flow.svg", "攻撃者が投稿したスクリプトをサイトがHTMLとして出力し、閲覧者のブラウザで実行される流れ"],
     demo: {
       html: `<label>コメント<br>
   <input id="comment" value="<b style='color:red'>太い赤文字</b>">
@@ -190,7 +191,7 @@ show();`,
       ["みんなで作る(pull request)", "GitHub では「この変更を取り込んでください」というお願いを、pull request で出します。ほかの人が確認してから合流するので、間違いに気づきやすくなります。"],
     ],
     uses: ["プログラムの変更を記録し、前の状態に戻せるようにするとき", "何人かで同じプログラムを作るとき", "このサイトのように、GitHub Pages でページを公開するとき"],
-    figure: ["git-flow.svg", "作業フォルダの変更をcommitで手元の履歴に記録し、pushでGitHubへ送る流れ"],
+    figure: ["git-flow.svg", "作業ツリーからadd、ステージングエリアからcommit、ローカルリポジトリからpushでリモートへ進む流れ"],
     handson: { title: "はじめての commit(PC に Git が必要)", steps: ["ターミナルで mkdir renshu && cd renshu と入力し、練習用フォルダを作って入る", "git init で、Git の記録を始める", "echo hello > memo.txt でファイルを作る", "git add memo.txt、続けて git commit -m \"はじめての記録\" を実行する", "git log で、自分の記録が表示されれば成功。名前の設定を求められたら、画面の案内にそって設定する"] },
   },
   "package-manager": {
@@ -200,7 +201,7 @@ show();`,
       ["lock ファイルの役目", "package-lock.json には、実際に入れたバージョンが記録されます。これを共有して npm ci を使うと、ほかの人の PC でも同じ組み合わせをそろえられます。"],
     ],
     uses: ["React などのライブラリを自分のプロジェクトに入れるとき", "古くなった部品や、安全でない部品を調べるとき(npm outdated、npm audit)", "npm run dev のような短い命令で、開発用のサーバーを動かすとき"],
-    figure: ["package-manager.svg", "package.jsonのリストを見て、npmが必要な部品をnode_modulesに集める流れ"],
+    figure: ["package-manager.svg", "npmがpackage.jsonを読み、npmレジストリから部品をダウンロードしてnode_modulesに入れる流れ"],
     handson: { title: "npm を使ってみよう(Node.js が必要)", steps: ["練習用のフォルダを作り、ターミナルでその中に入る", "npm init -y を実行し、package.json ができたことを確かめる", "npm install dayjs を実行する", "package.json の dependencies に dayjs が増えていれば成功"] },
   },
   deploy: {
@@ -219,7 +220,7 @@ show();`,
       ["コマンドの形","「命令 オプション 対象」の順に書きます。ls -l Documents なら、ls が命令、-l が「くわしく」というオプション、Documents が対象です。"],
     ],
     uses: ["サーバーの中を調べるとき","Git や npm を使うとき","たくさんの写真の名前を、まとめて変えるとき"],
-    figure: ["shell-flow.svg","あなたの命令をシェルが読み取り、OSに伝える流れ"],
+    figure: ["shell-flow.svg","ターミナルの入力をシェルが解釈し、コマンドを起動し、コマンドがカーネルを利用する流れ"],
     handson: { title: "はじめてのコマンド(Mac)", steps: ["「ターミナル」を開く","date と打って Enter を押し、今の日時が出ることを確かめる","cal と打つと、今月のカレンダーが出る"] },
   },
   "linux-commands": {
@@ -273,10 +274,10 @@ show();`,
   },
   "csrf": {
     more: [
-      ["XSS とのちがい","XSS は、サイトの中で悪いプログラムを動かす攻撃です。CSRF は、サイトの外から、本人のふりをしたお願いを送らせる攻撃です。"],
+      ["XSS とのちがい","XSS は、サイトの中で悪いプログラムを動かす攻撃です。CSRF は、サイトの外から、本人のリクエストに見せかけて送らせる攻撃です。"],
     ],
     uses: ["会員情報の変更や、購入のボタンを作るとき"],
-    figure: ["csrf-flow.svg","ログイン中の人がわなのページを開き、本物のサイトで勝手に操作される流れ"],
+    figure: ["csrf-flow.svg","攻撃者のページの仕掛けで、ログイン中のブラウザが対象サイトへCookie付きのリクエストを送る流れ"],
   },
   "authentication": {
     more: [
@@ -299,7 +300,7 @@ show();`,
       ["サーバーによるちがい","使える命令は、サーバーの設定で決まります。会社の説明書に書き方の例があれば、それを優先します。"],
     ],
     uses: ["サイトを HTTPS にそろえるとき","ページの URL を変えたとき","公開前のサイトに、パスワードをかけるとき"],
-    figure: ["htaccess-flow.svg","http://で来た人を、.htaccessのルールでhttps://へ案内する流れ"],
+    figure: ["htaccess-flow.svg","httpへのアクセスにApacheが301を返し、ブラウザがhttpsへアクセスし直す流れ"],
   },
   "dns-records": {
     more: [
@@ -329,7 +330,7 @@ show();`,
       ["食事にたとえると","IaaS は台所を借りて自分で料理、PaaS は下ごしらえ済みの料理キット、SaaS はレストランで食べるイメージです。Gmail は SaaS の一つです。"],
     ],
     uses: ["人の増減が大きいサービスを動かすとき","写真や動画を大量に保存するとき"],
-    figure: ["cloud-flow.svg","必要になったら画面で借り、使った分だけ払う流れ"],
+    figure: ["cloud-flow.svg","IaaS、PaaS、SaaSで、利用者と事業者が主に管理する範囲の違い"],
   },
   "aws": {
     more: [
@@ -358,7 +359,7 @@ show();`,
       ["子テーマとは?","元のテーマを残したまま、変えたいところだけを書く別のテーマです。元のテーマを直接変えると、更新で消えてしまいます。"],
     ],
     uses: ["ブログや会社のサイトを作るとき","お店のサイトを、自分たちで更新したいとき"],
-    figure: ["wordpress-parts.svg","本体、テーマ、プラグインの3つを組み合わせる説明"],
+    figure: ["wordpress-parts.svg","テーマとプラグイン、WordPress本体、WebサーバーとPHP、データベース、OSの構成"],
   },
   "ec-site": {
     more: [
@@ -373,5 +374,15 @@ show();`,
     ],
     uses: ["ネットショップで代金を受け取るとき","毎月の会費を、自動で受け取るとき"],
     figure: ["payment-flow.svg","お客さんのカード番号を決済会社が処理し、お店は結果だけ受け取る流れ"],
+  },
+  "docker": {
+    more: [
+      ["Linux の場合(Docker Engine)",{"image":"docker-linux.svg","alt":"Linuxカーネルの上に、通常のプロセス、dockerdとcontainerd、分離されたコンテナのプロセスが横に並ぶ構成"},"ブラウザや sshd などの通常のプロセス、Docker を管理する dockerd、コンテナの中のプロセスが、同じ Linux カーネルの上に並びます。dockerd は、コンテナの下に敷かれた層ではなく、コンテナの作成や停止を受け持つ管理役です。","VM を使わないので、余分な OS を動かさずに済みます。ただし、Docker Desktop for Linux という製品は、Linux の上でも VM を使います。"],
+      ["Mac の場合(Docker Desktop)",{"image":"docker-mac.svg","alt":"macOSの上に、Macのプロセス、Docker Desktop、Linux仮想マシンが並び、仮想マシンの中のLinuxカーネル上でdockerdとコンテナが動く構成"},"macOS のカーネル(XNU)には、Linux の namespaces や cgroups がありません。そこで Docker Desktop が Linux の VM を1つ動かし、その中でコンテナを動かします。Safari などの Mac のアプリは、VM の外で、今までどおり動いています。","VM を動かす方法には、Apple Virtualization framework や、Apple シリコン用の Docker VMM があります。Mac のフォルダをコンテナと共有すると、VM との間でやりとりするため、Linux より遅くなることがあります。"],
+      ["Windows の場合(WSL 2)",{"image":"docker-windows.svg","alt":"ハイパーバイザーの上に、WindowsとWSL 2の軽量な仮想マシンが並び、仮想マシンの中のLinuxカーネル上でdockerdとコンテナが動く構成"},"WSL 2(Windows で Linux を動かす機能)は、軽量な VM の中で本物の Linux カーネルを動かします。Windows 自身も、その VM も、Windows ハイパーバイザー(VM を作って動かす仕組み)の上に並んでいます。","Docker Desktop は docker-desktop という専用の環境を使います。Ubuntu などほかの WSL 2 の環境とは、Linux カーネルを共有します。WSL 2 の代わりに Hyper-V を使う設定もあります。","Windows には、Windows 用のアプリを動かす「Windows コンテナ」もあります。これは Windows カーネルを使う別の仕組みで、Linux のコンテナとは互換性がありません。"],
+      ["仮想マシンとのちがい",{"image":"docker-vs-vm.svg","alt":"仮想マシンはゲストOSごとに分かれ、コンテナはホストのLinuxカーネルを共有することの比較"},"VM は OS ごと分けるので、分離が強い代わりに、起動や容量の負担が大きめです。コンテナはカーネルを共有するので軽い反面、カーネルの弱点の影響を受けることがあります。"],
+    ],
+    uses: ["開発メンバー全員で、同じ実行環境をそろえるとき","データベースなどを、PC に直接入れずに試すとき","同じイメージを、テスト環境と本番環境で動かすとき"],
+    handson: { title: "コンテナを動かしてみよう(Docker が必要)", steps: ["ターミナルで docker run -d -p 8080:80 --name web nginx を実行する","ブラウザで http://localhost:8080 を開き、Welcome to nginx! が出ることを確かめる","docker run --rm alpine uname -s を実行し、Mac や Windows でも Linux と出ることを確かめる","docker stop web、続けて docker rm web で片づける"] },
   },
 };

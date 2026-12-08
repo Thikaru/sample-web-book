@@ -31,7 +31,7 @@ function renderDetail(root, page) {
     ["more", "くわしい説明", "read", `
       <p>${escapeHtml(page.lead)}</p>
       ${figure}
-      ${(page.more || []).map(([heading, ...texts]) => `<h3>${escapeHtml(heading)}</h3>${texts.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}`).join("")}
+      ${(page.more || []).map(([heading, ...texts]) => `<h3>${escapeHtml(heading)}</h3>${texts.map((t) => (t.image ? `<figure><img src="img/guide/${t.image}" alt="${escapeHtml(t.alt)}"><figcaption>図: ${escapeHtml(heading)}</figcaption></figure>` : `<p>${escapeHtml(t)}</p>`)).join("")}`).join("")}
       ${page.moreHtml ? `<div class="deep-dive-body">${page.moreHtml}</div>` : ""}
       <div class="detail-points"><h3>${crowlFace()}クロウル先生のポイント</h3><ul class="sample-points">${list(page.points)}</ul></div>`],
     (page.uses || page.example || page.handson) && ["uses", "例とたしかめ方", "bulb", `
