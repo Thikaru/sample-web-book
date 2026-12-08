@@ -27,14 +27,13 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
-    <nav class="site-nav">
-      <a href="index.html">トップ</a>
-      <a href="today.html">本日の見本</a>
-      <a href="samples.html">見本一覧</a>
-      <a href="guide.html">図解</a>
-      <a href="terms.html">用語集</a>
-      <a href="growth.html">成長</a>
-      <a href="playground.html">遊び場</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
   </header>
 
@@ -53,14 +52,14 @@
         <li>「学んだ!」「おぼえた!」のチェック</li>
         <li>がんばりカードの名前、ひとこと、配置</li>
         <li>メモの内容と、メモ帳の開閉状態</li>
-        <li>遊び場で書いたコード</li>
+        <li>実験場で書いたコード</li>
       </ul>
       <p>これらは、ブラウザの localStorage という場所に保存されます。<strong>当サイトがサーバーへ送信したり、作成者が見たりすることはありません。</strong>会員登録はなく、当サイトによるアクセス解析や広告、Cookie の利用もありません。</p>
 
       <h3>気をつけてほしいこと</h3>
       <ul>
-        <li>別の端末やブラウザには引き継がれません。</li>
-        <li>閲覧データを消したり、プライベートブラウズを終えたりすると、記録も消えます。復元はできません。</li>
+        <li>別の端末やブラウザには、自動では引き継がれません。<button type="button" class="link-button" data-open-backup>データの引っこし</button>で移せます。書き出したファイルには、メモの内容がそのまま入ります。</li>
+        <li>閲覧データを消したり、プライベートブラウズを終えたりすると、記録も消えます。引っこし用のファイルがなければ、元に戻せません。</li>
         <li>同じ端末とブラウザを使う人には、見える場合があります。パスワードなどの大切な情報は書かないでください。</li>
       </ul>
 
@@ -71,13 +70,16 @@
         <li>Google Fonts(文字の表示)</li>
         <li>Lorem Picsum、MDN、randomfox.ca など(一部の見本で使う画像・動画・データ)</li>
       </ul>
-      <p>エディタや遊び場に、外部と通信するコードを自分で書いた場合は、そのコードのとおりに通信します。</p>
+      <p>エディタや実験場に、外部と通信するコードを自分で書いた場合は、そのコードのとおりに通信します。</p>
+
+      <h3>AI に聞く・検索する</h3>
+      <p>文字を選んで「Gemini」「ChatGPT」「Claude」「検索」などを押したときは、選んだ文字とページの題名を入れた質問文や検索の言葉が、そのサービスに渡ることがあります。押さなければ渡りません。</p>
 
       <h3>がんばりカードの共有</h3>
       <p>カードの画像は、ブラウザの中で作られます。自分で共有や投稿をしたときだけ、選んだアプリやサービス(X、Instagram など)に画像と投稿文が渡ります。名前は、本名ではなくニックネームがおすすめです。</p>
 
       <h3>記録を消す</h3>
-      <p>このブラウザに保存された記録、メモ、遊び場のコードをすべて消します。</p>
+      <p>このブラウザに保存された記録、メモ、実験場のコードをすべて消します。</p>
       <p><button type="button" class="control-btn is-danger" id="clearData">すべての記録を消す</button> <span id="clearStatus" role="status"></span></p>
     </section>
 
@@ -126,7 +128,7 @@
   <script>
     document.getElementById("policyCrowl").innerHTML = crowlFace();
     document.getElementById("clearData").addEventListener("click", () => {
-      if (!confirm("このブラウザの記録、メモ、遊び場のコードをすべて消します。元に戻せません。よろしいですか?")) return;
+      if (!confirm("このブラウザの記録、メモ、実験場のコードをすべて消します。元に戻せません。よろしいですか?")) return;
       const status = document.getElementById("clearStatus");
       try {
         ["sws-growth", "sws-learned", "sws-learned-terms", "sws-memos", "sws-memo-ui", "sws-playground", "sws-share"].forEach((key) =>
@@ -139,6 +141,8 @@
       }
     });
   </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
   <script src="js/memo.js"></script>
 </body>
 </html>

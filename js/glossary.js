@@ -1,0 +1,296 @@
+/* =========================================================
+ * ことばの説明(全ページ共通の小さな辞書)
+ * ---------------------------------------------------------
+ * 解説の中に出てくる専門的な言葉に、自動で説明を付ける。
+ * 言葉を押すと短い説明が開き、くわしいページがあればリンクも出る。
+ *
+ *   [言葉(別の書き方は | で区切る), 短い説明, くわしいページ(省略可)]
+ * ========================================================= */
+
+const GLOSSARY = [
+  ["HTTPS|HTTP", "ブラウザとサーバーが会話するときの約束ごと。HTTPS は会話を暗号化したもの。", "term.html?id=http-https"],
+  ["ステータスコード", "リクエストの結果を表す3桁の番号。404 は「見つからない」。", "term.html?id=status-code"],
+  ["DNS", "ドメイン名から、接続先の IP アドレスを調べる仕組み。", "term.html?id=dns"],
+  ["ドメイン", "「example.com」のような、インターネット上の名前。", "term.html?id=dns"],
+  ["IP アドレス|IPアドレス", "インターネット上の機器を区別する番号。住所のようなもの。", "term.html?id=dns"],
+  ["DOM", "ブラウザが HTML から作る「要素の木」。JavaScript はこれを操作する。", "term.html?id=dom"],
+  ["レスポンシブデザイン|レスポンシブ", "画面の幅に合わせて、並び方や大きさを変える作り方。", "term.html?id=responsive-design"],
+  ["フレームワーク", "開発の流れごと用意された骨組み。", "term.html?id=framework-library"],
+  ["ライブラリ", "よく使う処理をまとめた、必要なときに使う道具。", "term.html?id=framework-library"],
+  ["API", "プログラム同士がやりとりする窓口。ブラウザの機能を使う窓口も API と呼ぶ。", "term.html?id=api"],
+  ["データベース", "データを整理して保存し、すばやく探せるようにする仕組み。", "term.html?id=database"],
+  ["SQL", "データベースに命令するための言語。", "term.html?id=database"],
+  ["XSS", "他人のスクリプトが、見た人のブラウザで動いてしまう弱点。", "term.html?id=xss"],
+  ["GitHub", "Git の履歴をネット上で保管・共有するサービス。", "term.html?id=git-github"],
+  ["Git", "ファイルの変更の履歴を記録する道具。", "term.html?id=git-github"],
+  ["commit", "変更を、手元の履歴に記録すること。", "term.html?id=git-github"],
+  ["push", "手元の記録を GitHub などへ送ること。JavaScript の配列では、最後に要素を足す命令。"],
+  ["npm", "JavaScript の部品を集めて管理する道具。", "term.html?id=package-manager"],
+  ["デプロイ", "作ったものをサーバーに置いて、使える状態にすること。", "term.html?id=deploy"],
+  ["サーバー", "お願いに応じて、ページやデータを返すコンピューターやプログラム。", "guide.html?id=page-load"],
+  ["リクエスト", "ブラウザなどからサーバーへの「お願い」。", "guide.html?id=page-load"],
+  ["レスポンス", "サーバーからの「返事」。", "guide.html?id=page-load"],
+  ["ブラウザ", "Chrome や Safari など、Web ページを見るためのソフト。", "guide.html?id=browser-rendering"],
+  ["CSSOM", "ブラウザが CSS を読んで作る、見た目の指定の一覧。", "guide.html?id=browser-rendering"],
+  ["レンダーツリー", "画面に表示する要素と、その見た目をまとめたもの。", "guide.html?id=browser-rendering"],
+  ["フロントエンド", "画面など、使う人の目に見える側。", "guide.html?id=web-roles"],
+  ["バックエンド", "データの保存や計算など、裏で支える側。", "guide.html?id=web-roles"],
+  ["localStorage", "ブラウザの中にデータを残せる場所。閉じても消えない。", "guide.html?id=web-roles"],
+  ["sessionStorage", "タブを閉じるまでデータを残せる場所。", "guide.html?id=web-roles"],
+  ["Cookie", "ブラウザに残す小さなデータ。条件に合う通信に自動で付く。", "guide.html?id=web-roles"],
+  ["キャッシュ", "一度受け取ったものを取っておき、次から速く使う仕組み。"],
+  ["URL", "ページや画像などの場所を表す、インターネット上の住所。"],
+  ["TTL", "キャッシュを使ってよい時間の長さ。"],
+  ["TLS", "通信を暗号化し、相手が正しいかも確かめる仕組み。", "term.html?id=http-https"],
+  ["暗号化", "決まった相手だけが読めるように、データを変えること。"],
+  ["証明書", "そのドメインの正しいサーバーだと示す、身分証のようなデータ。", "term.html?id=http-https"],
+  ["JSON", "データを { \"name\": \"さくら\" } のように書き表す形式。"],
+  ["CSP", "ページで動かしてよいスクリプトなどを、サイト側が限定する設定。", "term.html?id=xss"],
+  ["サニタイズ", "入力から、危険なタグなどを取りのぞいて無害にすること。", "term.html?id=xss"],
+  ["エスケープ", "特別な意味を持つ文字を、ただの文字として扱えるように書き換えること。"],
+  ["脆弱性", "悪用されるおそれのある、プログラムや設定の弱点。"],
+  ["CI/CD", "テストや公開の作業を自動にする仕組み。", "term.html?id=deploy"],
+  ["ビルド", "書いたコードを、公開用や実行用の形に変える作業。"],
+  ["リポジトリ", "ファイルとその変更履歴をまとめた保管場所。", "term.html?id=git-github"],
+  ["メソッド", "オブジェクトが持つ命令(関数)。HTTP では GET や POST などの、お願いの種類。"],
+  ["要素", "<p>…</p> のような、HTML の部品ひとつ。配列では、中に入っている値ひとつ。"],
+  ["属性", "タグに付ける追加の情報。<a href=\"…\"> の href など。"],
+  ["タグ", "<p> や </p> のように、HTML の部品の始まりと終わりを示す印。"],
+  ["セレクタ", "CSS で「どの要素に効かせるか」を指定する書き方。"],
+  ["プロパティ", "CSS では color などの設定項目。JavaScript ではオブジェクトが持つ値。"],
+  ["疑似要素", "::before など、HTML に書かずに作る飾り用の部分。"],
+  ["疑似クラス", ":hover など、要素の状態を表す書き方。"],
+  ["詳細度", "同じ要素に複数の CSS が当たったとき、どれを優先するかを決める点数。"],
+  ["カスケード", "複数の CSS の中から、決まった順番で1つを選ぶ仕組み。"],
+  ["メディアクエリ", "画面の幅などの条件で CSS を切り替える書き方。", "sample.html?id=css-media-query-basics"],
+  ["ビューポート|viewport", "ページが表示されている範囲。スマホなら画面の見えている部分。"],
+  ["Flexbox", "要素を横や縦の1列に並べる CSS。", "sample.html?id=css-flexbox-center"],
+  ["グリッド|CSS Grid", "行と列のマス目で要素を並べる CSS。", "sample.html?id=css-grid-gallery"],
+  ["Baseline", "主要なブラウザで使えるようになった Web の機能に付く目印。"],
+  ["関数", "処理をひとまとめにして、名前などで呼び出せるようにしたもの。"],
+  ["変数", "値を入れておく、名前つきの箱。"],
+  ["配列", "複数の値を順番に並べて、ひとつにまとめたもの。"],
+  ["オブジェクト", "名前と値の組をまとめたもの。{ name: \"さくら\" } のように書く。"],
+  ["引数", "関数に渡す値。"],
+  ["戻り値|返り値", "関数が返す結果の値。"],
+  ["イベント", "クリックや入力など、ページで起きたできごと。"],
+  ["コールバック", "後で呼び出してもらうために渡しておく関数。"],
+  ["非同期", "終わるのを待たずに、先の処理へ進むこと。"],
+  ["Promise", "「後で結果が出る」処理を表す JavaScript のオブジェクト。", "sample.html?id=js-promise-combinators"],
+  ["スコープ", "変数を使える範囲。"],
+  ["クロージャ", "作られた場所の変数を、関数が覚えている仕組み。", "sample.html?id=js-closure"],
+  ["null", "「値がない」ことを表す特別な値。"],
+  ["undefined", "まだ値が入っていないことを表す特別な値。"],
+  ["スクリーンリーダー", "画面の内容を声で読み上げるソフト。"],
+  ["アクセシビリティ", "見え方や操作方法がちがっても、だれもが使えるようにすること。"],
+  ["セマンティック", "見た目ではなく、意味に合ったタグを使うこと。", "sample.html?id=html-semantic"],
+  ["フォーカス", "キー入力などの操作を受け取る状態。", "sample.html?id=css-focus-visible"],
+  ["Shadow DOM", "外の CSS などの影響を受けにくい、要素の中の独立した DOM。", "sample.html?id=html-declarative-shadow-dom"],
+  ["iframe", "ページの中に、別のページを埋め込む要素。", "sample.html?id=html-iframe-sandbox"],
+  ["ポップオーバー", "ページの上に重ねて出す、小さな表示。", "sample.html?id=html-popover"],
+  ["開発者ツール|DevTools", "ブラウザに付いている、ページの中身を調べる道具。F12 などで開く。"],
+  ["ターミナル", "文字で命令を入力して、PC を操作する画面。"],
+  ["コンソール", "JavaScript の実行結果やエラーが表示される、開発者ツールの画面。"],
+  ["静的サイト", "用意したファイルを、そのまま配るサイト。"],
+  ["Clipboard API", "ボタンを押して文字をコピーするなど、コピーと貼り付けの機能を使うための窓口。", "sample.html?id=js-clipboard-copy"],
+  ["Service Worker", "ページの裏で動くプログラム。電波がなくてもページを開けるようにしたり、お知らせを受け取ったりできる。"],
+  ["Canvas API|Canvas", "JavaScript で、線や図形などの絵を描く機能。", "sample.html?id=js-canvas-draw"],
+  ["localhost", "自分が今使っているパソコン自身を指す名前。作っているサイトを試すときに使う。"],
+  ["JavaScript|JS", "ページに動きを付けるプログラミング言語。", "guide.html?id=web-roles"],
+  ["HTML", "見出しや文章など、ページの骨組みを書く言語。", "guide.html?id=web-roles"],
+  ["CSS", "色や大きさ、並び方など、ページの見た目を決める言語。", "guide.html?id=web-roles"],
+  ["UI", "ボタンやメニューなど、人が見たり操作したりする部分。"],
+  ["MDN", "ブラウザを作る会社なども協力している、Web 技術の説明書サイト。"],
+  ["レイアウト", "文字や画像の並べ方。"],
+  ["フォールバック", "新しい機能が使えないときに、代わりに使うもの。"],
+  ["モーダル", "閉じるまで後ろの画面を操作できない、上に重なる窓。", "sample.html?id=html-dialog-modal"],
+  ["ダイアログ", "確認やお知らせのために、画面の上に出る小さな窓。", "sample.html?id=html-dialog-modal"],
+  ["アコーディオン", "見出しを押すと、中身が開いたり閉じたりする表示。", "sample.html?id=html-details-accordion"],
+  ["カルーセル", "写真などを横に送って見せる表示。", "sample.html?id=css-scroll-snap"],
+  ["ツールチップ", "さわったときに出る、小さな補足説明。"],
+  ["スライダー", "つまみを動かして値を選ぶ部品。", "sample.html?id=html-range-slider"],
+  ["プログレスバー", "作業の進み具合を見せる棒。", "sample.html?id=html-progress-meter"],
+  ["コンテナクエリ", "置かれた場所の幅によって、見た目を変える CSS。", "sample.html?id=css-container-query"],
+  ["コンテナ", "ほかの部品を中に入れる、外側の箱。"],
+  ["カスタムプロパティ", "CSS で、色や大きさに名前を付けて使い回す仕組み。", "sample.html?id=css-custom-properties"],
+  ["デザイントークン", "色や余白などのデザインの値に、名前を付けたもの。"],
+  ["デザインシステム", "色や部品の使い方をまとめた、デザインの決まりごと。"],
+  ["コンポーネント", "ボタンやカードなど、使い回せる部品。"],
+  ["ブレークポイント", "画面の幅によって、見た目を切り替える境目。"],
+  ["ベンダープレフィックス", "特定のブラウザ向けに、CSS の名前の前に付ける目印。-webkit- など。"],
+  ["レイアウトシフト", "読み込みの途中で、文字やボタンの位置が急にずれること。"],
+  ["キーフレーム|@keyframes", "アニメーションの途中の姿を決める指定。", "sample.html?id=css-keyframes-animation"],
+  ["グラデーション", "色が少しずつ変わる塗り方。"],
+  ["コントラスト", "文字と背景の、明るさの差。"],
+  ["ダークモード", "暗い背景に明るい文字を使う表示。", "sample.html?id=css-dark-mode"],
+  ["タイポグラフィ", "文字を読みやすく、美しく見せる工夫。"],
+  ["インライン", "文章の中に、文字と同じように並ぶこと。または、その場に直接書くこと。"],
+  ["GPU", "画面の絵を速く描くための部品。"],
+  ["メインスレッド", "ページの処理を順番にこなす、中心の流れ。"],
+  ["メモリリーク", "使い終わった記憶の場所が片づかず、たまり続ける不具合。"],
+  ["パフォーマンス", "動きや表示の速さ。"],
+  ["ARIA", "読み上げソフトなどに、部品の役割や状態を伝えるための属性。", "sample.html?id=html-aria-live-region"],
+  ["ランドマーク", "「ここがメニュー」など、ページの区画を示す目印。"],
+  ["SEO", "検索で見つけてもらいやすくする工夫。"],
+  ["SPA", "ページを丸ごと読み直さずに、画面を切り替えるサイト。"],
+  ["MPA", "リンクを押すたびに、新しいページを読み込むサイト。"],
+  ["CORS", "別のサイトのデータを使ってよいかを、サーバーが決める仕組み。"],
+  ["オリジン", "「https://example.com」のような、サイトの出どころ。プロトコル・名前・ポート番号の組。"],
+  ["POST", "データを送るときに使う、お願いの種類。"],
+  ["GET", "ページやデータをもらうときに使う、お願いの種類。"],
+  ["HttpOnly", "Cookie を JavaScript から読めなくする設定。"],
+  ["IndexedDB", "ブラウザの中に、たくさんのデータを保存できる場所。"],
+  ["SVG", "拡大してもぼやけない、線や図形の情報でできた画像。"],
+  ["ピクセル|px", "画面の大きさを表す、小さな点の単位。"],
+  ["WebP", "写真などを小さな容量で保存できる画像の形式。"],
+  ["AVIF", "WebP よりさらに小さくできることが多い、新しい画像の形式。"],
+  ["IntersectionObserver", "要素が画面に入ったかどうかを見張る機能。", "sample.html?id=js-intersection-reveal"],
+  ["ResizeObserver", "要素の大きさが変わったことを知らせる機能。", "sample.html?id=js-resize-observer"],
+  ["MutationObserver", "DOM が変わったことを知らせる機能。", "sample.html?id=js-mutation-observer"],
+  ["AbortController", "通信などを途中でやめるための機能。", "sample.html?id=js-abort-fetch"],
+  ["イベントデリゲーション|イベント委任", "親の要素1つで、子どもたちのクリックなどをまとめて受け取る方法。", "sample.html?id=js-event-delegation"],
+  ["リスナー", "クリックなどが起きたときに動く関数。"],
+  ["コンストラクタ", "新しいオブジェクトを作るときに、最初に動く関数。"],
+  ["イミュータブル", "元の値を書き換えないこと。"],
+  ["NaN", "数の計算に失敗したことを表す値。「数ではない」という意味。"],
+  ["ECMAScript", "JavaScript の、正式なルールの名前。"],
+  ["キャメルケース", "backgroundColor のように、言葉の区切りを大文字にする書き方。"],
+  ["ケバブケース", "background-color のように、言葉を - でつなぐ書き方。"],
+  ["バリデーション", "入力された内容が正しいかを確かめること。", "sample.html?id=js-form-validation"],
+  ["Sass", "CSS を書きやすくする道具。"],
+  ["スクリプト", "命令を書いた、短いプログラム。"],
+  ["ヘッダー", "ページの上の部分。通信では、中身といっしょに送る追加の情報。"],
+  ["Node.js", "ブラウザの外でも JavaScript を動かせるソフト。"],
+  ["インデックス", "データの場所を示す番号や索引。"],
+  ["アルゴリズム", "問題を解くための手順。"],
+  ["バージョン", "ソフトなどの、何番目の版かを表すもの。"],
+  ["プレースホルダー", "SQL で、後から値を安全に入れるための場所。入力欄では、薄い文字の記入例。"],
+  ["ステージング環境", "公開する前に、本番と似た状態で試す場所。", "term.html?id=deploy"],
+  ["main", "Git では、中心になる branch の名前。HTML では、ページの主な内容を表すタグ。"],
+  ["branch", "本流に影響を与えずに試せる、変更の枝分かれ。", "term.html?id=git-github"],
+  ["SQL インジェクション", "入力欄などから SQL の命令を書き換え、データを盗んだり壊したりする攻撃。"],
+  ["IPv4", "昔から使われている IP アドレスの形。192.0.2.10 のように書く。"],
+  ["IPv6", "数が足りなくなった IPv4 に代わる、新しい IP アドレスの形。"],
+  ["innerHTML", "文字を HTML として読み込み、要素の中身にする命令。"],
+  ["textContent", "要素の中の文字を読んだり、ただの文字として入れたりする命令。"],
+  ["IME", "日本語などを変換して入力するためのソフト。"],
+];
+
+const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(
+  (a, b) => b.word.length - a.word.length
+);
+
+// 長い言葉の一部(「サーバーサイド」の「サーバー」など)には反応しない
+const glossaryPattern = new RegExp(
+  glossaryWords
+    .map(({ word }) => {
+      const safe = word.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+      const edge = /^[\x20-\x7e]+$/.test(word) ? "[A-Za-z0-9_\\-]" : /^[ァ-ヶー]+$/.test(word) ? "[ァ-ヶー]" : "";
+      return edge ? `(?<!${edge})${safe}(?!${edge})` : safe;
+    })
+    .join("|"),
+  "g"
+);
+
+/** 文の中に出てくる、辞書にある言葉の一覧 */
+function findWords(text) {
+  return [...new Set(text.match(glossaryPattern) || [])].map((word) => glossaryWords.find((x) => x.word === word));
+}
+
+/** root の中の言葉に説明を付ける。同じ言葉は、root の中で最初の1回だけ */
+function explainWords(root) {
+  const here = location.pathname.split("/").pop() + location.search;
+  const done = new Set();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, (node) =>
+    node.parentElement.closest("a, button, code, pre, h1, h2, h3, h4, figcaption, textarea, select, .badge")
+      ? NodeFilter.FILTER_REJECT
+      : NodeFilter.FILTER_ACCEPT
+  );
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    const parts = document.createDocumentFragment();
+    let from = 0;
+    for (const match of node.data.matchAll(glossaryPattern)) {
+      const item = glossaryWords.find((x) => x.word === match[0]);
+      // 今見ているページで説明している言葉には付けない
+      if (done.has(item.text) || item.href === here) continue;
+      done.add(item.text);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "word";
+      button.textContent = match[0];
+      button.setAttribute("aria-expanded", "false");
+      parts.append(node.data.slice(from, match.index), button);
+      from = match.index + match[0].length;
+    }
+    if (!from) return;
+    parts.append(node.data.slice(from));
+    node.replaceWith(parts);
+  });
+}
+
+/** 自分で調べるときの検索ページ */
+function searchUrl(word) {
+  return "https://www.google.com/search?q=" + encodeURIComponent(`${word} とは Web`);
+}
+
+/** ページに出てきた専門用語の一覧 */
+function wordList(root) {
+  const here = location.pathname.split("/").pop() + location.search;
+  const items = [...new Map(findWords(root.textContent).filter((x) => x.href !== here).map((x) => [x.text, x])).values()];
+  if (!items.length) return "";
+  return `
+    <details class="detail-box word-list">
+      <summary>${icon("glossary")}このページに出てきた専門用語(${items.length})</summary>
+      <p>知らない言葉を知るのも、大切な学びじゃ。説明を読んでもわからなければ、自分で調べてみるとよいぞ。</p>
+      <dl>${items.map((x) => `
+        <div><dt>${escapeHtml(x.word)}</dt><dd>${escapeHtml(x.text)}<span>${x.href ? `<a href="${x.href}">くわしく見る</a>` : ""}<a href="${searchUrl(x.word)}" target="_blank" rel="noopener">自分で調べる</a></span></dd></div>`).join("")}
+      </dl>
+    </details>`;
+}
+
+/* 説明のふきだし(画面に1つだけ) */
+{
+  let bubble = null;
+  let opener = null;
+
+  const close = () => {
+    bubble?.remove();
+    opener?.setAttribute("aria-expanded", "false");
+    bubble = opener = null;
+  };
+
+  const open = (button) => {
+    const item = glossaryWords.find((x) => x.word === button.textContent);
+    bubble = document.createElement("span");
+    bubble.className = "word-bubble";
+    bubble.setAttribute("role", "note");
+    bubble.innerHTML = `<strong>${escapeHtml(item.word)}</strong><span>${escapeHtml(item.text)}</span>${
+      item.href ? `<a href="${item.href}">くわしく見る →</a>` : ""
+    }<a href="${searchUrl(item.word)}" target="_blank" rel="noopener">自分で調べる</a>`;
+    button.after(bubble); // すぐ後ろに置くので、Tab キーでリンクへ進める
+    button.setAttribute("aria-expanded", "true");
+    opener = button;
+
+    const word = button.getBoundingClientRect();
+    const box = bubble.getBoundingClientRect();
+    bubble.style.left = Math.max(12, Math.min(word.left, document.documentElement.clientWidth - box.width - 12)) + "px";
+    bubble.style.top = (word.bottom + box.height + 12 > innerHeight ? word.top - box.height - 8 : word.bottom + 8) + "px";
+  };
+
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest(".word");
+    const again = button && button === opener;
+    if (!e.target.closest(".word-bubble")) close();
+    if (button && !again) open(button);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !opener) return;
+    const button = opener;
+    close();
+    button.focus();
+  });
+  addEventListener("scroll", close, { passive: true });
+}

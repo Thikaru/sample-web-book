@@ -1,73 +1,84 @@
 /* =========================================================
- * 見本表示ページ共通スクリプト
- * ---------------------------------------------------------
- * today.html と sample.html で使う。
- * renderSamplePage(sample) を呼ぶと、タイトル・説明・
- * ポイント・エディタ・「学んだ!」ボタンを描画する。
+ * 見本の説明ページ(today.html と sample.html で使う)
  * ========================================================= */
 
+/* 見本ごとの「例とたしかめ方」。無い見本には、下の共通の手順を出す */
+const SAMPLE_GUIDES = {
+  "js-keyboard-events": {
+    uses: ["ゲームで、矢印キーでキャラクターを動かすとき", "チャットで、Enter を押して送信するとき", "「/」を押すと検索欄に移動するような、近道のキーを作るとき"],
+    handson: { title: "やってみよう", steps: ["下の見本で、緑の枠をクリックして矢印キーを押す(スマホではメモの入力欄をためす)", "JS のコードで const COLS = 7 を const COLS = 4 に変え、動ける範囲がせまくなることを確かめる", "メモの欄で日本語を変換し、確定の Enter では追加されないことを確かめる"] },
+  },
+  "html-basic-structure": {
+    uses: ["ブログやニュースの記事で、見出しと本文を分けるとき", "学校やお店の案内ページを作るとき"],
+    handson: { title: "やってみよう", steps: ["下の見本の HTML で、見出しの文字を自分の名前に変える", "新しい行に <p>はじめまして</p> を書き足す", "結果に文章が増えたら成功"] },
+  },
+  "html-form-parts": {
+    uses: ["お問い合わせや会員登録のページを作るとき", "アンケートで答えを選んでもらうとき"],
+    handson: { title: "やってみよう", steps: ["下の見本で、全部の入力欄にさわってみる", "スマホでは、欄によってキーボードや選び方が変わることを確かめる", "HTML に <input type=\"date\"> を書き足し、日付を選べるようになることを確かめる"] },
+  },
+  "html-table": {
+    uses: ["時間割や料金表を見せるとき", "商品の大きさや値段をくらべるとき"],
+    handson: { title: "やってみよう", steps: ["下の見本の HTML で、<tr> から </tr> までを1つコピーして、すぐ下に貼り付ける", "中の文字を書き換える", "表に1行増えたら成功"] },
+  },
+  "css-flexbox-center": {
+    uses: ["アイコンや文字を、ボタンの真ん中に置くとき", "メニューを横1列に並べるとき"],
+    handson: { title: "やってみよう", steps: ["下の見本の CSS で justify-content を探す", "値を flex-start、flex-end と順番に変える", "箱が左や右に動くことを確かめる"] },
+  },
+  "css-box-model": {
+    uses: ["カードの中の文字と枠の間に、余白を作るとき", "ボタン同士の間をあけるとき"],
+    handson: { title: "やってみよう", steps: ["下の見本の CSS で padding の数字を大きくする", "次に margin の数字を大きくする", "内側の余白と外側の余白の、ちがいを見くらべる"] },
+  },
+};
+
+/* どの見本でも使える、実際のサイトでのたしかめ方 */
+const COMMON_HANDSON = {
+  HTML: { title: "ほかのサイトでも見てみよう(PC)", steps: ["気になるサイトで、文字や画像を右クリックして「検証」を選ぶ", "開いた画面の Elements(要素)で、使われているタグを見る", "下の見本と似ているところを探す"] },
+  CSS: { title: "ほかのサイトでも見てみよう(PC)", steps: ["気になるデザインを右クリックして「検証」を選ぶ", "Styles(スタイル)に並んだ CSS を見る", "数字や色を書き換えてみる。再読み込みすると元に戻る"] },
+  JS: { title: "コードを変えて確かめよう", steps: ["下の見本を、まずそのまま動かす", "JS のコードで、文字や数字を1か所だけ変える", "動きがどう変わったかを見る。動かなくなったら「リセット」で戻せる"] },
+};
+
+/** 題名の似た見本を3つ選ぶ */
+function similarSamples(sample) {
+  const words = (s) => new Set((s.title + " " + s.id.replaceAll("-", " ")).toLowerCase().match(/[a-z]{3,}|[ァ-ヶー]{3,}/g));
+  const mine = words(sample);
+  const score = (s) => [...words(s)].filter((w) => mine.has(w)).length * 2 + (s.category === sample.category) + (s.level === sample.level);
+  return SAMPLES.filter((s) => s.id !== sample.id).map((s) => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, s]) => s);
+}
+
 function renderSamplePage(sample) {
+  const root = document.getElementById("detail");
   if (!sample) {
-    document.querySelector(".page").innerHTML = `
+    root.innerHTML = `
       ${crowlFace()}<h1 class="page-title">見本が見つかりませんでした</h1>
       <p class="page-lead">URLが間違っているか、削除された可能性があります。</p>
-      <a class="btn btn-secondary" href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""> 見本一覧へ戻る</a>
-    `;
+      <a class="btn btn-secondary" href="samples.html">${icon("books")} コード見本へ戻る</a>`;
     return;
   }
-
   document.title = sample.title + " — Web Stack Lab";
 
-  /* メタ情報(バッジ・タイトル・日付・学んだボタン) */
-  const head = document.getElementById("sampleHead");
-  head.innerHTML = `
-    <div class="card-meta">
+  // 用語側で紹介している見本と、文中の言葉から、関連する用語を選ぶ
+  const inText = findWords([sample.summary, sample.description, ...sample.points].join(" ")).map((w) => w.href?.match(/^term\.html\?id=(.+)/)?.[1]);
+  const terms = TERMS.filter((t) => t.samples?.includes(sample.id) || inText.includes(t.id)).slice(0, 3);
+  const guide = SAMPLE_GUIDES[sample.id] || {};
+
+  renderDetail(root, {
+    title: sample.title,
+    meta: `
       <span class="badge badge-${sample.category}">${sample.category}</span>
       <span class="badge ${levelBadgeClass(sample.level)}">${levelLabel(sample.level)}</span>
-      ${sample.modern ? '<span class="badge badge-new"><img class="icon" src="img/icon/sparkle.svg" alt=""> 最新技術</span>' : ""}
-      <span class="card-date">${sample.date} 追加</span>
-    </div>
-    <h1 class="page-title">${escapeHtml(sample.title)}</h1>
-  `;
-
-  /* 技術の説明 */
-  document.getElementById("sampleDescription").textContent = sample.description;
-
-  /* 学びのポイント */
-  const pointsEl = document.getElementById("samplePoints");
-  pointsEl.before(crowlHeading("クロウル先生のポイント"));
-  pointsEl.innerHTML = sample.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
-
-  /* もっとくわしい解説(details.js にある見本だけ表示) */
-  const detailEl = document.getElementById("sampleDetail");
-  const detail =
-    typeof SAMPLE_DETAILS !== "undefined" ? SAMPLE_DETAILS[sample.id] : null;
-  if (detailEl && detail) {
-    detailEl.innerHTML = `
-      <details class="deep-dive">
-        <summary><img class="icon" src="img/icon/read.svg" alt=""> もっとくわしい解説(クリックでひらく)</summary>
-        <div class="deep-dive-body">${detail}</div>
-      </details>
-    `;
-  }
-
-  /* 学んだ!ボタン */
-  const learnedBtn = document.getElementById("learnedBtn");
-  function paintLearnedBtn(isLearned) {
-    learnedBtn.classList.toggle("is-learned", isLearned);
-    learnedBtn.innerHTML = isLearned ? icon("check") + "学んだ!" : icon("circle") + "学んだらチェック";
-  }
-  paintLearnedBtn(getLearnedIds().includes(sample.id));
-  learnedBtn.addEventListener("click", () => {
-    const isLearned = toggleLearned(sample.id);
-    paintLearnedBtn(isLearned);
-    recordLearn("sample", isLearned);
-  });
-
-  /* エディタ + プレビュー */
-  createEditor(document.getElementById("editor"), {
-    html: sample.html,
-    css: sample.css,
-    js: sample.js,
+      ${sample.modern ? `<span class="badge badge-new">${icon("sparkle")}最新技術</span>` : ""}
+      <span class="card-date">${sample.date} 追加</span>`,
+    short: sample.summary,
+    lead: sample.description,
+    moreHtml: SAMPLE_DETAILS[sample.id],
+    points: sample.points,
+    uses: guide.uses,
+    handson: guide.handson || COMMON_HANDSON[sample.category],
+    demo: { html: sample.html, css: sample.css, js: sample.js },
+    related: [
+      ...terms.map((t) => ({ href: "term.html?id=" + t.id, icon: "glossary", label: t.term })),
+      ...similarSamples(sample).map((s) => ({ href: "sample.html?id=" + s.id, icon: "flask", label: s.title })),
+    ],
+    learned: { kind: "sample", yes: "学んだ!", no: "学んだらチェック", now: () => getLearnedIds().includes(sample.id), toggle: () => toggleLearned(sample.id) },
   });
 }

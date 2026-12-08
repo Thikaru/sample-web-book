@@ -79,7 +79,16 @@ Claude Code が読んで従うための指示書です。実行のたびに新�
 
 Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の末尾に追加する(形式はファイル冒頭のコメント参照)。
 既存の用語と重複させず、手薄なカテゴリを優先する。既存の用語は書き換えない・削除しない。
-`node --check js/terms.js` で構文を確認し、`terms.html` と `term.html?id=<新しいid>` の表示も確かめる。
+`node --check js/terms.js` で構文を確認し、`knowledge.html` と `term.html?id=<新しいid>` の表示も確かめる。
+
+### 3.6 説明を充実させる
+
+`CLAUDE.md` の「文章の書き方」を守る。
+
+- 新しい用語: `js/term-details.js` に、くわしい説明・使われる場面・図を書く。合う図がなければ `img/guide/` にSVGで作る
+- 新しい見本: `js/sample-page.js` の `SAMPLE_GUIDES` に、使われる場面と手順を書く
+- 既存の見本を1件選び、まだ無ければ `SAMPLE_GUIDES` に書き足す
+- 使った専門用語が `js/glossary.js` に無ければ足す
 
 ### 4. 動作確認
 
@@ -92,7 +101,7 @@ Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の�
 
 ### 5. コミット & push
 
-- 変更ファイルは基本的に `js/data.js` と `js/terms.js`(+ 必要なら `js/details.js`)のみに留める。
+- 変更ファイルは `js/data.js`・`js/terms.js`・`js/term-details.js`・`js/sample-page.js`・`js/glossary.js`・`img/guide/`(+ 必要なら `js/details.js`)に留める。
   無関係なファイルを触らない
 - コミットメッセージは内容が分かる形にする。例:
   `ADD: 見本追加「<title>」(<category>/<level>, YYYY-MM-DD)`

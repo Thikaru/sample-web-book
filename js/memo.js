@@ -58,6 +58,7 @@
         <select class="memo-select" aria-label="メモを選ぶ"></select>
         <button type="button" data-act="new">${icon("plus")} 新しいメモ</button>
         <button type="button" data-act="delete">${icon("trash")} 削除</button>
+        <button type="button" data-act="backup">${icon("save")} 引っこし</button>
         <span class="memo-status" role="status"></span>
       </div>
       <div class="memo-bar memo-tools">
@@ -505,6 +506,9 @@
     } else if (act === "cancel") {
       setPicking(false);
       restoreCaret();
+    } else if (act === "backup") {
+      flush(); // 書きかけのメモも入るように、先に保存する
+      openBackup();
     } else if (act === "new") {
       flush();
       openMemo();

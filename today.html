@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>本日の見本 — Web Stack Lab</title>
+  <title>新知識 — Web Stack Lab</title>
   <meta name="description" content="今日のWebの技をひとつ。説明を読んで、動く見本をその場で書き換えて試せます。">
   <meta name="author" content="Pika1823">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://thikaru.github.io/sample-web-book/today.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Web Stack Lab">
-  <meta property="og:title" content="本日の見本 — Web Stack Lab">
+  <meta property="og:title" content="新知識 — Web Stack Lab">
   <meta property="og:description" content="今日のWebの技をひとつ。説明を読んで、動く見本をその場で書き換えて試せます。">
   <meta property="og:url" content="https://thikaru.github.io/sample-web-book/today.html">
   <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
@@ -27,30 +27,20 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
-    <nav class="site-nav">
-      <a href="index.html">トップ</a>
-      <a href="today.html" class="is-current">本日の見本</a>
-      <a href="samples.html">見本一覧</a>
-      <a href="guide.html">図解</a>
-      <a href="terms.html">用語集</a>
-      <a href="growth.html">成長</a>
-      <a href="playground.html">遊び場</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html" class="is-current"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
   </header>
 
-  <main class="page page-wide">
+  <main class="page detail-page">
     <p class="page-lead" id="todayDate" style="margin-bottom: 8px;"></p>
 
-    <div class="sample-head" id="sampleHead"></div>
-    <p class="sample-description" id="sampleDescription"></p>
-    <ul class="sample-points" id="samplePoints"></ul>
-    <div id="sampleDetail"></div>
-
-    <p style="margin: 0 0 20px;">
-      <button class="learned-btn" id="learnedBtn"></button>
-    </p>
-
-    <div id="editor"></div>
+    <div id="detail"></div>
   </main>
 
   <footer class="site-footer">
@@ -69,15 +59,20 @@
   <script src="js/data.js"></script>
   <script src="js/details.js"></script>
   <script src="js/editor.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/detail-page.js"></script>
   <script src="js/sample-page.js"></script>
   <script>
     const now = new Date();
     const week = ["日", "月", "火", "水", "木", "金", "土"];
     document.getElementById("todayDate").innerHTML =
-      `${icon("sparkle")} ${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${week[now.getDay()]}) の見本`;
+      `${icon("sparkle")} ${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${week[now.getDay()]}) の新知識`;
 
     renderSamplePage(getTodaysSample());
   </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
   <script src="js/memo.js"></script>
 </body>
 </html>

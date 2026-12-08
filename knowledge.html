@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>専門知識 — Web Stack Lab</title>
+  <meta name="description" content="Webのしくみの図解と、API・DNSなどの言葉の説明。専門用語を知らなくても読めるように、やさしく解説します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/knowledge.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="専門知識 — Web Stack Lab">
+  <meta property="og:description" content="Webのしくみの図解と、API・DNSなどの言葉の説明。専門用語を知らなくても読めるように、やさしく解説します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/knowledge.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html" class="is-current"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title"><img class="icon" src="img/icon/glossary.svg" alt=""> 専門知識</h1>
+    <p class="page-lead">Webのしくみを図で見たり、気になる言葉を調べたりできます。</p>
+
+    <h2 class="home-title"><img class="icon" src="img/icon/picture.svg" alt=""> 図でわかる、Webのしくみ</h2>
+    <div class="card-grid" id="guideGrid"></div>
+
+    <h2 class="home-title knowledge-title"><img class="icon" src="img/icon/glossary.svg" alt=""> ことばを調べる</h2>
+
+    <a class="term-today" id="termToday"></a>
+
+    <div class="filter-bar">
+      <label class="filter-label" for="termSearch">さがす:</label>
+      <input class="term-search" id="termSearch" type="search" placeholder="例:API、ドメイン">
+    </div>
+    <div class="filter-bar" id="categoryBar">
+      <span class="filter-label">カテゴリ:</span>
+    </div>
+
+    <p class="result-count" id="resultCount" role="status"></p>
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    用語は少しずつ増えていきます。お楽しみに!
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/guides.js"></script>
+  <script>
+    document.getElementById("guideGrid").innerHTML = GUIDES.map((g) => `
+      <a class="sample-card" href="guide.html?id=${g.id}">
+        <img class="guide-thumb" src="img/guide/${g.sections[0].image}" alt="">
+        <h3>${icon(g.icon)} ${escapeHtml(g.title)}</h3>
+        <p>${escapeHtml(g.summary)}</p>
+      </a>`).join("");
+
+    const grid = document.getElementById("cardGrid");
+    const countEl = document.getElementById("resultCount");
+    const bar = document.getElementById("categoryBar");
+    const search = document.getElementById("termSearch");
+    const learnedIds = getLearnedTermIds();
+    let category = "all";
+
+    // 本日の用語
+    const today = getTodaysTerm();
+    const todayEl = document.getElementById("termToday");
+    todayEl.href = "term.html?id=" + today.id;
+    todayEl.innerHTML = `
+      <span class="term-today-label"><img class="icon" src="img/icon/sparkle.svg" alt=""> 本日の用語</span>
+      <strong>${escapeHtml(today.term)}</strong>
+      <span>${escapeHtml(today.summary)}</span>`;
+
+    // カテゴリのボタンは TERM_CATEGORIES から作る
+    const filters = [["all", "すべて"], ...TERM_CATEGORIES.map((c) => [c, c]), ["learned", icon("check") + "おぼえたもの"]];
+    bar.insertAdjacentHTML(
+      "beforeend",
+      filters
+        .map(([value, label]) =>
+          `<button class="filter-btn${value === "all" ? " is-active" : ""}" data-filter="${value}">${label}</button>`)
+        .join("")
+    );
+
+    // 全角・半角、大文字・小文字の違いを気にせず検索できるようにする
+    const normalize = (text) => text.normalize("NFKC").toLowerCase();
+
+    function renderCards() {
+      const word = normalize(search.value.trim());
+      const list = [...TERMS]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter((t) => {
+          if (category === "learned" && !learnedIds.includes(t.id)) return false;
+          if (category !== "all" && category !== "learned" && t.category !== category) return false;
+          return normalize([t.term, t.reading, t.summary].join(" ")).includes(word);
+        });
+
+      countEl.textContent = `${list.length} 個の用語が見つかりました`;
+      grid.innerHTML = list.length
+        ? list
+            .map((t) => `
+        <a class="sample-card" href="term.html?id=${t.id}">
+          <div class="card-meta">
+            <span class="badge badge-term">${escapeHtml(t.category)}</span>
+            <span class="badge ${levelBadgeClass(t.level)}">${levelLabel(t.level)}</span>
+            ${learnedIds.includes(t.id) ? '<span class="badge badge-learned"><img class="icon" src="img/icon/check.svg" alt=""> おぼえた</span>' : ""}
+          </div>
+          <h2>${escapeHtml(t.term)}</h2>
+          <p>${escapeHtml(t.summary)}</p>
+          <span class="card-date">${t.date} 追加</span>
+        </a>`)
+            .join("")
+        : `<p style="color: var(--text-dim);">該当する用語はまだありません。</p>`;
+    }
+
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      category = btn.dataset.filter;
+      renderCards();
+    });
+    search.addEventListener("input", renderCards);
+    renderCards();
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>見本一覧 — Web Stack Lab</title>
+  <title>コード見本 — Web Stack Lab</title>
   <meta name="description" content="HTML・CSS・JavaScriptの動く見本の一覧。カテゴリやレベルでしぼり込めます。">
   <meta name="author" content="Pika1823">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://thikaru.github.io/sample-web-book/samples.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Web Stack Lab">
-  <meta property="og:title" content="見本一覧 — Web Stack Lab">
+  <meta property="og:title" content="コード見本 — Web Stack Lab">
   <meta property="og:description" content="HTML・CSS・JavaScriptの動く見本の一覧。カテゴリやレベルでしぼり込めます。">
   <meta property="og:url" content="https://thikaru.github.io/sample-web-book/samples.html">
   <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
@@ -27,19 +27,18 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
-    <nav class="site-nav">
-      <a href="index.html">トップ</a>
-      <a href="today.html">本日の見本</a>
-      <a href="samples.html" class="is-current">見本一覧</a>
-      <a href="guide.html">図解</a>
-      <a href="terms.html">用語集</a>
-      <a href="growth.html">成長</a>
-      <a href="playground.html">遊び場</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html" class="is-current"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
   </header>
 
   <main class="page">
-    <h1 class="page-title"><img class="icon" src="img/icon/books.svg" alt=""> 今までの見本一覧</h1>
+    <h1 class="page-title"><img class="icon" src="img/icon/books.svg" alt=""> コード見本</h1>
     <p class="page-lead">これまでに学んだWebの技たち。カードをクリックすると詳細ページへ。</p>
 
     <div class="filter-bar" id="categoryBar">
@@ -141,6 +140,8 @@
     setupBar("levelBar", "level");
     renderCards();
   </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
   <script src="js/memo.js"></script>
 </body>
 </html>

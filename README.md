@@ -12,8 +12,8 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 | `today.html` | 本日の見本 | 日替わりで見本を1つ表示(タイトル+説明+エディタ) |
 | `samples.html` | 見本一覧 | カード表示 + カテゴリ/学習済みフィルタ |
 | `sample.html?id=<見本id>` | 見本詳細 | タイトル+説明+ポイント+エディタ |
-| `guide.html` / `guide.html?id=<図解id>` | 図解 | Webのしくみを図で説明 |
-| `terms.html` / `term.html?id=<用語id>` | 用語集 / 用語詳細 | Web開発の用語をカテゴリ・検索つきで解説 |
+| `guide.html?id=<図解id>` | 図解 | Webのしくみを図で説明 |
+| `knowledge.html` / `term.html?id=<用語id>` | 専門知識 / 用語詳細 | 図解と用語をまとめたページ(`terms.html` は転送用) |
 | `growth.html` | 成長の記録 | 連続日数・つぎの成長・証・共有用のがんばりカード |
 | `about.html` | 説明 | クロウルの紹介と、まなびの木の育ち方 |
 | `policy.html` | 規約 | 利用規約とデータの扱い。保存するデータや外部通信を増やしたらここも直す |
@@ -32,6 +32,11 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 ├── js/share.js         … がんばりカード(画像づくりと共有)
 ├── js/growth.js        … 成長の記録(来た日・学んだ数)
 ├── img/icon/           … サイト独自アイコン。画面には絵文字でなく icon("名前") を使う
+├── js/term-details.js  … ★用語のくわしい説明・使われる場面・図・手順
+├── js/glossary.js      … ★ことばの説明。解説で使った専門用語は必ずここに足す
+├── js/detail-page.js   … 見本と用語の説明ページの共通の型
+├── js/ask.js           … 選んだ文字を AI に聞く・検索するメニュー
+├── js/backup.js        … データの引っこし(書き出しと読み込み)
 ├── js/util.js          … 共通の小さな部品(escapeHtml)
 ├── js/memo.js          … 全ページ共通のメモ帳(新しいページでも最後に読み込む)
 ├── deploy.command      … Mac でダブルクリックすると main を push して公開する

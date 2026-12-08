@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>成長の記録 — Web Stack Lab</title>
+  <title>成長の証 — Web Stack Lab</title>
   <meta name="description" content="連続日数や学んだ数、まなびの森の成長を見返せるページ。がんばりカードを作って、保存や共有もできます。">
   <meta name="author" content="Pika1823">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://thikaru.github.io/sample-web-book/growth.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Web Stack Lab">
-  <meta property="og:title" content="成長の記録 — Web Stack Lab">
+  <meta property="og:title" content="成長の証 — Web Stack Lab">
   <meta property="og:description" content="連続日数や学んだ数、まなびの森の成長を見返せるページ。がんばりカードを作って、保存や共有もできます。">
   <meta property="og:url" content="https://thikaru.github.io/sample-web-book/growth.html">
   <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
@@ -27,14 +27,13 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
-    <nav class="site-nav">
-      <a href="index.html">トップ</a>
-      <a href="today.html">本日の見本</a>
-      <a href="samples.html">見本一覧</a>
-      <a href="guide.html">図解</a>
-      <a href="terms.html">用語集</a>
-      <a href="growth.html" class="is-current">成長</a>
-      <a href="playground.html">遊び場</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html" class="is-current"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
   </header>
 
@@ -92,6 +91,12 @@
       <h2 class="home-title"><img class="icon" src="img/icon/picture.svg" alt=""> がんばりカード</h2>
       <p>今の森を1枚の画像にして、保存や投稿ができます。画像はこのブラウザの中で作られ、自分で共有するまで外に送られません。</p>
       <div class="share" id="share"></div>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/save.svg" alt=""> 機種変更のときは</h2>
+      <p>メモや成長の記録を1つのファイルにして、新しい端末へ引っこしできます。</p>
+      <button type="button" class="btn btn-secondary" data-open-backup>データの引っこし</button>
     </section>
 
     <section class="home-box">
@@ -239,6 +244,8 @@
 
     createShareCard($("share"), growth);
   </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
   <script src="js/memo.js"></script>
 </body>
 </html>

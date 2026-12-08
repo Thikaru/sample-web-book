@@ -145,7 +145,7 @@ function celebrate(growth) {
     <h2>木が「${stage.name}」に育った!</h2>
     <p>${stage.news}。<br>ほほう、ようがんばったのう。</p>
     <form method="dialog"><button class="btn btn-primary">つづける</button></form>
-    <p class="celebrate-link"><a href="growth.html">成長の記録を見る</a></p>`;
+    <p class="celebrate-link"><a href="growth.html">成長の証を見る</a></p>`;
   dialog.addEventListener("close", () => dialog.remove());
   document.body.append(dialog);
   dialog.showModal();

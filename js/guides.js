@@ -7,6 +7,8 @@
  *   icon     : アイコン名(img/icon/ の中のファイル名)
  *   title    : タイトル
  *   summary  : 一覧カードに出す短い説明
+ *   short    : ひとことで言うと(詳細ページの最初に出す)
+ *   handson  : 自分でたしかめる手順 { title, steps }
  *   sections : 章の配列
  *     heading : 見出し
  *     image   : 図のファイル名(img/guide/ の中)
@@ -19,6 +21,8 @@
 const GUIDES = [
   {
     id: "page-load",
+    short: "ブラウザが「ページの住所」を調べて、持っているコンピューターに「ください」とお願いしています。",
+    handson: { title: "本物のやりとりを見てみよう(PC)", steps: ["好きなサイトを Chrome で開き、F12(Mac は ⌘ + Option + I)を押す", "「Network(ネットワーク)」を選び、ページを再読み込みする", "たくさんの行が出たら、それがブラウザのお願いした数"] },
     icon: "globe",
     title: "URLを開いてからページが届くまで",
     summary: "リンクを押したあと、ブラウザは誰と何を話しているの? 一瞬のあいだの会話を図で追いかけます。",
@@ -57,6 +61,8 @@ const GUIDES = [
   },
   {
     id: "browser-rendering",
+    short: "文字で書かれた設計図を読み、場所を決めて、色をぬり、重ねて画面に出しています。",
+    handson: { title: "描き直しを体験しよう(PC)", steps: ["好きな文字を右クリックして「検証」を選ぶ", "Styles の element.style に color: red と書き足す", "文字の色が変わったら、ブラウザが描き直した証拠"] },
     icon: "palette",
     title: "ブラウザが画面を描くしくみ",
     summary: "ただの文字だった HTML と CSS が、色や形のある画面に変わるまでの工程をのぞいてみます。",
@@ -95,6 +101,8 @@ const GUIDES = [
   },
   {
     id: "web-roles",
+    short: "HTML は骨組み、CSS は見た目、JavaScript は動き。大事なデータは、見えないところにあるサーバーが守ります。",
+    handson: { title: "ブラウザに残ったデータを見よう(PC)", steps: ["このサイトを Chrome で開き、F12(Mac は ⌘ + Option + I)を押す", "「Application(アプリケーション)」の Local storage を開く", "sws-growth という名前で、あなたの来た日が残っていることを確かめる"] },
     icon: "puzzle",
     title: "HTML・CSS・JS とサーバーの役割分担",
     summary: "それぞれ何の係? データはどこに残る? Web を作る部品の担当を図で整理します。",

@@ -26,32 +26,22 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
-    <nav class="site-nav">
-      <a href="index.html">トップ</a>
-      <a href="today.html">本日の見本</a>
-      <a href="samples.html" class="is-current">見本一覧</a>
-      <a href="guide.html">図解</a>
-      <a href="terms.html">用語集</a>
-      <a href="growth.html">成長</a>
-      <a href="playground.html">遊び場</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html" class="is-current"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
   </header>
 
-  <main class="page page-wide">
+  <main class="page detail-page">
     <p style="margin: 0 0 16px;">
-      <a href="samples.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← 見本一覧へ戻る</a>
+      <a href="samples.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← コード見本へ戻る</a>
     </p>
 
-    <div class="sample-head" id="sampleHead"></div>
-    <p class="sample-description" id="sampleDescription"></p>
-    <ul class="sample-points" id="samplePoints"></ul>
-    <div id="sampleDetail"></div>
-
-    <p style="margin: 0 0 20px;">
-      <button class="learned-btn" id="learnedBtn"></button>
-    </p>
-
-    <div id="editor"></div>
+    <div id="detail"></div>
   </main>
 
   <footer class="site-footer">
@@ -70,12 +60,17 @@
   <script src="js/data.js"></script>
   <script src="js/details.js"></script>
   <script src="js/editor.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/detail-page.js"></script>
   <script src="js/sample-page.js"></script>
   <script>
     // URLの ?id=xxx から表示する見本を決める
     const id = new URLSearchParams(location.search).get("id");
     renderSamplePage(findSample(id));
   </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
   <script src="js/memo.js"></script>
 </body>
 </html>
