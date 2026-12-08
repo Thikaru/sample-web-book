@@ -133,13 +133,16 @@ document.querySelector("#add").addEventListener("click", () => {
   },
   api: {
     more: [
-      ["中身を知らなくても使える", "天気アプリを作る人は、気象の計算方法を知らなくてもかまいません。「東京の天気をください」と決められた形でお願いすれば、答えが返ってきます。"],
-      ["HTTP メソッド(操作の種類)", "Web API では、やりたいことを HTTP のメソッドで表すことが多いです。GET は取得、POST は追加、PUT や PATCH は更新、DELETE は削除です。"],
-      ["使うときの約束", "使うために API キーという合言葉が必要なことがあります。「1分に60回まで」のような回数の制限もあります。使う前に、公式の説明書(ドキュメント)を読みましょう。"],
+      ["API の種類", { image: "api-kinds.svg", alt: "Unity、iOS、Android、ブラウザのAPIは端末の中で呼び出し、Web APIはHTTPでネットワーク越しに呼び出すという分類" }, "どの API も「決められた形で呼び出すと、中の機能を使える」という点は同じです。ちがうのは、呼び出す方法と、機能が動く場所です。", "端末の中の API でも、地図や課金のように、その先でサーバーと通信するものがあります。"],
+      ["Web API", { image: "api-window.svg", alt: "天気アプリがWeb APIにGETリクエストを送り、サーバー内部のプログラムが処理してJSONを返す流れ" }, "URL に HTTP リクエスト(要求)を送り、JSON(データの書き方の一つ)などで結果を受け取ります。やりたいことは HTTP メソッドで表すことが多く、GET は取得、POST は追加、PUT や PATCH は更新、DELETE は削除です。", "ネットワークを使うので、遅れたり、失敗したりすることを前提に作ります。"],
+      ["Unity の API", "Unity では、UnityEngine などに用意されたクラスやメソッドを、C# のスクリプトから呼び出します。Transform は位置や向き、Rigidbody は物理の動き、AudioSource は音を扱います。Start や Update は逆に、Unity のほうから呼び出してくれる決まった名前のメソッドです。", "Unity の説明書では「スクリプティング API」と呼ばれています。"],
+      ["iOS の API", "Apple は、機能ごとにフレームワークというまとまりで API を提供しています。画面は SwiftUI や UIKit、カメラは AVFoundation、位置情報は Core Location です。Swift や Objective-C から呼び出します。", "使える API は iOS のバージョンによって変わります。新しい API は if #available で、使えるかを確かめてから呼び出します。"],
+      ["Android の API", "Android では、OS の機能を Kotlin や Java から呼び出します。よく使う機能は、Jetpack というライブラリ集でも提供されます。カメラなら CameraX です。", "OS のバージョンごとに「API レベル」という番号があります。たとえば Android 14 は API レベル 34 です。ここでの API レベルは、使える API の世代を表します。"],
+      ["Unity からスマホの機能を使うと", { image: "api-unity-mobile.svg", alt: "C#スクリプトがUnityのAPIからUnityエンジンを通してOSのAPIを使う道と、ネイティブプラグインからOSのAPIを使う道" }, "カメラや画面の表示など、Unity が用意した API で済むものは、エンジンが iOS や Android のちがいを引き受けてくれます。", "Unity に無い機能は、ネイティブプラグイン(iOS や Android 用に書いた部品)を作り、C# から呼び出します。このときは、Unity の API だけでなく、それぞれの OS の API も調べる必要があります。"],
+      ["SDK・ライブラリ・フレームワークとのちがい", "API は「呼び出し方の取り決めと呼び出し口」です。ライブラリは、呼び出して使う処理の集まり。フレームワークは、アプリの骨組み。SDK は、それらと道具や説明書をまとめた開発キットです。", "つまり、ライブラリや SDK を使うときも、その API を通して機能を呼び出しています。"],
     ],
-    uses: ["地図や天気を自分のサイトに表示するとき", "「Google でログイン」のように、他のサービスの機能を使うとき", "スマホアプリと Web サイトで、同じデータを使うとき"],
-    figure: ["api-window.svg", "天気アプリがAPIという窓口に東京の天気をたずね、晴れ18度という答えを受け取る様子"],
-    handson: { title: "API の返事を見てみよう", steps: ["新しいタブで https://api.github.com/zen を開く", "英語のひとことが表示されたら、それが API の返事", "少し待って再読み込みすると、ちがう言葉になることもある"] },
+    uses: ["天気や地図のデータを、サーバーから受け取るとき(Web API)", "Unity で、キャラクターを動かしたり音を鳴らしたりするとき", "iOS や Android のアプリで、カメラ・通知・位置情報を使うとき", "Web ページで、ボタンを押して文字をコピーするとき(ブラウザの API)"],
+    handson: { title: "Web API の応答を見てみよう", steps: ["新しいタブで https://api.github.com/zen を開く", "英語のひとことが表示されたら、それが Web API の応答", "Unity や iOS、Android の API は、公式の説明書で「Transform」「Core Location」「CameraX」などを検索すると、呼び出し方を見られる"] },
   },
   database: {
     more: [

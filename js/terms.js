@@ -168,25 +168,32 @@ title.textContent = "こんにちは!";`,
     id: "api",
     difficulty: 1,
     term: "API",
-    reading: "エーピーアイ / Application Programming Interface",
+    reading: "エーピーアイ / Application Programming Interface / Web API / SDK / Unity / iOS / Android",
     category: "バックエンド",
     level: "基礎",
     date: "2026-12-08",
-    summary: "プログラム同士がやりとりするための「窓口」。中の仕組みを知らなくても機能を使える。",
+    summary: "プログラムから、ほかのソフトやサービスの機能を使うための「呼び出し方の取り決め」と、その呼び出し口。",
     description:
-      "レストランで注文すれば、厨房の中を知らなくても料理が届きます。API はその注文窓口のようなもので、決められた形式で頼むと、決められた形式で結果が返ってきます。HTTP を使ってデータをやりとりするものは Web API と呼ばれ、JSON という形式がよく使われます。",
+      "API は、Web だけの言葉ではありません。Unity で物を動かす、iPhone で位置情報を調べる、Android でカメラを使う、サーバーから天気のデータをもらう。どれも、決められた名前と形で呼び出すと、相手の機能を使えます。この呼び出し方の取り決め(インターフェース)が API です。「API」とだけ言うと、Web の仕事では Web API を、アプリやゲームの開発では OS やエンジンの API を指すことが多いので、どの API の話かを確かめましょう。",
     points: [
-      "「API を叩く」は、API にリクエストを送るという意味の言い回し",
-      "Canvas API(絵を描く機能)や Clipboard API(コピーの機能)のように、ブラウザが用意した機能の窓口も API と呼ぶ",
-      "秘密の API キーをフロントエンドのコードに書くと、誰でも見られてしまう",
+      "Web API は HTTP(Web の通信の決まり)で、ネットワーク越しに呼び出す。Unity・iOS・Android の API は、主に端末の中で、クラスや関数(メソッド)として呼び出す",
+      "SDK(開発キット)は、API を使うためのライブラリ・道具・説明書などをまとめたもの。API と SDK は同じではない",
+      "カメラや位置情報などの API には、利用者の許可(パーミッション)が必要なものがある",
+      "Web API の秘密のキーは、アプリやブラウザ側のコードに入れると取り出される。サーバー側に置く",
     ],
-    example: `// リクエスト
-GET /api/users/1
+    example: `// Web API(HTTP で呼び出す)
+const res = await fetch("https://example.com/api/weather");
 
-// レスポンス(JSON)
-{ "id": 1, "name": "さくら" }`,
-    related: ["http-https", "status-code", "database"],
-    samples: ["js-fetch-api"],
+// Unity の API(C#)— 物に力を加える
+rb.AddForce(Vector3.up * 5f, ForceMode.Impulse);
+
+// iOS の API(Swift)— 位置情報の許可を求める
+locationManager.requestWhenInUseAuthorization()
+
+// Android の API(Kotlin)— 短いメッセージを出す
+Toast.makeText(context, "保存しました", Toast.LENGTH_SHORT).show()`,
+    related: ["http-https", "status-code", "framework-library", "secrets"],
+    samples: ["js-fetch-api", "js-clipboard-copy"],
   },
   {
     id: "database",

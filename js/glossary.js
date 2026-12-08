@@ -17,7 +17,7 @@ const GLOSSARY = [
   ["レスポンシブデザイン|レスポンシブ", "画面の幅に合わせて、並び方や大きさを変える作り方。", "term.html?id=responsive-design"],
   ["フレームワーク", "開発の流れごと用意された骨組み。", "term.html?id=framework-library"],
   ["ライブラリ", "よく使う処理をまとめた、必要なときに使う道具。", "term.html?id=framework-library"],
-  ["API", "プログラム同士がやりとりする窓口。ブラウザの機能を使う窓口も API と呼ぶ。", "term.html?id=api"],
+  ["API", "ほかのソフトやサービスの機能を使うための、呼び出し方の取り決めと呼び出し口。Web、OS、Unity などにある。", "term.html?id=api"],
   ["データベース", "データを整理して保存し、すばやく探せるようにする仕組み。", "term.html?id=database"],
   ["SQL", "データベースに命令するための言語。", "term.html?id=database"],
   ["XSS", "他人のスクリプトが、見た人のブラウザで動いてしまう弱点。", "term.html?id=xss"],
@@ -216,6 +216,13 @@ const GLOSSARY = [
   ["Docker", "アプリを、必要なライブラリなどと一緒にコンテナとして動かす道具。", "term.html?id=docker"],
   ["WSL 2", "Windows で Linux を動かす機能。軽量な仮想マシンの中で、本物の Linux カーネルが動く。", "term.html?id=docker"],
   ["ステージングエリア", "次のコミットに入れる変更を置いておく場所。", "term.html?id=git-github"],
+  ["Web API", "HTTP を使い、ネットワーク越しに呼び出す API。ブラウザの機能を使う API を指すこともある。", "term.html?id=api"],
+  ["SDK", "API を使うためのライブラリ・道具・説明書などをまとめた開発キット。", "term.html?id=api"],
+  ["API レベル", "Android の OS のバージョンに対応する番号。使える API の世代を表す。", "term.html?id=api"],
+  ["ネイティブプラグイン", "iOS や Android などの OS 専用に書いた部品。Unity などから呼び出して使う。", "term.html?id=api"],
+  ["Unity", "ゲームや 3D アプリを作るための開発ソフト(ゲームエンジン)。"],
+  ["Jetpack", "Google が提供する、Android アプリ開発用のライブラリ集。"],
+  ["非推奨", "まだ使えることもあるが、今後はやめて別の方法に変えるよう勧められている状態。"],
   ["IME", "日本語などを変換して入力するためのソフト。"],
 ];
 
