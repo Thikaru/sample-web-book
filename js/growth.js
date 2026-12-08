@@ -33,6 +33,59 @@ function saveDays(days) {
   }
 }
 
+/** n 日ずらした日付 */
+function shiftDay(date, n) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
+
+/** 今の連続日数と、いちばん長かった連続日数 */
+function getStreak(days) {
+  let streak = 0;
+  while (dateKey(shiftDay(new Date(), -streak)) in days) streak++;
+
+  let best = 0;
+  let run = 0;
+  let before = "";
+  Object.keys(days).sort().forEach((key) => {
+    const [y, m, d] = key.split("-").map(Number);
+    run = dateKey(new Date(y, m - 1, d - 1)) === before ? run + 1 : 1;
+    best = Math.max(best, run);
+    before = key;
+  });
+  return { streak, best };
+}
+
+/** 1日あたりのしずくの平均(最近14日。始めたばかりなら、始めてからの日数) */
+function getPace(days) {
+  const first = Object.keys(days).sort()[0];
+  let total = 0;
+  let count = 0;
+  for (; count < 14; count++) {
+    const key = dateKey(shiftDay(new Date(), -count));
+    if (key < first) break;
+    if (key in days) total += DROPS.visit + days[key];
+  }
+  return count ? total / count : DROPS.visit;
+}
+
+/** がんばりの証の一覧 */
+function getMedals({ visits, best, samples, terms }) {
+  return [
+    ["calendar", "はじめの一歩", visits, 1, "日"],
+    ["calendar", "森の常連", visits, 7, "日"],
+    ["calendar", "森の住人", visits, 30, "日"],
+    ["calendar", "森の守り人", visits, 100, "日"],
+    ["star", "3日つづけた", best, 3, "日連続"],
+    ["star", "7日つづけた", best, 7, "日連続"],
+    ["flask", "見本デビュー", samples, 1, "件"],
+    ["flask", "見本の達人", samples, 10, "件"],
+    ["flask", "見本の賢者", samples, 50, "件"],
+    ["flask", "クロウルの弟子", samples, 100, "件"],
+    ["glossary", "ことば集め", terms, 1, "語"],
+    ["glossary", "ことば博士", terms, 10, "語"],
+  ].map(([name, label, now, goal, unit]) => ({ name, label, now, goal, unit, got: now >= goal }));
+}
+
 /** 今の成長のようすをまとめて返す */
 function getGrowth() {
   const days = { [dateKey()]: 0, ...readStore(GROWTH_KEY, {}) };
@@ -45,7 +98,7 @@ function getGrowth() {
   const next = TREE_STAGES[stage + 1];
   const from = TREE_STAGES[stage].need;
   return {
-    days, visits, samples, terms, drops, stage, next,
+    days, visits, samples, terms, drops, stage, next, ...getStreak(days), pace: getPace(days),
     progress: next ? (drops - from) / (next.need - from) : 1,
     rest: next ? next.need - drops : 0,
     today: DROPS.visit + days[dateKey()],
@@ -91,7 +144,8 @@ function celebrate(growth) {
     <div class="celebrate-picture">${forestSvg(growth, "690 60 600 600")}</div>
     <h2>木が「${stage.name}」に育った!</h2>
     <p>${stage.news}。<br>ほほう、ようがんばったのう。</p>
-    <form method="dialog"><button class="btn btn-primary">つづける</button></form>`;
+    <form method="dialog"><button class="btn btn-primary">つづける</button></form>
+    <p class="celebrate-link"><a href="growth.html">成長の記録を見る</a></p>`;
   dialog.addEventListener("close", () => dialog.remove());
   document.body.append(dialog);
   dialog.showModal();

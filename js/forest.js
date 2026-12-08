@@ -220,6 +220,7 @@ const forestSvg = (() => {
         <linearGradient id="${uid}bark"><stop stop-color="#c48d60"/><stop offset=".5" stop-color="#a8724b"/><stop offset="1" stop-color="#83563a"/></linearGradient>
         <linearGradient id="${uid}water" x2="0" y2="1"><stop stop-color="#bdeafd"/><stop offset="1" stop-color="#62bdec"/></linearGradient>
       </defs>
+      <rect y="-1200" width="1400" height="1201" fill="${stage > 3 ? "#8fd3fb" : "#b5e3fb"}"/>
       <rect width="1400" height="660" fill="url(#${uid}sky)"/>
       <circle cx="1220" cy="110" r="190" fill="url(#${uid}sun)"/><circle cx="1220" cy="110" r="44" fill="#ffe27a"/>
       ${stage === 5 ? rainbow() : ""}

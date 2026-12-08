@@ -33,6 +33,7 @@
       <a href="samples.html">見本一覧</a>
       <a href="guide.html">図解</a>
       <a href="terms.html">用語集</a>
+      <a href="growth.html">成長</a>
       <a href="playground.html">遊び場</a>
     </nav>
   </header>
@@ -50,6 +51,7 @@
       <ul>
         <li>来た日と、しずくの記録</li>
         <li>「学んだ!」「おぼえた!」のチェック</li>
+        <li>がんばりカードの名前、ひとこと、配置</li>
         <li>メモの内容と、メモ帳の開閉状態</li>
         <li>遊び場で書いたコード</li>
       </ul>
@@ -71,6 +73,9 @@
       </ul>
       <p>エディタや遊び場に、外部と通信するコードを自分で書いた場合は、そのコードのとおりに通信します。</p>
 
+      <h3>がんばりカードの共有</h3>
+      <p>カードの画像は、ブラウザの中で作られます。自分で共有や投稿をしたときだけ、選んだアプリやサービス(X、Instagram など)に画像と投稿文が渡ります。名前は、本名ではなくニックネームがおすすめです。</p>
+
       <h3>記録を消す</h3>
       <p>このブラウザに保存された記録、メモ、遊び場のコードをすべて消します。</p>
       <p><button type="button" class="control-btn is-danger" id="clearData">すべての記録を消す</button> <span id="clearStatus" role="status"></span></p>
@@ -85,7 +90,7 @@
       <h3>コードとイラスト</h3>
       <ul>
         <li>見本のコードは、学習や自分の制作に自由に使えます。連絡やクレジットは不要です。</li>
-        <li>クロウルなどのイラスト、アイコン、解説文を、許可なく転載・再配布・販売することはご遠慮ください。</li>
+        <li>クロウルなどのイラスト、アイコン、解説文を、許可なく転載・再配布・販売することはご遠慮ください。がんばりカードの画像は、自由に投稿できます。</li>
         <li>見本の中で読み込んでいる外部の画像や動画などは、それぞれの提供元の条件に従ってください。</li>
       </ul>
 
@@ -124,7 +129,7 @@
       if (!confirm("このブラウザの記録、メモ、遊び場のコードをすべて消します。元に戻せません。よろしいですか?")) return;
       const status = document.getElementById("clearStatus");
       try {
-        ["sws-growth", "sws-learned", "sws-learned-terms", "sws-memos", "sws-memo-ui", "sws-playground"].forEach((key) =>
+        ["sws-growth", "sws-learned", "sws-learned-terms", "sws-memos", "sws-memo-ui", "sws-playground", "sws-share"].forEach((key) =>
           localStorage.removeItem(key)
         );
         status.textContent = "消しました。ページを読み込み直します。";

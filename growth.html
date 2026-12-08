@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成長の記録 — Web Stack Lab</title>
+  <meta name="description" content="連続日数や学んだ数、まなびの森の成長を見返せるページ。がんばりカードを作って、保存や共有もできます。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/growth.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="成長の記録 — Web Stack Lab">
+  <meta property="og:description" content="連続日数や学んだ数、まなびの森の成長を見返せるページ。がんばりカードを作って、保存や共有もできます。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/growth.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="guide.html">図解</a>
+      <a href="terms.html">用語集</a>
+      <a href="growth.html" class="is-current">成長</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-forest" id="heroForest"></div>
+    <div class="hero-text">
+      <h1>まなびの森</h1>
+      <p id="forestNews"></p>
+      <a class="btn btn-primary" href="#card"><img class="icon" src="img/icon/picture.svg" alt=""> がんばりカードを作る</a>
+    </div>
+    <div class="hero-status">
+      <div class="hero-talk"><span id="crowlNow"></span><p id="crowlTalk"></p></div>
+      <p class="tree-name">まなびの木 <span id="treeStage"></span></p>
+      <div class="progress-bar"><div class="progress-fill" id="treeBar"></div></div>
+      <p class="tree-rest" id="treeRest"></p>
+    </div>
+  </section>
+
+  <main class="page home">
+    <section class="home-columns">
+      <div class="home-box streak-box">
+        <h2 class="home-title"><img class="icon" src="img/icon/star.svg" alt=""> つづいている日数</h2>
+        <p class="streak-now"><strong id="streakNow"></strong> 日連続</p>
+        <ol class="streak-week" id="streakWeek"></ol>
+        <p class="calendar-note" id="streakNote"></p>
+      </div>
+      <div class="home-box next-box" id="nextBox"></div>
+    </section>
+
+    <section class="home-columns">
+      <div class="home-box">
+        <div class="calendar-head">
+          <h2 class="home-title"><img class="icon" src="img/icon/calendar.svg" alt=""> あしあと</h2>
+          <button type="button" id="prevMonth" aria-label="前の月">‹</button>
+          <span id="monthLabel"></span>
+          <button type="button" id="nextMonth" aria-label="次の月">›</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="calendar-note"><img class="icon" src="img/icon/drop.svg" alt=""> 来た日　<img class="icon" src="img/icon/star.svg" alt=""> 学んだ日</p>
+      </div>
+
+      <div class="home-box">
+        <h2 class="home-title"><img class="icon" src="img/icon/drop.svg" alt=""> これまでの成長</h2>
+        <dl class="home-stats" id="homeStats"></dl>
+        <p class="calendar-note">しずくは、お休みしても減りません。<a href="about.html">しずくと木の育て方</a></p>
+      </div>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/trophy.svg" alt=""> がんばりの証 <small id="medalCount"></small></h2>
+      <ul class="medals" id="medals"></ul>
+    </section>
+
+    <section class="home-box" id="card">
+      <h2 class="home-title"><img class="icon" src="img/icon/picture.svg" alt=""> がんばりカード</h2>
+      <p>今の森を1枚の画像にして、保存や投稿ができます。画像はこのブラウザの中で作られ、自分で共有するまで外に送られません。</p>
+      <div class="share" id="share"></div>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/sprout.svg" alt=""> まなびの森アルバム</h2>
+      <ol class="album" id="album"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    一歩ずつでよい。森は、ちゃんと見ておるよ。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/share.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const growth = getGrowth();
+    const stage = TREE_STAGES[growth.stage];
+    $("forestNews").textContent = stage.news;
+
+    /* クロウルのひとことと、木の今 */
+    const talks = ["ほほう、今日も励んでおるな", "ひとつ覚えれば、りっぱな一歩じゃ", "コードは壊して覚えるものじゃよ", "昨日のおぬしより、もの知りじゃな", "「わからぬ」は、伸びしろじゃ"];
+    $("crowlTalk").textContent =
+      growth.visits === 1 ? "わしはクロウル。よく来たのう" : `${talks[growth.visits % talks.length]}`;
+    $("crowlNow").innerHTML = crowlFace();
+
+    // せまい画面では、木のまわりを大きく映す
+    const narrow = matchMedia("(max-width: 600px)");
+    const paintForest = () => {
+      $("heroForest").innerHTML = forestSvg(growth, narrow.matches ? "690 60 600 600" : undefined);
+    };
+    narrow.addEventListener("change", paintForest);
+    paintForest();
+    $("treeStage").textContent = stage.name;
+    $("treeBar").style.width = Math.max(4, growth.progress * 100) + "%";
+    $("treeRest").textContent = growth.next
+      ? `今日 +${growth.today} しずく・「${growth.next.name}」まで あと ${growth.rest}`
+      : `今日 +${growth.today} しずく・大樹になった!`;
+
+    /* 連続日数と、この1週間 */
+    $("streakNow").textContent = growth.streak;
+    $("streakNote").textContent = `いちばん長い記録は ${growth.best}日連続。とぎれても、森はそのまま残ります。`;
+    $("streakWeek").innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const day = shiftDay(new Date(), i - 6);
+      const learned = growth.days[dateKey(day)];
+      const label = learned === undefined ? "お休み" : learned ? "学んだ日" : "来た日";
+      return `<li><img src="img/icon/${learned === undefined ? "circle" : learned ? "star" : "drop"}.svg" alt="${label}"><small>${i === 6 ? "今日" : "日月火水木金土"[day.getDay()]}</small></li>`;
+    }).join("");
+
+    /* つぎの成長の見通し */
+    const daysLeft = (need, pace) => Math.max(1, Math.ceil((need - growth.drops) / pace));
+    if (growth.next) {
+      const left = daysLeft(growth.next.need, growth.pace);
+      const date = shiftDay(new Date(), left);
+      const fast = daysLeft(growth.next.need, DROPS.visit + DROPS.sample);
+      const later = TREE_STAGES.slice(growth.stage + 2);
+      $("nextBox").innerHTML = `
+        <h2 class="home-title">${icon("sprout")} つぎの成長まで</h2>
+        <div class="next-main">
+          <div class="album-picture">${forestSvg({ ...growth, stage: growth.stage + 1, progress: 0 }, "690 60 600 600")}</div>
+          <div>
+            <p class="next-days">あと <strong>${left}</strong> 日くらい</p>
+            <p><b>「${growth.next.name}」になる</b><br>${growth.next.news}</p>
+          </div>
+        </div>
+        <p class="calendar-note">最近のペース(1日 ${growth.pace.toFixed(1)} しずく)で、${date.getMonth() + 1}月${date.getDate()}日ごろの見こみです。毎日来て見本を1つ学ぶと、あと ${fast}日。</p>
+        ${later.length ? `<ul class="next-later">${later.map((s) => `<li>「${s.name}」<span>あと ${daysLeft(s.need, growth.pace)} 日くらい</span></li>`).join("")}</ul>` : ""}`;
+    } else {
+      $("nextBox").innerHTML = `<h2 class="home-title">${icon("sprout")} まなびの大樹、完成!</h2><p>これからも、学ぶたびに花とあかりが増えていきます。</p>`;
+    }
+
+    /* あしあとカレンダー */
+    let shown = new Date();
+    shown = new Date(shown.getFullYear(), shown.getMonth(), 1);
+
+    function paintCalendar() {
+      const year = shown.getFullYear();
+      const month = shown.getMonth();
+      $("monthLabel").textContent = `${year}年${month + 1}月`;
+      const cells = [..."日月火水木金土"].map((w) => `<span class="calendar-week">${w}</span>`);
+      for (let i = 0; i < shown.getDay(); i++) cells.push("<span></span>");
+      for (let d = 1; d <= new Date(year, month + 1, 0).getDate(); d++) {
+        const key = dateKey(new Date(year, month, d));
+        const learned = growth.days[key];
+        const visited = learned !== undefined;
+        const label = visited ? `${d}日 ${learned ? "学んだ日" : "来た日"}` : `${d}日`;
+        cells.push(`<span class="calendar-day${key === dateKey() ? " is-today" : ""}" role="img" aria-label="${label}">${
+          visited ? `<img src="img/icon/${learned ? "star" : "drop"}.svg" alt="">` : d
+        }</span>`);
+      }
+      $("calendar").innerHTML = cells.join("");
+      $("nextMonth").disabled = dateKey().startsWith(dateKey(shown).slice(0, 7));
+    }
+    $("prevMonth").addEventListener("click", () => {
+      shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
+      paintCalendar();
+    });
+    $("nextMonth").addEventListener("click", () => {
+      shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+      paintCalendar();
+    });
+    paintCalendar();
+
+    /* これまでの成長 */
+    const stat = (name, label, value, unit) =>
+      `<div><dt>${icon(name)}${label}</dt><dd>${value}<small>${unit}</small></dd></div>`;
+    $("homeStats").innerHTML =
+      stat("drop", "しずく", growth.drops, "こ") +
+      stat("calendar", "来た日", growth.visits, "日") +
+      stat("books", "学んだ見本", growth.samples, `/ ${SAMPLES.length}`) +
+      stat("glossary", "おぼえた用語", growth.terms, `/ ${TERMS.length}`);
+
+    /* がんばりの証 */
+    const medals = getMedals(growth);
+    $("medalCount").textContent = `${medals.filter((m) => m.got).length} / ${medals.length}`;
+    $("medals").innerHTML = medals
+      .map(({ name, label, now, goal, unit, got }) => `
+        <li class="${got ? "is-got" : ""}">
+          <span class="medal"><img src="img/icon/${name}.svg" alt=""></span>
+          <strong>${label}</strong><small>${got ? `${goal}${unit} 達成!` : `${now} / ${goal}${unit}`}</small>
+        </li>`)
+      .join("");
+
+    /* 森のアルバム(まだの景色は、ぼかしておく) */
+    const pastCounts = [[1, 0, 0], [3, 1, 1], [9, 4, 2], [20, 8, 3], [45, 18, 5], [90, 40, 9]];
+    $("album").innerHTML = TREE_STAGES.map((s, i) => {
+      const locked = i > growth.stage;
+      const [visits, samples, terms] = pastCounts[i];
+      const view = i === growth.stage ? growth : { stage: i, progress: 1, visits, samples, terms };
+      return `<li class="${locked ? "is-locked" : i === growth.stage ? "is-now" : ""}">
+        <div class="album-picture">${forestSvg(view, "690 60 600 600")}${locked ? `<span>あと ${s.need - growth.drops} しずく</span>` : ""}</div>
+        <strong>${locked ? "???" : s.name}${i === growth.stage ? " <em>いまここ</em>" : ""}</strong>
+        <small>${locked ? "どんな景色かな?" : s.news}</small></li>`;
+    }).join("");
+
+    createShareCard($("share"), growth);
+  </script>
+  <script src="js/memo.js"></script>
+</body>
+</html>
