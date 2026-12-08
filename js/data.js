@@ -11651,6 +11651,185 @@ radios.forEach((radio) => {
 
 apply("light dark");`,
   },
+  {
+    id: "js-keyboard-events",
+    title: "キーボードイベント — keydown と event.key で矢印キー・Enter に反応する",
+    category: "JS",
+    level: "基礎",
+    date: "2026-12-08",
+    summary:
+      "押されたキーを event.key で調べて、矢印キーで動くキャラクターと Enter で追加できるメモを作ります。日本語入力の「変換確定 Enter」で誤送信しないコツも。",
+    description:
+      "キーが押されると keydown、離されると keyup イベントが発生します。どのキーかは event.key(入力される文字やキーの名前)で調べるのが基本で、キーボード上の物理的な位置を知りたいときは event.code を使います。たとえば Shift を押しながら A キーを押すと、一般的な配列では key は \"A\"、code は \"KeyA\" です。古い記事でよく見る keyCode は非推奨なので、新しいコードでは原則 key か code を選びましょう。もうひとつ、日本語のサイトで大切なのが変換中の Enter です。漢字変換を確定する Enter でも keydown は発生するため、event.isComposing を確認しないと「変換を確定しただけなのに送信された!」という事故が起きます。",
+    points: [
+      "event.key は「何のキーか」(\"a\"・\"Enter\"・\"ArrowUp\")、event.code は「どの位置のキーか」(\"KeyA\")。文字やショートカットの判定は key、WASD 移動のように位置が大事なゲーム操作は code が向いている",
+      "矢印キーにはスクロールという標準の動作がある。自分で使うときだけ event.preventDefault() で止め、Ctrl / Alt / ⌘ との組み合わせはブラウザの操作を奪わないよう手を出さない",
+      "Enter で送信する入力欄では event.isComposing が true なら何もしない。Safari では変換確定の Enter で false になることがあるため、例外的に keyCode === 229 も一緒に確認するのが定番",
+      "keydown はフォーカスのある要素で発生し、親へ伝わっていく。div で受け取りたいときは tabindex=\"0\" を付けてフォーカスできるようにする",
+    ],
+    html: `<section class="panel">
+  <h2>① 矢印キーで動かす</h2>
+  <p class="hint">下の枠をクリック(または Tab で選択)してから、矢印キーを押してみよう</p>
+  <div class="field" id="field" tabindex="0" role="group" aria-label="矢印キーでネコを動かす枠">
+    <span class="cat" id="cat">🐱</span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>② Enter でメモを追加</h2>
+  <label for="memo">日本語を変換して、確定の Enter では追加されないことを確認!</label>
+  <input id="memo" type="text" placeholder="例:牛乳を買う" autocomplete="off">
+  <ul id="list"></ul>
+</section>
+
+<section class="panel">
+  <h2>最後に押したキー</h2>
+  <dl class="log">
+    <div><dt>key</dt><dd id="logKey">—</dd></div>
+    <div><dt>code</dt><dd id="logCode">—</dd></div>
+    <div><dt>isComposing</dt><dd id="logComposing">—</dd></div>
+  </dl>
+</section>`,
+    css: `body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f1f5f9;
+}
+.panel {
+  max-width: 420px;
+  margin: 0 auto 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+}
+h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.hint,
+label {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.field {
+  /* 1マス 40px × 横7マス・縦4マス */
+  position: relative;
+  width: 280px;
+  height: 160px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: repeating-conic-gradient(#dcfce7 0 25%, #bbf7d0 0 50%) 0 0 / 80px 80px;
+}
+/* フォーカス中 = キー操作を受け付けている合図 */
+.field:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+.cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  font-size: 26px;
+  line-height: 40px;
+  text-align: center;
+  transition: translate 0.12s;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  font: inherit;
+}
+ul {
+  margin: 10px 0 0;
+  padding-left: 1.4em;
+  overflow-wrap: anywhere;
+}
+.log {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+}
+.log dt {
+  font-size: 0.75rem;
+  color: #475569;
+}
+.log dd {
+  margin: 4px 0 0;
+  font-family: monospace;
+  font-weight: bold;
+}`,
+    js: `// ① 矢印キーで動かす -------------------------------
+const field = document.getElementById("field");
+const cat = document.getElementById("cat");
+const COLS = 7;
+const ROWS = 4;
+let x = 3;
+let y = 1;
+
+// キーの名前 → [横の移動, 縦の移動]
+const moves = new Map([
+  ["ArrowUp", [0, -1]],
+  ["ArrowDown", [0, 1]],
+  ["ArrowLeft", [-1, 0]],
+  ["ArrowRight", [1, 0]],
+]);
+
+function draw() {
+  cat.style.translate = x * 40 + "px " + y * 40 + "px";
+}
+
+field.addEventListener("keydown", (event) => {
+  // Alt+← (戻る)など、ブラウザの操作は邪魔しない
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+  const move = moves.get(event.key);
+  if (!move) return; // 矢印キー以外は何もしない
+
+  event.preventDefault(); // 矢印キーでページがスクロールするのを止める
+  x = Math.min(COLS - 1, Math.max(0, x + move[0]));
+  y = Math.min(ROWS - 1, Math.max(0, y + move[1]));
+  draw();
+});
+
+// ② Enter でメモを追加 -----------------------------
+const memo = document.getElementById("memo");
+const list = document.getElementById("list");
+
+memo.addEventListener("keydown", (event) => {
+  // 日本語の変換中なら無視(229 は Safari 対策)
+  if (event.isComposing || event.keyCode === 229) return;
+  if (event.key !== "Enter") return;
+
+  const text = memo.value.trim();
+  if (text === "") return;
+
+  const li = document.createElement("li");
+  li.textContent = text;
+  list.append(li);
+  memo.value = "";
+});
+
+// 押されたキーの情報を表示 -------------------------
+document.addEventListener("keydown", (event) => {
+  // スペースキーの key は " " なので、見えるように言いかえる
+  document.getElementById("logKey").textContent =
+    event.key === " " ? "(スペース)" : event.key;
+  document.getElementById("logCode").textContent = event.code || "(なし)";
+  document.getElementById("logComposing").textContent = event.isComposing;
+});
+
+draw();`,
+  },
 ];
 
 /* ---------------------------------------------------------
