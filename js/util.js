@@ -5,9 +5,25 @@ function icon(name) {
   return `<img class="icon" src="img/icon/${name}.svg" alt="">`;
 }
 
-/** レベルの表示(アイコンつき) */
-function levelLabel(level) {
-  return level === "応用" ? icon("rocket") + "応用" : icon("sprout") + "基礎";
+/* 難易度(見本・用語・図解で共通)。1 やさしい / 2 ふつう / 3 むずかしい */
+const DIFFICULTIES = { 1: "やさしい", 2: "ふつう", 3: "むずかしい" };
+
+/** difficulty があればその値、なければ 基礎=1、応用=2 */
+function difficultyOf(item) {
+  return item.difficulty || HARD_SAMPLES[item.id] || (item.level === "応用" ? 2 : 1);
+}
+
+/* 難易度3の見本(js/data.js に difficulty を書いていないもの) */
+const HARD_SAMPLES = Object.fromEntries(
+  ["js-xray-card", "js-view-transition", "js-drag-card", "html-custom-element", "html-declarative-shadow-dom", "html-drag-and-drop",
+    "html-contenteditable", "js-mutation-observer", "js-abort-fetch", "js-iterator-helpers", "js-debounce-throttle", "js-promise-combinators",
+    "css-anchor-positioning", "css-cascade-layers", "css-at-property", "css-scroll-animation", "css-subgrid"].map((id) => [id, 3])
+);
+
+/** 難易度の表示 */
+function difficultyBadge(item) {
+  const n = difficultyOf(item);
+  return `<span class="badge badge-difficulty-${n}">${`<img src="img/icon/star.svg" alt="">`.repeat(n)}${DIFFICULTIES[n]}</span>`;
 }
 
 /** 文字をHTMLに安全に埋め込む */

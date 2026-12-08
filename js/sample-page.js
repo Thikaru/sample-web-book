@@ -65,7 +65,7 @@ function renderSamplePage(sample) {
     title: sample.title,
     meta: `
       <span class="badge badge-${sample.category}">${sample.category}</span>
-      <span class="badge ${levelBadgeClass(sample.level)}">${levelLabel(sample.level)}</span>
+      ${difficultyBadge(sample)}
       ${sample.modern ? `<span class="badge badge-new">${icon("sparkle")}最新技術</span>` : ""}
       <span class="card-date">${sample.date} 追加</span>`,
     short: sample.summary,
@@ -75,6 +75,7 @@ function renderSamplePage(sample) {
     uses: guide.uses,
     handson: guide.handson || COMMON_HANDSON[sample.category],
     demo: { html: sample.html, css: sample.css, js: sample.js },
+    advanced: ADVANCED["sample:" + sample.id],
     related: [
       ...terms.map((t) => ({ href: "term.html?id=" + t.id, icon: "glossary", label: t.term })),
       ...similarSamples(sample).map((s) => ({ href: "sample.html?id=" + s.id, icon: "flask", label: s.title })),

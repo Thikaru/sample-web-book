@@ -1,14 +1,25 @@
 /* =========================================================
  * 説明ページの共通の型(見本・用語で使う)
  * ---------------------------------------------------------
- * 1 ひとこと → 2 くわしい説明 → 3 例とたしかめ方 → 4 さわれる見本 → 5 関連
- * 3 と 4 は、内容があるときだけ表示する。
+ * 1 ひとこと → 2 くわしい説明 → 3 例とたしかめ方 → 4 さわれる見本 → 5 応用 → 6 関連
+ * 3〜5 は、内容があるときだけ表示する。
  * ========================================================= */
+
+/** 応用の中身(js/advanced.js)。無ければ空 */
+function advancedHtml(data) {
+  if (!data) return "";
+  const pairs = (items, a, b) => items.map(([x, y]) => `<div><dt><span>${a}</span>${escapeHtml(x)}</dt><dd><span>${b}</span>${escapeHtml(y)}</dd></div>`).join("");
+  return `
+    ${data.whatIf ? `<h3>${icon("bulb")}こんなときは、どうなる?</h3><dl class="advanced-pairs">${pairs(data.whatIf, "Q", "A")}</dl>` : ""}
+    ${data.stumbles ? `<h3>${icon("warning")}つまずきやすいところ</h3><dl class="advanced-pairs is-stumble">${pairs(data.stumbles, "困った", "直し方")}</dl>` : ""}
+    ${data.combos ? `<h3>${icon("puzzle")}組み合わせると、こんなことも</h3><ul class="advanced-list">${data.combos.map(([text, href]) => `<li>${escapeHtml(text)}${href ? ` <a href="${href}">見てみる</a>` : ""}</li>`).join("")}</ul>` : ""}
+    ${data.field ? `<h3>${icon("rocket")}実際の現場では</h3><ul class="advanced-list">${data.field.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>` : ""}`;
+}
 
 /**
  * @param root 表示する場所
  * @param page { meta, title, sub, short, lead, more, moreHtml, points, uses, figure,
- *               example, handson, demo, related: [{ href, icon, label }], learned }
+ *               example, handson, demo, advanced, related: [{ href, icon, label }], learned }
  */
 function renderDetail(root, page) {
   const list = (items) => items.map((x) => `<li>${escapeHtml(x)}</li>`).join("");
@@ -28,6 +39,7 @@ function renderDetail(root, page) {
       ${page.example ? `<h3>書き方の例</h3><pre class="term-example"><code>${escapeHtml(page.example)}</code></pre>` : ""}
       ${page.handson ? `<div class="handson"><h3>${icon("pencil")}${escapeHtml(page.handson.title)}</h3><ol>${list(page.handson.steps)}</ol></div>` : ""}`],
     page.demo && ["demo", "さわれる見本", "flask", `<p>コードの文字や数字を変えると、結果がすぐに変わります。</p><div class="detail-editor"></div>`],
+    page.advanced && ["advanced", "応用", "rocket", advancedHtml(page.advanced)],
     page.related.length && ["related", "つぎに読むなら", "link", `
       <ul class="detail-related">${page.related.map((x) => `<li><a href="${x.href}"><img src="img/icon/${x.icon}.svg" alt="">${escapeHtml(x.label)}</a></li>`).join("")}</ul>`],
   ].filter(Boolean);
@@ -63,6 +75,6 @@ function renderDetail(root, page) {
   if (page.demo) createEditor(root.querySelector(".detail-editor"), page.demo);
   root.querySelectorAll(".detail-short, .detail-box").forEach(explainWords);
   const texts = document.createElement("div");
-  root.querySelectorAll(".detail-short, #detail-more, #detail-uses").forEach((x) => texts.append(x.cloneNode(true)));
+  root.querySelectorAll(".detail-short, #detail-more, #detail-uses, #detail-advanced").forEach((x) => texts.append(x.cloneNode(true)));
   (document.getElementById("detail-related") || root.querySelector(".detail-done")).insertAdjacentHTML("beforebegin", wordList(texts));
 }

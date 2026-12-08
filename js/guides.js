@@ -4,6 +4,9 @@
  * GUIDES の末尾にオブジェクトを追加すると guide.html に増える。
  *
  *   id       : URLに使う一意な英数字(ケバブケース)
+ *   category : js/terms.js の TERM_CATEGORIES のどれか
+ *   difficulty : 難易度 1〜3
+ *   date     : 追加日 YYYY-MM-DD
  *   icon     : アイコン名(img/icon/ の中のファイル名)
  *   title    : タイトル
  *   summary  : 一覧カードに出す短い説明
@@ -21,6 +24,9 @@
 const GUIDES = [
   {
     id: "page-load",
+    category: "Webの基本",
+    difficulty: 1,
+    date: "2026-12-08",
     short: "ブラウザが「ページの住所」を調べて、持っているコンピューターに「ください」とお願いしています。",
     handson: { title: "本物のやりとりを見てみよう(PC)", steps: ["好きなサイトを Chrome で開き、F12(Mac は ⌘ + Option + I)を押す", "「Network(ネットワーク)」を選び、ページを再読み込みする", "たくさんの行が出たら、それがブラウザのお願いした数"] },
     icon: "globe",
@@ -61,6 +67,9 @@ const GUIDES = [
   },
   {
     id: "browser-rendering",
+    category: "フロントエンド",
+    difficulty: 2,
+    date: "2026-12-08",
     short: "文字で書かれた設計図を読み、場所を決めて、色をぬり、重ねて画面に出しています。",
     handson: { title: "描き直しを体験しよう(PC)", steps: ["好きな文字を右クリックして「検証」を選ぶ", "Styles の element.style に color: red と書き足す", "文字の色が変わったら、ブラウザが描き直した証拠"] },
     icon: "palette",
@@ -101,6 +110,9 @@ const GUIDES = [
   },
   {
     id: "web-roles",
+    category: "Webの基本",
+    difficulty: 1,
+    date: "2026-12-08",
     short: "HTML は骨組み、CSS は見た目、JavaScript は動き。大事なデータは、見えないところにあるサーバーが守ります。",
     handson: { title: "ブラウザに残ったデータを見よう(PC)", steps: ["このサイトを Chrome で開き、F12(Mac は ⌘ + Option + I)を押す", "「Application(アプリケーション)」の Local storage を開く", "sws-growth という名前で、あなたの来た日が残っていることを確かめる"] },
     icon: "puzzle",

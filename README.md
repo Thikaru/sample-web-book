@@ -33,6 +33,7 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 ├── js/growth.js        … 成長の記録(来た日・学んだ数)
 ├── img/icon/           … サイト独自アイコン。画面には絵文字でなく icon("名前") を使う
 ├── js/term-details.js  … ★用語のくわしい説明・使われる場面・図・手順
+├── js/advanced.js      … ★応用(こんなときは・つまずき・組み合わせ・現場)
 ├── js/glossary.js      … ★ことばの説明。解説で使った専門用語は必ずここに足す
 ├── js/detail-page.js   … 見本と用語の説明ページの共通の型
 ├── js/ask.js           … 選んだ文字を AI に聞く・検索するメニュー

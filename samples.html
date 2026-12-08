@@ -50,10 +50,11 @@
       <button class="filter-btn" data-filter="learned"><img class="icon" src="img/icon/check.svg" alt=""> 学んだもの</button>
     </div>
     <div class="filter-bar" id="levelBar">
-      <span class="filter-label">レベル:</span>
+      <span class="filter-label">難易度:</span>
       <button class="filter-btn is-active" data-filter="all">すべて</button>
-      <button class="filter-btn" data-filter="基礎"><img class="icon" src="img/icon/sprout.svg" alt=""> 基礎</button>
-      <button class="filter-btn" data-filter="応用"><img class="icon" src="img/icon/rocket.svg" alt=""> 応用</button>
+      <button class="filter-btn" data-filter="1">やさしい</button>
+      <button class="filter-btn" data-filter="2">ふつう</button>
+      <button class="filter-btn" data-filter="3">むずかしい</button>
       <button class="filter-btn" data-filter="modern"><img class="icon" src="img/icon/sparkle.svg" alt=""> 最新技術</button>
     </div>
 
@@ -94,7 +95,7 @@
             return false;
           }
           if (state.level === "modern") return !!s.modern;
-          if (state.level !== "all" && s.level !== state.level) return false;
+          if (state.level !== "all" && difficultyOf(s) !== Number(state.level)) return false;
           return true;
         });
 
@@ -111,7 +112,7 @@
         <a class="sample-card" href="sample.html?id=${s.id}">
           <div class="card-meta">
             <span class="badge badge-${s.category}">${s.category}</span>
-            <span class="badge ${levelBadgeClass(s.level)}">${levelLabel(s.level)}</span>
+            ${difficultyBadge(s)}
             ${s.modern ? '<span class="badge badge-new"><img class="icon" src="img/icon/sparkle.svg" alt=""> 最新</span>' : ""}
             ${learnedIds.includes(s.id) ? '<span class="badge badge-learned"><img class="icon" src="img/icon/check.svg" alt=""> 学んだ</span>' : ""}
           </div>

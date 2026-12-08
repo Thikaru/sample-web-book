@@ -83,11 +83,12 @@ Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の�
 
 ### 3.6 説明を充実させる
 
-`CLAUDE.md` の「文章の書き方」を守る。
+`CLAUDE.md` の「文章の書き方」を守り、たとえ話 → しくみ → 理由 → 注意点の順に、わかりやすく、くわしく書く。
 
-- 新しい用語: `js/term-details.js` に、くわしい説明・使われる場面・図を書く。合う図がなければ `img/guide/` にSVGで作る
-- 新しい見本: `js/sample-page.js` の `SAMPLE_GUIDES` に、使われる場面と手順を書く
-- 既存の見本を1件選び、まだ無ければ `SAMPLE_GUIDES` に書き足す
+- 新しい用語: `js/term-details.js` に、くわしい説明・使われる場面・図を必ず書く。合う図がなければ `img/guide/` に、既存の図と同じ雰囲気のSVGを作る。`difficulty`(1〜3)も付ける
+- 新しい見本: `js/details.js` にくわしい解説、`js/sample-page.js` の `SAMPLE_GUIDES` に使われる場面と手順を書く。むずかしいものは `difficulty: 3` を付ける
+- 新しい見本と用語の両方: `js/advanced.js` に応用を書く(こんなときはどうなる・つまずきやすいところ・組み合わせ・実際の現場)。現場の話は、一般に広く行われていることだけを書き、作り話をしない
+- 既存の見本を1件、やさしいものから順に選び、`SAMPLE_DETAILS`・`SAMPLE_GUIDES`・`ADVANCED` の足りないものを書き足す(`js/data.js` の既存の見本は書き換えない)
 - 使った専門用語が `js/glossary.js` に無ければ足す
 
 ### 4. 動作確認
@@ -101,7 +102,7 @@ Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の�
 
 ### 5. コミット & push
 
-- 変更ファイルは `js/data.js`・`js/terms.js`・`js/term-details.js`・`js/sample-page.js`・`js/glossary.js`・`img/guide/`(+ 必要なら `js/details.js`)に留める。
+- 変更ファイルは `js/data.js`・`js/terms.js`・`js/term-details.js`・`js/sample-page.js`・`js/advanced.js`・`js/glossary.js`・`js/details.js`・`img/guide/` に留める。
   無関係なファイルを触らない
 - コミットメッセージは内容が分かる形にする。例:
   `ADD: 見本追加「<title>」(<category>/<level>, YYYY-MM-DD)`
@@ -121,5 +122,5 @@ Web開発で使う一般的な用語・技術を1つ選び、`TERMS` 配列の�
 
 - 既存の見本(`id`)を上書き・削除すること
 - 事実確認していないブラウザ対応時期・Baseline情報を断定的に書くこと
-- `js/data.js` 以外の広範囲なリファクタリングを、確認なしに一緒に行うこと
+- 上に挙げたファイル以外の広範囲なリファクタリングを、確認なしに一緒に行うこと
 - 動作しない(壊れた)HTML/CSS/JSを見本として追加すること

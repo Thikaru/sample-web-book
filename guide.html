@@ -54,6 +54,8 @@
   <script src="js/terms.js"></script>
   <script src="js/guides.js"></script>
   <script src="js/glossary.js"></script>
+  <script src="js/advanced.js"></script>
+  <script src="js/detail-page.js"></script>
   <script>
     // URLの ?id=xxx から表示する図解を決める
     const guide = GUIDES.find((g) => g.id === new URLSearchParams(location.search).get("id"));
@@ -85,9 +87,11 @@
           <a href="knowledge.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← 専門知識へ戻る</a>
         </p>
         <h1 class="page-title">${icon(guide.icon)} ${escapeHtml(guide.title)}</h1>
+        <div class="card-meta guide-meta"><span class="badge badge-term">${escapeHtml(guide.category)}</span>${difficultyBadge(guide)}</div>
         <section class="detail-short">${crowlFace({ mood: "happy" })}<div><h2>ひとことで言うと</h2><p>${escapeHtml(guide.short)}</p></div></section>
         ${guide.sections.map(guideSection).join("")}
         <section class="guide-section handson"><h2>${icon("pencil")}${escapeHtml(guide.handson.title)}</h2><ol>${guide.handson.steps.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ol></section>
+        ${ADVANCED["guide:" + guide.id] ? `<section class="guide-section"><h2>${icon("rocket")}応用</h2>${advancedHtml(ADVANCED["guide:" + guide.id])}</section>` : ""}
         <h2 class="term-heading">${icon("link")} 関連する用語</h2>
         <div class="term-links">${terms.map((t) => `<a class="term-link" href="term.html?id=${t.id}">${escapeHtml(t.term)}</a>`).join("")}</div>
         <p style="margin: 32px 0 0;"><a class="btn btn-secondary" href="guide.html?id=${next.id}">次の図解: ${escapeHtml(next.title)}</a></p>`;

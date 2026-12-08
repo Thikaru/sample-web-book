@@ -103,7 +103,7 @@
     $("lessonDate").textContent = `${now.getMonth() + 1}月${now.getDate()}日(${"日月火水木金土"[now.getDay()]})`;
     $("lessonMeta").innerHTML = `
       <span class="badge badge-${sample.category}">${sample.category}</span>
-      <span class="badge ${levelBadgeClass(sample.level)}">${levelLabel(sample.level)}</span>
+      ${difficultyBadge(sample)}
       ${learnedIds.includes(sample.id) ? `<span class="badge badge-learned">${icon("check")}学んだ</span>` : ""}`;
     $("lessonTitle").textContent = sample.title;
     $("lessonSummary").textContent = sample.summary;
@@ -123,13 +123,13 @@
       todayCard("term.html?id=" + term.id, "glossary", "今日の用語", term.term, term.summary) +
       todayCard("guide.html?id=" + guide.id, guide.icon, "今日の図解", guide.title, guide.summary);
 
-    /* まだ学んでいない見本(基礎を優先して3つ) */
+    /* まだ学んでいない見本(やさしい順に3つ) */
     const rest = SAMPLES.filter((s) => !learnedIds.includes(s.id) && s.id !== sample.id);
-    const picks = [...rest.filter((s) => s.level === "基礎"), ...rest.filter((s) => s.level !== "基礎")].slice(0, 3);
+    const picks = rest.sort((a, b) => difficultyOf(a) - difficultyOf(b)).slice(0, 3);
     $("homeNext").innerHTML = picks.length
       ? picks.map((s) => `
         <a class="sample-card" href="sample.html?id=${s.id}">
-          <div class="card-meta"><span class="badge badge-${s.category}">${s.category}</span><span class="badge ${levelBadgeClass(s.level)}">${levelLabel(s.level)}</span></div>
+          <div class="card-meta"><span class="badge badge-${s.category}">${s.category}</span>${difficultyBadge(s)}</div>
           <h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.summary)}</p>
         </a>`).join("")
       : "<p>ほほう、すべての見本を学んだのじゃな。見事じゃ!</p>";

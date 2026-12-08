@@ -8,7 +8,8 @@
  *   term        : 用語の名前
  *   reading     : よみ・正式名称(検索にも使う)
  *   category    : TERM_CATEGORIES のどれか
- *   level       : "基礎" | "応用"
+ *   difficulty  : 難易度 1(やさしい)〜3(むずかしい)
+ *   level       : "基礎" | "応用"(difficulty を書かないときの目安)
  *   date        : 追加日 YYYY-MM-DD
  *   summary     : 一言でいうと(1〜2文)
  *   description : しっかりした説明
@@ -32,6 +33,7 @@ const TERM_CATEGORIES = [
 const TERMS = [
   {
     id: "http-https",
+    difficulty: 1,
     term: "HTTP / HTTPS",
     reading: "エイチティーティーピー / HyperText Transfer Protocol (Secure)",
     category: "Webの基本",
@@ -55,6 +57,7 @@ Content-Type: text/html`,
   },
   {
     id: "status-code",
+    difficulty: 1,
     term: "ステータスコード",
     reading: "HTTP Status Code / 404 / 500",
     category: "Webの基本",
@@ -77,6 +80,7 @@ if (!response.ok) {
   },
   {
     id: "dns",
+    difficulty: 2,
     term: "ドメインと DNS",
     reading: "ディーエヌエス / Domain Name System",
     category: "Webの基本",
@@ -96,6 +100,7 @@ www.example.com.  CNAME  example.com.`,
   },
   {
     id: "dom",
+    difficulty: 2,
     term: "DOM",
     reading: "ドム / Document Object Model",
     category: "フロントエンド",
@@ -116,6 +121,7 @@ title.textContent = "こんにちは!";`,
   },
   {
     id: "responsive-design",
+    difficulty: 1,
     term: "レスポンシブデザイン",
     reading: "Responsive Web Design / RWD",
     category: "フロントエンド",
@@ -139,6 +145,7 @@ title.textContent = "こんにちは!";`,
   },
   {
     id: "framework-library",
+    difficulty: 2,
     term: "フレームワークとライブラリ",
     reading: "Framework / Library",
     category: "フロントエンド",
@@ -156,6 +163,7 @@ title.textContent = "こんにちは!";`,
   },
   {
     id: "api",
+    difficulty: 1,
     term: "API",
     reading: "エーピーアイ / Application Programming Interface",
     category: "バックエンド",
@@ -179,6 +187,7 @@ GET /api/users/1
   },
   {
     id: "database",
+    difficulty: 2,
     term: "データベース",
     reading: "DB / Database / SQL",
     category: "バックエンド",
@@ -200,6 +209,7 @@ ORDER BY price;`,
   },
   {
     id: "xss",
+    difficulty: 3,
     term: "XSS",
     reading: "エックスエスエス / クロスサイトスクリプティング / Cross-Site Scripting",
     category: "セキュリティ",
@@ -223,6 +233,7 @@ comment.textContent = userInput;`,
   },
   {
     id: "git-github",
+    difficulty: 2,
     term: "Git と GitHub",
     reading: "ギット / ギットハブ / バージョン管理",
     category: "開発ツール",
@@ -243,6 +254,7 @@ git push origin main`,
   },
   {
     id: "package-manager",
+    difficulty: 2,
     term: "パッケージマネージャー",
     reading: "npm / Package Manager",
     category: "開発ツール",
@@ -262,6 +274,7 @@ npm install dayjs`,
   },
   {
     id: "deploy",
+    difficulty: 2,
     term: "デプロイ",
     reading: "Deploy / Deployment / 公開",
     category: "公開・運用",
