@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>図解 Webのしくみ — Web Stack Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html">🧪 Web Stack Lab</a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="guide.html" class="is-current">図解</a>
+      <a href="terms.html">用語集</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <main class="page guide-page" id="guidePage"></main>
+
+  <footer class="site-footer">
+    気になった図や文章は、右下のメモに参照つきで残せます。
+  </footer>
+
+  <script src="js/terms.js"></script>
+  <script src="js/guides.js"></script>
+  <script>
+    // ?id=xxx があればその図解を、なければ一覧を表示する
+    const guide = GUIDES.find((g) => g.id === new URLSearchParams(location.search).get("id"));
+    const page = document.getElementById("guidePage");
+
+    function guideCard(g) {
+      return `
+        <a class="sample-card" href="guide.html?id=${g.id}">
+          <img class="guide-thumb" src="img/guide/${g.sections[0].image}" alt="">
+          <h2>${g.icon} ${escapeHtml(g.title)}</h2>
+          <p>${escapeHtml(g.summary)}</p>
+        </a>`;
+    }
+
+    function guideSection(s, i) {
+      return `
+        <section class="guide-section">
+          <h2><span class="guide-number">${i + 1}</span>${escapeHtml(s.heading)}</h2>
+          <figure>
+            <img src="img/guide/${s.image}" alt="${escapeHtml(s.alt)}">
+            <figcaption>図${i + 1}: ${escapeHtml(s.heading)}</figcaption>
+          </figure>
+          ${s.text.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}
+          ${s.points ? `<ul class="sample-points">${s.points.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` : ""}
+        </section>`;
+    }
+
+    if (!guide) {
+      page.innerHTML = `
+        <h1 class="page-title">🖼 図解 Webのしくみ</h1>
+        <p class="page-lead">Webページの裏側で起きていることを、図でやさしく説明します。</p>
+        <div class="card-grid">${GUIDES.map(guideCard).join("")}</div>`;
+    } else {
+      document.title = guide.title + " — Web Stack Lab";
+      const terms = (guide.terms || []).map(findTerm).filter(Boolean);
+      const next = GUIDES[(GUIDES.indexOf(guide) + 1) % GUIDES.length];
+      page.innerHTML = `
+        <p style="margin: 0 0 16px;">
+          <a href="guide.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← 図解の一覧へ戻る</a>
+        </p>
+        <h1 class="page-title">${guide.icon} ${escapeHtml(guide.title)}</h1>
+        <p class="page-lead">${escapeHtml(guide.summary)}</p>
+        ${guide.sections.map(guideSection).join("")}
+        <h2 class="term-heading">🔗 関連する用語</h2>
+        <div class="term-links">${terms.map((t) => `<a class="term-link" href="term.html?id=${t.id}">${escapeHtml(t.term)}</a>`).join("")}</div>
+        <p style="margin: 32px 0 0;"><a class="btn btn-secondary" href="guide.html?id=${next.id}">次の図解: ${escapeHtml(next.title)}</a></p>`;
+    }
+  </script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

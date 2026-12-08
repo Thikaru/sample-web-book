@@ -12,6 +12,7 @@
 | `today.html` | 本日の見本 | 日替わりで見本を1つ表示(タイトル+説明+エディタ) |
 | `samples.html` | 見本一覧 | カード表示 + カテゴリ/学習済みフィルタ |
 | `sample.html?id=<見本id>` | 見本詳細 | タイトル+説明+ポイント+エディタ |
+| `guide.html` / `guide.html?id=<図解id>` | 図解 | Webのしくみを図で説明 |
 | `terms.html` / `term.html?id=<用語id>` | 用語集 / 用語詳細 | Web開発の用語をカテゴリ・検索つきで解説 |
 | `playground.html` | 遊び場 | 自由なエディタ。見本コードの取り込み・自動保存つき |
 
@@ -20,6 +21,8 @@
 ├── js/data.js          … ★見本データ。ここに追記すると見本が増える
 ├── js/details.js       … ★見本ごとの「もっとくわしい解説」(idをキーにしたHTML文字列)
 ├── js/terms.js         … ★用語集データ。TERMS の末尾に追記すると用語が増える(形式はファイル冒頭)
+├── js/guides.js        … 図解データ(図は img/guide/ のSVG)
+├── js/memo.js          … 全ページ共通のメモ帳(新しいページでも最後に読み込む)
 ├── deploy.command      … Mac でダブルクリックすると main を push して公開する
 ├── js/editor.js        … タブ切替エディタ + ライブプレビューの共通部品
 └── js/sample-page.js   … today.html / sample.html の共通描画処理
