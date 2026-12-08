@@ -24,6 +24,7 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 ├── js/details.js       … ★見本ごとの「もっとくわしい解説」(id をキーにしたHTML文字列)
 ├── js/terms.js         … ★用語集データ。TERMS の末尾に追記すると用語が増える(形式はファイル冒頭)
 ├── js/guides.js        … 図解データ(図は img/guide/ のSVG)
+├── js/util.js          … 共通の小さな部品(escapeHtml)
 ├── js/memo.js          … 全ページ共通のメモ帳(新しいページでも最後に読み込む)
 ├── deploy.command      … Mac でダブルクリックすると main を push して公開する
 ├── js/editor.js        … タブ切替エディタ + ライブプレビューの共通部品

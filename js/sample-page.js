@@ -27,7 +27,7 @@ function renderSamplePage(sample) {
       ${sample.modern ? '<span class="badge badge-new">✨ 最新技術</span>' : ""}
       <span class="card-date">${sample.date} 追加</span>
     </div>
-    <h1 class="page-title">${sample.title}</h1>
+    <h1 class="page-title">${escapeHtml(sample.title)}</h1>
   `;
 
   /* 技術の説明 */
@@ -35,7 +35,7 @@ function renderSamplePage(sample) {
 
   /* 学びのポイント */
   const pointsEl = document.getElementById("samplePoints");
-  pointsEl.innerHTML = sample.points.map((p) => `<li>${p}</li>`).join("");
+  pointsEl.innerHTML = sample.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
 
   /* もっとくわしい解説(details.js にある見本だけ表示) */
   const detailEl = document.getElementById("sampleDetail");

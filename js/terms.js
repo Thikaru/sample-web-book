@@ -288,15 +288,6 @@ function findTerm(id) {
   return TERMS.find((t) => t.id === id);
 }
 
-/** 文字をHTMLに安全に埋め込む */
-function escapeHtml(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 /** 本日の用語。今日追加された用語を優先し、なければ日替わり */
 function getTodaysTerm() {
   const now = new Date();

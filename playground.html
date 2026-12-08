@@ -42,6 +42,7 @@
     組み合わせて、壊して、直して。それが一番の練習です。
   </footer>
 
+  <script src="js/util.js"></script>
   <script src="js/data.js"></script>
   <script src="js/editor.js"></script>
   <script>
@@ -84,7 +85,7 @@
     const select = document.getElementById("sampleSelect");
     select.innerHTML = [...SAMPLES]
       .sort((a, b) => b.date.localeCompare(a.date))
-      .map((s) => `<option value="${s.id}">[${s.category}] ${s.title}</option>`)
+      .map((s) => `<option value="${s.id}">[${s.category}] ${escapeHtml(s.title)}</option>`)
       .join("");
 
     document.getElementById("appendBtn").addEventListener("click", () => {

@@ -47,6 +47,7 @@
     見本は少しずつ増えていきます。お楽しみに!
   </footer>
 
+  <script src="js/util.js"></script>
   <script src="js/data.js"></script>
   <script>
     const grid = document.getElementById("cardGrid");
@@ -88,8 +89,8 @@
             ${s.modern ? '<span class="badge badge-new">✨ 最新</span>' : ""}
             ${learnedIds.includes(s.id) ? '<span class="badge badge-learned">✔ 学んだ</span>' : ""}
           </div>
-          <h2>${s.title}</h2>
-          <p>${s.summary}</p>
+          <h2>${escapeHtml(s.title)}</h2>
+          <p>${escapeHtml(s.summary)}</p>
           <span class="card-date">${s.date} 追加</span>
         </a>`
         )
