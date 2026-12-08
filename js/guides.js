@@ -4,7 +4,7 @@
  * GUIDES の末尾にオブジェクトを追加すると guide.html に増える。
  *
  *   id       : URLに使う一意な英数字(ケバブケース)
- *   icon     : 一覧カードの絵文字
+ *   icon     : アイコン名(img/icon/ の中のファイル名)
  *   title    : タイトル
  *   summary  : 一覧カードに出す短い説明
  *   sections : 章の配列
@@ -19,7 +19,7 @@
 const GUIDES = [
   {
     id: "page-load",
-    icon: "🌏",
+    icon: "globe",
     title: "URLを開いてからページが届くまで",
     summary: "リンクを押したあと、ブラウザは誰と何を話しているの? 一瞬のあいだの会話を図で追いかけます。",
     sections: [
@@ -57,7 +57,7 @@ const GUIDES = [
   },
   {
     id: "browser-rendering",
-    icon: "🎨",
+    icon: "palette",
     title: "ブラウザが画面を描くしくみ",
     summary: "ただの文字だった HTML と CSS が、色や形のある画面に変わるまでの工程をのぞいてみます。",
     sections: [
@@ -95,7 +95,7 @@ const GUIDES = [
   },
   {
     id: "web-roles",
-    icon: "🧩",
+    icon: "puzzle",
     title: "HTML・CSS・JS とサーバーの役割分担",
     summary: "それぞれ何の係? データはどこに残る? Web を作る部品の担当を図で整理します。",
     sections: [
@@ -123,7 +123,7 @@ const GUIDES = [
         image: "browser-storage.svg",
         alt: "ブラウザの中にlocalStorage、sessionStorage、Cookieがあり、Cookieだけがサーバーへ送られる様子",
         text: [
-          "localStorage に入れたデータは、ブラウザを閉じても残ります。右下の「📝 メモ」も、このしくみで保存しています。",
+          "localStorage に入れたデータは、ブラウザを閉じても残ります。右下の「メモ」も、このしくみで保存しています。",
           "サーバーには自動で送られないので、別の PC やスマホからは見られません。ブラウザの閲覧データを消すと、メモも一緒に消えます。",
         ],
         points: ["Cookie は条件に合うリクエストに自動で付くため、ログイン状態の管理などに使われる"],

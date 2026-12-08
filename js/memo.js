@@ -56,8 +56,8 @@
     <section class="memo-panel" id="memoPanel" aria-label="メモ帳" hidden>
       <div class="memo-bar">
         <select class="memo-select" aria-label="メモを選ぶ"></select>
-        <button type="button" data-act="new">＋ 新しいメモ</button>
-        <button type="button" data-act="delete">🗑 削除</button>
+        <button type="button" data-act="new">${icon("plus")} 新しいメモ</button>
+        <button type="button" data-act="delete">${icon("trash")} 削除</button>
         <span class="memo-status" role="status"></span>
       </div>
       <div class="memo-bar memo-tools">
@@ -65,7 +65,7 @@
         <button type="button" data-act="bold"><b>太字</b></button>
         <button type="button" data-act="list">・リスト</button>
         <button type="button" data-act="code">&lt;/&gt; コード</button>
-        <button type="button" data-act="ref" class="memo-ref-btn">🔗 参照をつける</button>
+        <button type="button" data-act="ref" class="memo-ref-btn">${icon("link")} 参照をつける</button>
       </div>
       <div class="memo-editor" contenteditable="true" role="textbox" aria-multiline="true"
         aria-label="メモの本文" data-placeholder="今日やったことや、気づいたことを書こう"></div>
@@ -113,7 +113,8 @@
     const body = document.createElement("span");
     body.className = "memo-ref-body";
     const from = document.createElement("small");
-    from.textContent = "🔗 参照: " + ref.title;
+    from.innerHTML = icon("link");
+    from.append(" 参照: " + ref.title);
     const text = document.createElement("span");
     text.textContent = ref.text;
     body.append(from, text);
@@ -247,7 +248,7 @@
     // 別のタブで書いたメモを消さないよう、毎回読み直してから自分の分だけ差し替える
     const others = loadMemos().filter((m) => m.id !== ui.current);
     const ok = write(MEMOS_KEY, [...others, { id: ui.current, html: getBody(), updated: Date.now() }]);
-    status.textContent = ok ? "💾 保存しました" : "⚠️ 保存できませんでした";
+    status.innerHTML = ok ? icon("save") + " 保存しました" : icon("warning") + " 保存できませんでした";
     clearTimeout(statusTimer);
     if (ok) statusTimer = setTimeout(() => (status.textContent = ""), 1500);
     paintSelect();
@@ -269,7 +270,7 @@
   function paintOpen() {
     panel.hidden = !ui.open;
     document.body.classList.toggle("memo-open", ui.open);
-    fab.textContent = ui.open ? "✕ メモを閉じる" : "📝 メモ";
+    fab.innerHTML = ui.open ? "✕ メモを閉じる" : icon("memo") + " メモ";
     fab.setAttribute("aria-expanded", ui.open);
   }
 

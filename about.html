@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クロウルと木の育て方 — Web Stack Lab</title>
+  <meta name="description" content="案内役の長老フクロウ「クロウル」の紹介と、学ぶほど育つ「まなびの木」のしくみを説明します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="クロウルと木の育て方 — Web Stack Lab">
+  <meta property="og:description" content="案内役の長老フクロウ「クロウル」の紹介と、学ぶほど育つ「まなびの木」のしくみを説明します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/about.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="guide.html">図解</a>
+      <a href="terms.html">用語集</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <main class="page doc-page">
+    <h1 class="page-title">クロウルと木の育て方</h1>
+    <p class="page-lead">案内役の紹介と、「まなびの木」が育つしくみです。</p>
+
+    <section class="home-box about-crowl">
+      <div id="aboutCrowl"></div>
+      <div>
+        <h2 class="home-title">クロウル(Crowl)</h2>
+        <p><strong>Webの森を案内する、もの知り長老フクロウ。</strong></p>
+        <p>名前は、Webを巡る「Crawl」とフクロウの「Owl」から。むずかしい技術も、魔法のように楽しくかみくだいて教えてくれます。</p>
+        <p>羽や本には、コードの記号がかくれています。さがしてみてね。</p>
+      </div>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/drop.svg" alt=""> しずくの集め方</h2>
+      <ul class="drop-list">
+        <li><img class="icon" src="img/icon/calendar.svg" alt=""> サイトに来る(1日1回)<strong>+1</strong></li>
+        <li><img class="icon" src="img/icon/books.svg" alt=""> 見本で「学んだ!」を押す<strong>+2</strong></li>
+        <li><img class="icon" src="img/icon/glossary.svg" alt=""> 用語で「おぼえた!」を押す<strong>+1</strong></li>
+      </ul>
+      <p>お休みしても、しずくは減りません。自分のペースで大丈夫です。「学んだ!」「おぼえた!」のチェックを外すと、そのぶんは戻ります。</p>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/sprout.svg" alt=""> 木の育ち方</h2>
+      <p>しずくがたまると、木は6段階で育ちます。次の段階に近づくほど木が大きくなり、まわりの光も増えていきます。</p>
+      <ol class="stage-list" id="stageList"></ol>
+    </section>
+
+    <p>記録は、今使っているブラウザの中に保存されます。くわしくは<a href="policy.html">利用規約とデータの扱い</a>をご覧ください。</p>
+  </main>
+
+  <footer class="site-footer">
+    ほほう、ここまで読むとは感心じゃ。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/growth.js"></script>
+  <script>
+    document.getElementById("aboutCrowl").innerHTML = crowlSvg({ mood: "happy" });
+    document.getElementById("stageList").innerHTML = TREE_STAGES.map(
+      (s, i) => `<li><span>${i + 1}. ${s.name}</span><strong>${s.need} しずく</strong></li>`
+    ).join("");
+  </script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

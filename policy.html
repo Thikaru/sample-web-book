@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>利用規約とデータの扱い — Web Stack Lab</title>
+  <meta name="description" content="Web Stack Lab の利用規約と、学習記録やメモなどのデータの扱いについて説明します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/policy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="利用規約とデータの扱い — Web Stack Lab">
+  <meta property="og:description" content="Web Stack Lab の利用規約と、学習記録やメモなどのデータの扱いについて説明します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/policy.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav">
+      <a href="index.html">トップ</a>
+      <a href="today.html">本日の見本</a>
+      <a href="samples.html">見本一覧</a>
+      <a href="guide.html">図解</a>
+      <a href="terms.html">用語集</a>
+      <a href="playground.html">遊び場</a>
+    </nav>
+  </header>
+
+  <main class="page doc-page">
+    <h1 class="page-title">利用規約とデータの扱い</h1>
+    <p class="page-lead">2026年12月8日 制定</p>
+
+    <div class="crowl-says"><span id="policyCrowl"></span><p>おぬしの学習記録やメモは、おぬしのブラウザの中だけに残る。わしらのもとへは届かんよ。</p></div>
+
+    <section class="home-box">
+      <h2 class="home-title">データの扱い</h2>
+
+      <h3>ブラウザの中に保存するもの</h3>
+      <ul>
+        <li>来た日と、しずくの記録</li>
+        <li>「学んだ!」「おぼえた!」のチェック</li>
+        <li>メモの内容と、メモ帳の開閉状態</li>
+        <li>遊び場で書いたコード</li>
+      </ul>
+      <p>これらは、ブラウザの localStorage という場所に保存されます。<strong>当サイトがサーバーへ送信したり、作成者が見たりすることはありません。</strong>会員登録はなく、当サイトによるアクセス解析や広告、Cookie の利用もありません。</p>
+
+      <h3>気をつけてほしいこと</h3>
+      <ul>
+        <li>別の端末やブラウザには引き継がれません。</li>
+        <li>閲覧データを消したり、プライベートブラウズを終えたりすると、記録も消えます。復元はできません。</li>
+        <li>同じ端末とブラウザを使う人には、見える場合があります。パスワードなどの大切な情報は書かないでください。</li>
+      </ul>
+
+      <h3>ページの表示にともなう通信</h3>
+      <p>ページを表示するとき、次のサービスに IP アドレスやブラウザの種類などが伝わります。扱いは各サービスの方針に従います。記録やメモの内容は含まれません。</p>
+      <ul>
+        <li>GitHub Pages(サイトの公開)</li>
+        <li>Google Fonts(文字の表示)</li>
+        <li>Lorem Picsum、MDN、randomfox.ca など(一部の見本で使う画像・動画・データ)</li>
+      </ul>
+      <p>エディタや遊び場に、外部と通信するコードを自分で書いた場合は、そのコードのとおりに通信します。</p>
+
+      <h3>記録を消す</h3>
+      <p>このブラウザに保存された記録、メモ、遊び場のコードをすべて消します。</p>
+      <p><button type="button" class="control-btn is-danger" id="clearData">すべての記録を消す</button> <span id="clearStatus" role="status"></span></p>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title">利用規約</h2>
+
+      <h3>このサイトについて</h3>
+      <p>Web Stack Lab は、Pika1823 が個人で作っている、無料の学習サイトです。利用した時点で、この規約に同意したものとします。</p>
+
+      <h3>コードとイラスト</h3>
+      <ul>
+        <li>見本のコードは、学習や自分の制作に自由に使えます。連絡やクレジットは不要です。</li>
+        <li>クロウルなどのイラスト、アイコン、解説文を、許可なく転載・再配布・販売することはご遠慮ください。</li>
+        <li>見本の中で読み込んでいる外部の画像や動画などは、それぞれの提供元の条件に従ってください。</li>
+      </ul>
+
+      <h3>してはいけないこと</h3>
+      <ul>
+        <li>法律に反する使い方や、他の人に迷惑をかける使い方</li>
+        <li>サイトの運営をさまたげること</li>
+      </ul>
+
+      <h3>内容の正確さと責任</h3>
+      <p>正確な内容になるよう努めていますが、まちがいや古い情報が含まれることがあります。AI を使って作成した内容も含まれます。利用によって生じた損害について、作成者の故意または重大な過失による場合や、法律で認められない場合を除き、責任を負いません。</p>
+
+      <h3>変更</h3>
+      <p>サイトの内容やこの規約は、予告なく変わることがあります。規約を変えたときは、このページでお知らせします。</p>
+    </section>
+
+    <p>作成者: Pika1823</p>
+  </main>
+
+  <footer class="site-footer">
+    ほほう、ここまで読むとは感心じゃ。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/growth.js"></script>
+  <script>
+    document.getElementById("policyCrowl").innerHTML = crowlFace();
+    document.getElementById("clearData").addEventListener("click", () => {
+      if (!confirm("このブラウザの記録、メモ、遊び場のコードをすべて消します。元に戻せません。よろしいですか?")) return;
+      const status = document.getElementById("clearStatus");
+      try {
+        ["sws-growth", "sws-learned", "sws-learned-terms", "sws-memos", "sws-memo-ui", "sws-playground"].forEach((key) =>
+          localStorage.removeItem(key)
+        );
+        status.textContent = "消しました。ページを読み込み直します。";
+        setTimeout(() => location.reload(), 1200);
+      } catch {
+        status.textContent = "消せませんでした。ブラウザの設定から閲覧データを消してください。";
+      }
+    });
+  </script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

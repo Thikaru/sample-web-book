@@ -9,9 +9,9 @@
 function renderSamplePage(sample) {
   if (!sample) {
     document.querySelector(".page").innerHTML = `
-      <h1 class="page-title">見本が見つかりませんでした</h1>
+      ${crowlFace()}<h1 class="page-title">見本が見つかりませんでした</h1>
       <p class="page-lead">URLが間違っているか、削除された可能性があります。</p>
-      <a class="btn btn-secondary" href="samples.html">📚 見本一覧へ戻る</a>
+      <a class="btn btn-secondary" href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""> 見本一覧へ戻る</a>
     `;
     return;
   }
@@ -23,8 +23,8 @@ function renderSamplePage(sample) {
   head.innerHTML = `
     <div class="card-meta">
       <span class="badge badge-${sample.category}">${sample.category}</span>
-      <span class="badge ${levelBadgeClass(sample.level)}">${sample.level === "応用" ? "🚀 応用" : "🌱 基礎"}</span>
-      ${sample.modern ? '<span class="badge badge-new">✨ 最新技術</span>' : ""}
+      <span class="badge ${levelBadgeClass(sample.level)}">${levelLabel(sample.level)}</span>
+      ${sample.modern ? '<span class="badge badge-new"><img class="icon" src="img/icon/sparkle.svg" alt=""> 最新技術</span>' : ""}
       <span class="card-date">${sample.date} 追加</span>
     </div>
     <h1 class="page-title">${escapeHtml(sample.title)}</h1>
@@ -35,6 +35,7 @@ function renderSamplePage(sample) {
 
   /* 学びのポイント */
   const pointsEl = document.getElementById("samplePoints");
+  pointsEl.before(crowlHeading("クロウル先生のポイント"));
   pointsEl.innerHTML = sample.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
 
   /* もっとくわしい解説(details.js にある見本だけ表示) */
@@ -44,7 +45,7 @@ function renderSamplePage(sample) {
   if (detailEl && detail) {
     detailEl.innerHTML = `
       <details class="deep-dive">
-        <summary>📖 もっとくわしい解説(クリックでひらく)</summary>
+        <summary><img class="icon" src="img/icon/read.svg" alt=""> もっとくわしい解説(クリックでひらく)</summary>
         <div class="deep-dive-body">${detail}</div>
       </details>
     `;
@@ -54,11 +55,13 @@ function renderSamplePage(sample) {
   const learnedBtn = document.getElementById("learnedBtn");
   function paintLearnedBtn(isLearned) {
     learnedBtn.classList.toggle("is-learned", isLearned);
-    learnedBtn.textContent = isLearned ? "✔ 学んだ!" : "☐ 学んだらチェック";
+    learnedBtn.innerHTML = isLearned ? icon("check") + "学んだ!" : icon("circle") + "学んだらチェック";
   }
   paintLearnedBtn(getLearnedIds().includes(sample.id));
   learnedBtn.addEventListener("click", () => {
-    paintLearnedBtn(toggleLearned(sample.id));
+    const isLearned = toggleLearned(sample.id);
+    paintLearnedBtn(isLearned);
+    recordLearn("sample", isLearned);
   });
 
   /* エディタ + プレビュー */

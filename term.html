@@ -4,11 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>用語詳細 — Web Stack Lab</title>
+  <meta name="description" content="Web開発でよく使う言葉を、例といっしょにやさしく解説します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="用語詳細 — Web Stack Lab">
+  <meta property="og:description" content="Web開発でよく使う言葉を、例といっしょにやさしく解説します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/term.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">🧪 Web Stack Lab</a>
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
     <nav class="site-nav">
       <a href="index.html">トップ</a>
       <a href="today.html">本日の見本</a>
@@ -28,9 +45,16 @@
 
   <footer class="site-footer">
     言葉が分かると、調べものがぐっとラクになります。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
   </footer>
 
   <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/growth.js"></script>
   <script src="js/data.js"></script>
   <script src="js/terms.js"></script>
   <script>
@@ -49,7 +73,7 @@
 
     if (!term) {
       body.innerHTML = `
-        <h1 class="page-title">用語が見つかりませんでした</h1>
+        ${crowlFace()}<h1 class="page-title">用語が見つかりませんでした</h1>
         <p class="page-lead">URLが間違っている可能性があります。</p>`;
     } else {
       document.title = term.term + " — Web Stack Lab";
@@ -61,27 +85,31 @@
         <div class="sample-head">
           <div class="card-meta">
             <span class="badge badge-term">${escapeHtml(term.category)}</span>
-            <span class="badge ${levelBadgeClass(term.level)}">${term.level === "応用" ? "🚀 応用" : "🌱 基礎"}</span>
+            <span class="badge ${levelBadgeClass(term.level)}">${levelLabel(term.level)}</span>
             <span class="card-date">${term.date} 追加</span>
           </div>
           <h1 class="page-title">${escapeHtml(term.term)}</h1>
           <p class="page-lead">${escapeHtml(term.reading)}</p>
         </div>
-        <p class="term-summary">${escapeHtml(term.summary)}</p>
+        <div class="crowl-says">${crowlFace()}<p class="term-summary">${escapeHtml(term.summary)}</p></div>
         <p class="sample-description">${escapeHtml(term.description)}</p>
         <ul class="sample-points">${term.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
-        ${term.example ? `<h2 class="term-heading">📝 例</h2><pre class="term-example"><code>${escapeHtml(term.example)}</code></pre>` : ""}
-        ${linkList("🔗 関連する用語", related, "term.html", "term")}
-        ${linkList("🧪 動く見本でためす", samples, "sample.html", "title")}
+        ${term.example ? `<h2 class="term-heading"><img class="icon" src="img/icon/pencil.svg" alt=""> 例</h2><pre class="term-example"><code>${escapeHtml(term.example)}</code></pre>` : ""}
+        ${linkList(icon("link") + " 関連する用語", related, "term.html", "term")}
+        ${linkList(icon("flask") + " 動く見本でためす", samples, "sample.html", "title")}
         <p style="margin: 28px 0 0;"><button class="learned-btn" id="learnedBtn"></button></p>`;
 
       const learnedBtn = document.getElementById("learnedBtn");
       function paint(isLearned) {
         learnedBtn.classList.toggle("is-learned", isLearned);
-        learnedBtn.textContent = isLearned ? "✔ おぼえた!" : "☐ おぼえたらチェック";
+        learnedBtn.innerHTML = isLearned ? icon("check") + "おぼえた!" : icon("circle") + "おぼえたらチェック";
       }
       paint(getLearnedTermIds().includes(term.id));
-      learnedBtn.addEventListener("click", () => paint(toggleLearnedTerm(term.id)));
+      learnedBtn.addEventListener("click", () => {
+        const isLearned = toggleLearnedTerm(term.id);
+        paint(isLearned);
+        recordLearn("term", isLearned);
+      });
     }
   </script>
   <script src="js/memo.js"></script>

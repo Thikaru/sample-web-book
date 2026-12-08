@@ -4,11 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web Stack Lab — 毎日ひとつ、Webの技を。</title>
+  <meta name="description" content="HTML・CSS・JavaScriptを、動く見本と図解で毎日ひとつずつ学べるサイト。もの知り長老フクロウのクロウルと、学ぶほど育つ木が待っています。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="Web Stack Lab — 毎日ひとつ、Webの技を。">
+  <meta property="og:description" content="HTML・CSS・JavaScriptを、動く見本と図解で毎日ひとつずつ学べるサイト。もの知り長老フクロウのクロウルと、学ぶほど育つ木が待っています。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-logo" href="index.html">🧪 Web Stack Lab</a>
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
     <nav class="site-nav">
       <a href="index.html" class="is-current">トップ</a>
       <a href="today.html">本日の見本</a>
@@ -20,85 +38,173 @@
   </header>
 
   <section class="hero">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <span class="deco deco-1">✨</span>
-    <span class="deco deco-2">🎀</span>
-    <span class="deco deco-3">🍓</span>
-    <span class="deco deco-4">💫</span>
+    <img class="deco deco-1" src="img/icon/star.svg" alt="">
+    <img class="deco deco-2" src="img/icon/heart.svg" alt="">
+    <img class="deco deco-3" src="img/icon/candy.svg" alt="">
+    <img class="deco deco-4" src="img/icon/drop.svg" alt="">
 
-    <h1>毎日ひとつ、<br><span class="gradient-text">Webの技</span>を身につける。</h1>
-    <p>
-      HTML・CSS・JavaScriptの基礎から最新技術までを「説明 × 動く見本 × 書き換えられるエディタ」で学べる、育てていく見本集。
-      コードをいじると、その場でプレビューが変わります。
-    </p>
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="today.html">✨ 本日の見本を見る</a>
-      <a class="btn btn-secondary" href="samples.html">📚 今までの見本一覧</a>
-      <a class="btn btn-secondary" href="guide.html">🖼 図解 Webのしくみ</a>
-      <a class="btn btn-secondary" href="terms.html">📗 Web用語集</a>
+    <div class="hero-text">
+      <h1>毎日コツコツ、<br><span class="gradient-text">Webの森</span>を巡ろう。</h1>
+      <p>Webの森を案内するのは、もの知り長老フクロウの「クロウル」。学んだしずくで、まなびの木を一緒に育てよう。</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""> 本日の見本を見る</a>
+      </div>
+    </div>
+
+    <div class="hero-crowl">
+      <p class="crowl-talk" id="crowlTalk"></p>
+      <div class="crowl-scene" id="crowlScene"></div>
+      <p class="tree-name">まなびの木 <span id="treeStage"></span></p>
+      <div class="progress-bar"><div class="progress-fill" id="treeBar"></div></div>
+      <p class="tree-rest" id="treeRest"></p>
     </div>
   </section>
 
-  <main class="page">
-    <h2 class="page-title" style="text-align:center;">このサイトでできること</h2>
-    <div class="features">
-      <div class="feature">
-        <div class="icon">📖</div>
-        <h3>技術の説明を読む</h3>
-        <p>それぞれの見本に「どんな技術か」「なにがポイントか」の解説つき。まず読んで、仕組みを理解できます。</p>
-      </div>
-      <div class="feature">
-        <div class="icon">👀</div>
-        <h3>動く見本を見る</h3>
-        <p>説明だけでは分からない「実際の動き」をその場で確認。見て、触って、体で覚えられます。</p>
-      </div>
-      <div class="feature">
-        <div class="icon">⌨️</div>
-        <h3>コードを書き換える</h3>
-        <p>HTML / CSS / JS のタブ付きエディタを搭載。数字や色を変えると、プレビューが即座に反応します。</p>
-      </div>
-      <div class="feature">
-        <div class="icon">🎡</div>
-        <h3>遊び場で組み合わせる</h3>
-        <p>学んだ見本のコードを取り込んで、自分だけの作品づくり。組み合わせてこそ、本当の理解に。</p>
-      </div>
-    </div>
+  <main class="page home">
+    <section>
+      <h2 class="home-title"><img class="icon" src="img/icon/sparkle.svg" alt=""> 今日のひとくち</h2>
+      <div class="home-today" id="homeToday"></div>
+    </section>
 
-    <div class="progress-box">
-      <h2>🏆 学習のあゆみ</h2>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    <section class="home-columns">
+      <div class="home-box">
+        <div class="calendar-head">
+          <h2 class="home-title"><img class="icon" src="img/icon/calendar.svg" alt=""> あしあと</h2>
+          <button type="button" id="prevMonth" aria-label="前の月">‹</button>
+          <span id="monthLabel"></span>
+          <button type="button" id="nextMonth" aria-label="次の月">›</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="calendar-note"><img class="icon" src="img/icon/drop.svg" alt=""> 来た日　<img class="icon" src="img/icon/star.svg" alt=""> 学んだ日</p>
       </div>
-      <p class="progress-text" id="progressText"></p>
-    </div>
 
-    <div class="progress-box" style="margin-top: 20px;">
-      <h2>🌱 このサイトは育ちます</h2>
-      <p class="progress-text">
-        このページは最初から完璧ではありません。新しい技術を学ぶたびに見本が増え、<br>
-        学んだ技術がこのサイト自身にも使われていく——そんな「育つ見本集」です。
-      </p>
-    </div>
+      <div class="home-box">
+        <h2 class="home-title"><img class="icon" src="img/icon/trophy.svg" alt=""> これまでの成長</h2>
+        <dl class="home-stats" id="homeStats"></dl>
+        <p class="calendar-note">お休みしても減りません。<a href="about.html">しずくと木の育て方</a></p>
+      </div>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/sprout.svg" alt=""> まなびの木の成長アルバム</h2>
+      <ol class="album" id="album"></ol>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/flask.svg" alt=""> このサイトも育っています</h2>
+      <nav class="home-links" id="homeLinks" aria-label="コンテンツ"></nav>
+      <h3 class="home-subtitle">さいきん増えたもの</h3>
+      <ul class="home-recent" id="homeRecent"></ul>
+    </section>
   </main>
 
   <footer class="site-footer">
-    Web Stack Lab — 学んだ技術で、このサイト自身を育てていこう。
+    Web Stack Lab — 学んだ技術で、このサイト自身も育てていこう。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
   </footer>
 
+  <script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/growth.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/guides.js"></script>
   <script>
-    // 学習進捗を表示する
-    const learned = getLearnedIds().filter((id) => findSample(id));
-    const total = SAMPLES.length;
-    const percent = total ? Math.round((learned.length / total) * 100) : 0;
+    const $ = (id) => document.getElementById(id);
+    const growth = getGrowth();
+    const stage = TREE_STAGES[growth.stage];
 
-    document.getElementById("progressFill").style.width = percent + "%";
-    document.getElementById("progressText").textContent =
-      learned.length === 0
-        ? `見本は現在 ${total} 個。「学んだ!」ボタンを押すと、ここに進捗が記録されます。`
-        : `${total} 個の見本のうち ${learned.length} 個を学びました (${percent}%)。この調子!`;
+    /* クロウルのひとことと、木の今 */
+    const talks = ["ほほう、今日も励んでおるな", "ひとつ覚えれば、りっぱな一歩じゃ", "コードは壊して覚えるものじゃよ", "昨日のおぬしより、もの知りじゃな", "「わからぬ」は、伸びしろじゃ"];
+    $("crowlTalk").textContent =
+      growth.visits === 1 ? "わしはクロウル。よく来たのう" : `${talks[growth.visits % talks.length]}`;
+    $("crowlScene").innerHTML = treeSvg(growth) + crowlSvg();
+    $("treeStage").textContent = stage.name;
+    $("treeBar").style.width = Math.max(4, growth.progress * 100) + "%";
+    $("treeRest").textContent = growth.next
+      ? `今日 +${growth.today} しずく・「${growth.next.name}」まで あと ${growth.rest}`
+      : `今日 +${growth.today} しずく・大樹になった!`;
+
+    /* 今日のひとくち */
+    const sample = getTodaysSample();
+    const term = getTodaysTerm();
+    const todayCard = (href, name, label, title, text) => `
+      <a class="sample-card today-card" href="${href}">
+        <img src="img/icon/${name}.svg" alt="">
+        <div><span class="today-label">${label}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></div>
+      </a>`;
+    $("homeToday").innerHTML =
+      todayCard("today.html", "flask", "本日の見本", sample.title, sample.summary) +
+      todayCard("term.html?id=" + term.id, "glossary", "本日の用語", term.term, term.summary);
+
+    /* あしあとカレンダー */
+    let shown = new Date();
+    shown = new Date(shown.getFullYear(), shown.getMonth(), 1);
+
+    function paintCalendar() {
+      const year = shown.getFullYear();
+      const month = shown.getMonth();
+      $("monthLabel").textContent = `${year}年${month + 1}月`;
+      const cells = [..."日月火水木金土"].map((w) => `<span class="calendar-week">${w}</span>`);
+      for (let i = 0; i < shown.getDay(); i++) cells.push("<span></span>");
+      for (let d = 1; d <= new Date(year, month + 1, 0).getDate(); d++) {
+        const key = dateKey(new Date(year, month, d));
+        const learned = growth.days[key];
+        const visited = learned !== undefined;
+        const label = visited ? `${d}日 ${learned ? "学んだ日" : "来た日"}` : `${d}日`;
+        cells.push(`<span class="calendar-day${key === dateKey() ? " is-today" : ""}" role="img" aria-label="${label}">${
+          visited ? `<img src="img/icon/${learned ? "star" : "drop"}.svg" alt="">` : d
+        }</span>`);
+      }
+      $("calendar").innerHTML = cells.join("");
+      $("nextMonth").disabled = dateKey().startsWith(dateKey(shown).slice(0, 7));
+    }
+    $("prevMonth").addEventListener("click", () => {
+      shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
+      paintCalendar();
+    });
+    $("nextMonth").addEventListener("click", () => {
+      shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+      paintCalendar();
+    });
+    paintCalendar();
+
+    /* これまでの成長 */
+    const stat = (name, label, value, unit) =>
+      `<div><dt>${icon(name)}${label}</dt><dd>${value}<small>${unit}</small></dd></div>`;
+    $("homeStats").innerHTML =
+      stat("drop", "しずく", growth.drops, "こ") +
+      stat("calendar", "来た日", growth.visits, "日") +
+      stat("books", "学んだ見本", growth.samples, `/ ${SAMPLES.length}`) +
+      stat("glossary", "おぼえた用語", growth.terms, `/ ${TERMS.length}`);
+
+    /* 成長アルバム(まだの姿はシルエット) */
+    $("album").innerHTML = TREE_STAGES.map((s, i) => {
+      const locked = i > growth.stage;
+      return `<li class="${i === growth.stage ? "is-now" : ""}">${treeSvg({ stage: i, progress: 1, locked })}
+        <strong>${locked ? "???" : s.name}</strong><small>${i === growth.stage ? "いまここ" : s.need + " しずく"}</small></li>`;
+    }).join("");
+
+    /* サイトの成長 */
+    const link = (href, name, label, count) =>
+      `<a href="${href}"><img src="img/icon/${name}.svg" alt=""><span>${label}</span><strong>${count}</strong></a>`;
+    $("homeLinks").innerHTML =
+      link("samples.html", "books", "見本一覧", SAMPLES.length + " 件") +
+      link("guide.html", "picture", "図解", GUIDES.length + " 件") +
+      link("terms.html", "glossary", "用語集", TERMS.length + " 件") +
+      link("playground.html", "play", "遊び場", "あそぶ");
+
+    const newest = (list, href, name, title) =>
+      [...list].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+        .map((x) => ({ date: x.date, href: href + x.id, name, title: x[title] }));
+    $("homeRecent").innerHTML = [...newest(SAMPLES, "sample.html?id=", "flask", "title"), ...newest(TERMS, "term.html?id=", "glossary", "term")]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map((x) => `<li><time>${x.date.slice(5).replace("-", "/")}</time><a href="${x.href}">${icon(x.name)} ${escapeHtml(x.title)}</a></li>`)
+      .join("");
   </script>
   <script src="js/memo.js"></script>
 </body>
