@@ -38,22 +38,14 @@
   </header>
 
   <section class="hero">
-    <img class="deco deco-1" src="img/icon/star.svg" alt="">
-    <img class="deco deco-2" src="img/icon/heart.svg" alt="">
-    <img class="deco deco-3" src="img/icon/candy.svg" alt="">
-    <img class="deco deco-4" src="img/icon/drop.svg" alt="">
-
+    <div class="hero-forest" id="heroForest"></div>
     <div class="hero-text">
-      <h1>毎日コツコツ、<br><span class="gradient-text">Webの森</span>を巡ろう。</h1>
-      <p>Webの森を案内するのは、もの知り長老フクロウの「クロウル」。学んだしずくで、まなびの木を一緒に育てよう。</p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""> 本日の見本を見る</a>
-      </div>
+      <h1>毎日コツコツ、<br>Webの森を巡ろう。</h1>
+      <p>学んだぶんだけ、森がにぎやかになる。</p>
+      <a class="btn btn-primary" href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""> 本日の見本を見る</a>
     </div>
-
-    <div class="hero-crowl">
-      <p class="crowl-talk" id="crowlTalk"></p>
-      <div class="crowl-scene" id="crowlScene"></div>
+    <div class="hero-status">
+      <div class="hero-talk"><span id="crowlNow"></span><p id="crowlTalk"></p></div>
       <p class="tree-name">まなびの木 <span id="treeStage"></span></p>
       <div class="progress-bar"><div class="progress-fill" id="treeBar"></div></div>
       <p class="tree-rest" id="treeRest"></p>
@@ -79,14 +71,19 @@
       </div>
 
       <div class="home-box">
-        <h2 class="home-title"><img class="icon" src="img/icon/trophy.svg" alt=""> これまでの成長</h2>
+        <h2 class="home-title"><img class="icon" src="img/icon/drop.svg" alt=""> これまでの成長</h2>
         <dl class="home-stats" id="homeStats"></dl>
         <p class="calendar-note">お休みしても減りません。<a href="about.html">しずくと木の育て方</a></p>
       </div>
     </section>
 
     <section class="home-box">
-      <h2 class="home-title"><img class="icon" src="img/icon/sprout.svg" alt=""> まなびの木の成長アルバム</h2>
+      <h2 class="home-title"><img class="icon" src="img/icon/trophy.svg" alt=""> がんばりの証 <small id="medalCount"></small></h2>
+      <ul class="medals" id="medals"></ul>
+    </section>
+
+    <section class="home-box">
+      <h2 class="home-title"><img class="icon" src="img/icon/sprout.svg" alt=""> まなびの森アルバム</h2>
       <ol class="album" id="album"></ol>
     </section>
 
@@ -109,6 +106,7 @@
 
   <script src="js/util.js"></script>
   <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
   <script src="js/growth.js"></script>
   <script src="js/data.js"></script>
   <script src="js/terms.js"></script>
@@ -122,7 +120,15 @@
     const talks = ["ほほう、今日も励んでおるな", "ひとつ覚えれば、りっぱな一歩じゃ", "コードは壊して覚えるものじゃよ", "昨日のおぬしより、もの知りじゃな", "「わからぬ」は、伸びしろじゃ"];
     $("crowlTalk").textContent =
       growth.visits === 1 ? "わしはクロウル。よく来たのう" : `${talks[growth.visits % talks.length]}`;
-    $("crowlScene").innerHTML = treeSvg(growth) + crowlSvg();
+    $("crowlNow").innerHTML = crowlFace();
+
+    // せまい画面では、木のまわりを大きく映す
+    const narrow = matchMedia("(max-width: 600px)");
+    const paintForest = () => {
+      $("heroForest").innerHTML = forestSvg(growth, narrow.matches ? "690 60 600 600" : undefined);
+    };
+    narrow.addEventListener("change", paintForest);
+    paintForest();
     $("treeStage").textContent = stage.name;
     $("treeBar").style.width = Math.max(4, growth.progress * 100) + "%";
     $("treeRest").textContent = growth.next
@@ -182,11 +188,38 @@
       stat("books", "学んだ見本", growth.samples, `/ ${SAMPLES.length}`) +
       stat("glossary", "おぼえた用語", growth.terms, `/ ${TERMS.length}`);
 
-    /* 成長アルバム(まだの姿はシルエット) */
+    /* がんばりの証 */
+    const medals = [
+      ["calendar", "はじめの一歩", growth.visits, 1, "日"],
+      ["calendar", "森の常連", growth.visits, 7, "日"],
+      ["calendar", "森の住人", growth.visits, 30, "日"],
+      ["calendar", "森の守り人", growth.visits, 100, "日"],
+      ["flask", "見本デビュー", growth.samples, 1, "件"],
+      ["flask", "見本の達人", growth.samples, 10, "件"],
+      ["flask", "見本の賢者", growth.samples, 50, "件"],
+      ["flask", "クロウルの弟子", growth.samples, 100, "件"],
+      ["glossary", "ことば集め", growth.terms, 1, "語"],
+      ["glossary", "ことば博士", growth.terms, 10, "語"],
+    ];
+    $("medalCount").textContent = `${medals.filter(([, , now, goal]) => now >= goal).length} / ${medals.length}`;
+    $("medals").innerHTML = medals
+      .map(([name, label, now, goal, unit]) => `
+        <li class="${now >= goal ? "is-got" : ""}">
+          <span class="medal"><img src="img/icon/${name}.svg" alt=""></span>
+          <strong>${label}</strong><small>${now >= goal ? `${goal}${unit} 達成!` : `${now} / ${goal}${unit}`}</small>
+        </li>`)
+      .join("");
+
+    /* 森のアルバム(まだの景色は、ぼかしておく) */
+    const pastCounts = [[1, 0, 0], [3, 1, 1], [9, 4, 2], [20, 8, 3], [45, 18, 5], [90, 40, 9]];
     $("album").innerHTML = TREE_STAGES.map((s, i) => {
       const locked = i > growth.stage;
-      return `<li class="${i === growth.stage ? "is-now" : ""}">${treeSvg({ stage: i, progress: 1, locked })}
-        <strong>${locked ? "???" : s.name}</strong><small>${i === growth.stage ? "いまここ" : s.need + " しずく"}</small></li>`;
+      const [visits, samples, terms] = pastCounts[i];
+      const view = i === growth.stage ? growth : { stage: i, progress: 1, visits, samples, terms };
+      return `<li class="${locked ? "is-locked" : i === growth.stage ? "is-now" : ""}">
+        <div class="album-picture">${forestSvg(view, "690 60 600 600")}${locked ? `<span>あと ${s.need - growth.drops} しずく</span>` : ""}</div>
+        <strong>${locked ? "???" : s.name}${i === growth.stage ? " <em>いまここ</em>" : ""}</strong>
+        <small>${locked ? "どんな景色かな?" : s.news}</small></li>`;
     }).join("");
 
     /* サイトの成長 */

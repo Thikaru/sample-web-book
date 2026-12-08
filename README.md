@@ -26,7 +26,8 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 ├── js/details.js       … ★見本ごとの「もっとくわしい解説」(id をキーにしたHTML文字列)
 ├── js/terms.js         … ★用語集データ。TERMS の末尾に追記すると用語が増える(形式はファイル冒頭)
 ├── js/guides.js        … 図解データ(図は img/guide/ のSVG)
-├── js/crowl.js         … 案内役「クロウル」(長老フクロウ)と「まなびの木」の絵
+├── js/crowl.js         … 案内役「クロウル」(長老フクロウ)の絵
+├── js/forest.js        … 学ぶほど豊かになる「まなびの森」の絵と成長段階
 ├── js/growth.js        … 成長の記録(来た日・学んだ数)
 ├── img/icon/           … サイト独自アイコン。画面には絵文字でなく icon("名前") を使う
 ├── js/util.js          … 共通の小さな部品(escapeHtml)

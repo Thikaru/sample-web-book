@@ -62,15 +62,45 @@ function recordLearn(kind, isLearned) {
   if (!isLearned) return;
 
   const grew = growth.drops - gain < TREE_STAGES[growth.stage].need;
+  if (grew) {
+    celebrate(growth);
+    return;
+  }
+
   document.querySelector(".crowl-toast")?.remove();
   const toast = document.createElement("div");
   toast.className = "crowl-toast";
   toast.setAttribute("role", "status");
-  toast.innerHTML = `${crowlFace({ mood: "happy" })}<p><strong>${
-    grew ? `ほほう! 木が「${TREE_STAGES[growth.stage].name}」に育ったぞ` : `よく学んだのう。+${gain} しずく!`
-  }</strong><br>${growth.next ? `「${growth.next.name}」まで あと ${growth.rest} しずく` : "まなびの大樹、完成じゃ!"}</p>`;
+  toast.innerHTML = `${crowlFace({ mood: "happy" })}<p><strong>よく学んだのう。+${gain} しずく!</strong><br>${growth.next ? `「${growth.next.name}」まで あと ${growth.rest} しずく` : "まなびの大樹、完成じゃ!"}</p>`;
   document.body.append(toast);
   setTimeout(() => toast.remove(), 4000);
 }
 
-saveDays(getGrowth().days); // 今日の「来た」を記録
+/** 木が次の段階に育ったときのお祝い */
+function celebrate(growth) {
+  const stage = TREE_STAGES[growth.stage];
+  const colors = ["#ff9ecb", "#ffd43b", "#7fd0f7", "#8fdcb0", "#c9b6ff"];
+  const confetti = Array.from({ length: 40 }, (_, i) =>
+    `<i style="left:${Math.random() * 100}%;background:${colors[i % 5]};animation-delay:${Math.random() * 1.5}s"></i>`
+  ).join("");
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "celebrate";
+  dialog.innerHTML = `
+    <div class="confetti" aria-hidden="true">${confetti}</div>
+    <div class="celebrate-picture">${forestSvg(growth, "690 60 600 600")}</div>
+    <h2>木が「${stage.name}」に育った!</h2>
+    <p>${stage.news}。<br>ほほう、ようがんばったのう。</p>
+    <form method="dialog"><button class="btn btn-primary">つづける</button></form>`;
+  dialog.addEventListener("close", () => dialog.remove());
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+// 今日の「来た」を記録する。そのしずくで木が育ったら、お祝いする
+{
+  const firstToday = !(dateKey() in readStore(GROWTH_KEY, {}));
+  const growth = getGrowth();
+  saveDays(growth.days);
+  if (firstToday && growth.stage > 0 && growth.drops - DROPS.visit < TREE_STAGES[growth.stage].need) celebrate(growth);
+}

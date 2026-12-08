@@ -1,22 +1,12 @@
 /* =========================================================
- * 案内役「クロウル」と、一緒に育てる「まなびの木」
+ * 案内役「クロウル」
  * ---------------------------------------------------------
  * クロウル(Crowl)= Crawl(Webを巡る)+ Owl(フクロウ)
  * Webの森を案内する、もの知り長老フクロウ。
  *
  *   crowlSvg({ mood })            全身。mood は "calm" か "happy"
  *   crowlFace({ mood })           顔だけ(ロゴや吹き出し用)
- *   treeSvg({ stage, progress })  木。stage は 0〜5、progress は 0〜1
  * ========================================================= */
-
-const TREE_STAGES = [
-  { name: "たね", need: 0 },
-  { name: "め", need: 3 },
-  { name: "なえぎ", need: 12 },
-  { name: "わかぎ", need: 30 },
-  { name: "はなの木", need: 60 },
-  { name: "まなびの大樹", need: 120 },
-];
 
 const INK = "#4a3f5e";
 const LINE = `stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
@@ -77,42 +67,6 @@ function crowlSvg({ mood = "calm" } = {}) {
     <path d="M222 184C242 198 248 232 232 252C218 268 194 270 182 262Q172 262 174 252Q164 248 172 240Q168 230 182 232C204 238 216 224 214 200Z" fill="#c9a27e" ${LINE}/>
     <path d="M174 252Q186 254 194 250M172 240Q184 244 194 241" fill="none" ${LINE}/>
     <g class="crowl-head">${crowlHead(mood)}</g>
-  </svg>`;
-}
-
-function treeSvg({ stage = 0, progress = 0.5, locked = false } = {}) {
-  const leaf = (x, y, turn, size = 1) =>
-    `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" d="M0 0C8-20 30-22 42-12C34 6 14 12 0 0Z" fill="#7ddba8" ${LINE}/>`;
-  const flower = (x, y, size = 1, color = "#ff9ecb") =>
-    `<g transform="translate(${x} ${y}) scale(${size})">${[0, 72, 144, 216, 288]
-      .map((turn) => `<circle transform="rotate(${turn})" cy="-8" r="7" fill="${color}" stroke="${INK}" stroke-width="3"/>`)
-      .join("")}<circle r="5" fill="#ffd43b"/></g>`;
-  const trunk = (width, top) =>
-    `<path d="M${120 - width} 226Q${120 - width * 0.5} 190 ${120 - width * 0.5} ${top}H${120 + width * 0.5}Q${120 + width * 0.5} 190 ${120 + width} 226Z" fill="#b98255" ${LINE}/>`;
-  const crown = (y, size) =>
-    `<path transform="translate(120 ${y}) scale(${size})" d="M-58 34C-92 30-92-14-60-18C-60-52-22-62 0-44C22-62 60-52 60-18C92-14 92 30 58 34C44 52 14 52 0 40C-14 52-44 52-58 34Z" fill="#7ddba8" stroke="${INK}" stroke-width="${5 / size}" stroke-linejoin="round"/>`;
-  const fruit = (x, y, color, d) =>
-    `<circle cx="${x}" cy="${y}" r="14" fill="${color}" stroke="${INK}" stroke-width="4"/><path transform="translate(${x} ${y})" d="${d}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const tag = "M-3-5l-5 5l5 5M3-5l5 5l-5 5";
-  const brace = "M-2-7q-4 0-4 4q0 3-3 3q3 0 3 3q0 4 4 4M2-7q4 0 4 4q0 3 3 3q-3 0-3 3q0 4-4 4";
-
-  const tree = [
-    `<ellipse cx="120" cy="208" rx="12" ry="15" fill="#b98255" ${LINE}/>`,
-    `<path d="M120 226V184" fill="none" ${LINE}/>${leaf(120, 190, -14)}`,
-    `<path d="M120 226V126" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>${leaf(120, 184, -6, 1.1)}${leaf(120, 136, -20, 1.1)}<g transform="matrix(-1 0 0 1 240 0)">${leaf(120, 168, -8, 1.1)}${leaf(120, 132, -28, 1.1)}</g>`,
-    trunk(15, 150) + crown(120, 0.78),
-    trunk(20, 140) + crown(98, 1) + flower(74, 92) + flower(120, 70, 1.1) + flower(166, 96) + flower(100, 118, 0.9) + flower(144, 124, 0.9),
-    trunk(28, 130) + crown(82, 1.26) + flower(44, 70) + flower(84, 38, 1.1, "#c9b6ff") + flower(150, 34, 1.1) + flower(198, 74, 1, "#c9b6ff") + flower(120, 78, 1.2) +
-      fruit(70, 106, "#ffe27a", tag) + fruit(170, 108, "#8ee3d6", brace) + fruit(120, 122, "#ffc078", tag),
-  ][stage];
-
-  // 次の成長に近づくと、木が少しずつ大きくなり、ひかりが増える
-  const spots = [[28, 178], [212, 172], [12, 128], [228, 122], [40, 206], [198, 208]];
-  const lights = locked ? [] : spots.slice(0, Math.round(progress * spots.length));
-  return `<svg class="tree${locked ? " is-locked" : ""}" viewBox="0 0 240 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="120" cy="230" rx="84" ry="15" fill="#d9b48f" ${LINE}/>
-    <g transform="translate(120 228) scale(${0.84 + 0.16 * progress}) translate(-120 -228)"><g class="tree-sway">${tree}</g></g>
-    ${lights.map(([x, y]) => `<path class="tree-light" transform="translate(${x} ${y})" d="M0-11Q2-2 11 0Q2 2 0 11Q-2 2-11 0Q-2-2 0-11Z" fill="#ffd43b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`).join("")}
   </svg>`;
 }
 
