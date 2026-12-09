@@ -32,6 +32,7 @@
       <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
       <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
       <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
       <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
       <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
@@ -92,6 +93,7 @@
   <script src="js/data.js"></script>
   <script src="js/terms.js"></script>
   <script src="js/guides.js"></script>
+  <script src="js/topics.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
     const growth = getGrowth();
@@ -145,13 +147,14 @@
     $("homeLinks").innerHTML =
       link("samples.html", "books", "コード見本", SAMPLES.length + " 件") +
       link("knowledge.html", "glossary", "専門知識", GUIDES.length + TERMS.length + " 件") +
+      link("topics.html", "news", "ホットトピック", TOPICS.length + " 件") +
       link("growth.html", "trophy", "成長の証", growth.streak + " 日連続") +
       link("playground.html", "play", "実験場", "あそぶ");
 
     const newest = (list, href, name, title) =>
       [...list].reverse().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
         .map((x) => ({ date: x.date, href: href + x.id, name, title: x[title] }));
-    $("homeRecent").innerHTML = [...newest(SAMPLES, "sample.html?id=", "flask", "title"), ...newest(TERMS, "term.html?id=", "glossary", "term")]
+    $("homeRecent").innerHTML = [...newest(SAMPLES, "sample.html?id=", "flask", "title"), ...newest(TERMS, "term.html?id=", "glossary", "term"), ...newest(TOPICS, "topic.html?id=", "news", "title")]
       .sort((a, b) => b.date.localeCompare(a.date))
       .map((x) => `<li><time>${x.date.slice(5).replace("-", "/")}</time><a href="${x.href}">${icon(x.name)} ${escapeHtml(x.title)}</a></li>`)
       .join("");

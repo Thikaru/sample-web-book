@@ -14,6 +14,7 @@ HTML・CSS・JavaScriptの基礎を「説明 × 動く見本 × 書き換えら�
 | `sample.html?id=<見本id>` | 見本詳細 | タイトル+説明+ポイント+エディタ |
 | `guide.html?id=<図解id>` | 図解 | Webのしくみを図で説明 |
 | `knowledge.html` / `term.html?id=<用語id>` | 専門知識 / 用語詳細 | 図解と用語をまとめたページ(`terms.html` は転送用) |
+| `topics.html` / `topic.html?id=<記事id>` | ホットトピック / 記事 | 最近の出来事を、原因・影響・しくみからやさしく説明する記事 |
 | `growth.html` | 成長の記録 | 連続日数・つぎの成長・証・共有用のがんばりカード |
 | `about.html` | 説明 | クロウルの紹介と、まなびの木の育ち方 |
 | `policy.html` | 規約 | 利用規約とデータの扱い。保存するデータや外部通信を増やしたらここも直す |

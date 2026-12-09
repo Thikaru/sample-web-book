@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホットトピック — Web Stack Lab</title>
+  <meta name="description" content="Web・セキュリティ・Unity・ゲームなどの最近の出来事を、公式の情報をもとに、原因としくみからやさしく解説します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="ホットトピック — Web Stack Lab">
+  <meta property="og:description" content="Web・セキュリティ・Unity・ゲームなどの最近の出来事を、公式の情報をもとに、原因としくみからやさしく解説します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/topic.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html" class="is-current"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page detail-page">
+    <p style="margin: 0 0 16px;">
+      <a href="topics.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← ホットトピックへ戻る</a>
+    </p>
+    <div id="detail"></div>
+  </main>
+
+  <footer class="site-footer">
+    記事は、公式の情報などを読んで確かめた日の内容です。その後に変わることもあります。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+<script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/topics.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/advanced.js"></script>
+  <script src="js/detail-page.js"></script>
+  <script>
+    // URLの ?id=xxx から表示する記事を決める
+    const topic = findTopic(new URLSearchParams(location.search).get("id"));
+    const root = document.getElementById("detail");
+
+    if (!topic) {
+      root.innerHTML = `
+        ${crowlFace()}<h1 class="page-title">記事が見つかりませんでした</h1>
+        <p class="page-lead">URLが間違っている可能性があります。</p>`;
+    } else {
+      document.title = topic.title + " — Web Stack Lab";
+      // 情報源(実際に読んだもの)。外のサイトは新しいタブで開く
+      const sources = `
+        <h3>${icon("link")}この記事で読んだ情報源</h3>
+        <ul class="topic-sources">${topic.sources.map((s) => `
+          <li><span class="badge ${s.kind === "公式" ? "badge-learned" : "badge-term"}">${escapeHtml(s.kind)}</span>
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a></li>`).join("")}
+        </ul>
+        <p class="topic-checked">${escapeHtml(topic.checked)} に確かめた内容です。その後に状況が変わっていることがあります。</p>`;
+      renderDetail(root, {
+        title: topic.title,
+        sub: topic.happened ? `出来事: ${topic.happened}` : "",
+        meta: `
+          <span class="badge badge-term">${escapeHtml(topic.category)}</span>
+          ${difficultyBadge(topic)}
+          <span class="card-date">${topic.date} 追加</span>`,
+        short: topic.summary,
+        lead: topic.lead,
+        more: topic.sections,
+        moreHtml: sources,
+        points: topic.points,
+        advanced: ADVANCED["topic:" + topic.id],
+        related: [
+          ...(topic.terms || []).map(findTerm).filter(Boolean).map((t) => ({ href: "term.html?id=" + t.id, icon: "glossary", label: t.term })),
+          ...(topic.samples || []).map(findSample).filter(Boolean).map((x) => ({ href: "sample.html?id=" + x.id, icon: "flask", label: x.title })),
+        ],
+        learned: { kind: "term", yes: "読んだ!", no: "読んだらチェック", now: () => getReadTopicIds().includes(topic.id), toggle: () => toggleReadTopic(topic.id) },
+      });
+    }
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

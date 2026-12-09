@@ -31,6 +31,10 @@ const TERM_CATEGORIES = [
   "公開・運用",
   "クラウド",
   "CMS・EC",
+  "低レイヤー・ネットワーク",
+  "CI/CD・自動化",
+  "ゲーム開発",
+  "略語・職種",
 ];
 
 const TERMS = [

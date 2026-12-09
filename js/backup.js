@@ -6,7 +6,7 @@
  * 読み込んでも、今あるデータは消さずに合わせる。
  * ========================================================= */
 
-const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-share", "sws-playground"];
+const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-share", "sws-playground"];
 
 function exportBackup() {
   const data = {};
@@ -57,7 +57,7 @@ function importBackup(text) {
   next["sws-growth"] = days;
 
   // 学んだもの: 両方を合わせる
-  ["sws-learned", "sws-learned-terms"].forEach((key) => {
+  ["sws-learned", "sws-learned-terms", "sws-read-topics"].forEach((key) => {
     next[key] = [...new Set([...texts(readStore(key, [])), ...texts(data[key])])];
   });
 

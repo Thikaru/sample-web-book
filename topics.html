@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホットトピック — Web Stack Lab</title>
+  <meta name="description" content="Web・セキュリティ・Unity・ゲームなどの最近の出来事を、公式の情報をもとに、原因としくみからやさしく解説します。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/topics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="ホットトピック — Web Stack Lab">
+  <meta property="og:description" content="Web・セキュリティ・Unity・ゲームなどの最近の出来事を、公式の情報をもとに、原因としくみからやさしく解説します。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/topics.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html" class="is-current"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title"><img class="icon" src="img/icon/news.svg" alt=""> ホットトピック</h1>
+    <p class="page-lead">最近の出来事を「なぜ起きたの?」「何ができるの?」から、しくみまで説明します。</p>
+
+    <div class="filter-bar">
+      <label class="filter-label" for="topicSearch">さがす:</label>
+      <input class="term-search" id="topicSearch" type="search" placeholder="例:Unity、ブラウザ">
+    </div>
+    <div class="filter-bar" id="categoryBar">
+      <span class="filter-label">分類:</span>
+    </div>
+    <div class="filter-bar" id="difficultyBar">
+      <span class="filter-label">難易度:</span>
+    </div>
+
+    <p class="result-count" id="resultCount" role="status"></p>
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    記事は、公式の情報などを読んで確かめた日の内容です。その後に変わることもあります。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+<script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/topics.js"></script>
+  <script>
+    const grid = document.getElementById("cardGrid");
+    const countEl = document.getElementById("resultCount");
+    const search = document.getElementById("topicSearch");
+    const readIds = getReadTopicIds();
+    const state = { category: "all", difficulty: "all" };
+
+    // 全角・半角、大文字・小文字の違いを気にせず検索できるようにする
+    const normalize = (text) => text.normalize("NFKC").toLowerCase();
+
+    function renderCards() {
+      const word = normalize(search.value.trim());
+      const list = TOPICS
+        .filter((x) =>
+          (state.category === "all" || x.category === state.category) &&
+          (state.difficulty === "all" || difficultyOf(x) === Number(state.difficulty)) &&
+          normalize([x.title, x.summary, x.lead].join(" ")).includes(word))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      countEl.textContent = `${list.length} 件見つかりました`;
+      grid.innerHTML = list.length
+        ? list.map((x) => `
+        <a class="sample-card" href="topic.html?id=${x.id}">
+          <div class="card-meta">
+            <span class="badge badge-term">${escapeHtml(x.category)}</span>
+            ${difficultyBadge(x)}
+            ${readIds.includes(x.id) ? `<span class="badge badge-learned">${icon("check")}読んだ</span>` : ""}
+            <span class="card-date">${x.date}</span>
+          </div>
+          <h2>${escapeHtml(x.title)}</h2>
+          <p>${escapeHtml(x.summary)}</p>
+        </a>`).join("")
+        : `<p style="color: var(--text-dim);">${TOPICS.length ? "該当する記事はまだありません。" : "最初の記事を準備しています。お楽しみに!"}</p>`;
+    }
+
+    // しぼり込みのボタンを作る
+    function setupBar(id, key, filters) {
+      const bar = document.getElementById(id);
+      bar.insertAdjacentHTML("beforeend", [["all", "すべて"], ...filters]
+        .map(([value, label]) => `<button class="filter-btn${value === "all" ? " is-active" : ""}" data-filter="${value}">${label}</button>`)
+        .join(""));
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        state[key] = btn.dataset.filter;
+        renderCards();
+      });
+    }
+    setupBar("categoryBar", "category", TOPIC_CATEGORIES.map((c) => [c, c]));
+    setupBar("difficultyBar", "difficulty", Object.entries(DIFFICULTIES));
+    search.addEventListener("input", renderCards);
+    renderCards();
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

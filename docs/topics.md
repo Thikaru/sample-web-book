@@ -93,3 +93,59 @@
 - [ ] 特定商取引法にもとづく表記
 - [ ] カートと在庫のしくみ
 - [ ] アクセス解析
+
+## 低レイヤー・ネットワーク
+
+- [ ] IP アドレスとポート番号
+- [ ] TCP と UDP のちがい
+- [ ] TLS のハンドシェイク
+- [ ] HTTP/2 と HTTP/3(QUIC)
+- [ ] WebSocket
+- [ ] 文字コード(UTF-8)と文字化け
+- [ ] プロセスとスレッド
+- [ ] メモリとガベージコレクション
+- [ ] ブラウザのイベントループ
+- [ ] WebAssembly(Wasm)
+- [ ] プロキシとロードバランサー
+
+## CI/CD・自動化
+
+- [ ] CI と CD のちがい
+- [ ] Jenkins
+- [ ] GitHub Actions のワークフロー
+- [ ] 自動テスト(単体・結合・E2E)
+- [ ] Lint とフォーマッター
+- [ ] ステージング環境と本番環境
+- [ ] ブルーグリーンデプロイとカナリアリリース
+- [ ] Infrastructure as Code(Terraform)
+- [ ] シークレット(秘密の値)の管理
+
+## ゲーム開発
+
+- [ ] Unity のゲームオブジェクトとコンポーネント
+- [ ] Unity の MonoBehaviour とライフサイクル(Start・Update)
+- [ ] プレハブ
+- [ ] フレームレートと Time.deltaTime
+- [ ] 物理演算(Rigidbody・Collider)
+- [ ] シェーダーとマテリアル
+- [ ] ドローコールとバッチング
+- [ ] アセットバンドルと Addressables
+- [ ] IL2CPP とビルドのしくみ
+- [ ] ゲームエンジンのちがい(Unity・Unreal Engine・Godot)
+- [ ] WebGL・WebGPU でブラウザゲーム
+- [ ] ゲームのサーバーとマルチプレイ(同期のしくみ)
+- [ ] チート対策の基本
+
+## 略語・職種
+
+- [ ] FDE(Forward Deployed Engineer)
+- [ ] SRE
+- [ ] SaaS・PaaS・IaaS
+- [ ] API・SDK・CLI のちがい
+- [ ] MVP と PoC
+- [ ] SLA・SLO・SLI
+- [ ] OSS とライセンス
+- [ ] PM・PdM・EM
+- [ ] QA とテスター
+- [ ] DX と よく聞くカタカナ語
+- [ ] LLM・RAG・エージェント(AI の略語)

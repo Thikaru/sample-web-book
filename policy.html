@@ -32,6 +32,7 @@
       <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
       <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
       <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
       <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
       <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
@@ -49,7 +50,7 @@
       <h3>ブラウザの中に保存するもの</h3>
       <ul>
         <li>来た日と、しずくの記録</li>
-        <li>「学んだ!」「おぼえた!」のチェック</li>
+        <li>「学んだ!」「おぼえた!」「読んだ!」のチェック</li>
         <li>がんばりカードの名前、ひとこと、配置</li>
         <li>メモの内容と、メモ帳の開閉状態</li>
         <li>実験場で書いたコード</li>
@@ -71,6 +72,9 @@
         <li>Lorem Picsum、MDN、randomfox.ca など(一部の見本で使う画像・動画・データ)</li>
       </ul>
       <p>エディタや実験場に、外部と通信するコードを自分で書いた場合は、そのコードのとおりに通信します。</p>
+
+      <h3>ホットトピックの情報源</h3>
+      <p>ホットトピックの記事には、書くときに読んだ公式サイトや報道などへのリンクがあります。リンクを押したときだけ、そのサイトに移ります(新しいタブで開きます)。移った先での扱いは、そのサイトの方針に従います。</p>
 
       <h3>AI に聞く・検索する</h3>
       <p>文字を選んで「Gemini」「ChatGPT」「Claude」「検索」などを押したときは、選んだ文字とページの題名を入れた質問文や検索の言葉が、そのサービスに渡ることがあります。押さなければ渡りません。</p>
@@ -131,7 +135,7 @@
       if (!confirm("このブラウザの記録、メモ、実験場のコードをすべて消します。元に戻せません。よろしいですか?")) return;
       const status = document.getElementById("clearStatus");
       try {
-        ["sws-growth", "sws-learned", "sws-learned-terms", "sws-memos", "sws-memo-ui", "sws-playground", "sws-share"].forEach((key) =>
+        ["sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-memos", "sws-memo-ui", "sws-playground", "sws-share"].forEach((key) =>
           localStorage.removeItem(key)
         );
         status.textContent = "消しました。ページを読み込み直します。";

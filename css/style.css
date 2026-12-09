@@ -1453,8 +1453,8 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
 
 @media (max-width: 600px) {
   .site-header { flex-direction: column; gap: 6px; padding: 8px 10px; }
-  .site-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
-  .site-nav a { justify-content: center; padding: 7px 2px; border-radius: 12px; background: #fff; font-size: 13px; }
+  .site-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; }
+  .site-nav a { justify-content: center; padding: 7px 2px; border-radius: 12px; background: #fff; font-size: 12px; white-space: normal; text-align: center; line-height: 1.25; word-break: keep-all; }
   .site-header { position: static; }
   .filter-bar { flex-wrap: nowrap; margin-right: -14px; padding-block: 2px 6px; overflow-x: auto; }
   .filter-bar > * { flex: none; }
@@ -1935,4 +1935,28 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
   .preview-pane {
     min-height: 340px;
   }
+}
+
+/* ---------- ホットトピック ---------- */
+
+.topic-sources {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.topic-sources li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.topic-sources .badge { flex: none; }
+
+.topic-checked {
+  color: var(--text-dim);
+  font-size: 13px;
 }
