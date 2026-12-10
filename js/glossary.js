@@ -230,6 +230,19 @@ const GLOSSARY = [
   ["prefers-reduced-motion", "動きを減らす設定にしている人かどうかを調べる、CSS のメディア特性。"],
   ["View Transition API|ビュー遷移", "画面の切り替えに、アニメーションを付ける Web の機能。", "sample.html?id=js-view-transition"],
   ["at-rule", "@media や @keyframes のように、@ で始まる CSS の特別な命令。"],
+  ["ゼロデイ", "直す更新が出る前に、悪用されたり公表されたりした脆弱性。", "topic.html?id=outlook-ntlm-zero-day-2026-11"],
+  ["NTLM", "Windows で古くから使われている、ログインの方式のひとつ。", "topic.html?id=outlook-ntlm-zero-day-2026-11"],
+  ["ハッシュ", "元のデータから、決まった計算で作る短い値。元に戻すのはとてもむずかしい。"],
+  ["CVE", "公開された脆弱性につける、世界共通の番号(例: CVE-2026-124194)。"],
+  ["CVSS", "脆弱性の深刻さを 0〜10 の点数で表す、共通の物差し。"],
+  ["LTS", "Long Term Support の略。長い期間、安全のための修正が続く版。"],
+  ["アルファ版", "新しい機能を早めに試してもらうための、作りかけの版。本番では使わない。"],
+  ["V8", "Chrome や Node.js の中で、JavaScript を動かしているエンジン。"],
+  ["フィッシング", "本物そっくりのメールやページでだまし、パスワードなどを盗む攻撃。"],
+  ["URP", "Universal Render Pipeline。スマホから PC まで幅広く使われる、Unity の描画のしくみ。", "topic.html?id=unity-6-7-lts"],
+  ["グローバルイルミネーション", "光が物に当たって跳ね返り、まわりを照らす様子を表す技術。", "topic.html?id=unity-6-7-lts"],
+  ["ライトマップ", "光や影の計算結果を、前もって画像に焼き付けておいたもの。"],
+  ["CoreCLR", "いまの .NET で、C# などのプログラムを動かす実行環境。Unity 7 で使われる予定。", "topic.html?id=unity-6-7-lts"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(
