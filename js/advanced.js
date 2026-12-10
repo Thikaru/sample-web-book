@@ -10,6 +10,18 @@
  * ========================================================= */
 
 const ADVANCED = {
+  "term:cors": {
+    whatIf: [["Access-Control-Allow-Origin: * にすれば、全部解決?", "だれでも読めるデータなら使えます。でも Cookie を付ける通信では * は使えず、ブラウザがエラーにします。ログインが必要なデータを、* で公開するのも危険です。"], ["独自のヘッダーを JavaScript で読みたいときは?", "初めは、決められた一部のヘッダーしか読めません。サーバーが Access-Control-Expose-Headers で、読ませてよいヘッダーの名前を伝えます。"]],
+    stumbles: [["サーバーでは 200 を返しているのに、JavaScript ではエラーになる", "レスポンスに Access-Control-Allow-Origin が付いているかを、開発者ツールの Network タブで確かめます。"], ["GET は動くのに、JSON を POST すると失敗する", "Content-Type: application/json は単純リクエストではないので、プリフライトが送られます。サーバーが OPTIONS に答え、Access-Control-Allow-Headers に Content-Type を入れているかを確かめます。"], ["許可するオリジンを切り替えたら、別のサイトで失敗するようになった", "相手によって返すオリジンを変えるときは、Vary: Origin を付けて、キャッシュに別々に覚えさせます。"]],
+    combos: [["fetch と組み合わせると、ほかのサーバーの API をブラウザから使える", "sample.html?id=js-fetch-api"], ["CSRF 対策と組み合わせて、書き換えの処理を守る", "term.html?id=csrf"], ["ステータスコードと合わせて見ると、失敗の場所をしぼれる", "term.html?id=status-code"]],
+    field: ["許可するオリジンは、* ではなく、使うドメインの一覧で決めることが多い", "CORS は API を守る仕組みではないので、ログインやトークンの確認は、サーバーで別に行う"],
+  },
+  "sample:css-linear-easing": {
+    whatIf: [["linear() に対応していないブラウザでは?", "その宣言だけが無視されます。先に ease-out などを書いておけば、そちらの動きになります。"], ["1 を超える値は、何に効く?", "ゴールを通り過ぎてから戻る動きになります。大きさ(scale)に使うと、一度大きくなってから元に戻ります。"]],
+    stumbles: [["動きがカクカクする", "点の数が少ないと、折れ線の角が見えます。点を増やすか、ツールで作り直します。"], ["色の変化に使ったら、変な色が一瞬出た", "1 を超えたり 0 より小さくなったりすると、色や透明度も行き過ぎます。バネの動きは translate や scale に使います。"]],
+    combos: [["@keyframes のアニメーションにも使える", "sample.html?id=css-keyframes-animation"], ["カスタムプロパティに入れておくと、同じ動きを何か所でも使える", "sample.html?id=css-custom-properties"], ["@starting-style と組み合わせると、表示されたときに弾ませられる", "sample.html?id=css-starting-style"]],
+    field: ["よく使う動きは、--ease-bounce のような名前の変数にまとめておくことが多い", "動きを減らす設定(prefers-reduced-motion)のときは、弾みを止めるか短くする"],
+  },
   "term:http-https": {
     whatIf: [
       ["HTTPS のページで、http:// の画像を読み込むと?", "Mixed Content(安全なページに、安全でない部品が混ざること)になります。ブラウザは https:// に変えて読み直そうとするか、読み込みを止めます。"],

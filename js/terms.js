@@ -769,6 +769,33 @@ docker ps                          # 動作中のコンテナ
 docker stop web && docker rm web   # 止めて削除`,
     related: ["cloud", "linux-commands", "deploy"],
   },
+  {
+    id: "cors",
+    difficulty: 3,
+    term: "CORS(オリジン間リソース共有)",
+    reading: "コルス / シーオーアールエス / Cross-Origin Resource Sharing / プリフライト",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-10",
+    summary: "ほかのオリジンのデータを、ページの JavaScript が読んでよいかを、サーバーが HTTP ヘッダーで伝え、ブラウザが守る仕組み。",
+    description:
+      "ブラウザには同一オリジンポリシー(ページの JavaScript は、そのページと同じオリジンのデータしか読めないという基本のルール)があります。オリジンとは「https://example.com:443」のような、プロトコル・ドメイン・ポート番号の組です。CORS は、このルールを安全にゆるめる仕組みです。https://foo.example のページが fetch() で https://bar.other のデータを読もうとすると、ブラウザはリクエストに Origin ヘッダー(どこのページからの通信か)を付けて送ります。サーバーがレスポンスに Access-Control-Allow-Origin: https://foo.example のような許可を付けて返せば、ブラウザは中身を JavaScript に渡します。許可が無ければ、ブラウザは中身を渡さず、エラーにします。",
+    points: [
+      "CORS を守るのはブラウザ。許可するかどうかを決めて伝えるのはサーバー。ページの JavaScript の側では、許可を増やせない",
+      "「単純リクエスト」の条件に合わない通信(PUT や DELETE、独自のヘッダー、Content-Type: application/json など)では、ブラウザがまず OPTIONS でプリフライト(送ってよいかの確認)をする",
+      "Cookie などを付けて送るときは、Access-Control-Allow-Origin に * は使えない。オリジンを1つ書き、Access-Control-Allow-Credentials: true も返す",
+      "CORS のエラーの理由は、安全のため JavaScript からは分からない。開発者ツールのコンソールに理由が出る",
+    ],
+    example: `// https://foo.example のページの JavaScript
+const res = await fetch("https://bar.other/data.json");
+
+// bar.other のサーバーが返すレスポンスのヘッダー
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: https://foo.example
+Vary: Origin            ← オリジンごとに返事が変わることを、キャッシュに伝える`,
+    related: ["http-https", "api", "csrf", "xss"],
+    samples: ["js-fetch-api", "js-abort-fetch"],
+  },
 ];
 
 /* ---------------------------------------------------------

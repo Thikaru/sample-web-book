@@ -388,4 +388,15 @@ show();`,
     uses: ["開発メンバー全員で、同じ実行環境をそろえるとき","データベースなどを、PC に直接入れずに試すとき","同じイメージを、テスト環境と本番環境で動かすとき"],
     handson: { title: "コンテナを動かしてみよう(Docker が必要)", steps: ["ターミナルで docker run -d -p 8080:80 --name web nginx を実行する","ブラウザで http://localhost:8080 を開き、Welcome to nginx! が出ることを確かめる","docker run --rm alpine uname -s を実行し、Mac や Windows でも Linux と出ることを確かめる","docker stop web、続けて docker rm web で片づける"] },
   },
+  "cors": {
+    more: [
+      ["同じオリジン・ちがうオリジン", "オリジンは、プロトコル(https など)・ドメイン・ポート番号の3つの組です。3つが全部同じなら「同じオリジン」です。https://example.com と http://example.com はプロトコルがちがい、https://example.com と https://api.example.com はドメインがちがうので、どちらも「ちがうオリジン」になります。", "同一オリジンポリシーがあるので、悪いサイトを開いてしまっても、そのページの JavaScript が、ほかのサイトにあるあなたの情報を勝手に読むことはできません。CORS は、このルールを「サーバーが許可した相手にだけ」ゆるめる仕組みです。"],
+      ["単純リクエストと、プリフライト", {"image":"cors-flow.svg","alt":"JavaScriptがfetchを呼び、ブラウザがOPTIONSのプリフライトリクエストを送り、サーバーが204 No Contentと許可のヘッダーを返したあと、ブラウザが本番のPOSTを送り、許可付きのレスポンスを受けてJavaScriptに渡す流れ"}, "MDN によると、メソッドが GET・HEAD・POST のどれかで、自分で付けるヘッダーが Accept や Content-Type など決められたものだけで、Content-Type が application/x-www-form-urlencoded・multipart/form-data・text/plain のどれかなら「単純リクエスト」です(ほかにも細かい条件があります)。単純リクエストは、いきなり本番のリクエストを送ります。", "それ以外は、ブラウザが先に OPTIONS メソッドで「この方法とこのヘッダーで送ってもいいですか」と確かめます。これがプリフライトリクエストです。Access-Control-Request-Method で使いたいメソッドを、Access-Control-Request-Headers で使いたいヘッダーを伝えます。サーバーが Access-Control-Allow-Methods や Access-Control-Allow-Headers で許可を返したら、本番のリクエストが送られます。", "Access-Control-Max-Age を返すと、プリフライトの結果をその秒数だけ覚えておけます。MDN では、書かないときは5秒で、ブラウザごとに上限があると説明されています。"],
+      ["Cookie を付けて送るとき", "ちがうオリジンへの fetch は、初めは Cookie を送りません。送るには fetch に credentials: \"include\" を指定します。このときサーバーは、Access-Control-Allow-Origin に * ではなく相手のオリジンを書き、Access-Control-Allow-Credentials: true も返す必要があります。どちらかが欠けると、ブラウザはレスポンスを JavaScript に渡しません。", "サーバーが正しく許可していても、ブラウザのサードパーティ Cookie(ほかのサイトの Cookie)の制限で、Cookie が送られないことがあります。"],
+      ["CORS は「守りの壁」ではない", "CORS を決めるのはサーバー、守るのはブラウザです。curl やサーバーのプログラムのように、ブラウザでないものは CORS を気にせずリクエストを送れます。そのため、CORS の設定だけで API を守ることはできません。だれが使ってよいかは、ログインやトークンなど、別の仕組みで確かめます。", "また CORS が止めるのは、多くの場合「レスポンスを読むこと」です。単純リクエストは、許可が無くてもサーバーまで届きます。書き換えを伴う処理は、CSRF 対策もあわせて考えます。"],
+    ],
+    uses: ["フロントエンドとAPIを別のドメインで動かすとき(例: www.example.com と api.example.com)", "ほかの会社が公開している API を、ブラウザから直接使うとき", "@font-face で、Web フォントを別のオリジンから読み込むとき"],
+    figure: ["cors-flow.svg", "プリフライトリクエストのある CORS のやりとり。単純リクエストの場合は、OPTIONS のやりとりが無い"],
+    handson: { title: "CORS のエラーを見てみよう(PC)", steps: ["このサイトを開いたまま、F12(Mac は ⌘ + Option + I)で開発者ツールを開き、Console(コンソール)を選ぶ", "fetch(\"https://example.com/\").then(r => console.log(r.status)).catch(e => console.log(\"エラー:\", e.message)) と入力して Enter を押す", "コンソールに出る赤いメッセージで、Access-Control-Allow-Origin が無いことが理由になっているかを確かめる", "Network(ネットワーク)タブでは、リクエスト自体は送られていることも確かめる"] },
+  },
 };

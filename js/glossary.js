@@ -134,7 +134,7 @@ const GLOSSARY = [
   ["SEO", "検索で見つけてもらいやすくする工夫。"],
   ["SPA", "ページを丸ごと読み直さずに、画面を切り替えるサイト。"],
   ["MPA", "リンクを押すたびに、新しいページを読み込むサイト。"],
-  ["CORS", "別のサイトのデータを使ってよいかを、サーバーが決める仕組み。"],
+  ["CORS", "別のオリジンのデータを、ページの JavaScript が読んでよいかを、サーバーがヘッダーで伝え、ブラウザが守る仕組み。", "term.html?id=cors"],
   ["オリジン", "「https://example.com」のような、サイトの出どころ。プロトコル・名前・ポート番号の組。"],
   ["POST", "データを送って処理してもらう HTTP メソッド。"],
   ["GET", "ページやデータを取得する HTTP メソッド。"],
@@ -224,6 +224,12 @@ const GLOSSARY = [
   ["Jetpack", "Google が提供する、Android アプリ開発用のライブラリ集。"],
   ["非推奨", "まだ使えることもあるが、今後はやめて別の方法に変えるよう勧められている状態。"],
   ["IME", "日本語などを変換して入力するためのソフト。"],
+  ["同一オリジンポリシー", "ページの JavaScript は、同じオリジンのデータしか読めないという、ブラウザの基本のルール。", "term.html?id=cors"],
+  ["プリフライトリクエスト|プリフライト", "本番の通信の前に、ブラウザが OPTIONS で「送ってよいか」をサーバーに確かめる通信。", "term.html?id=cors"],
+  ["イージング関数|イージング", "動きの速さの変化(ゆっくり始まる・弾むなど)を決める関数。", "sample.html?id=css-linear-easing"],
+  ["prefers-reduced-motion", "動きを減らす設定にしている人かどうかを調べる、CSS のメディア特性。"],
+  ["View Transition API|ビュー遷移", "画面の切り替えに、アニメーションを付ける Web の機能。", "sample.html?id=js-view-transition"],
+  ["at-rule", "@media や @keyframes のように、@ で始まる CSS の特別な命令。"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

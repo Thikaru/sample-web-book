@@ -11830,6 +11830,158 @@ document.addEventListener("keydown", (event) => {
 
 draw();`,
   },
+  {
+    id: "css-linear-easing",
+    title: "linear() — 弾む・バネのような動きを CSS だけで作る",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    difficulty: 3,
+    date: "2026-12-10",
+    summary:
+      "イージング関数(動きの速さの変化を決める関数)の linear() に、通る点をいくつも並べると、ボールが弾む動きやバネの揺れを CSS だけで作れます。",
+    description:
+      "transition や animation の「速さの変化」は、ease や cubic-bezier() で決めます。でも cubic-bezier() は1本のなめらかな曲線なので、何度も跳ね返るバウンドや、行き過ぎて戻るのをくり返すバネの動きは作れませんでした。linear() は、進み具合(0 が始まり、1 が終わり)の点をカンマで並べ、そのあいだを直線でつなぐ関数です。点を細かく並べれば、折れ線がなめらかな曲線のように見え、どんな形の動きでも近似(近い形でまねること)できます。1 より大きい値も書けるので、「ゴールを少し通り過ぎてから戻る」動きも作れます。MDN では、linear() は 2023年12月から主要ブラウザで使える Baseline(主要なブラウザで使えるようになった目印)の「Widely available」と表示されています。",
+    points: [
+      "linear(0, 0.25, 1) のように、進み具合の点を2つ以上並べる。% を書かない点は、時間の上で等しい間隔に置かれる",
+      "点のあとに % を書くと「その時刻に、その進み具合」と指定できる。% を2つ書く(0.5 25% 75%)と、そのあいだは止まる",
+      "1 を超える値や 0 より小さい値も書ける。行き過ぎて戻る「バネ」の動きはこれで作る",
+      "点の数が少ないとカクカクする。複雑な形は、関数のグラフから点を作るツール(Linear Easing Generator など)で作るのが現実的",
+      "動きが苦手な人のために、prefers-reduced-motion(動きを減らす設定)のときは、弾みを止めてあげる",
+    ],
+    html: `<p class="hint">「スタート」を押すと、5つのボールが同じ 1.6 秒で右へ動きます。速さの変化だけがちがいます。</p>
+
+<div class="stage" id="stage">
+  <div class="row">
+    <span class="name">linear</span>
+    <div class="lane"><span class="ball b-linear"></span></div>
+  </div>
+  <div class="row">
+    <span class="name">ease-out</span>
+    <div class="lane"><span class="ball b-ease"></span></div>
+  </div>
+  <div class="row">
+    <span class="name">止まって進む</span>
+    <div class="lane"><span class="ball b-steps"></span></div>
+  </div>
+  <div class="row">
+    <span class="name">バウンド</span>
+    <div class="lane"><span class="ball b-bounce"></span></div>
+  </div>
+  <div class="row">
+    <span class="name">バネ</span>
+    <div class="lane"><span class="ball b-spring"></span></div>
+  </div>
+</div>
+
+<button type="button" id="go">スタート</button>
+<p class="support" id="support"></p>`,
+    css: `/* 弾む・バネの点の並び。くり返し使うので変数にしておく */
+:root {
+  --bounce: linear(
+    0, 0.016 4.5%, 0.063 9.1%, 0.141 13.6%, 0.25 18.2%, 0.391 22.7%,
+    0.563 27.3%, 0.766 31.8%, 1 36.4%, 0.861 42.4%, 0.778 48.5%,
+    0.75 54.5%, 0.778 60.6%, 0.861 66.7%, 1 72.7%, 0.953 77.3%,
+    0.938 81.8%, 0.953 86.4%, 1 90.9%, 0.986 93.9%, 0.986 97%, 1
+  );
+  /* 1 を超える値 = ゴールを通り過ぎてから戻る */
+  --spring: linear(
+    0, 0.476, 1, 1.287, 1.301, 1.158, 1, 0.913, 0.909, 0.952, 1,
+    1.026, 1.027, 1.014, 1, 0.992, 0.992, 0.996, 1, 1.002, 1
+  );
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.hint {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+.stage {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.row {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.name {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.lane {
+  /* 中のボールが、レーンの幅を基準に動けるようにする */
+  container-type: inline-size;
+  height: 32px;
+  border-radius: 16px;
+  background: #e2e8f0;
+}
+.ball {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #6366f1;
+  transition: translate 1.6s linear;
+}
+/* 100cqi = レーンの幅。そこからボール1つ分を引いた所がゴール */
+.stage.go .ball {
+  translate: calc(100cqi - 32px) 0;
+}
+
+.b-ease   { background: #0ea5e9; transition-timing-function: ease-out; }
+/* 25% の時刻で半分まで → 75% まで止まる → 最後まで */
+.b-steps  { background: #14b8a6; transition-timing-function: linear(0, 0.5 25% 75%, 1); }
+.b-bounce { background: #f97316; transition-timing-function: var(--bounce); }
+.b-spring { background: #ec4899; transition-timing-function: var(--spring); }
+
+button {
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.support {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+/* 動きを減らす設定の人には、弾みもバネも使わない */
+@media (prefers-reduced-motion: reduce) {
+  .ball {
+    transition-timing-function: ease-out !important;
+  }
+}`,
+    js: `const stage = document.getElementById("stage");
+const go = document.getElementById("go");
+
+go.addEventListener("click", () => {
+  // クラスを付けたり外したりして、行きと帰りをくり返す
+  const moving = stage.classList.toggle("go");
+  go.textContent = moving ? "もどす" : "スタート";
+});
+
+// このブラウザが linear() に対応しているかを調べて表示する
+const ok = CSS.supports("transition-timing-function", "linear(0, 1)");
+document.getElementById("support").textContent = ok
+  ? "このブラウザは linear() に対応しています。"
+  : "このブラウザは linear() に対応していないため、ふつうの動きになります。";`,
+  },
 ];
 
 /* ---------------------------------------------------------
