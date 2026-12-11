@@ -10,6 +10,23 @@
  * ========================================================= */
 
 const ADVANCED = {
+  "sample:js-page-visibility": {
+    whatIf: [["となりのウィンドウをクリックしただけでは?", "ページがまだ見えていれば visible のままで、visibilitychange は起きません。ほかのウィンドウで完全におおわれたときは hidden になることがあります。"], ["タブを閉じたときも、イベントは起きる?", "hidden に変わるときに起きます。MDN では、ここがページが確実に気づける最後の機会とされています。"]],
+    stumbles: [["見えないあいだのカウントがずれる", "後ろのタブではタイマーが遅らされます。回数を数えるのではなく、performance.now() や Date.now() の時刻の差で計ります。"], ["iframe を display: none でかくしても、イベントが起きない", "iframe は親のページの見え方に合わせます。CSS でかくしただけでは、hidden になりません。"], ["戻ってきたら、止めていなかった動画まで再生された", "hidden になったときに「再生中だったか」を覚えておき、visible に戻ったら、再生中だったものだけを再開します。"]],
+    combos: [["IntersectionObserver と組み合わせると、「タブが見えていて、しかも画面の中にある」ときだけ動かせる", "sample.html?id=js-intersection-reveal"], ["localStorage と組み合わせて、hidden になったときに書きかけの内容を保存する", "sample.html?id=js-localstorage-memo"], ["fetch と組み合わせて、見えているあいだだけ新しい情報を取りに行く", "sample.html?id=js-fetch-api"]],
+    field: ["スライドや動画、定期的な問い合わせは、見えていないあいだは止めて、電池と通信を節約することが多い", "アクセスの記録や下書きの保存は、unload ではなく visibilitychange の hidden のときに行う"],
+  },
+  "term:grep": {
+    whatIf: [["ドットやかっこなど、記号を探したいときは?", "grep はパターンを正規表現として読むので、. は「どんな1文字でも」の意味になります。-F を付けると、ただの文字として探せます。"], ["探したい言葉が - で始まるときは?", "オプションとまちがえられます。grep -e '-v' file のように -e を付けて、パターンだと伝えます。"], ["何も見つからなかったら?", "何も表示されず、終了ステータスが 1 になります。シェルで echo $? と打つと確かめられます。"]],
+    stumbles: [["「binary file matches」とだけ出て、行が表示されない", "画像などのバイナリ(文字ではないデータ)と判断されたファイルです。文字のファイルなのにそうなるときは、-a で文字として扱えます。"], ["-r で調べたら、node_modules の中ばかり出てくる", "--exclude-dir=node_modules を付けて、そのフォルダを外します。"], ["Mac や別の OS で、同じオプションが動かない", "grep にはいくつかの実装があり、細かいオプションがちがうことがあります。その場の man grep で確かめます。"]],
+    combos: [["パイプで ls や ps の結果をしぼりこむ", "term.html?id=linux-commands"], ["SSH でサーバーに入り、ログからエラーを探す", "term.html?id=ssh"], ["git grep を使うと、Git が管理しているファイルだけを探せる", "term.html?id=git-commands"]],
+    field: ["障害のときは、まずログを grep -n 'ERROR' や grep -C 3 で、前後の行といっしょに見る", "大きなプロジェクトでは、grep と同じ使い方で速い ripgrep(rg)などを使う人も多い"],
+  },
+  "topic:aurora-postgresql-database-branching": {
+    whatIf: [["ブランチで試した変更を、そのまま本番に入れられる?", "できません。AWS のエンジニアによる解説記事では、本番への反映は、レビューを受けてから、マイグレーションの道具などで行うと説明されています。"]],
+    stumbles: [["ブランチなら、個人情報を見られても大丈夫?", "ブランチは本番のデータのコピーです。自動では隠れないので、本番でマスキングを設定してから使います。"]],
+    combos: [["Git のブランチと同じ考え方で、pull request ごとに1つ作る", "term.html?id=git-commands"], ["データベースのしくみを先に知っておくと、マイグレーションの意味がわかりやすい", "term.html?id=database"]],
+  },
   "term:cors": {
     whatIf: [["Access-Control-Allow-Origin: * にすれば、全部解決?", "だれでも読めるデータなら使えます。でも Cookie を付ける通信では * は使えず、ブラウザがエラーにします。ログインが必要なデータを、* で公開するのも危険です。"], ["独自のヘッダーを JavaScript で読みたいときは?", "初めは、決められた一部のヘッダーしか読めません。サーバーが Access-Control-Expose-Headers で、読ませてよいヘッダーの名前を伝えます。"]],
     stumbles: [["サーバーでは 200 を返しているのに、JavaScript ではエラーになる", "レスポンスに Access-Control-Allow-Origin が付いているかを、開発者ツールの Network タブで確かめます。"], ["GET は動くのに、JSON を POST すると失敗する", "Content-Type: application/json は単純リクエストではないので、プリフライトが送られます。サーバーが OPTIONS に答え、Access-Control-Allow-Headers に Content-Type を入れているかを確かめます。"], ["許可するオリジンを切り替えたら、別のサイトで失敗するようになった", "相手によって返すオリジンを変えるときは、Vary: Origin を付けて、キャッシュに別々に覚えさせます。"]],

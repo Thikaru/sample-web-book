@@ -243,6 +243,21 @@ const GLOSSARY = [
   ["グローバルイルミネーション", "光が物に当たって跳ね返り、まわりを照らす様子を表す技術。", "topic.html?id=unity-6-7-lts"],
   ["ライトマップ", "光や影の計算結果を、前もって画像に焼き付けておいたもの。"],
   ["CoreCLR", "いまの .NET で、C# などのプログラムを動かす実行環境。Unity 7 で使われる予定。", "topic.html?id=unity-6-7-lts"],
+  ["Page Visibility API", "ページが今、人に見えているか(ほかのタブの後ろにないか)を教えてくれるブラウザの機能。", "sample.html?id=js-page-visibility"],
+  ["visibilitychange", "ページが見えるようになったり、見えなくなったりしたときに起きるイベント。", "sample.html?id=js-page-visibility"],
+  ["sendBeacon", "ページを閉じるときでも届くように、少しのデータをサーバーへ送っておく機能。"],
+  ["grep", "ファイルやコマンドの結果から、探したい文字を含む行だけを取り出すコマンド。", "term.html?id=grep"],
+  ["正規表現", "「数字が3つ続く」のような、文字の並びの形を表す書き方。検索や入力チェックに使う。", "term.html?id=grep"],
+  ["パイプ", "| の記号で、左のコマンドの結果を、右のコマンドに渡す仕組み。", "term.html?id=linux-commands"],
+  ["標準入力|標準出力", "コマンドが文字を受け取る入り口と、結果を出す出口。ふつうはキーボードと画面につながっている。", "term.html?id=grep"],
+  ["終了ステータス", "コマンドが終わったときに返す番号。ふつうは 0 が成功。", "term.html?id=grep"],
+  ["マイグレーション", "データベースの表の形やデータを、決めた手順で書き換えること。"],
+  ["コピーオンライト", "コピーした直後は元のデータを共有し、書き換えた部分だけを新しく保存するやり方。"],
+  ["データマスキング|マスキング", "名前やメールアドレスなどを、見えない形に置きかえて見せる仕組み。"],
+  ["AI エージェント", "人の代わりに、自分で考えて作業を進める AI のプログラム。"],
+  ["Aurora", "AWS のデータベースのサービス。MySQL や PostgreSQL と同じように使える。", "topic.html?id=aurora-postgresql-database-branching"],
+  ["PostgreSQL", "広く使われている、オープンソースのデータベース。"],
+  ["IAM", "AWS で「だれが何をしてよいか」を決める仕組み。"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

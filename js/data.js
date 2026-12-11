@@ -11982,6 +11982,176 @@ document.getElementById("support").textContent = ok
   ? "このブラウザは linear() に対応しています。"
   : "このブラウザは linear() に対応していないため、ふつうの動きになります。";`,
   },
+  {
+    id: "js-page-visibility",
+    title: "Page Visibility API — タブを離れたら、スライドやタイマーを止める",
+    category: "JS",
+    level: "基礎",
+    date: "2026-12-11",
+    summary:
+      "ほかのタブへ移ったり、ウィンドウをしまったりして、ページが見えなくなった瞬間を visibilitychange イベントで知り、むだな動きを止めます。",
+    description:
+      "Page Visibility API(ページが今、人に見えているかどうかを教えてくれるブラウザの機能)を使うと、「このページは見られているか」を JavaScript で調べられます。document.visibilityState は、見えているときは \"visible\"、ほかのタブに切り替えた・ウィンドウを最小化した・画面が消えた、などで見えないときは \"hidden\" になります。document.hidden は、見えないときに true になる、より簡単な書き方です。見え方が変わるたびに、document で visibilitychange イベントが起きます。これを使うと、見られていないあいだだけ、自動で進むスライドや、動画・音、サーバーへの定期的な問い合わせを止められます。電池や通信のむだを減らせて、戻ってきた人が「見ていないうちに進んでしまった」と困ることもなくなります。MDN では Page Visibility API は Baseline(主要なブラウザで使えるようになった目印)の「Widely available」で、2015年7月から各ブラウザで使えると表示されています。",
+    points: [
+      "見えているかは document.visibilityState(\"visible\" か \"hidden\")か、document.hidden(true / false)で調べる",
+      "見え方が変わると、document で visibilitychange イベントが起きる。イベントには新しい状態が入っていないので、中で visibilityState を読む",
+      "ほかのタブへの切り替え、ウィンドウの最小化、画面が消えたとき、別のページへ移るときやタブを閉じるときに hidden になる",
+      "見えないタブでは、ブラウザが setTimeout などのタイマーをわざと遅らせることがある。時間は「回数を数える」より「時刻の差」で計る",
+      "hidden になる瞬間は、ページが確実に気づける最後の機会。保存や記録はここで行う",
+    ],
+    html: `<p class="hint">このページを開いたまま、ほかのタブへ切り替えたり、ウィンドウをしまったりしてから戻ってきてください。</p>
+
+<div class="panel">
+  <p>いまの状態: <strong id="state">-</strong></p>
+  <dl class="times">
+    <div><dt>開いてからの時間</dt><dd><span id="total">0.0</span> 秒</dd></div>
+    <div><dt>見ていた時間</dt><dd><span id="watched">0.0</span> 秒</dd></div>
+  </dl>
+</div>
+
+<div class="slides">
+  <p class="slide is-current">スライド 1 — 見ているあいだだけ進みます</p>
+  <p class="slide">スライド 2 — 2秒ごとに切り替わります</p>
+  <p class="slide">スライド 3 — タブを離れると止まります</p>
+  <p class="slide">スライド 4 — 戻ってくると続きから</p>
+</div>
+
+<h2>できごとの記録</h2>
+<ol id="log" class="log"></ol>`,
+    css: `body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.hint {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+.panel {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.panel p {
+  margin: 0 0 8px;
+}
+.times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.times div {
+  padding: 8px;
+  border-radius: 8px;
+  background: #eef2ff;
+  text-align: center;
+}
+.times dt {
+  font-size: 0.75rem;
+  color: #475569;
+}
+.times dd {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.slides {
+  margin-top: 12px;
+}
+.slide {
+  display: none;
+  margin: 0;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: #0ea5e9;
+  color: #fff;
+  font-weight: bold;
+}
+/* いまのスライドだけを見せる */
+.slide.is-current {
+  display: block;
+}
+h2 {
+  margin: 16px 0 4px;
+  font-size: 0.9rem;
+}
+.log {
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 0.8rem;
+  color: #334155;
+}`,
+    js: `const stateEl = document.getElementById("state");
+const totalEl = document.getElementById("total");
+const watchedEl = document.getElementById("watched");
+const logEl = document.getElementById("log");
+const slides = document.querySelectorAll(".slide");
+
+// 時間は「回数を数える」のではなく「時刻の差」で計る。
+// 見えないタブでは、タイマーが遅らされることがあるため。
+const openedAt = performance.now();
+let watchedMs = 0; // これまでに見ていた時間の合計
+let visibleSince = document.hidden ? null : performance.now();
+
+function watchedNow() {
+  if (visibleSince === null) return watchedMs;
+  return watchedMs + (performance.now() - visibleSince);
+}
+
+setInterval(() => {
+  totalEl.textContent = ((performance.now() - openedAt) / 1000).toFixed(1);
+  watchedEl.textContent = (watchedNow() / 1000).toFixed(1);
+}, 100);
+
+// 自動で進むスライド
+let current = 0;
+let slideTimer = null;
+
+function nextSlide() {
+  slides[current].classList.remove("is-current");
+  current = (current + 1) % slides.length;
+  slides[current].classList.add("is-current");
+}
+function startSlides() {
+  if (slideTimer === null) slideTimer = setInterval(nextSlide, 2000);
+}
+function stopSlides() {
+  clearInterval(slideTimer);
+  slideTimer = null;
+}
+
+function addLog(text) {
+  const li = document.createElement("li");
+  li.textContent = new Date().toLocaleTimeString("ja-JP") + " " + text;
+  logEl.prepend(li);
+}
+
+// 見え方が変わるたびに呼ばれる
+document.addEventListener("visibilitychange", () => {
+  stateEl.textContent = document.visibilityState;
+  if (document.hidden) {
+    watchedMs = watchedNow();
+    visibleSince = null;
+    stopSlides();
+    addLog("hidden … 見えなくなったので、スライドを止めました");
+  } else {
+    visibleSince = performance.now();
+    startSlides();
+    addLog("visible … また見えるようになったので、続きから再開しました");
+  }
+});
+
+// はじめの状態
+stateEl.textContent = document.visibilityState;
+if (!document.hidden) startSlides();
+addLog(document.visibilityState + " … ページを開きました");`,
+  },
 ];
 
 /* ---------------------------------------------------------

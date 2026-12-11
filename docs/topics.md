@@ -11,7 +11,7 @@
 - [ ] cp と mv
 - [ ] rm(安全な消し方)
 - [ ] cat・less・tail
-- [ ] grep
+- [x] grep
 - [ ] find
 - [ ] curl
 - [ ] chmod と chown

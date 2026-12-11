@@ -615,4 +615,23 @@ const SAMPLE_DETAILS = {
 <p>バウンドのような点の並びを手で書くのは大変です。Chrome の開発者向け記事では、JavaScript の関数や SVG の曲線から linear() の値を作る「Linear Easing Generator」と、Chrome 114 からの開発者ツールの linear() エディタが紹介されています。</p>
 <h4>対応していないブラウザでは</h4>
 <p>CSS は、理解できない値の宣言を無視します。古いブラウザのために、先に <code>transition-timing-function: ease-out;</code> を書き、そのあとに linear() の宣言を書いておけば、対応していないブラウザでは ease-out で動きます。</p>`,
+  "js-page-visibility": `
+<h4>visibilityState と hidden</h4>
+<p><code>document.visibilityState</code> は <code>"visible"</code> か <code>"hidden"</code> の文字、<code>document.hidden</code> は true か false です。MDN によると、visible は「少なくとも一部が見えているかもしれない」(しまわれていないウィンドウの、手前のタブ)という意味で、hidden は、タブが後ろにある・ウィンドウが最小化されている・画面が消えている、などの状態です。</p>
+<h4>visibilitychange はいつ起きる?</h4>
+<ul>
+<li>ほかのタブに切り替えたとき・戻ったとき</li>
+<li>ウィンドウを最小化したとき、スマホでほかのアプリに切り替えたとき</li>
+<li>別のページへ移るとき、タブやブラウザを閉じるとき(hidden になる)</li>
+</ul>
+<p>イベントには新しい状態が入っていないので、中で <code>document.visibilityState</code> を読みます。</p>
+<h4>focus / blur とのちがい</h4>
+<p>blur は「ほかの場所にフォーカスが移った」というだけで、ページはまだ見えていることがあります(となりのウィンドウをクリックしたときなど)。「見えているか」を知りたいときは visibilitychange を使います。</p>
+<h4>見えないタブのタイマーは遅くなる</h4>
+<p>MDN によると、多くのブラウザは、後ろのタブの <code>requestAnimationFrame()</code> を呼ばず、<code>setTimeout()</code> などのタイマーの回数をしぼります。見本の「見ていた時間」が、タイマーの回数ではなく <code>performance.now()</code> の時刻の差で計っているのはそのためです。</p>
+<h4>iframe の中では</h4>
+<p>iframe は親のページと同じ見え方の状態になります。CSS の <code>display: none</code> で iframe をかくしても、visibilitychange は起きません。</p>
+<h4>保存や記録は hidden のときに</h4>
+<p>MDN では、hidden に変わる瞬間が「ページが確実に気づける最後のイベント」とされ、アクセスの記録などはここで <code>navigator.sendBeacon()</code>(ページを閉じても届くように、データを送っておく機能)を使って送る例が紹介されています。</p>`,
+
 };
