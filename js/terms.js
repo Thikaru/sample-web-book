@@ -829,6 +829,52 @@ $ grep -rn 'renderSamplePage' src/
 $ ls | grep '\\.html$'`,
     related: ["linux-commands", "shell", "ssh"],
   },
+  {
+    id: "github-actions",
+    difficulty: 2,
+    term: "GitHub Actions のワークフロー",
+    reading: "ギットハブ アクションズ / workflow / CI/CD / YAML / ランナー",
+    category: "CI/CD・自動化",
+    level: "応用",
+    date: "2026-12-12",
+    summary: "「push されたらテストする」「毎朝決まった時間に動かす」のような決まった作業を、GitHub の上で自動で動かすしくみ。手順はワークフローというファイルに書く。",
+    description:
+      "GitHub Actions は、GitHub のリポジトリ(ファイルと変更の履歴を入れておく場所)で起きたことをきっかけに、決めておいた作業を自動で動かすしくみです。CI/CD(変更のたびにテストやデプロイを自動で行うこと)によく使われます。作業の手順を書いたファイルを「ワークフロー」と呼び、リポジトリの .github/workflows フォルダに YAML(字下げで階層を表す、設定ファイルの書き方)で置きます。ワークフローには、どんなときに動くか(イベント。push や pull request、決まった時刻など)と、何をするか(ジョブ)を書きます。ジョブは、ランナー(ワークフローを実際に動かすコンピューター)の上で、ステップを上から順に実行します。GitHub の公式ドキュメントによると、GitHub は Ubuntu Linux・Windows・macOS のランナーを用意していて、ワークフローの実行のたびに、新しく用意された仮想マシンが使われます。ここでは GitHub Docs の「Understanding GitHub Actions」と「Workflow syntax」にもとづいて説明します。",
+    points: [
+      "ワークフローは .github/workflows/ に置く YAML ファイル(拡張子は .yml か .yaml)",
+      "on: に「いつ動くか」を書く。push・pull_request のほか、schedule(決まった時刻)や workflow_dispatch(ボタンで手動実行)がある",
+      "jobs: の中のジョブは、何も書かなければ同時に動く。needs: を書くと、そのジョブが終わってから動く",
+      "ステップは run:(コマンドを実行)か uses:(アクションという、人が作った部品を使う)で書き、上から順に同じランナーで動く",
+      "パスワードなどの秘密の値は、ファイルに書かずにリポジトリの secrets に登録し、\${{ secrets.名前 }} で読む",
+    ],
+    example: `# .github/workflows/ci.yml
+name: CI                      # Actions タブに出る名前
+
+on:                           # いつ動く?
+  push:
+    branches: [main]          # main に push されたとき
+  workflow_dispatch:          # 画面のボタンで手動でも動かせる
+
+permissions:
+  contents: read              # このワークフローに渡す権限を読み取りだけにする
+
+jobs:
+  test:                       # ジョブの名前(自由に付けてよい)
+    runs-on: ubuntu-latest    # どのランナーで動かすか
+    steps:
+      - uses: actions/checkout@v4     # リポジトリのファイルを取ってくる
+      - name: テストを動かす
+        run: npm test                 # シェルでコマンドを実行する
+
+  deploy:
+    needs: test               # test が終わってから動く
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "デプロイします"
+        env:
+          TOKEN: \${{ secrets.DEPLOY_TOKEN }}   # 秘密の値はここから読む`,
+    related: ["git-github", "deploy", "secrets", "git-commands"],
+  },
 ];
 
 /* ---------------------------------------------------------

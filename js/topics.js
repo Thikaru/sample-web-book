@@ -335,6 +335,70 @@ const TOPICS = [
     checked: "2026-12-11",
     terms: ["database", "aws", "serverless", "git-commands"],
   },
+  {
+    id: "chrome-159-stable",
+    title: "Chrome 159 が公開 — 273件のセキュリティ修正と、accent-color に色がそろう AccentColor",
+    category: "Web・ブラウザ",
+    difficulty: 2,
+    date: "2026-12-12",
+    happened: "2026-12-08",
+    summary:
+      "2026年12月8日、Chrome 159 が安定版になりました。273件のセキュリティの修正に加え、CSS の AccentColor が accent-color の色に合わせて変わるなど、Web を作る人に関係する変更が入っています。",
+    lead:
+      "2026年12月8日(米国時間)、Google は Chrome 159 を Windows・Mac・Linux の安定版(ふだん多くの人が使う、テストを終えた版)として公開しました。Chrome Releases ブログによると、版の番号は Linux が 159.0.8154.58、Windows と Mac が 159.0.8154.58 / .59 で、数日から数週間かけて順番に配られます。この版には 273件のセキュリティの修正が入っていて、そのうちいくつかは、いちばん深刻な「Critical」と評価されています。Chrome 159 は、2026年11月12日からベータ版(公開前の試験版)として試されていました。",
+    sections: [
+      [
+        "なぜ、こんなにたくさん直すの?",
+        "ブラウザの新しい版には、新しい機能だけでなく、見つかった弱点(脆弱性。悪い人に悪用されるおそれのある、プログラムの欠陥)の修正もまとめて入ります。",
+        "ブラウザは、世界中のだれが作ったかわからないページを毎日開くプログラムです。そのため、とくにねらわれやすく、Google や外部の研究者が、いつも弱点を探しては直しています。",
+        "Chrome Releases ブログでは、修正の細かい内容は、多くの人が新しい版に更新するまで公開しないことがある、と書かれています。直す前に、悪い人に弱点の場所を知られないためです。",
+      ],
+      [
+        "何が変わった?(Web を作る人向け)",
+        "Chrome Platform Status のリリースノートには、Web を作る人に関係する変更がいくつも載っています。ここでは、わかりやすいものを紹介します。",
+        "1つ目は、CSS の AccentColor と AccentColorText です。これはシステムカラー(ブラウザや OS の色を表す、CSS の決まった色の名前)の一種で、MDN では、AccentColor は「目立たせた部品の背景」、AccentColorText は「その上の文字」の色と説明されています。Chrome 159 からは、この2つが、その要素に効いている accent-color(チェックボックスなどフォーム部品の色を決める CSS)の色を表すようになりました。リリースノートでは、自分で作った部品の色を、フォーム部品とそろえやすくなる、と説明されています。",
+        "2つ目は、スクロールスナップ(スクロールを止めたとき、決まった位置にぴたっと合わせる CSS の機能)です。横にだけスクロールする箱の中でも、縦のスナップは、縦にスクロールできる外側の箱に任せられるようになりました。",
+        "3つ目は、別のサイトの iframe(ページの中に、別のページをはめこむ枠)の先読みです。ページがサーバーから Supports-Loading-Mode: prerender-cross-origin-frames というヘッダー(返事に付ける追加の情報)を返したときだけ、中の別のサイトの iframe も、前もって読み込んでおけるようになりました。自分で「使います」と書いたページだけが対象です。",
+      ],
+      [
+        "どんな技術が関わっている?",
+        "セキュリティの修正のうち、Critical と評価されたものには、ANGLE と Dawn での「バッファオーバーフロー」が含まれる、と Chrome Releases ブログに書かれています。",
+        "ANGLE は、Web の 3D の絵(WebGL)の命令を、それぞれの OS のグラフィックスの命令に置きかえる部品です。Dawn は、新しい Web の 3D・計算の機能である WebGPU を、Chrome の中で動かす部品です。どちらも、GPU(画面の絵を描くのが得意な部品)とやりとりする、ブラウザの中でも複雑なところです。",
+        "バッファオーバーフローは、プログラムが用意したメモリの入れ物(バッファ)より大きなデータを書きこんでしまい、となりのメモリまで書きかえてしまう欠陥です。うまく悪用されると、ブラウザが思いがけない動きをするおそれがあります。具体的な悪用の方法は公開されていませんし、ここでも書きません。",
+      ],
+      [
+        "しくみをもう少しくわしく — AccentColor と accent-color",
+        "AccentColor と AccentColorText は、Chrome 150(2026年6月30日に安定版)で使えるようになりました。そのときのリリースノートでは、使う人のパソコンで設定されたアクセントカラー(OS で選んだ、強調の色)を CSS から使えるようにする機能、と説明されています。ただし、本当にその色が出るのは、インストールした Web アプリの中など、限られた場面だけでした。",
+        "MDN には、OS の色をそのまま見せると、フィンガープリンティング(ブラウザの細かい特徴を集めて、使う人を見分けること)に使われるおそれがあるため、ブラウザによっては、限られた場面以外では決まった色を返す、と書かれています。",
+        "Chrome 159 では、AccentColor が、その要素の accent-color の値を表すようになりました。たとえば、ページの CSS で accent-color: hotpink; と書くと、チェックボックスがピンクになるのと同じように、AccentColor を使った自作のボタンやバッジもピンクになります。リリースノートは、これが CSS の色の仕様(CSS Color Module Level 4)に合わせた変更だと説明しています。",
+        "スクロールスナップの変更は、9月に Chrome の開発者ブログで紹介された「1方向だけスクロールする箱」(single-axis scroll containers)とつながっています。これまでの CSS では、overflow-x: auto のように横だけをスクロールにしても、縦も自動でスクロールする箱になってしまいました。ブログでは、overflow: auto clip のように、もう一方を clip にすると、本当に1方向だけの箱にできると説明され、Chrome 154 のベータ版などで試せるようになったと紹介されています。Chrome 159 のスナップの変更は、こうした箱で、スナップも方向ごとに正しい箱で行うためのものです。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "使う人は、Chrome を最新の版にしましょう。新しい版は数日から数週間かけて順番に配られるので、自分の Chrome の版の番号が 159 になっているかを確かめると安心です。",
+        "作る人は、Chrome 159 のリリースノートで、自分のサイトに関係する変更がないかを確かめましょう。リリースノートでは、Service Worker の静的ルーティングで取り消されたリクエストの fetch() のエラーの文が「Failed to fetch」から変わることや、CSSImportRule.styleSheet が null を返す場面が増えることも挙げられています。エラーの文で処理を分けているプログラムは、注意が必要です。",
+        "AccentColor を使うときは、ほかのブラウザでも同じ色になるとは限りません。大事な色は、accent-color と同じ色を CSS の変数(カスタムプロパティ)にも入れておくなど、どのブラウザでも同じ見た目になる書き方をしておくと安心です。",
+      ],
+    ],
+    points: [
+      "2026年12月8日、Chrome 159 が Windows・Mac・Linux の安定版になった",
+      "273件のセキュリティ修正。Critical のものに、ANGLE と Dawn のバッファオーバーフローが含まれる",
+      "AccentColor / AccentColorText が、その要素の accent-color の色を表すようになった",
+      "1方向だけスクロールする箱でも、スクロールスナップが方向ごとに正しく働くようになった",
+      "使う人は Chrome を最新の版に。作る人はリリースノートで、エラーの文などの変更を確かめる",
+    ],
+    sources: [
+      { title: "Stable Channel Update for Desktop(Chrome Releases, 2026-12-08)", url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html", kind: "公式" },
+      { title: "Chrome 159 Release Notes(Chrome Platform Status)", url: "https://chromestatus.com/release-notes/159", kind: "公式" },
+      { title: "Chrome 159 beta(Chrome for Developers)", url: "https://developer.chrome.com/blog/chrome-159-beta", kind: "公式" },
+      { title: "Chrome 150 release notes(Chrome for Developers)", url: "https://developer.chrome.com/release-notes/150", kind: "公式" },
+      { title: "Ready for developer testing: Single-axis scroll containers(Chrome for Developers)", url: "https://developer.chrome.com/blog/single-axis-scroll-containers-ready-for-testing", kind: "公式" },
+      { title: "<system-color>(MDN Web Docs)", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/system-color", kind: "解説" },
+    ],
+    checked: "2026-12-12",
+    terms: ["http-https"],
+    samples: ["css-accent-color", "css-scroll-snap"],
+  },
 ];
 
 function findTopic(id) {

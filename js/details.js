@@ -634,4 +634,18 @@ const SAMPLE_DETAILS = {
 <h4>保存や記録は hidden のときに</h4>
 <p>MDN では、hidden に変わる瞬間が「ページが確実に気づける最後のイベント」とされ、アクセスの記録などはここで <code>navigator.sendBeacon()</code>(ページを閉じても届くように、データを送っておく機能)を使って送る例が紹介されています。</p>`,
 
+  "html-svg-icon-sprite": `
+<h4>インライン SVG と、画像としての SVG</h4>
+<p>SVG は <code>&lt;img src="star.svg"&gt;</code> のように画像として読み込むこともできます。ただし画像として読み込むと、ページの CSS は SVG の中まで届きません。HTML の中に <code>&lt;svg&gt;</code> を直接書くインライン SVG なら、CSS の <code>color</code> や <code>:hover</code> で色を変えられます。</p>
+<h4>symbol は「ひな形」、use は「呼び出し」</h4>
+<p>MDN によると、<code>&lt;symbol&gt;</code> は <code>&lt;use&gt;</code> から呼ばれるための絵のひな形で、それだけでは描かれません。<code>&lt;use&gt;</code> は、href で指した要素を、外からは見えない場所に複製して、その場に貼りつけたように表示します。同じ絵を何十か所に置いても、絵の中身(path の座標)は1回書くだけですみます。</p>
+<h4>viewBox と大きさ</h4>
+<p><code>viewBox="0 0 24 24"</code> は「この絵は、横 24・縦 24 の座標で描いた」という意味です。表示する大きさ(width と height)がちがっても、ブラウザがこの範囲を枠いっぱいに合わせて拡大・縮小します。MDN によると、<code>&lt;use&gt;</code> の width と height は、呼び出す先が <code>&lt;svg&gt;</code> か <code>&lt;symbol&gt;</code> のように viewBox を持つときだけ効きます。見本では、外側の <code>&lt;svg class="icon"&gt;</code> の大きさを CSS の <code>1.2em</code> にして、文字の大きさに合わせています。</p>
+<h4>currentColor のしくみ</h4>
+<p><code>currentColor</code> は「いまの color の値」という意味のキーワードです。MDN では、fill や stroke に currentColor を書くと、受けついだ color の値が使われると説明されています。ボタンの <code>color</code> を変えると、中のアイコンの線や塗りも同じ色になります。</p>
+<h4>アクセシビリティ</h4>
+<p>MDN では、飾りのアイコンには <code>aria-hidden="true"</code> を付けて、支援技術(スクリーンリーダーなど)から隠すとよいとされています。ただし、フォーカスできる要素(ボタンそのものなど)や、その親には付けてはいけません。見本でも、aria-hidden を付けているのはボタンの中の <code>&lt;svg&gt;</code> だけです。アイコンだけで文字のないボタンには、<code>aria-label</code> で名前を付けます。</p>
+<h4>ほかのファイルの SVG を呼ぶときは</h4>
+<p><code>&lt;use href="icons.svg#icon-star"&gt;</code> のように、別のファイルの中のアイコンも呼べます。ただし MDN によると、ブラウザは &lt;use&gt; に同一オリジンポリシーを当てはめることがあり、別のオリジン(別のサイト)のファイルは読み込まれないことがあります。アイコンのファイルは、自分のサイトに置きましょう。</p>`,
+
 };

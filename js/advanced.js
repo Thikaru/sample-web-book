@@ -10,6 +10,23 @@
  * ========================================================= */
 
 const ADVANCED = {
+  "sample:html-svg-icon-sprite": {
+    whatIf: [["アイコンの線の太さを、場所ごとに変えたいときは?", "symbol の中の stroke-width を消して、外側の svg や use に CSS で stroke-width を書きます。MDN によると、呼ばれた側に書かれていない属性は、use に書いた値が効きます。"], ["2色のアイコンを作りたいときは?", "1色目を currentColor、2色目を fill=\"var(--icon-sub, gray)\" のように CSS の変数にしておくと、場所ごとに2色目も変えられます。"]],
+    stumbles: [["アイコンが表示されない", "use の href の # のあとの名前が、symbol の id と同じかを確かめます。別のファイルのアイコンを呼ぶときは、同じサイトに置いてあるかも確かめます。"], ["アイコンの色が変わらない", "symbol の中の path に fill=\"#000\" のような決まった色が書いてあると、その色が優先されます。currentColor に書きかえます。"], ["スプライト用の svg が、ページの上に空白を作る", "スプライト用の svg には、見本のように position: absolute と width: 0、height: 0 を付けて、場所をとらないようにします。"]],
+    combos: [["light-dark() と組み合わせると、ダークモードでアイコンの色も自動で切りかわる", "sample.html?id=css-light-dark"], ["カスタムプロパティでアイコンの大きさや色をまとめて管理する", "sample.html?id=css-custom-properties"], ["button の type 属性といっしょに、アイコンつきのボタンを正しく作る", "sample.html?id=html-button-type"]],
+    field: ["アイコンの絵をまとめた SVG ファイルを1つ用意して、ページやコンポーネントから use で呼ぶ作り方は、デザインシステムでよく使われる", "アイコンだけのボタンには、aria-label などで読み上げ用の名前を付けることが、アクセシビリティのチェックでよく確かめられる"],
+  },
+  "term:github-actions": {
+    whatIf: [["日本時間の朝9時に動かしたいときは?", "schedule の時刻はふつう UTC なので、9時間引いた 0 時(cron: '0 0 * * *')と書きます。公式ドキュメントでは、timezone を書いて時間帯を決める方法も説明されています。"], ["ワークフローの中でエラーが起きたら?", "Actions タブで、その実行の記録を開くと、ステップごとのログが見られます。どのステップで失敗したかを、ログで確かめます。"], ["pull request ごとにテストしたいときは?", "on: に pull_request を書きます。push とちがい、取りこみをお願いしている変更に対してテストが動きます。"]],
+    stumbles: [["ファイルを置いたのに、Actions タブに何も出ない", "置き場所が .github/workflows/ になっているか(.github の点、workflows の s)と、拡張子が .yml か .yaml かを確かめます。"], ["YAML のエラーになる", "YAML は字下げで階層を表します。タブではなくスペースで、同じ階層は同じ数だけ下げます。"], ["Run workflow のボタンが出てこない", "公式ドキュメントによると、workflow_dispatch はワークフローのファイルがデフォルトブランチにあるときだけ使えます。"]],
+    combos: [["Git のブランチと pull request の流れに組みこむ", "term.html?id=git-commands"], ["秘密の値は .env ではなく secrets に入れて渡す", "term.html?id=secrets"], ["テストが通ったら、そのままデプロイまで自動にする", "term.html?id=deploy"]],
+    field: ["pull request を出すと、テストや Lint が自動で動き、通らないと取りこめないようにしているチームが多い", "権限は permissions: で必要なものだけにし、秘密の値は secrets に入れて、ワークフローのファイルには書かない"],
+  },
+  "topic:chrome-159-stable": {
+    whatIf: [["AccentColor を使えば、どのブラウザでも同じ色になる?", "なるとは限りません。MDN には、ブラウザによっては決まった色を返すことがあると書かれています。大事な色は、カスタムプロパティにも入れておきます。"]],
+    stumbles: [["エラーの文で処理を分けていたら、動かなくなった", "Chrome 159 では、Service Worker の静的ルーティングで取り消されたリクエストの fetch() のエラーの文が変わります。文ではなく、エラーの種類で判断するようにします。"]],
+    combos: [["accent-color の見本で、フォーム部品の色を変えてみる", "sample.html?id=css-accent-color"], ["スクロールスナップの見本で、ぴたっと止まる動きを確かめる", "sample.html?id=css-scroll-snap"]],
+  },
   "sample:js-page-visibility": {
     whatIf: [["となりのウィンドウをクリックしただけでは?", "ページがまだ見えていれば visible のままで、visibilitychange は起きません。ほかのウィンドウで完全におおわれたときは hidden になることがあります。"], ["タブを閉じたときも、イベントは起きる?", "hidden に変わるときに起きます。MDN では、ここがページが確実に気づける最後の機会とされています。"]],
     stumbles: [["見えないあいだのカウントがずれる", "後ろのタブではタイマーが遅らされます。回数を数えるのではなく、performance.now() や Date.now() の時刻の差で計ります。"], ["iframe を display: none でかくしても、イベントが起きない", "iframe は親のページの見え方に合わせます。CSS でかくしただけでは、hidden になりません。"], ["戻ってきたら、止めていなかった動画まで再生された", "hidden になったときに「再生中だったか」を覚えておき、visible に戻ったら、再生中だったものだけを再開します。"]],

@@ -112,7 +112,7 @@
 
 - [ ] CI と CD のちがい
 - [ ] Jenkins
-- [ ] GitHub Actions のワークフロー
+- [x] GitHub Actions のワークフロー
 - [ ] 自動テスト(単体・結合・E2E)
 - [ ] Lint とフォーマッター
 - [ ] ステージング環境と本番環境

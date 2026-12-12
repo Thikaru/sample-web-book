@@ -12152,6 +12152,172 @@ stateEl.textContent = document.visibilityState;
 if (!document.hidden) startSlides();
 addLog(document.visibilityState + " … ページを開きました");`,
   },
+  {
+    id: "html-svg-icon-sprite",
+    title: "インライン SVG アイコン — symbol と use で、1回描いた絵を何度も使う",
+    category: "HTML",
+    level: "応用",
+    date: "2026-12-12",
+    summary:
+      "アイコンの絵を <symbol> に1回だけ描き、<use href=\"#名前\"> で好きな所に呼び出します。色は CSS の color、大きさは width と height で、文字と同じように変えられます。",
+    description:
+      "SVG(点の位置や線で絵を表す画像の形式。拡大してもぼやけない)は、HTML の中に <svg> タグとして直接書けます。これをインライン SVG と呼びます。ボタンやメニューのアイコンを作るとき、現場でよく使われるのが「スプライト」と呼ばれる書き方です。ページのどこかに見えない <svg> を1つ置き、その中に <symbol id=\"icon-star\" viewBox=\"0 0 24 24\"> のようにアイコンの絵を1つずつ描いておきます。MDN によると、<symbol> は、それだけでは画面に描かれない「絵のひな形」で、<use> から呼ばれたときにだけ表示されます。使う場所には <svg><use href=\"#icon-star\"></use></svg> と書くだけです。<use> は、href で指した要素を、その場に複製したように表示します。絵の線や塗りを fill=\"currentColor\" や stroke=\"currentColor\" にしておくと、アイコンは、まわりの文字の色(CSS の color)と同じ色になります。だから、ボタンの文字色を変えるだけで、アイコンの色もいっしょに変わります。viewBox は「絵を描いた座標の範囲」で、これがあるので、width と height を変えても絵がつぶれずに拡大・縮小されます。MDN では <symbol> と <use> は Baseline(主要なブラウザで使えるようになった目印)の「Widely available」で、2015年7月から各ブラウザで使えると表示されています。",
+    points: [
+      "<symbol> は「絵のひな形」。それだけでは表示されず、<use href=\"#id\"> で呼んだ所にだけ描かれる",
+      "viewBox=\"0 0 24 24\" は、絵を描いた座標の範囲。これがあるので、width と height を変えてもきれいに拡大・縮小できる",
+      "fill や stroke を currentColor にすると、CSS の color と同じ色になる。ボタンの文字色を変えればアイコンも変わる",
+      "飾りのアイコンには aria-hidden=\"true\" を付けて、スクリーンリーダーに読ませない。アイコンだけのボタンには aria-label で名前を付ける",
+      "昔の書き方の xlink:href は SVG 2 で非推奨。いまは href を使う",
+    ],
+    html: `<!-- ① アイコンの絵を1回だけ描いておく(この svg 自体は見えない) -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="icon-star" viewBox="0 0 24 24">
+    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24">
+    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+      fill="currentColor" />
+  </symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+  </symbol>
+</svg>
+
+<!-- ② 使いたい所で <use> で呼び出す -->
+<h2>文字といっしょに使う</h2>
+<p class="row">
+  <button type="button" class="btn">
+    <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+    ホーム
+  </button>
+  <button type="button" class="btn btn-pink">
+    <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+    すき
+  </button>
+  <!-- アイコンだけのボタンには、aria-label で名前を付ける -->
+  <button type="button" class="btn btn-round" id="fav" aria-label="お気に入り" aria-pressed="false">
+    <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+  </button>
+</p>
+
+<h2>色と大きさを変えてみる</h2>
+<p class="row">
+  <label>色 <input type="color" id="color" value="#7c3aed"></label>
+  <label>大きさ <input type="range" id="size" min="16" max="64" value="32"></label>
+</p>
+<p class="big" id="big">
+  <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
+  <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+  <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+</p>
+<p class="note" id="note"></p>`,
+    css: `body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+/* スプライト用の svg は場所をとらないように消しておく */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+h2 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+/* アイコンの大きさは、まわりの文字の大きさ(1em)に合わせる */
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: #fff;
+  color: #0369a1;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+/* 文字色を変えるだけで、アイコンの色もいっしょに変わる */
+.btn:hover {
+  color: #fff;
+  background: #0369a1;
+}
+.btn-pink {
+  color: #db2777;
+}
+.btn-pink:hover {
+  background: #db2777;
+}
+.btn-round {
+  padding: 8px;
+  color: #a16207;
+}
+/* 押されている間は、星を塗りつぶす */
+.btn-round[aria-pressed="true"] {
+  background: #fde047;
+}
+.big {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 0;
+  font-size: 32px;
+  color: #7c3aed;
+}
+.note {
+  font-size: 0.8rem;
+  color: #475569;
+}`,
+    js: `const fav = document.getElementById("fav");
+const big = document.getElementById("big");
+const note = document.getElementById("note");
+
+// お気に入りボタン: 押すたびに aria-pressed を切り替える
+fav.addEventListener("click", () => {
+  const on = fav.getAttribute("aria-pressed") === "true";
+  fav.setAttribute("aria-pressed", String(!on));
+});
+
+// 色: CSS の color を変えるだけ。currentColor のおかげで絵の色も変わる
+document.getElementById("color").addEventListener("input", (e) => {
+  big.style.color = e.target.value;
+  show();
+});
+
+// 大きさ: font-size を変えると、1.2em で決めたアイコンも大きくなる
+document.getElementById("size").addEventListener("input", (e) => {
+  big.style.fontSize = e.target.value + "px";
+  show();
+});
+
+function show() {
+  const uses = document.querySelectorAll("use").length;
+  const symbols = document.querySelectorAll("symbol").length;
+  note.textContent =
+    "絵を描いたのは " + symbols + " 回だけ。<use> で " + uses + " か所に表示しています。" +
+    "(color: " + getComputedStyle(big).color + " / font-size: " + getComputedStyle(big).fontSize + ")";
+}
+show();`,
+  },
 ];
 
 /* ---------------------------------------------------------
