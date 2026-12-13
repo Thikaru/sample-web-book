@@ -90,6 +90,7 @@
 3. `js/terms.js` の `TERMS` の末尾に1件足す(形式はファイル冒頭。`category` は `TERM_CATEGORIES` のどれか。`date` は TODAY。`difficulty` を付ける)
 4. あわせて書く:
    - `js/term-details.js` に、くわしい説明・使われる場面・図。合う図がなければ `img/guide/` に既存と同じ雰囲気の SVG を作る(`CLAUDE.md` の「図の描き方」を必ず守る)
+     - **同じ図を2回出さない**。`figure` に書いた図は、ページのはじめ(説明のすぐ下)に出る。同じ図を `more` の中にも `{ image: ... }` で置くと、ページに2回出てしまう。1つの図は `figure` か `more` のどちらか1か所だけに書く(`more` に置くのは、`figure` とはちがう図を見出しの近くに出したいときだけ)
    - `js/advanced.js` に応用(`"term:<id>"`)
    - 使った専門用語が `js/glossary.js` に無ければ足す
    - 関係する既存の用語・入門記事とは `related` でつなぐ
@@ -99,6 +100,7 @@
 - 構文: `for f in js/*.js; do node --check "$f" || exit 1; done`
 - 重複: 新しい `id` が、それぞれのファイルで1つだけであること(`grep -c 'id: "<新しいid>"'`)
 - 可能なら、ローカルで `python3 -m http.server` などを立てて、`samples.html`・`sample.html?id=`・`topics.html`・`topic.html?id=`・`knowledge.html`・`term.html?id=` を開き、エラーなく表示されることを確かめる
+- 図の重複: 新しい用語の `figure` の図が、同じ用語の `more` の `image` にも入っていないこと
 - `git status` で、下の「触ってよいファイル」以外が変わっていないこと
 
 触ってよいファイル: `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`docs/topics.md`・`img/guide/`
