@@ -279,6 +279,20 @@ const GLOSSARY = [
   ["ANGLE", "WebGL の命令を、それぞれの OS のグラフィックスの命令に置きかえる、ブラウザの部品。", "topic.html?id=chrome-159-stable"],
   ["Dawn", "Chrome の中で WebGPU を動かす部品。", "topic.html?id=chrome-159-stable"],
   ["安定版", "テストを終えて、ふだん多くの人が使うための版。"],
+  ["相対単位", "文字の大きさや画面の幅など、ほかのものを基準にする CSS の単位。em・rem・vw など。", "sample.html?id=css-length-units"],
+  ["絶対単位", "ほかの何にも合わせない CSS の単位。画面ではほぼ px だけを使う。", "sample.html?id=css-length-units"],
+  ["CSS ピクセル", "CSS の 1px。1インチの96分の1と決められていて、画面の点1つとは限らない。", "sample.html?id=css-length-units"],
+  ["ルート要素", "HTML のいちばん外側の要素。ふつうは <html>。"],
+  ["MonoBehaviour", "Unity で動きを書くスクリプトの、土台になるクラス。", "term.html?id=unity-monobehaviour-lifecycle"],
+  ["イベント関数", "Unity で、決まった名前で書いておくと、Unity が決まったタイミングで呼んでくれる関数。Awake や Update など。", "term.html?id=unity-monobehaviour-lifecycle"],
+  ["ゲームオブジェクト", "Unity のシーンに置く、キャラクターやカメラなどの「もの」。部品(コンポーネント)を取り付けて使う。", "term.html?id=unity-monobehaviour-lifecycle"],
+  ["C#", "Unity などで使われるプログラミング言語。"],
+  ["固定タイムステップ", "Unity の物理の計算を進める、決まった時間の間かく。", "term.html?id=unity-monobehaviour-lifecycle"],
+  ["ソースマップ", "圧縮・変換されたコードと、人が書いた元のコードの場所を結びつけるファイル。", "topic.html?id=chrome-devtools-source-map-scopes"],
+  ["ミニファイ", "空白を消したり名前を短くしたりして、コードのファイルを小さくすること。"],
+  ["スタックトレース", "エラーが起きたところまでに、どの関数を通ってきたかの一覧。"],
+  ["ECMA-426", "ソースマップの形を決めた標準。", "topic.html?id=chrome-devtools-source-map-scopes"],
+  ["TC39", "JavaScript やソースマップの標準を話し合って決める、Ecma International のグループ。"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

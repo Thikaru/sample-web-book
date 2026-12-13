@@ -422,4 +422,15 @@ show();`,
     figure: ["github-actions-flow.svg", "main への push をきっかけにワークフローが動く例。build と lint のジョブは同時に、deploy のジョブは needs: build なので build の後に動く。ジョブごとに別のランナーで動く(GitHub が用意するランナーの場合)"],
     handson: { title: "いちばん小さなワークフローを動かそう", steps: ["練習用のリポジトリを GitHub に作り、.github/workflows/hello.yml というファイルを作る", "name: Hello、on: [push, workflow_dispatch]、jobs: の下に runs-on: ubuntu-latest と、run: echo \"こんにちは\" のステップを1つだけ書く", "コミットして push し、リポジトリの Actions タブを開く", "実行の記録をクリックして、ステップのログに「こんにちは」と出ていることを確かめる", "Actions タブのワークフローの画面にある Run workflow のボタンで、手動でもう一度動かしてみる"] },
   },
+  "unity-monobehaviour-lifecycle": {
+    more: [
+      ["イベント関数は「Unity が呼んでくれる」関数", {"image":"unity-lifecycle.svg","alt":"はじめにAwake、OnEnable、Startの順に呼ばれ、そのあと毎フレームFixedUpdate、物理の計算、Update、アニメーションの更新、LateUpdate、画面の描画をくり返し、無効になるとOnDisable、こわされる直前にOnDestroyが呼ばれる図"}, "ふつうのプログラムでは、関数は自分で呼ばないと動きません。Unity のイベント関数は逆で、決まった名前で書いておくと、Unity のほうが決まったタイミングで呼びます。Unity のマニュアルでは、イベント関数を「エンジンやエディターのできごとに反応するために、MonoBehaviour を土台にしたスクリプトが書ける、決まった呼び出し口」と説明しています。自分で書くのは関数の中身だけで、呼ぶのは Unity です。", "全部の一覧は、スクリプトリファレンスの MonoBehaviour のページの Messages(メッセージ)にのっています。"],
+      ["Awake・OnEnable・Start のちがい", "Awake は、スクリプトのインスタンス(設計図から作った実物)ごとに1回だけ呼ばれます。スクリプトリファレンスによると、ゲームオブジェクトが有効なら、コンポーネントのチェックが外れていても Awake は呼ばれます。ゲームオブジェクトが無効のあいだは、はじめて有効になるまで待ちます。", "OnEnable は、コンポーネントが有効になるたびに呼ばれます。プレイモードに入るときは、いつも Awake の後、Start の前に呼ばれます。", "Start は、スクリプトが有効なとき、最初の Update の直前に1回だけ呼ばれます。マニュアルによると、Awake と Start はオブジェクトどうしでは決まった順番になりませんが、最初の Start が呼ばれる前に、すべての Awake が終わります。そのため「自分の準備は Awake、ほかのオブジェクトとのやりとりは Start」と分けるのが基本です。"],
+      ["Update・FixedUpdate・LateUpdate のちがい", "Update は、毎フレーム(画面を1枚描くごと)に、描く前に呼ばれます。オブジェクトの位置や状態を変える、いちばん基本の場所です。", "FixedUpdate は、物理の計算の直前に呼ばれます。物理の計算は、フレームとは別の、決まった時間の間かく(固定タイムステップ)で進みます。マニュアルによると、フレームが速いときは1フレームに0回か1回、遅いときは1フレームにいくつも呼ばれて、遅れを取りもどします。力を加えるなど、物理に関わる処理はここに書きます。", "LateUpdate は、すべてのオブジェクトの Update と FixedUpdate、アニメーションの計算が終わった後に呼ばれます。マニュアルでは、目標を追いかけるカメラ(目標が動いた後で向きを合わせる)や、アニメーションの後でキャラクターの頭の向きを変える例が挙げられています。"],
+      ["順番に頼りすぎない", "マニュアルによると、ちがうゲームオブジェクトどうしで、同じイベント関数がどの順番で呼ばれるかは、ふつう当てにできません。同じスクリプトを付けた2つのオブジェクトの Update も、どちらが先かは決まっていません(親と子でも同じです)。", "ちがうスクリプトどうしの順番を決めたいときは、Script execution order(スクリプトの実行順)の設定で決めます。"],
+    ],
+    uses: ["ゲームの開始時に、点数やプレイヤーの体力を初期化するとき(Awake・Start)", "毎フレーム、キャラクターやカメラを動かすとき(Update・LateUpdate)", "ボールに力を加えて、物理の計算で転がすとき(FixedUpdate)", "敵がこわされたときに、点数を足したりエフェクトを出したりするとき(OnDestroy)"],
+    figure: ["unity-lifecycle.svg", "MonoBehaviour の主なイベント関数の順番。はじめに Awake・OnEnable・Start、毎フレーム FixedUpdate(0回以上)・物理の計算・Update・アニメーションの更新・LateUpdate・描画。物理の計算の位置は、Physics.simulationMode が FixedUpdate の場合"],
+    handson: { title: "順番をログで確かめよう(Unity)", steps: ["Unity で新しいシーンを開き、空のゲームオブジェクトを1つ作る", "C# スクリプトを作り、Awake・OnEnable・Start・Update の中に Debug.Log(\"Awake\") のように名前を出す1行を書く", "スクリプトをゲームオブジェクトに付けて再生し、Console ウィンドウで Awake → OnEnable → Start → Update の順に出ることを確かめる", "再生中に Inspector でスクリプトのチェックを外し、また付けて、OnEnable がもう一度出ることを確かめる"] },
+  },
 };

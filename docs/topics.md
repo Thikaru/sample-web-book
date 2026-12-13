@@ -123,7 +123,7 @@
 ## ゲーム開発
 
 - [ ] Unity のゲームオブジェクトとコンポーネント
-- [ ] Unity の MonoBehaviour とライフサイクル(Start・Update)
+- [x] Unity の MonoBehaviour とライフサイクル(Start・Update)
 - [ ] プレハブ
 - [ ] フレームレートと Time.deltaTime
 - [ ] 物理演算(Rigidbody・Collider)

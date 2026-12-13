@@ -12318,6 +12318,174 @@ function show() {
 }
 show();`,
   },
+  {
+    id: "css-length-units",
+    title: "CSS の長さの単位 — px・%・em・rem・vw は「何を基準にするか」がちがう",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-12-13",
+    summary:
+      "同じ「幅 10」でも、px・%・em・rem・vw では基準がちがいます。スライダーで文字の大きさや箱の幅を変えて、どの単位がどう動くかを目で見てくらべます。",
+    description:
+      "CSS で大きさを書くときは、数字のあとに単位を付けます。MDN では、単位は大きく2つに分けて説明されています。1つは絶対単位(何にも合わせず、いつも同じ大きさの単位)で、画面ではほぼ px だけを使います。px は CSS ピクセルで、MDN によると 1px は 1インチの 96分の1 と決められています。高い解像度の画面では、1px が画面の点(物理ピクセル)いくつ分にもなるので、「画面の点1つ」と同じとは限りません。もう1つは相対単位(ほかの何かを基準にする単位)です。em は、その要素の文字の大きさ(font-size)が基準です。ただし font-size そのものに em を書いたときは、親の文字の大きさが基準になります。rem は、ルート要素(ふつうは <html>)の文字の大きさが基準です。MDN によると、ブラウザの初めの文字の大きさは 16px のことが多いものの、使う人の設定で変わります。vw と vh は、ビューポート(ページが表示されている範囲)の幅と高さの 1% です。% は単位ではなく割合で、たとえば width に書くと、親の幅の何 % かになります。どれを使うかは「何に合わせて大きさを変えたいか」で選びます。",
+    points: [
+      "px は、何にも合わせない絶対単位。1px は 1インチの 96分の1 で、画面の点1つとは限らない",
+      "em は、その要素の文字の大きさが基準。font-size に書いたときだけ、親の文字の大きさが基準になる",
+      "rem は、<html> の文字の大きさが基準。入れ子にしても大きさが積み重ならない",
+      "% は親が基準(width なら親の幅)。vw と vh は、ビューポートの幅と高さの 1%",
+      "0 のときは単位を省略して 0 と書ける",
+    ],
+    html: `<div class="controls">
+  <label>&lt;html&gt; の文字の大きさ
+    <input type="range" id="root" min="10" max="24" value="16">
+    <output id="rootOut">16px</output>
+  </label>
+  <label>親の箱の文字の大きさ
+    <input type="range" id="parentFont" min="10" max="30" value="20">
+    <output id="parentFontOut">20px</output>
+  </label>
+  <label>親の箱の幅
+    <input type="range" id="parentWidth" min="40" max="100" value="100">
+    <output id="parentWidthOut">100%</output>
+  </label>
+</div>
+
+<!-- 親の箱。この中の5本のバーは、どれも「幅 ○○」としか書いていない -->
+<div class="parent" id="parent">
+  <div class="bar px"><span>width: 160px</span></div>
+  <div class="bar pct"><span>width: 50%</span></div>
+  <div class="bar em"><span>width: 8em</span></div>
+  <div class="bar rem"><span>width: 10rem</span></div>
+  <div class="bar vw"><span>width: 40vw</span></div>
+</div>
+
+<h2>入れ子にすると…(font-size: 1.2em と 1.2rem)</h2>
+<div class="nest-row">
+  <ul class="nest ems">
+    <li>em 1段目
+      <ul><li>em 2段目
+        <ul><li>em 3段目</li></ul>
+      </li></ul>
+    </li>
+  </ul>
+  <ul class="nest rems">
+    <li>rem 1段目
+      <ul><li>rem 2段目
+        <ul><li>rem 3段目</li></ul>
+      </li></ul>
+    </li>
+  </ul>
+</div>`,
+    css: `html {
+  font-size: 16px; /* rem の基準。スライダーで変わる */
+}
+body {
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.controls {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px; /* 操作パネルは px で固定して、動かないようにする */
+}
+.controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.controls output {
+  min-width: 3.5em;
+  font-weight: bold;
+}
+
+/* 親の箱: 文字の大きさと幅はスライダーで変わる */
+.parent {
+  width: 100%;
+  font-size: 20px;
+  padding: 8px;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.bar {
+  height: 30px;
+  margin: 6px 0;
+  border-radius: 6px;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar span {
+  display: inline-block;
+  padding: 6px 8px;
+  font-size: 12px; /* ラベルの文字は固定 */
+}
+.px  { width: 160px; background: #64748b; }
+.pct { width: 50%;   background: #0ea5e9; }
+.em  { width: 8em;   background: #f97316; } /* 親の箱の文字の大きさ × 8 */
+.rem { width: 10rem; background: #8b5cf6; } /* <html> の文字の大きさ × 10 */
+.vw  { width: 40vw;  background: #10b981; } /* ビューポートの幅の 40% */
+
+h2 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+.nest-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.nest {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+}
+.nest ul {
+  padding-left: 1.2em;
+}
+/* em は「親の文字の大きさ × 1.2」なので、段が深くなるほど大きくなる */
+.ems li {
+  font-size: 1.2em;
+  color: #c2410c;
+}
+/* rem は「<html> の文字の大きさ × 1.2」なので、何段でも同じ */
+.rems li {
+  font-size: 1.2rem;
+  color: #6d28d9;
+}`,
+    js: `const root = document.getElementById("root");
+const parentFont = document.getElementById("parentFont");
+const parentWidth = document.getElementById("parentWidth");
+const parent = document.getElementById("parent");
+
+function update() {
+  document.documentElement.style.fontSize = root.value + "px";
+  parent.style.fontSize = parentFont.value + "px";
+  parent.style.width = parentWidth.value + "%";
+
+  document.getElementById("rootOut").textContent = root.value + "px";
+  document.getElementById("parentFontOut").textContent = parentFont.value + "px";
+  document.getElementById("parentWidthOut").textContent = parentWidth.value + "%";
+
+  // ブラウザが計算した、本当の幅(px)をラベルに書き足す
+  document.querySelectorAll(".bar").forEach((bar) => {
+    const label = bar.querySelector("span");
+    const rule = label.dataset.rule || label.textContent;
+    label.dataset.rule = rule;
+    label.textContent = rule + " → " + Math.round(bar.getBoundingClientRect().width) + "px";
+  });
+}
+
+[root, parentFont, parentWidth].forEach((input) => input.addEventListener("input", update));
+// vw はビューポートの幅で変わるので、窓の大きさが変わったときも計算し直す
+addEventListener("resize", update);
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------

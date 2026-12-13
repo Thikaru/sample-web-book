@@ -10,6 +10,23 @@
  * ========================================================= */
 
 const ADVANCED = {
+  "sample:css-length-units": {
+    whatIf: [["<html> の font-size を 62.5% にする書き方を見かけたら?", "初めの 16px のとき 10px になり、1.6rem = 16px のように計算しやすくするための書き方です。ただし使う人が文字の設定を変えていると、10px にはなりません。"], ["padding に em を使うと?", "その要素の文字の大きさが基準になるので、文字を大きくしたボタンは、余白もいっしょに広がります。"], ["width を % と vw のどちらで書けばいい?", "% は親の幅、vw はビューポートの幅が基準です。親の中で割合を決めたいなら %、画面の大きさに合わせたいなら vw を使います。"]],
+    stumbles: [["入れ子にしたリストの文字が、どんどん大きくなる", "font-size に em を書くと、親の文字の大きさ × 倍率になり、積み重なります。積み重ねたくないときは rem にします。"], ["スマホで 100vh の画面が、少しはみ出す", "アドレスバーの分だけ、見えている高さより大きくなることがあります。svh や dvh を使うと、見えている高さに合わせられます。"]],
+    combos: [["clamp() と組み合わせると、rem と vw の間で、文字の大きさを滑らかに変えられる", "sample.html?id=css-clamp-fluid"], ["メディアクエリと組み合わせて、画面の幅ごとに大きさを切り替える", "sample.html?id=css-media-query-basics"], ["ボックスモデルの margin や padding にも、同じ単位が使える", "sample.html?id=css-box-model"]],
+    field: ["文字の大きさは rem、余白は rem か em、細い線(border)は px、と使い分けるチームが多い", "ブラウザの文字の設定を大きくして、ページがくずれないかを確かめることが、アクセシビリティの確認でよく行われる"],
+  },
+  "term:unity-monobehaviour-lifecycle": {
+    whatIf: [["ゲームオブジェクトを無効にしたまま始めたら?", "Awake は、そのゲームオブジェクトがはじめて有効になるまで呼ばれません。有効にしたときに、Awake・OnEnable が呼ばれます。"], ["スクリプトのチェックを外していたら?", "ゲームオブジェクトが有効なら Awake は呼ばれます。Start や Update は、チェックが入るまで呼ばれません。"], ["Awake の中でエラー(例外)が起きたら?", "スクリプトリファレンスによると、Unity はそのコンポーネントを無効にします。"]],
+    stumbles: [["Start でほかのオブジェクトの値を読んだら、まだ準備ができていなかった", "ほかのオブジェクトの準備も Start に書いていると、順番は決まっていません。自分の準備は Awake に移すと、すべての Awake が Start より先に終わります。"], ["カメラでキャラクターを追いかけると、カクカク揺れる", "キャラクターが Update で動く前にカメラが動いていることがあります。カメラの処理を LateUpdate に移します。"], ["Update で力を加えたら、速いパソコンと遅いパソコンで動きがちがう", "Update はフレームごとなので、回数がパソコンによって変わります。物理の力は FixedUpdate で加えます。"]],
+    combos: [["API の考え方で、Unity が用意した呼び出し口を使っていると考えるとわかりやすい", "term.html?id=api"], ["フレームワークの「向こうから呼ばれる」しくみと同じ考え方", "term.html?id=framework-library"], ["ブラウザの Page Visibility API のように、「見えない間は止める」処理は OnDisable / OnEnable で書ける", "sample.html?id=js-page-visibility"]],
+    field: ["自分の部品の取得(GetComponent)は Awake、ほかのオブジェクトとのやりとりは Start、と分けて書くことが多い"],
+  },
+  "topic:chrome-devtools-source-map-scopes": {
+    whatIf: [["ソースマップを本番のサーバーに置くと?", "だれでも元のコードを見られるようになることがあります。公開してよいかを考え、置かないか、見られる人を限る方法を選びます。"]],
+    stumbles: [["DevTools で元のファイルが出てこない", "Settings の Preferences にある Sources の「JavaScript source maps」にチェックが入っているかと、.map のファイルをサーバーから読めるかを確かめます。"]],
+    combos: [["try...catch の見本で、エラーとスタックトレースを見てみる", "sample.html?id=js-try-catch-error"], ["クロージャの見本で、スコープ(変数を使える範囲)を確かめる", "sample.html?id=js-closure"]],
+  },
   "sample:html-svg-icon-sprite": {
     whatIf: [["アイコンの線の太さを、場所ごとに変えたいときは?", "symbol の中の stroke-width を消して、外側の svg や use に CSS で stroke-width を書きます。MDN によると、呼ばれた側に書かれていない属性は、use に書いた値が効きます。"], ["2色のアイコンを作りたいときは?", "1色目を currentColor、2色目を fill=\"var(--icon-sub, gray)\" のように CSS の変数にしておくと、場所ごとに2色目も変えられます。"]],
     stumbles: [["アイコンが表示されない", "use の href の # のあとの名前が、symbol の id と同じかを確かめます。別のファイルのアイコンを呼ぶときは、同じサイトに置いてあるかも確かめます。"], ["アイコンの色が変わらない", "symbol の中の path に fill=\"#000\" のような決まった色が書いてあると、その色が優先されます。currentColor に書きかえます。"], ["スプライト用の svg が、ページの上に空白を作る", "スプライト用の svg には、見本のように position: absolute と width: 0、height: 0 を付けて、場所をとらないようにします。"]],

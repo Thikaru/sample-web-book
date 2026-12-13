@@ -875,6 +875,59 @@ jobs:
           TOKEN: \${{ secrets.DEPLOY_TOKEN }}   # 秘密の値はここから読む`,
     related: ["git-github", "deploy", "secrets", "git-commands"],
   },
+  {
+    id: "unity-monobehaviour-lifecycle",
+    difficulty: 2,
+    term: "Unity の MonoBehaviour とライフサイクル(Awake・Start・Update)",
+    reading: "モノビヘイビア / MonoBehaviour / イベント関数 / Awake / OnEnable / Start / Update / FixedUpdate / LateUpdate / OnDestroy",
+    category: "ゲーム開発",
+    level: "応用",
+    date: "2026-12-13",
+    summary: "Unity で動きを書くスクリプトの土台になるクラス。Awake・Start・Update などの決まった名前の関数を書いておくと、Unity が決まったタイミングで呼んでくれる。",
+    description:
+      "Unity(ゲームや 3D アプリを作るための開発ソフト)では、キャラクターを動かす、点数を数える、といった動きを C#(Unity で使うプログラミング言語)のスクリプトで書きます。そのスクリプトの多くが土台にするのが MonoBehaviour というクラス(データと処理をまとめた設計図)です。Unity の公式のスクリプトリファレンスによると、MonoBehaviour はいつもゲームオブジェクト(シーンに置く、キャラクターやカメラなどの「もの」)のコンポーネント(ゲームオブジェクトに取り付ける部品)として存在します。MonoBehaviour を土台にしたクラスに、Awake・Start・Update のような決まった名前の関数を書いておくと、自分で呼ばなくても、Unity がちょうどよいタイミングで呼んでくれます。これらをイベント関数と呼びます。オブジェクトが生まれてから、毎フレーム動き、消えるまでの流れをライフサイクルと言い、どの関数がどの順番で呼ばれるかを知っておくと、「まだ準備ができていない」ようなバグを防げます。ここでは Unity 6 の公式マニュアル(6000.6・6000.7)とスクリプトリファレンスにもとづいて説明します。",
+    points: [
+      "Awake は、スクリプトが読み込まれたときに1回だけ呼ばれる。コンポーネントのチェックが外れていても呼ばれる",
+      "Start は、最初の Update の直前に1回だけ呼ばれる。すべての Awake が終わってから呼ばれるので、Awake での準備を当てにできる",
+      "Update は毎フレーム呼ばれる。物理の計算に合わせる処理は FixedUpdate、カメラの追いかけなど「みんなが動いた後」の処理は LateUpdate に書く",
+      "OnEnable / OnDisable は、コンポーネントやゲームオブジェクトが有効・無効になったとき。OnDestroy は、こわされる直前に呼ばれる",
+      "ちがうゲームオブジェクトどうしの Awake や Update の順番は決まっていない。順番に頼るなら Script execution order で決める",
+    ],
+    example: `using UnityEngine;
+
+// MonoBehaviour を土台にしたクラス。ゲームオブジェクトに取り付けて使う
+public class Player : MonoBehaviour
+{
+    Rigidbody body;
+    int score;
+
+    void Awake()            // 読み込まれたときに1回。自分の部品を準備する
+    {
+        body = GetComponent<Rigidbody>();
+    }
+
+    void Start()            // 最初の Update の直前に1回。ほかの準備も終わっている
+    {
+        score = 10;
+    }
+
+    void Update()           // 毎フレーム。少しずつ回す
+    {
+        transform.Rotate(0f, 90f * Time.deltaTime, 0f);  // 1秒に90度の速さ
+    }
+
+    void FixedUpdate()      // 物理の計算の直前。力を加えるなど
+    {
+        body.AddForce(Vector3.forward);
+    }
+
+    void OnDestroy()        // こわされる直前に1回。後かたづけ
+    {
+        Debug.Log("最後の点数: " + score);
+    }
+}`,
+    related: ["api", "framework-library"],
+  },
 ];
 
 /* ---------------------------------------------------------
