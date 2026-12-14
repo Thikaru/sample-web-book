@@ -293,6 +293,21 @@ const GLOSSARY = [
   ["スタックトレース", "エラーが起きたところまでに、どの関数を通ってきたかの一覧。"],
   ["ECMA-426", "ソースマップの形を決めた標準。", "topic.html?id=chrome-devtools-source-map-scopes"],
   ["TC39", "JavaScript やソースマップの標準を話し合って決める、Ecma International のグループ。"],
+  ["Promise.withResolvers|withResolvers", "Promise と、それを決着させる resolve・reject の関数を、まとめて作る JavaScript の機能。", "sample.html?id=js-promise-with-resolvers"],
+  ["executor", "new Promise() に渡す関数。すぐに呼ばれて、resolve と reject を受け取る。", "sample.html?id=js-promise-with-resolvers"],
+  ["ストリーム", "データを一度にではなく、少しずつ順番に受け取ったり送ったりする流れ。"],
+  ["キュー", "先に入れたものから順に取り出す、順番待ちの列。"],
+  ["ファジング", "わざと変なデータや予想外のデータを大量に入れて、プログラムがこわれないかを試す方法。", "topic.html?id=mozilla-firefox-ai-agent-bug-hunting"],
+  ["パッチギャップ", "修正がコードに入ってから、多くの人の手元に届くまでの間。この間は、古い版を使う人が狙われやすい。", "topic.html?id=mozilla-firefox-ai-agent-bug-hunting"],
+  ["パッチ", "プログラムの不具合を直すための、変更の差分。"],
+  ["脅威モデル", "だれが、どこから、どのように攻めてくるかを整理して、守る優先順位を決めるための考え方や資料。"],
+  ["リグレッション", "ある所を直したせいで、前は動いていた別の所がこわれること。デグレとも言う。"],
+  ["メモリ安全性", "メモリ(作業用の記憶場所)を、決められた範囲の外まで読み書きするようなまちがいが起きにくいこと。"],
+  ["Pwn2Own", "ブラウザや OS などの弱点を見つけて攻略する腕を競う、有名なセキュリティの大会。"],
+  ["作業ツリー|working tree", "Git で、いま編集しているファイルが置かれている場所。", "term.html?id=git-stash"],
+  ["git stash|スタッシュ", "まだコミットしていない変更を、一時的にしまっておく Git のコマンド。", "term.html?id=git-stash"],
+  ["reflog", "Git で、ブランチなどの参照が、これまでどのコミットを指してきたかの記録。"],
+  ["追跡していないファイル", "Git で、まだ一度も git add していない新しいファイル。Git は変更を記録していない。", "term.html?id=git-stash"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

@@ -665,4 +665,22 @@ const SAMPLE_DETAILS = {
 <h4>0 には単位がいらない</h4>
 <p>長さが 0 のときは、<code>margin: 0;</code> のように単位を省略できます。0px も 0em も、同じ 0 だからです。</p>`,
 
+  "js-promise-with-resolvers": `
+<h4>これまでの書き方</h4>
+<p><code>new Promise()</code> に渡す関数(executor と呼ばれます)は、その場ですぐに呼ばれ、引数として resolve と reject を受け取ります。この2つはかっこの中でしか使えないので、外から決着させたいときは、次のように外に変数を用意していました。</p>
+<pre><code>let resolve, reject;
+const promise = new Promise((res, rej) =&gt; {
+  resolve = res;
+  reject = rej;
+});</code></pre>
+<p>MDN によると、<code>Promise.withResolvers()</code> はこれと「まったく同じ」働きで、<code>const { promise, resolve, reject } = Promise.withResolvers();</code> の1行ですみます。let を使わないので、あとからうっかり入れ替えてしまう心配も減ります。</p>
+<h4>どんなときに便利?</h4>
+<p>MDN では、くり返し起きるイベント・ストリーム(データが少しずつ届く流れ)・キュー(順番待ちの列)のように、Promise を作る場所と決着させる場所が離れているときに役立つ、と説明されています。見本の①は「ダイアログのボタン」、②は「次へボタン」、③は「タイマー」が、それぞれ別の場所から Promise を決着させています。</p>
+<h4>一度決まったら変わらない</h4>
+<p>Promise は、まだ決まっていない状態(pending)から、成功(fulfilled)か失敗(rejected)のどちらかに一度だけ変わります。そのあとで resolve や reject を呼んでも、何も起きません。見本の①で Esc キーを押すと、cancel イベントで <code>answer(false)</code> が呼ばれますが、もし2回呼ばれても結果は変わりません。</p>
+<h4>待たせっぱなしに注意</h4>
+<p>resolve も reject も呼ばれないと、await はずっと待ったままになります。エラーにもならないので、気づきにくいバグです。見本の③のように、時間切れのタイマーで reject するなど、「必ずどちらかで終わる」道を用意しておくと安心です。</p>
+<h4>Promise 以外にも使える</h4>
+<p>MDN によると、<code>withResolvers()</code> は Promise を継承したクラス(サブクラス)でも使えます。そのクラスのコンストラクターが、resolve と reject を受け取る関数を1つ受け取る形になっていれば、そのクラスの Promise と関数が返ってきます。</p>`,
+
 };

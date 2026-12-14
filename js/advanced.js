@@ -10,6 +10,23 @@
  * ========================================================= */
 
 const ADVANCED = {
+  "sample:js-promise-with-resolvers": {
+    whatIf: [["resolve を2回呼んだら?", "最初の1回で Promise は決着し、2回目以降は何も起きません。reject のあとに resolve を呼んでも、失敗のままです。"], ["resolve も reject も呼ばなかったら?", "await はずっと待ったままになります。エラーにもならないので気づきにくく、見本の③のようにタイマーで reject する道を用意しておくと安心です。"], ["Promise.withResolvers() が無い古いブラウザでは?", "外に let resolve, reject; を用意して new Promise の中で入れ替える、これまでの書き方にします。MDN によると、働きはまったく同じです。"]],
+    stumbles: [["ダイアログを開くたびに、前の答えが返ってくる", "resolve を取っておく変数を、開くたびに新しい Promise の resolve で上書きしているかを確かめます。見本では askConfirm() の中で毎回 answer に入れ直しています。"], ["ボタンを押すたびに、待っている処理がいくつも進む", "addEventListener を何度も呼ぶと、リスナーが積み重なります。{ once: true } を付けるか、終わったら removeEventListener で外します。"]],
+    combos: [["<dialog> と組み合わせて、確認画面の答えを await で待つ", "sample.html?id=html-dialog-modal"], ["AbortController と組み合わせて、待つのを途中でやめられるようにする", "sample.html?id=js-abort-fetch"], ["Promise.race() などと組み合わせて、いちばん早い結果を使う", "sample.html?id=js-promise-combinators"], ["try...catch で、reject されたときの処理を書く", "sample.html?id=js-try-catch-error"]],
+    field: ["「ユーザーの操作を待つ」「サーバーからの返事を待つ」ような処理を、async / await で上から順に読める形にするために、resolve を外に取り出す書き方は広く使われている"],
+  },
+  "term:git-stash": {
+    whatIf: [["しまったまま、別のブランチで pop したら?", "そのブランチの作業ツリーに変更がもどります。ちがうブランチで編集を始めてしまったときに、正しいブランチへ移す方法として使えます。"], ["一部のファイルだけしまいたいときは?", "git stash push -- ファイル名 のように、-- のあとにファイルを書くと、そのファイルの変更だけをしまえます。-p を付けると、変更を1かたまりずつ選べます。"], ["git add した変更だけしまいたいときは?", "公式ドキュメントによると、-S(--staged)を付けると、インデックスに入っている変更だけをしまいます。"]],
+    stumbles: [["git stash したのに、新しいファイルが残っている", "一度も git add していないファイルは、ふつうはしまわれません。-u(--include-untracked)を付けます。"], ["pop したらコンフリクトして、スタッシュも消えていない", "コンフリクトしたときは、スタッシュは一覧に残ります。ファイルを直して git add したあと、git stash drop で消します。"], ["スタッシュがたまって、どれが何かわからない", "しまうときに -m \"説明\" を付けます。中身は git stash show -p stash@{1} のように番号を指定して確かめます。"]],
+    combos: [["Git で困ったときの直し方の1つとして使い分ける", "term.html?id=git-trouble"], ["git status・git switch と組み合わせて、作業を切り替える", "term.html?id=git-commands"], ["しまったあとで GitHub から git pull する", "term.html?id=git-github"]],
+    field: ["スタッシュは手元にだけ残り、push しても GitHub には送られない。長くしまったままにせず、続ける作業ならブランチを作ってコミットしておくチームが多い", "急ぎの修正(hotfix)のために、作業中のブランチから main に切り替えるときによく使われる"],
+  },
+  "topic:mozilla-firefox-ai-agent-bug-hunting": {
+    whatIf: [["AI が「バグを見つけた」と言ったら、そのまま信じていい?", "この取り組みでは、再現できるテストケース・別の AI の確かめ・人のレビューを通ったものだけを扱っています。AI の報告は、証拠を見て確かめてから信じます。"]],
+    stumbles: [["ブラウザが「最新です」と出ない", "ブラウザの設定などにある、版(バージョン)を表示する画面で、更新を確かめます。会社の PC などでは、更新が管理者に止められていることもあります。"]],
+    combos: [["try...catch の見本で、エラー(例外)を受け止めるしくみを見る", "sample.html?id=js-try-catch-error"], ["iframe の sandbox 属性で、埋め込みページのできることを絞る", "sample.html?id=html-iframe-sandbox"]],
+  },
   "sample:css-length-units": {
     whatIf: [["<html> の font-size を 62.5% にする書き方を見かけたら?", "初めの 16px のとき 10px になり、1.6rem = 16px のように計算しやすくするための書き方です。ただし使う人が文字の設定を変えていると、10px にはなりません。"], ["padding に em を使うと?", "その要素の文字の大きさが基準になるので、文字を大きくしたボタンは、余白もいっしょに広がります。"], ["width を % と vw のどちらで書けばいい?", "% は親の幅、vw はビューポートの幅が基準です。親の中で割合を決めたいなら %、画面の大きさに合わせたいなら vw を使います。"]],
     stumbles: [["入れ子にしたリストの文字が、どんどん大きくなる", "font-size に em を書くと、親の文字の大きさ × 倍率になり、積み重なります。積み重ねたくないときは rem にします。"], ["スマホで 100vh の画面が、少しはみ出す", "アドレスバーの分だけ、見えている高さより大きくなることがあります。svh や dvh を使うと、見えている高さに合わせられます。"]],

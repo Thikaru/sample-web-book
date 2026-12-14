@@ -30,7 +30,7 @@
 - [ ] git branch と git switch
 - [ ] git merge
 - [ ] コンフリクトの直し方
-- [ ] git stash
+- [x] git stash
 - [ ] git revert と git reset
 - [ ] git rebase
 - [ ] git log と git blame

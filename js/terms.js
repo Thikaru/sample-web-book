@@ -928,6 +928,38 @@ public class Player : MonoBehaviour
 }`,
     related: ["api", "framework-library"],
   },
+  {
+    id: "git-stash",
+    difficulty: 2,
+    term: "git stash(作業中の変更を一時的にしまう)",
+    reading: "ギット スタッシュ / git stash push / pop / apply / list / show / drop / clear / branch",
+    category: "開発ツール",
+    level: "応用",
+    date: "2026-12-14",
+    summary: "まだコミットしていない変更を、いったん「しまう」コマンド。作業ツリーがきれいな状態にもどるので、急な別の作業をしてから、しまった変更を取り出して続きができる。",
+    description:
+      "Git(ファイルの変更の記録をとる道具)で作業していると、編集の途中で「先にこっちのバグを直して」と頼まれることがあります。途中の変更を中途半端なままコミット(変更の記録)したくはありません。そんなときに使うのが git stash です。Git の公式ドキュメントによると、git stash は、作業ツリー(いま編集しているファイル)とインデックス(git add して、次のコミットに入れる予定の変更。ステージングエリアとも言う)の今の状態を記録して、作業ツリーを HEAD(いまいるブランチの最新のコミット)の状態にもどします。しまった変更はスタッシュの一覧に積まれ、いちばん新しいものが stash@{0}、その前が stash@{1} … と番号で呼ばれます。あとで git stash pop を使うと、しまった変更を今の作業ツリーにもどし、一覧から消します。ここでは、2026年11月4日に更新された Git の公式ドキュメント(git-stash)にもとづいて説明します。",
+    points: [
+      "git stash(= git stash push)で、まだコミットしていない変更をしまい、作業ツリーとインデックスを HEAD の状態にもどす",
+      "git stash pop は「もどして一覧から消す」、git stash apply は「もどして一覧に残す」",
+      "pop でコンフリクトが起きたときは、スタッシュは一覧に残る。直し終わったら git stash drop で自分で消す",
+      "追跡していないファイル(一度も git add していない新しいファイル)は、-u(--include-untracked)を付けたときだけしまわれる",
+      "-m で説明を付けておくと、git stash list で見分けやすい。git stash clear は全部消すので、取りもどせないことがある",
+    ],
+    example: `# 作業中に、急いで main のバグを直すことになった
+git stash push -m "ログイン画面のデザイン途中"   # 変更をしまう
+git status                                      # 「working tree clean」になる
+
+git switch main                                 # 別のブランチで急ぎの修正
+# …修正してコミット…
+git switch feature/login                        # 元のブランチにもどる
+
+git stash list                                  # しまった変更の一覧を見る
+# stash@{0}: On feature/login: ログイン画面のデザイン途中
+git stash show -p stash@{0}                     # 中身(差分)を見る
+git stash pop                                   # もどして、一覧から消す`,
+    related: ["git-commands", "git-trouble", "git-github"],
+  },
 ];
 
 /* ---------------------------------------------------------

@@ -12486,6 +12486,204 @@ function update() {
 addEventListener("resize", update);
 update();`,
   },
+  {
+    id: "js-promise-with-resolvers",
+    title: "Promise.withResolvers() — 「あとで答えを出す約束」を外から決着させる",
+    category: "JS",
+    level: "応用",
+    modern: true,
+    difficulty: 3,
+    date: "2026-12-14",
+    summary:
+      "Promise.withResolvers() を使うと、Promise と、それを決着させる resolve・reject の関数を、いっしょに受け取れます。「ボタンが押されるまで待つ」「確認ダイアログの答えを await で待つ」が、入れ子の少ないコードで書けます。",
+    description:
+      "Promise(あとで結果が出る処理を表す JavaScript のオブジェクト)は、ふつう new Promise((resolve, reject) => { ... }) のように作り、決着させる関数 resolve(成功で終わらせる)と reject(失敗で終わらせる)は、かっこの中でしか使えません。ところが「ボタンが押されたら終わらせたい」のように、決着させる場所が Promise を作る場所と離れていることがよくあります。そのため、let resolve; と外に変数を用意して、中で入れ替える書き方が広く使われてきました。Promise.withResolvers() は、この書き方を1行にしたものです。MDN によると、戻り値は promise・resolve・reject の3つを持つふつうのオブジェクトで、外に let を用意する書き方とまったく同じ働きをします。MDN では Baseline の「Widely available」とされ、2024年3月から主なブラウザで使えるようになっています。この見本では、<dialog> を使った確認ダイアログの答えを await で待つ関数、「次へ」が押されるまで待つ関数、時間切れで reject する関数を作ります。",
+    points: [
+      "const { promise, resolve, reject } = Promise.withResolvers(); で、Promise と決着させる関数をまとめて受け取れる",
+      "これまでの「外に let resolve を用意して、new Promise の中で入れ替える」書き方と同じ働き。入れ子が減って読みやすくなる",
+      "resolve や reject を、ボタンのクリックやタイマーなど、ほかの場所から呼べる",
+      "一度決着した Promise は、そのあと resolve や reject を呼んでも変わらない(2回目以降は無視される)",
+      "古いブラウザも相手にするときは、if (!Promise.withResolvers) で確かめて、これまでの書き方に切り替える",
+    ],
+    html: `<section class="card">
+  <h2>① 確認ダイアログの答えを await で待つ</h2>
+  <button type="button" id="delete">メモを消す</button>
+</section>
+
+<section class="card">
+  <h2>② 「次へ」が押されるまで待つ</h2>
+  <p id="step">「はじめる」を押してね</p>
+  <button type="button" id="start">はじめる</button>
+  <button type="button" id="next" disabled>次へ</button>
+</section>
+
+<section class="card">
+  <h2>③ 3秒以内に押さないと時間切れ(reject)</h2>
+  <button type="button" id="ready">よーい</button>
+  <button type="button" id="hit" disabled>押す!</button>
+</section>
+
+<h2>できごとの記録</h2>
+<ol id="log" reversed></ol>
+
+<dialog id="confirm">
+  <p id="message"></p>
+  <div class="row">
+    <button type="button" id="yes">はい</button>
+    <button type="button" id="no">いいえ</button>
+  </div>
+</dialog>`,
+    css: `body {
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+.card p {
+  margin: 0 0 8px;
+}
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+#log {
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 14px;
+}
+dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+#no {
+  background: #64748b;
+}`,
+    js: `const log = document.getElementById("log");
+function write(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  log.prepend(li);
+}
+
+if (!Promise.withResolvers) {
+  write("このブラウザは Promise.withResolvers() に対応していません");
+}
+
+/* ① 確認ダイアログ ---------------------------------- */
+const dialog = document.getElementById("confirm");
+let answer = null; // いま待っている Promise の resolve
+
+function askConfirm(text) {
+  // promise と、それを決着させる resolve を、いっしょに受け取る
+  const { promise, resolve } = Promise.withResolvers();
+  answer = resolve; // ボタンのクリックで呼べるように、外に取っておく
+  document.getElementById("message").textContent = text;
+  dialog.showModal();
+  return promise;
+}
+document.getElementById("yes").addEventListener("click", () => {
+  dialog.close();
+  answer(true);
+});
+document.getElementById("no").addEventListener("click", () => {
+  dialog.close();
+  answer(false);
+});
+// Esc キーで閉じたときは「いいえ」あつかい
+dialog.addEventListener("cancel", () => answer(false));
+
+document.getElementById("delete").addEventListener("click", async () => {
+  write("確認しています…");
+  const ok = await askConfirm("メモを消しますか?"); // 答えが出るまでここで待つ
+  write(ok ? "はい → メモを消しました" : "いいえ → やめました");
+});
+
+/* ② 「次へ」が押されるまで待つ ------------------------- */
+function waitForClick(button) {
+  const { promise, resolve } = Promise.withResolvers();
+  button.addEventListener("click", resolve, { once: true });
+  return promise;
+}
+
+const step = document.getElementById("step");
+const start = document.getElementById("start");
+const next = document.getElementById("next");
+start.addEventListener("click", async () => {
+  start.disabled = true;
+  next.disabled = false;
+  for (let i = 1; i <= 3; i++) {
+    step.textContent = "ステップ " + i + " / 3:「次へ」を押してね";
+    await waitForClick(next); // 押されるまで、ループがここで止まる
+    write("ステップ " + i + " を終えました");
+  }
+  step.textContent = "おしまい!もう一度「はじめる」も押せます";
+  start.disabled = false;
+  next.disabled = true;
+});
+
+/* ③ 時間切れで reject する ------------------------------ */
+function waitWithTimeout(button, ms) {
+  const { promise, resolve, reject } = Promise.withResolvers();
+  const onClick = () => {
+    clearTimeout(timer);
+    resolve();
+  };
+  const timer = setTimeout(() => {
+    button.removeEventListener("click", onClick);
+    reject(new Error("時間切れ"));
+  }, ms);
+  button.addEventListener("click", onClick, { once: true });
+  return promise;
+}
+
+const ready = document.getElementById("ready");
+const hit = document.getElementById("hit");
+ready.addEventListener("click", async () => {
+  ready.disabled = true;
+  hit.disabled = false;
+  write("3秒以内に「押す!」を押してね");
+  try {
+    await waitWithTimeout(hit, 3000);
+    write("まにあった!(resolve)");
+  } catch (error) {
+    write(error.message + "…(reject)");
+  } finally {
+    ready.disabled = false;
+    hit.disabled = true;
+  }
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

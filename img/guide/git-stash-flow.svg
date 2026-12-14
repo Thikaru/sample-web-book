@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" width="560" height="410"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="560" height="410" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="110" y="24" font-size="15" font-weight="700" text-anchor="middle">手元のリポジトリ</text>
+<rect x="10" y="34" width="200" height="140" rx="12" fill="none" stroke="#c99a06" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="20" y="44" width="180" height="56" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="110" y="68" font-size="15" font-weight="700" text-anchor="middle">作業ツリー</text>
+<text x="110" y="89" font-size="12" text-anchor="middle">(working tree)編集中のファイル</text>
+<rect x="20" y="108" width="180" height="56" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="110" y="132" font-size="15" font-weight="700" text-anchor="middle">インデックス</text>
+<text x="110" y="153" font-size="12" text-anchor="middle">(index)git add した変更</text>
+<rect x="20" y="186" width="180" height="40" rx="10" fill="#f3f0f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="110" y="211" font-size="14" font-weight="700" text-anchor="middle">HEAD(最新のコミット)</text>
+<text x="450" y="24" font-size="15" font-weight="700" text-anchor="middle">スタッシュの一覧(refs/stash)</text>
+<rect x="350" y="34" width="200" height="110" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="450" y="84" font-size="16" font-weight="700" text-anchor="middle">stash@{0}</text>
+<text x="450" y="106" font-size="12.5" text-anchor="middle">いちばん新しい</text>
+<rect x="350" y="152" width="200" height="36" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="450" y="175" font-size="14.5" font-weight="700" text-anchor="middle">stash@{1}</text>
+<rect x="350" y="196" width="200" height="30" rx="10" fill="#f3fbf9" stroke="#1f9e8e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="216" font-size="12.5" text-anchor="middle">…(古いものほど番号が大きい)</text>
+<path d="M214 62 L343 62" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="54" font-size="13" font-weight="700" text-anchor="middle" fill="#c23a7d">① git stash</text>
+<path d="M346 98 L217 98" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="90" font-size="13" font-weight="700" text-anchor="middle" fill="#13786c">② git stash pop</text>
+<path d="M346 132 L217 132" stroke="#8464e8" stroke-width="3" fill="none" marker-end="url(#pu)" stroke-dasharray="7 5"/>
+<text x="280" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#6a4fd0">③ git stash apply</text>
+<rect x="10" y="240" width="540" height="160" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="262" font-size="13" xml:space="preserve">① 作業ツリーとインデックスの変更を一覧の先頭にしまい、</text>
+<text x="42" y="280" font-size="13" xml:space="preserve">作業ツリーとインデックスを HEAD の状態に戻す</text>
+<text x="24" y="302" font-size="13" xml:space="preserve">② stash@{0} の変更を今の作業ツリーに戻し、一覧から消す</text>
+<text x="42" y="320" font-size="13" xml:space="preserve">(コンフリクトしたときは、一覧に残る)</text>
+<text x="24" y="342" font-size="13" xml:space="preserve">③ 変更を今の作業ツリーに戻すが、一覧には残す</text>
+<text x="24" y="366" font-size="12" xml:space="preserve">※ インデックスの状態まで戻すのは、pop・apply に --index を付けたとき</text>
+<text x="24" y="388" font-size="12" xml:space="preserve">※ 追跡していないファイルは、-u(--include-untracked)を付けたときだけしまわれる</text>
+</g>
+</svg>
