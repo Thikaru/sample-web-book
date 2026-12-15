@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="560" height="520" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="20" y="12" width="150" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="95" y="31" font-size="14" font-weight="700" text-anchor="middle">クライアント</text>
+<text x="95" y="46" font-size="11" text-anchor="middle">(ブラウザ)</text>
+<rect x="390" y="12" width="150" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="465" y="37" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<path d="M95 52 L95 400" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M465 52 L465 400" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="280" y="74" font-size="12.5" font-weight="700" text-anchor="middle" fill="#6a5f80">オープニングハンドシェイク(HTTP/1.1)</text>
+<path d="M98 100 L458 100" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="93" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① GET /chat HTTP/1.1</text>
+<text x="280" y="116" font-size="11" text-anchor="middle">Upgrade: websocket ・ Connection: Upgrade</text>
+<text x="280" y="130" font-size="11" text-anchor="middle">Sec-WebSocket-Key ・ Sec-WebSocket-Version: 13</text>
+<path d="M462 160 L102 160" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="153" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② HTTP/1.1 101 Switching Protocols</text>
+<text x="280" y="176" font-size="11" text-anchor="middle">Upgrade: websocket ・ Connection: Upgrade</text>
+<text x="280" y="190" font-size="11" text-anchor="middle">Sec-WebSocket-Accept(Key から計算した値)</text>
+<rect x="60" y="202" width="440" height="22" rx="6" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="280" y="218" font-size="12" font-weight="700" text-anchor="middle">ここから、同じ接続の上で「フレーム」をやりとりする</text>
+<path d="M98 248 L458 248" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="241" font-size="12" font-weight="700" text-anchor="middle" fill="#c23a7d">③ テキストフレーム(send() で送る。マスクあり)</text>
+<path d="M462 280 L102 280" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="273" font-size="12" font-weight="700" text-anchor="middle" fill="#13786c">④ テキストフレーム(message イベントで届く)</text>
+<path d="M462 312 L102 312" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="305" font-size="12" font-weight="700" text-anchor="middle" fill="#13786c">⑤ サーバーから先に送ってもよい</text>
+<path d="M98 352 L458 352" stroke="#8464e8" stroke-width="3" fill="none" marker-end="url(#pu)"/>
+<text x="280" y="345" font-size="12" font-weight="700" text-anchor="middle" fill="#6a4fd0">⑥ Close フレーム(close() を呼んだ側から)</text>
+<path d="M462 384 L102 384" stroke="#8464e8" stroke-width="3" fill="none" marker-end="url(#pu)"/>
+<text x="280" y="377" font-size="12" font-weight="700" text-anchor="middle" fill="#6a4fd0">⑦ Close フレーム(返事)→ 接続を閉じる</text>
+<rect x="10" y="410" width="540" height="102" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="430" font-size="12" xml:space="preserve">※ RFC 6455(HTTP/1.1 の上での WebSocket)の場合の例。ヘッダーは主なものだけ</text>
+<text x="24" y="449" font-size="12" xml:space="preserve">※ ①の前の TCP の接続(wss:// では TLS のハンドシェイクも)は、図では省略</text>
+<text x="24" y="468" font-size="12" xml:space="preserve">※ クライアントからサーバーへのフレームは、必ずマスクして送る</text>
+<text x="24" y="487" font-size="12" xml:space="preserve">※ ⑥⑦はどちらから始めてもよい。ここではクライアントから閉じる例</text>
+<text x="24" y="506" font-size="12" xml:space="preserve">※ 途中の Ping・Pong などの制御フレームは、図では省略</text>
+</g>
+</svg>

@@ -683,4 +683,25 @@ const promise = new Promise((res, rej) =&gt; {
 <h4>Promise 以外にも使える</h4>
 <p>MDN によると、<code>withResolvers()</code> は Promise を継承したクラス(サブクラス)でも使えます。そのクラスのコンストラクターが、resolve と reject を受け取る関数を1つ受け取る形になっていれば、そのクラスの Promise と関数が返ってきます。</p>`,
 
+  "css-offset-path": `
+<h4>3つのプロパティの役わり</h4>
+<p>MDN の「CSS motion path」のページでは、<code>offset-path</code>・<code>offset-distance</code>・<code>offset-rotate</code>・<code>offset-anchor</code>・<code>offset-position</code> と、まとめて書ける <code>offset</code> が並んでいます。まずおぼえたいのは次の3つです。</p>
+<ul>
+<li><code>offset-path</code>:道すじ(どこを通るか)。初期値は <code>none</code> で、そのときは道をたどらず、ふつうの位置に置かれます</li>
+<li><code>offset-distance</code>:道の上のどこにいるか。<code>0%</code> がはじめ、<code>100%</code> がおわり</li>
+<li><code>offset-rotate</code>:どちらを向くか。初期値の <code>auto</code> は道の向きに合わせて回ります</li>
+</ul>
+<p>MDN によると、<code>offset-path</code> は道すじを決めるだけで、道の上の正確な位置は <code>offset-distance</code> で決まります。だから、アニメーションさせるのは <code>offset-distance</code> のほうです。</p>
+<h4>path() の書き方は SVG と同じ</h4>
+<p><code>path()</code> の中の文字は、SVG の <code>&lt;path&gt;</code> の <code>d</code> 属性と同じ書き方です。見本の道すじは次の意味です。</p>
+<pre><code>M 20 170              … (20, 170) に移動して書きはじめる
+C 60 10, 150 10, 160 100 … 2つの制御点で曲げながら (160, 100) まで(3次ベジェ曲線)
+S 260 190, 300 30     … 前の曲がり方をなめらかにつないで (300, 30) まで</code></pre>
+<p>ほかにも、<code>L</code>(まっすぐな線)、<code>Q</code>(制御点が1つの曲線)、<code>A</code>(円弧)、<code>Z</code>(はじめの点にもどって閉じる)などがあります。道すじは目に見えないので、見本のように同じ <code>d</code> を SVG でも描いておくと、まちがいに気づきやすくなります。</p>
+<h4>offset-rotate の値</h4>
+<p>MDN では、<code>auto</code>(道の向きに合わせる。初期値)、<code>90deg</code> のような角度(道に関係なく、いつも同じ角度)、<code>auto 45deg</code>(道の向きに、さらに角度を足す)、<code>reverse</code>(<code>auto</code> と逆向き。<code>auto 180deg</code> と同じ)が説明されています。見本の矢印は右向きの形なので、<code>auto</code> にすると、進む方向を指しながら走ります。</p>
+<h4>path() 以外の道すじ</h4>
+<p>MDN の offset-path のページでは、<code>ray()</code>(ある点から決めた角度にのびる線)、<code>url()</code>(SVG の図形を id で指す)、<code>circle()</code> や <code>polygon()</code> などの基本の図形も道すじにできると説明されています。ただし、一部の値はブラウザによって対応がちがうことがあると注意書きがあるので、使う前に MDN の対応表で確かめましょう。</p>
+<h4>動きが苦手な人への配慮</h4>
+<p>ずっと動きつづけるアニメーションは、人によっては気分が悪くなることがあります。見本では <code>@media (prefers-reduced-motion: reduce)</code> で、OS で「動きを減らす」設定をしている人には、自動のアニメーションを止めて、道のまん中(<code>offset-distance: 50%</code>)に置いています。</p>`,
 };

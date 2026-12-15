@@ -336,4 +336,21 @@ const ADVANCED = {
     stumbles: [["port is already allocated と出る","PC 側のその番号を、ほかのプログラムが使っています。-p 8081:80 のように、左の番号を変えます。"],["Mac や Windows で、ファイルの読み書きが遅い","たくさんのファイルを扱う node_modules などは、ボリュームに置きます。Windows では、プロジェクトを WSL 2 側のフォルダに置くと速くなります。"]],
     field: ["本番のサーバーでは、Docker Desktop ではなく、Linux 上の Docker Engine や containerd などを使うことが多い","イメージは latest(最新)に頼らず、版を指定して、同じものを再現できるようにする","コンテナが多くなると、Kubernetes や Amazon ECS などの管理する仕組みを使う"],
   },
+  "sample:css-offset-path": {
+    whatIf: [["offset-distance を 100% より大きくしたら?", "閉じていない道すじ(Z で終わらない道)では、道のおわりの先へは進まず、おわりの点にとどまります。閉じた道すじ(Z で終わる道)なら、ぐるっと回って、はじめにもどったように動きます。"], ["矢印の形を変えずに、いつも上を向かせたいときは?", "offset-rotate: 0deg にすると、道の向きに関係なく回りません。auto 90deg のように、auto に角度を足すこともできます。"], ["道すじをくり返し回らせたいときは?", "Z で閉じた道すじにして、animation を alternate ではなく linear infinite にすると、同じ向きにぐるぐる回りつづけます。"]],
+    stumbles: [["要素が道すじからずれて見える", "path() の数字は、要素の入れ物(包含ブロック)を基準にした位置です。見本のように、入れ物に position: relative、動かす要素と SVG に position: absolute; top: 0; left: 0; を付けて、基準をそろえます。"], ["offset-path を書いたら、要素が思わぬ場所にとんだ", "offset-path を指定すると、要素は道すじのはじめ(offset-distance: 0%)に置かれます。道の数字が入れ物の大きさの外になっていないか、確かめます。"], ["transform のアニメーションと同時に使ったら、動きがおかしい", "まずは offset-distance だけをアニメーションさせ、回転は offset-rotate にまかせると、考えることが少なくなります。"]],
+    combos: [["@keyframes といっしょに使って、道の上を走らせる", "sample.html?id=css-keyframes-animation"], ["SVG のアイコンを、道すじの上で動かす", "sample.html?id=html-svg-icon-sprite"], ["linear() で、弾むような速さの変化を付ける", "sample.html?id=css-linear-easing"], ["スクロールに合わせて offset-distance を進める", "sample.html?id=css-scroll-animation"]],
+    field: ["道すじにそった動きは、むかしは JavaScript で座標を計算して動かすことが多かったが、いまは CSS の offset-path で書けるので、飾りの動きなどに使われている", "アニメーションを入れるときは、prefers-reduced-motion で動きを減らす設定にも対応するのが、アクセシビリティの基本として広く行われている"],
+  },
+  "term:websocket": {
+    whatIf: [["サーバーが WebSocket に対応していなかったら?", "101 Switching Protocols が返ってこないので、つながりません。ブラウザでは error イベントのあと close イベントが起き、code はふつう 1006 になります。"], ["接続がとちゅうで切れたら?", "close イベントが起きます。自動ではつなぎ直さないので、少し時間をおいてから new WebSocket() でつなぎ直す処理を自分で書きます。"], ["データを送るたびに fetch() するのとは何がちがう?", "fetch() は1回ごとにお願いと答えの1往復です。WebSocket はつなぎっぱなしなので、サーバーから先に送ることができ、毎回のつなぎ直しもいりません。"]],
+    stumbles: [["send() したら InvalidStateError になる", "つながる前(readyState が 0 の CONNECTING のとき)に送っています。open イベントのあとで送ります。"], ["HTTPS のサイトで ws:// につながらない", "安全なページから安全でない接続を使おうとしています。wss:// を使います。"], ["オブジェクトを send() したら [object Object] が届いた", "send() に渡せるのは文字列やバイナリのデータです。JSON.stringify() で文字列にしてから送り、受け取ったら JSON.parse() でもどします。"]],
+    combos: [["HTTP のしくみ(1往復のお願いと答え)とくらべて理解する", "term.html?id=http-https"], ["101 Switching Protocols などのステータスコードを知る", "term.html?id=status-code"], ["fetch() で、ふつうのお願いと答えのやりとりを書く", "sample.html?id=js-fetch-api"]],
+    field: ["チャットや通知、共同編集など、すぐに届いてほしいやりとりで広く使われている", "接続が切れることを前提に、しばらく待ってからつなぎ直す処理を入れるのが一般的"],
+  },
+  "topic:typescript-7-1-rc": {
+    whatIf: [["RC を入れて、エラーが急にたくさん出たら?", "まず、RC の記事にある「気をつけたい変化」(DOM の型や、条件つきの型のあつかい)に当てはまるかを確かめます。すぐに直せないときは、正式版が出るまで元の版にもどしてかまいません。"], ["Lint などの道具が動かなくなったら?", "道具が TypeScript の API を使っている場合、7 系の新しい API への対応を待つ必要があることがあります。使っている道具の対応状況を確かめます。"]],
+    stumbles: [["npm install typescript@rc を、本番のプロジェクトでいきなり実行した", "RC は正式版の前の試しの版です。別のブランチで試して、問題がないことを確かめてから取りこみます。"], ["--runExternalCode を、よくわからないまま付けた", "外のプログラムを動かしてよい、という許可です。信頼できるプロジェクトと、自分で選んだコンテンツマッパーのときだけ使います。"]],
+    combos: [["イテレータヘルパーの見本で、Iterator のメソッドを見る", "sample.html?id=js-iterator-helpers"], ["Promise.all などの見本で、複数の Promise のまとめ方を見る", "sample.html?id=js-promise-combinators"], ["npm などのパッケージマネージャーのしくみを知る", "term.html?id=package-manager"]],
+  },
 };

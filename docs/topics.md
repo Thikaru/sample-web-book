@@ -100,7 +100,7 @@
 - [ ] TCP と UDP のちがい
 - [ ] TLS のハンドシェイク
 - [ ] HTTP/2 と HTTP/3(QUIC)
-- [ ] WebSocket
+- [x] WebSocket
 - [ ] 文字コード(UTF-8)と文字化け
 - [ ] プロセスとスレッド
 - [ ] メモリとガベージコレクション

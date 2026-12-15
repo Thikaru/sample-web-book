@@ -529,6 +529,72 @@ const TOPICS = [
     checked: "2026-12-14",
     samples: ["js-try-catch-error"],
   },
+  {
+    id: "typescript-7-1-rc",
+    title: "TypeScript 7.1 RC が公開 — Go で書き直した型チェックがさらに速く、新しいコンパイラ API も",
+    category: "Web言語",
+    difficulty: 2,
+    date: "2026-12-15",
+    happened: "2026-12-04",
+    summary:
+      "2026年12月4日、Microsoft の TypeScript チームが TypeScript 7.1 の RC(リリース候補)を公開しました。Go 言語で書き直された 7.0 にくらべ、大きなプロジェクトの型チェックが最大2.2倍速くなり、7.0 では無かったコンパイラ API(ほかの道具から TypeScript を使うための入り口)が新しい形でもどってきました。",
+    lead:
+      "2026年12月4日、TypeScript(JavaScript に「型」を足した言語)の開発チームが、公式ブログで TypeScript 7.1 RC を発表しました。RC は Release Candidate(リリース候補)の略で、「ほぼ完成。正式版の前に試してください」という版です。npm install -D typescript@rc で試せます。7.1 には、7.0 よりさらに速い型チェック、7.0 では用意されていなかった新しいコンパイラ API、.vue や .svelte のようなファイルも型チェックできるようにする「コンテンツマッパー」などが入っています。記事では、正式版は「これから2週間ほどで」出す予定とされています(12月14日の時点で、公式ブログの最新の記事はこの RC でした)。",
+    sections: [
+      [
+        "そもそも、TypeScript 7 って何?",
+        "TypeScript で書いたコードは、tsc というコンパイラ(書いたコードを調べたり、別の形に変換したりするプログラム)で型チェック(値の種類の食いちがいを、動かす前に見つけること)をして、ブラウザで動く JavaScript に変換します。これまでの tsc は、TypeScript 自身(JavaScript)で書かれていました。",
+        "2026年7月8日に出た TypeScript 7.0 は、この tsc を Go 言語(Google が作った、速く動くプログラムを作りやすい言語)で書き直したものです。公式ブログによると、元のコードの組み立てや考え方をそのまま移しているので、型チェックの結果は 6.0 とそろうように作られています。そのうえで、ネイティブコード(CPU が直接実行できる形)の速さと、マルチスレッド(1つのプログラムの中で、いくつもの作業を同時に進めること)を使えるようになりました。",
+        "その結果、7.0 の記事では、プロジェクト全体のビルドがふつう8〜12倍速くなったとされています。たとえば VS Code(Microsoft のコードエディター)のソースコードでは、6.0 で125.7秒かかっていたビルドが、7.0 では10.6秒になりました。",
+      ],
+      [
+        "なぜ 7.1 が必要だったの?",
+        "7.0 は速くなったいっぽうで、コンパイラ API がありませんでした。コンパイラ API は、ほかの道具がプログラムから TypeScript の型の情報を使うための入り口です。たとえばコードの書き方を調べる道具(typescript-eslint など)は、この API を使っています。7.0 の記事では、しばらくは 6.0 の API を、互換用のパッケージ(@typescript/typescript6)から使ってほしいと案内され、新しい API は 7.1 で用意する予定とされていました。7.1 は、その約束を果たす版です。",
+        "また、Vue や Svelte のように、HTML・CSS・TypeScript を1つのファイルにまとめて書くしくみでは、ファイルの形が TypeScript のファイルとちがうため、TypeScript はそのままでは読めません。7.1 では、そうしたファイルを TypeScript に読ませるための差しこみ口が用意されました。",
+      ],
+      [
+        "何ができるようになる?",
+        "1つ目は速さです。RC の記事では、型チェック役のスレッドを4つ(初期値)にして、ファイルを出力せずに型チェックだけをする(--noEmit)条件で、7.0 とくらべています。mui-docs というプロジェクトでは19.1秒が8.77秒(2.2倍)、VS Code では19.4秒が14.9秒(1.3倍)になりました。使うメモリも、5つのプロジェクトで26.6%〜49.2%減っています。どれだけ速くなるかはプロジェクトによってちがう点に注意してください。",
+        "2つ目は、新しい JavaScript の書き方への対応です。--target es2026 と --lib es2026 が正式に使えるようになり、Math.sumPrecise()・Iterator.concat()・Array.fromAsync()・Map の getOrInsert()・Uint8Array の base64 と16進数の変換などの型が入りました。さらに、まだ提案の段階の Promise.allKeyed や Iterator.zip なども、esnext(最新の提案もふくめた設定)のほうに入っています。",
+        "3つ目は、source phase imports(ソース段階のインポート)です。import source m from \"./mod.wasm\" のように書くと、WebAssembly(ブラウザなどで速く動く、機械語に近い形式のプログラム)のファイルを、まだ動かし始めていない「モジュールの元」として受け取れます。これは TC39(JavaScript の仕様を決める委員会)で議論中の提案で、TypeScript では --module を esnext・nodenext・preserve のどれかにしたときに使えます。",
+      ],
+      [
+        "新しいコンパイラ API のしくみ",
+        "新しい API は、用途ごとに入り口が分かれています。たとえば typescript/sync(結果をすぐに受け取る使い方)、typescript/async(あとで受け取る使い方)、typescript/ast(コードを木の形にしたもの=AST をあつかう部品)などです。",
+        "API や Program(プロジェクト全体を表すもの)、Snapshot(ある時点のプロジェクトの状態)は Disposable(使い終わったら片づけられるもの)として作られていて、JavaScript の using 宣言で、使い終わったら自動で片づけることができます。片づけたあとに使うことは許されていません。",
+        "Snapshot は、全部を最初から作り直す代わりに、snapshot.update() で変わったところだけを反映した新しい状態を作れます。ファイルの置き場所も、本物のディスクだけでなく、メモリの上に作った仮のファイル(仮想ファイルシステム)や、それを重ねたものを使えます。いっぽう、ファイルの変更を見はる機能は入っていないので、変更があったことは使う側が伝えます。",
+        "記事では、ほかのチームと協力して使いやすさと速さを改善している途中で、意見を集めているとされています。",
+      ],
+      [
+        "コンテンツマッパーと「外のプログラムを動かす」注意",
+        "コンテンツマッパーは、.vue・Astro・Svelte・MDX のようなファイルを、TypeScript が読める形に変換してもらうための差しこみ口です。tsconfig.json(TypeScript の設定ファイル)の contentMappers に登録します。",
+        "コンテンツマッパーは、自由なプログラムを実行できてしまいます。そのため、コマンドで使うときは --runExternalCode を付けて「外のプログラムを動かしてよい」とはっきり伝える必要があります。VS Code では、ワークスペースの信頼(開いたフォルダーを信頼するかどうかの設定)と、新しい js/ts.contentMappers.enabled の設定が必要です。知らないリポジトリを開いただけで、勝手にプログラムが動かないようにするための工夫です。",
+        "ほかにも、tsc を WebAssembly にした実験的なパッケージ(@typescript/typescript-wasip1-wasm)が用意され、TypeScript Playground(ブラウザで TypeScript を試せる公式のページ)や VS Code for the Web で動くようになっています。",
+      ],
+      [
+        "私たち(作る人)にできること",
+        "まずは、ふだんのプロジェクトとは別のブランチで npm install -D typescript@rc を実行し、型チェックが通るか試してみましょう。RC の記事には、気をつけたい変化として、DOM の型(lib.d.ts)の作り方が変わったこと、条件つきの型の中で型パラメーターのあつかいが厳しくなり、これまで通っていたコードがエラーになる場合があることなどが書かれています。エラーが出たら、記事の説明やリンクされた issue を読んで直します。",
+        "まだ 6.0 を使っている人は、7.0 の記事のすすめのとおり、先に 6.0 で警告が出ない状態にしてから 7 に上げると、移行が楽になります。7.0 は、6.0 で非推奨になった設定をエラーにするからです。",
+        "Lint などの道具が新しい API に対応するには時間がかかることがあります。使っている道具の対応状況も、あわせて確かめましょう。",
+      ],
+    ],
+    points: [
+      "2026年12月4日、TypeScript 7.1 RC が公開された。npm install -D typescript@rc で試せる。正式版は「2週間ほどで」の予定",
+      "7.0(2026年7月)は tsc を Go 言語で書き直した版で、ビルドがふつう8〜12倍速くなった",
+      "7.1 RC は 7.0 より、型チェックが1.2〜2.2倍速く、メモリが26.6〜49.2%少ない(公式の5つのプロジェクトでの測定)",
+      "7.0 には無かったコンパイラ API が、Snapshot や Disposable を使う新しい形で用意された",
+      "コンテンツマッパーで .vue などのファイルも型チェックできる。ただし外のプログラムを動かすので、--runExternalCode やワークスペースの信頼が必要",
+    ],
+    sources: [
+      { title: "Announcing TypeScript 7.1 RC(TypeScript 公式ブログ, 2026-12-04)", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/", kind: "公式" },
+      { title: "Announcing TypeScript 7.0(TypeScript 公式ブログ, 2026-07-08)", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/", kind: "公式" },
+      { title: "TypeScript(公式ブログの記事一覧)", url: "https://devblogs.microsoft.com/typescript/", kind: "公式" },
+      { title: "TypeScript 7.1 RC: Source Phase Imports, Content Mappers, 2.2x Faster(Tech Insider)", url: "https://tech-insider.org/typescript-7-1-rc-source-phase-imports-content-mappers-2-2x-faster/", kind: "報道" },
+    ],
+    checked: "2026-12-15",
+    terms: ["package-manager"],
+    samples: ["js-iterator-helpers", "js-promise-combinators"],
+  },
 ];
 
 function findTopic(id) {

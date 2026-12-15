@@ -12684,6 +12684,146 @@ ready.addEventListener("click", async () => {
   }
 });`,
   },
+  {
+    id: "css-offset-path",
+    title: "offset-path — 決めた道すじにそって要素を走らせる(モーションパス)",
+    category: "CSS",
+    level: "応用",
+    date: "2026-12-15",
+    summary:
+      "offset-path で「道すじ」を決め、offset-distance で「道の上のどこにいるか」を決めると、要素を曲線にそって動かせます。offset-rotate で、進む向きに合わせて自動で回すこともできます。",
+    description:
+      "ふつうのアニメーションで要素を動かすときは、transform の translate などで「右へ何px、下へ何px」と位置を指定します。この方法だと、曲線にそって動かすには、たくさんのキーフレームが必要です。CSS のモーションパス(要素を、決めた道すじにそって動かす CSS のしくみ。仕様は Motion Path Module Level 1)を使うと、まず offset-path で道すじを決め、そのうえで offset-distance で「道の上のどこにいるか」を 0%(はじめ)〜 100%(おわり)で指定できます。offset-distance を @keyframes でアニメーションさせれば、どんなに曲がった道でも、2つのキーフレームだけで走らせられます。offset-rotate の初期値は auto で、要素は道の向きに合わせて自動で回ります。MDN では offset-path は Baseline の「Widely available」で、2022年3月から主なブラウザで使えるとされています(offset-rotate は2022年9月から)。ただし、offset-path に書ける値のうち一部は、ブラウザによって対応がちがうことがあると注意書きがあります。この見本では、対応の広い path() を使い、SVG と同じ書き方で道すじを描きます。",
+    points: [
+      "offset-path: path(\"M 20 170 C ...\") のように、SVG の d 属性と同じ書き方で道すじを決める",
+      "offset-distance は道の上の位置。0% がはじめ、100% がおわり。これを @keyframes でアニメーションさせる",
+      "offset-rotate: auto(初期値)で道の向きに合わせて回る。0deg なら回らない。reverse は auto と逆向き(auto 180deg と同じ)",
+      "道すじは目に見えないので、同じ d を SVG の <path> でも描くと、どこを走るかがわかりやすい",
+      "動きが苦手な人のために、prefers-reduced-motion: reduce のときは自動のアニメーションを止める",
+    ],
+    html: `<h1>道すじにそって走る矢印</h1>
+<div class="stage">
+  <svg class="track" viewBox="0 0 320 200" width="320" height="200" aria-hidden="true">
+    <path d="M 20 170 C 60 10, 150 10, 160 100 S 260 190, 300 30" />
+  </svg>
+  <div class="rider" id="rider"></div>
+</div>
+
+<fieldset>
+  <legend>向き(offset-rotate)</legend>
+  <label><input type="radio" name="rotate" value="auto" checked> auto(道の向きに合わせる)</label>
+  <label><input type="radio" name="rotate" value="0deg"> 0deg(向きを変えない)</label>
+  <label><input type="radio" name="rotate" value="reverse"> reverse(道と逆向き)</label>
+</fieldset>
+
+<label class="manual">
+  <input type="checkbox" id="manual"> 自分で動かす(offset-distance)
+</label>
+<input type="range" id="distance" min="0" max="100" value="0" disabled>
+<output id="value">0%</output>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #4a3f5e;
+}
+h1 { font-size: 18px; }
+
+.stage {
+  position: relative;
+  width: 320px;
+  height: 200px;
+  border-radius: 16px;
+  background: #faf8fd;
+  border: 2px solid #e4ddf0;
+  box-sizing: content-box;
+}
+
+/* 道すじを目で見えるように、同じ形を SVG でも描いておく */
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.track path {
+  fill: none;
+  stroke: #c9bfe0;
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+}
+
+.rider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 26px;
+  background: #e85d9e;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 25% 50%);
+
+  /* ① 道すじ(SVG の d と同じ書き方) */
+  offset-path: path("M 20 170 C 60 10, 150 10, 160 100 S 260 190, 300 30");
+  /* ② 道の向きに合わせて回す(初期値も auto) */
+  offset-rotate: auto;
+  /* ③ 道の上の位置 offset-distance をアニメーションさせる */
+  animation: travel 4s ease-in-out infinite alternate;
+}
+
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+/* 自分で動かすときは、アニメーションを止めてスライダーの値を使う */
+.rider.is-manual {
+  animation: none;
+}
+
+/* 動きを減らす設定の人には、自動で動かさない */
+@media (prefers-reduced-motion: reduce) {
+  .rider {
+    animation: none;
+    offset-distance: 50%;
+  }
+}
+
+fieldset {
+  margin: 16px 0 8px;
+  border: 2px solid #e4ddf0;
+  border-radius: 12px;
+}
+fieldset label { display: block; margin: 4px 0; }
+.manual { display: block; margin-bottom: 4px; }
+input[type="range"] { width: 240px; vertical-align: middle; }`,
+    js: `const rider = document.getElementById("rider");
+const manual = document.getElementById("manual");
+const distance = document.getElementById("distance");
+const value = document.getElementById("value");
+
+// 向きのラジオボタン → offset-rotate を書きかえる
+document.querySelectorAll('input[name="rotate"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    rider.style.offsetRotate = radio.value;
+  });
+});
+
+// スライダーの値(0〜100)を offset-distance(%)にする
+function moveTo() {
+  rider.style.offsetDistance = distance.value + "%";
+  value.textContent = distance.value + "%";
+}
+
+manual.addEventListener("change", () => {
+  rider.classList.toggle("is-manual", manual.checked);
+  distance.disabled = !manual.checked;
+  if (manual.checked) {
+    moveTo();
+  } else {
+    rider.style.offsetDistance = ""; // アニメーションにまかせる
+  }
+});
+
+distance.addEventListener("input", moveTo);`,
+  },
 ];
 
 /* ---------------------------------------------------------

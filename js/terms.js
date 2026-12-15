@@ -960,6 +960,48 @@ git stash show -p stash@{0}                     # 中身(差分)を見る
 git stash pop                                   # もどして、一覧から消す`,
     related: ["git-commands", "git-trouble", "git-github"],
   },
+  {
+    id: "websocket",
+    difficulty: 2,
+    term: "WebSocket(つながったままで、どちらからでも送れる通信)",
+    reading: "ウェブソケット / WebSocket / ws:// wss:// / RFC 6455",
+    category: "低レイヤー・ネットワーク",
+    level: "応用",
+    date: "2026-12-15",
+    summary: "ブラウザとサーバーが1本の接続をつなぎっぱなしにして、どちらからでも好きなときにメッセージを送れる通信のしくみ。チャットや共同編集のように、すぐに届いてほしいやりとりに使われる。",
+    description:
+      "ふつうの HTTP(ブラウザとサーバーが会話するときの約束ごと)は、「ブラウザがお願い(リクエスト)を送り、サーバーが答え(レスポンス)を返す」の1往復が基本です。サーバーのほうから、好きなときに話しかけることはできません。そのため、新しいメッセージが来ていないかを知るには、ブラウザが何度も「新しいのある?」と聞きに行くポーリング(くり返し問い合わせること)が必要でした。WebSocket は、この不便をなくすしくみです。通信の約束ごと(プロトコル)は、2011年12月に IETF(インターネットの技術の標準を決める団体)の RFC 6455 として決められました。はじめに HTTP で「WebSocket に切りかえたい」と申しこみ(オープニングハンドシェイク)、サーバーが 101 Switching Protocols で答えると、そのあとは同じ接続の上で、ブラウザからもサーバーからも、いつでもメッセージ(フレーム)を送れるようになります。ブラウザの JavaScript から使う WebSocket の API は、WHATWG(HTML などの仕様を決める団体)の WebSockets Standard で決められていて、MDN では Baseline の「Widely available」(2015年7月から主なブラウザで使える)とされています。URL は ws://(暗号化なし。ふつうはポート80)か wss://(TLS で暗号化。ふつうはポート443)で書きます。",
+    points: [
+      "HTTP の1往復とちがい、つないだあとは、ブラウザからもサーバーからも好きなときに送れる(双方向)",
+      "はじめは HTTP で Upgrade: websocket を送り、サーバーが 101 Switching Protocols で答えると切りかわる",
+      "ブラウザでは new WebSocket(URL) でつなぎ、open・message・error・close のイベントと send()・close() で使う",
+      "send() はつながる(open)前に呼ぶとエラーになる。送るのは open イベントのあとにする",
+      "本番では暗号化される wss:// を使う。MDN は、HTTPS のページから ws:// につなぐような「安全なものと安全でないものを混ぜる」使い方をしないよう注意している",
+    ],
+    example: `// チャットのサーバーにつなぐ(URL は例)
+const socket = new WebSocket("wss://chat.example.com/room/1");
+
+// つながったら、あいさつを送る(open の前に send するとエラー)
+socket.addEventListener("open", () => {
+  socket.send(JSON.stringify({ type: "join", name: "クロウル" }));
+});
+
+// サーバーからメッセージが届いたら(いつ届くかはサーバーしだい)
+socket.addEventListener("message", (event) => {
+  const message = JSON.parse(event.data);
+  console.log(message.name + ": " + message.text);
+});
+
+// 切れたとき。code で理由の番号がわかる
+socket.addEventListener("close", (event) => {
+  console.log("切れました", event.code, event.wasClean);
+});
+
+// 自分から閉じるとき(1000 は「ふつうに終わった」)
+// socket.close(1000, "bye");`,
+    related: ["http-https", "api", "status-code"],
+    samples: ["js-fetch-api"],
+  },
 ];
 
 /* ---------------------------------------------------------
