@@ -67,7 +67,7 @@
 
 ## クラウド
 
-- [ ] Amazon S3
+- [x] Amazon S3
 - [ ] Amazon EC2
 - [ ] AWS IAM
 - [ ] Amazon CloudFront

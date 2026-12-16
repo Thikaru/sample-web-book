@@ -12824,6 +12824,119 @@ manual.addEventListener("change", () => {
 
 distance.addEventListener("input", moveTo);`,
   },
+  {
+    id: "html-wbr-soft-hyphen",
+    title: "<wbr> と &shy; — 長い URL や英単語に「ここで折り返してよい」を教える",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-12-16",
+    summary:
+      "スマホのせまい画面で、長い URL や英単語が箱からはみ出してしまうことがあります。<wbr> や &shy;(ソフトハイフン)で「ここなら折り返してよい」場所を教えると、読みやすい位置で行を変えられます。",
+    description:
+      "ブラウザは、英語の文章をふつう空白のところで折り返します。そのため、空白のない長い URL や英単語は1つのかたまりとして扱われ、箱がせまいと右へはみ出してしまいます(日本語は文字と文字のあいだで折り返せるので、このことはあまり起きません)。<wbr> は、MDN で「line break opportunity(行を折り返してもよい場所)」を表す要素と説明されていて、ブラウザがふだんは折り返さない場所に、折り返してよい場所を1つ作ります。幅に余裕があるときは何も起きず、せまいときだけ、そこで行が変わります。終わりのタグは書きません。MDN では、<wbr> は U+200B(幅のない空白)のようにふるまい、折り返してもハイフン(-)は付かないと説明されています。ハイフンを付けたいときは、ソフトハイフン(&shy;。ふだんは見えず、そこで折り返したときだけハイフンが出る文字)を使います。どこで折り返してもよいときは、CSS の overflow-wrap: anywhere で、はみ出しそうなときだけ好きな位置で折り返させることもできます。<wbr> は MDN で Baseline の「Widely available」(2015年7月から主なブラウザで使える)、overflow-wrap は2018年10月から使えるとされています。",
+    points: [
+      "<wbr> は「折り返してもよい場所」の目印。幅が足りるときは何も起きない",
+      "<wbr> で折り返してもハイフンは出ない。URL やファイル名に向いている",
+      "&shy;(ソフトハイフン)は、そこで折り返したときだけハイフンが出る。英単語に向いている",
+      "MDN の例では、URL は . や / の「前」で折り返すように <wbr> を入れている",
+      "場所を決めなくてよいなら、CSS の overflow-wrap: anywhere で、はみ出すときだけ折り返させる",
+    ],
+    html: `<h1>長い言葉の折り返し</h1>
+<label class="ctrl">
+  箱の幅 <input type="range" id="width" min="90" max="340" value="150">
+  <output id="value">150px</output>
+</label>
+
+<div class="rows" id="rows">
+  <section>
+    <h2>① 何もしない</h2>
+    <p class="box">https://example.com/documents/2026/annual-report/summary.html</p>
+    <p class="box" lang="en">antidisestablishmentarianism</p>
+  </section>
+
+  <section>
+    <h2>② &lt;wbr&gt; を入れる(ハイフンは出ない)</h2>
+    <p class="box">https://example<wbr>.com<wbr>/documents<wbr>/2026<wbr>/annual-report<wbr>/summary<wbr>.html</p>
+    <p class="box" lang="en">anti<wbr>dis<wbr>establish<wbr>ment<wbr>arian<wbr>ism</p>
+  </section>
+
+  <section>
+    <h2>③ &amp;shy; を入れる(折り返したときだけ -)</h2>
+    <p class="box" lang="en">anti&shy;dis&shy;establish&shy;ment&shy;arian&shy;ism</p>
+  </section>
+
+  <section>
+    <h2>④ CSS の overflow-wrap: anywhere</h2>
+    <p class="box anywhere">https://example.com/documents/2026/annual-report/summary.html</p>
+    <p class="box anywhere" lang="en">antidisestablishmentarianism</p>
+  </section>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #4a3f5e;
+}
+h1 { font-size: 18px; }
+h2 { font-size: 14px; margin: 14px 0 6px; }
+.ctrl { display: block; margin-bottom: 8px; }
+input[type="range"] { width: 180px; vertical-align: middle; }
+
+.rows { --w: 150px; }
+
+.box {
+  position: relative;
+  width: var(--w);
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 2px solid #c9bfe0;
+  border-radius: 10px;
+  background: #faf8fd;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 箱からはみ出しているものに印を付ける(JS が付ける) */
+.box.is-overflow {
+  border-color: #e85d9e;
+  background: #fff0f6;
+}
+.box.is-overflow::after {
+  content: "はみ出し!";
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #e85d9e;
+  color: #fff;
+  font-size: 11px;
+}
+
+/* ④ はみ出しそうなときだけ、どこで折り返してもよい */
+.anywhere {
+  overflow-wrap: anywhere;
+}`,
+    js: `const rows = document.getElementById("rows");
+const width = document.getElementById("width");
+const value = document.getElementById("value");
+const boxes = document.querySelectorAll(".box");
+
+// 中身の幅(scrollWidth)が、箱の内側の幅(clientWidth)より広ければ、はみ出している
+function checkOverflow() {
+  boxes.forEach((box) => {
+    box.classList.toggle("is-overflow", box.scrollWidth > box.clientWidth + 1);
+  });
+}
+
+function update() {
+  rows.style.setProperty("--w", width.value + "px");
+  value.textContent = width.value + "px";
+  checkOverflow();
+}
+
+width.addEventListener("input", update);
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------

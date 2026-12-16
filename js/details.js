@@ -704,4 +704,27 @@ S 260 190, 300 30     … 前の曲がり方をなめらかにつないで (300,
 <p>MDN の offset-path のページでは、<code>ray()</code>(ある点から決めた角度にのびる線)、<code>url()</code>(SVG の図形を id で指す)、<code>circle()</code> や <code>polygon()</code> などの基本の図形も道すじにできると説明されています。ただし、一部の値はブラウザによって対応がちがうことがあると注意書きがあるので、使う前に MDN の対応表で確かめましょう。</p>
 <h4>動きが苦手な人への配慮</h4>
 <p>ずっと動きつづけるアニメーションは、人によっては気分が悪くなることがあります。見本では <code>@media (prefers-reduced-motion: reduce)</code> で、OS で「動きを減らす」設定をしている人には、自動のアニメーションを止めて、道のまん中(<code>offset-distance: 50%</code>)に置いています。</p>`,
+
+  "html-wbr-soft-hyphen": `
+<h4>なぜ長い URL ははみ出すの?</h4>
+<p>ブラウザは、行を折り返してもよい場所(折り返しの候補)を、文字の種類から決めています。英語などの文章では、おもに空白が候補になります。空白のない <code>https://example.com/documents/...</code> のような URL は、全体が1つの長い単語のように扱われるので、箱がせまいと折り返す場所が見つからず、右へはみ出します。スマホの画面や、表のせまい列で起きやすい問題です。</p>
+<h4>&lt;wbr&gt; のはたらき</h4>
+<p><code>&lt;wbr&gt;</code> は、ふだんは折り返さない場所に「ここで折り返してもよい」という候補を1つ足す要素です。MDN によると、中身を持たない要素で、終わりのタグは書きません。属性は、すべての要素に使える共通の属性(グローバル属性)だけです。</p>
+<ul>
+<li>幅に余裕があれば、何も起きません(見た目は変わりません)</li>
+<li>幅が足りないときだけ、そこで行が変わります</li>
+<li>MDN では、U+200B(幅のない空白)のようにふるまうと説明されています</li>
+<li>折り返しても、ハイフン(-)は付きません</li>
+</ul>
+<p>MDN の例では、Yahoo のスタイルガイドにならって、URL の <code>.</code> や <code>/</code> の<strong>前</strong>に <code>&lt;wbr&gt;</code> を入れています。こうすると、次の行が <code>/documents</code> のように記号から始まるので、「URL が続いている」と読み手に伝わります。</p>
+<h4>&amp;shy;(ソフトハイフン)のはたらき</h4>
+<p><code>&amp;shy;</code> は、U+00AD という見えない文字です。MDN の hyphens のページによると、ふだんは見えず、そこで単語が折り返されたときだけハイフンが表示されます。英語の本のように、単語の途中で切ったことをハイフンで示したいときに向いています。</p>
+<p>CSS の <code>hyphens</code> の初期値は <code>manual</code> で、このときは <code>&amp;shy;</code> や、見えるハイフン(U+2010)の場所だけで単語を分けます。<code>hyphens: none</code> にすると、これらの場所でも分けなくなります。<code>hyphens: auto</code> は、ブラウザが自分で分ける場所を選ぶ指定で、MDN によると、<code>lang</code> 属性で言語が指定されていて、その言語の辞書をブラウザが持っているときだけ働きます。</p>
+<h4>CSS の overflow-wrap と、どう使い分ける?</h4>
+<p>MDN によると、<code>overflow-wrap: anywhere</code> と <code>overflow-wrap: break-word</code> は、ほかに折り返せる場所がなく、はみ出しそうなときだけ、文字のどこででも折り返させます。ハイフンは付きません。2つのちがいは、要素の「いちばん小さくできる幅」(min-content)を計算するときに、その折り返しを数に入れるかどうかだけです。<code>anywhere</code> は数に入れるので、<code>width: min-content</code> の箱やせまい表の列も細くなれます。</p>
+<ul>
+<li>折り返す位置を自分で決めたい(読みやすい区切りで切りたい) → <code>&lt;wbr&gt;</code> や <code>&amp;shy;</code></li>
+<li>中身をあらかじめ決められない(ユーザーが入力した文、CMS の記事など) → CSS の <code>overflow-wrap</code></li>
+</ul>
+<p>どちらか一方だけでなく、記事の本文には <code>overflow-wrap: anywhere</code> を付けておき、よく出る長い URL やファイル名には <code>&lt;wbr&gt;</code> を入れる、のように組み合わせることもできます。</p>`,
 };

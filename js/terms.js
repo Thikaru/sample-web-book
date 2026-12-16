@@ -1002,6 +1002,41 @@ socket.addEventListener("close", (event) => {
     related: ["http-https", "api", "status-code"],
     samples: ["js-fetch-api"],
   },
+  {
+    id: "amazon-s3",
+    difficulty: 2,
+    term: "Amazon S3(ファイルを、ほぼ量を気にせず預けられる AWS の保管庫)",
+    reading: "アマゾン エススリー / Amazon Simple Storage Service / バケット / オブジェクトストレージ",
+    category: "クラウド",
+    level: "応用",
+    date: "2026-12-16",
+    summary: "AWS の、オブジェクトストレージ(ファイルを「オブジェクト」として預け、名前で出し入れする保管のしくみ)のサービス。バケットという入れ物を作り、その中に画像やバックアップなどのファイルを、キーという名前を付けて入れる。",
+    description:
+      "Amazon S3(Amazon Simple Storage Service)は、AWS(Amazon のクラウドのサービス)の、オブジェクトストレージのサービスです。公式ドキュメントでは「どんな量のデータでも保存して取り出せる」サービスと説明されていて、データレイク(分析のためにいろいろなデータをためておく場所)、Web サイト、スマホアプリ、バックアップと復元、長期の保管(アーカイブ)などに使われます。使い方の中心は2つの言葉です。バケットは、オブジェクトを入れる入れ物です。作るときに名前と AWS リージョン(データを置く地域。たとえば us-west-2 は米国西部のオレゴン)を決め、どちらもあとから変えられません。オブジェクトは、ファイルそのものと、そのファイルについての情報(メタデータ。更新した日時や Content-Type など)をまとめたものです。オブジェクトには、バケットの中で1つだけの名前、キー(例: photos/puppy.jpg)を付けます。パソコンのフォルダとちがい、汎用バケットの中はフォルダの入れ子のない平らなつくりで、photos/ のような部分は、キーの先頭の共通部分(プレフィックス)にすぎません。公式ドキュメントによると、バケットとオブジェクトは初期設定では非公開で、外から見えないようにする Block Public Access(パブリックアクセスのブロック)も、はじめから有効になっています。",
+    points: [
+      "バケット(入れ物)の中に、オブジェクト(ファイル + メタデータ)を、キー(名前)を付けて入れる",
+      "バケットの名前とリージョンは、作ったあとで変えられない",
+      "汎用バケットの中は平ら。フォルダに見えるのは、キーの先頭の共通部分(プレフィックス)",
+      "初期設定は非公開で、Block Public Access も有効。公式は、特別な理由がなければ全部有効のままにすることをすすめている",
+      "PUT や DELETE のあとに読むと、すぐに新しい結果が返る(強い整合性)。使った分だけ料金がかかる",
+    ],
+    example: `# AWS CLI で、バケットの中身を見たり、ファイルを出し入れしたりする例
+# (バケット名 amzn-s3-demo-bucket は、公式ドキュメントで使われる例の名前)
+
+# バケットの photos/ で始まるオブジェクトの一覧
+aws s3 ls s3://amzn-s3-demo-bucket/photos/
+
+# 手元の puppy.jpg を、キー photos/puppy.jpg としてアップロード
+aws s3 cp puppy.jpg s3://amzn-s3-demo-bucket/photos/puppy.jpg
+
+# ダウンロード(逆向きにコピーする)
+aws s3 cp s3://amzn-s3-demo-bucket/photos/puppy.jpg ./puppy.jpg
+
+# オブジェクトの URL の形(汎用バケットの例)
+# https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/photos/puppy.jpg
+#         └ バケット名 ┘    └ リージョン ┘              └ キー ┘`,
+    related: ["aws", "cloud", "hosting", "serverless"],
+  },
 ];
 
 /* ---------------------------------------------------------
