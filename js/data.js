@@ -12937,6 +12937,166 @@ function update() {
 width.addEventListener("input", update);
 update();`,
   },
+  {
+    id: "js-json-stringify-parse",
+    title: "JSON.stringify と JSON.parse — データを「文字」にして保存・送信し、もとにもどす",
+    category: "JS",
+    level: "応用",
+    date: "2026-12-17",
+    summary:
+      "オブジェクトや配列を、保存したり送ったりできる「文字」(JSON)にするのが JSON.stringify()、文字からもどすのが JSON.parse() です。日付が文字になる・undefined が消えるなど、行って帰るとすがたが変わるものがあることを、見本で確かめます。",
+    description:
+      "JSON(JavaScript Object Notation)は、データを文字で表すための書き方です。{\"title\": \"買い物\", \"count\": 3} のように、JavaScript のオブジェクトによく似た形をしています。localStorage(ブラウザにデータを残しておく場所)は文字しか保存できず、サーバーとのやりとりも文字で行うので、オブジェクトをいったん JSON の文字にする必要があります。そのための道具が JSON.stringify() で、JSON の文字からオブジェクトにもどすのが JSON.parse() です。MDN によると、どちらも Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。ただし、行って帰ると、すがたが変わるものがあります。MDN によると、オブジェクトの中の undefined・関数・Symbol は消え、配列の中では null になります。NaN と Infinity も null になります。Date(日付)は toJSON() というメソッドを持っていて、toISOString() の形(UTC。世界の基準の時刻で、日本の時刻より9時間おそい)の文字になります。Map や Set は {} になってしまい、中身は残りません。もどすときの JSON.parse() は、JSON の決まりに合わない文字だと SyntaxError(書き方のまちがいのエラー)を出します。文字は必ず二重引用符(\")でかこみ、最後の要素のうしろにカンマを書いてはいけません。2つめの引数の replacer(stringify で、どのデータを入れるかを選ぶ)と reviver(parse で、もどすときに値を作りかえる)を使うと、必要なものだけを入れたり、文字になった日付を Date にもどしたりできます。",
+    points: [
+      "JSON.stringify(値) で JSON の文字に、JSON.parse(文字) でもとのデータにもどす",
+      "オブジェクトの中の undefined と関数は消える。配列の中では null になる。NaN も null になる",
+      "Date は ISO 形式(UTC)の文字になる。もどしても Date ではなく、ただの文字のまま",
+      "3つめの引数(space)で字下げすると、人が読みやすい形になる。数字は10まで",
+      "JSON.parse() はまちがった JSON で SyntaxError を出すので、外から来た文字は try...catch でかこむ",
+    ],
+    html: `<h1>JSON の行き帰り</h1>
+
+<section>
+  <h2>① もとのデータ(JavaScript のオブジェクト)</h2>
+  <pre class="code">const memo = {
+  title: "買い物",
+  count: 3,
+  done: false,
+  tags: ["朝", undefined, "夜"],
+  createdAt: new Date(2026, 11, 17, 9, 0),
+  note: undefined,
+  hello: function () {},
+  score: NaN,
+  items: new Map([["りんご", 2]]),
+};</pre>
+</section>
+
+<section>
+  <h2>② JSON.stringify() で文字にする</h2>
+  <label>字下げ(space)
+    <select id="space">
+      <option value="0">0(1行につめる)</option>
+      <option value="2" selected>2</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="pick"> replacer で title と count だけ入れる</label>
+  <pre class="out" id="json"></pre>
+</section>
+
+<section>
+  <h2>③ JSON.parse() でもどす</h2>
+  <label><input type="checkbox" id="revive"> reviver で、日付の文字を Date にもどす</label>
+  <p>もどした createdAt → <b id="type"></b></p>
+</section>
+
+<section>
+  <h2>④ 自分で書いた JSON を読んでみる</h2>
+  <textarea id="input" rows="3">{"name": "クロウル", "age": 100}</textarea>
+  <button type="button" id="read">JSON.parse() する</button>
+  <p id="result" class="result"></p>
+  <p class="hint">'クロウル' のような一重引用符や、最後の「,」を書いて、エラーになるか試そう</p>
+</section>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #4a3f5e;
+}
+h1 { font-size: 18px; }
+h2 { font-size: 14px; margin: 18px 0 6px; }
+label { display: block; margin: 4px 0; font-size: 14px; }
+
+pre {
+  margin: 6px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code { background: #f3f0f8; }
+.out { background: #fff8dc; border: 2px solid #f0d77a; }
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #c9bfe0;
+  border-radius: 10px;
+  font: 14px ui-monospace, monospace;
+}
+button {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #8464e8;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.result { font-weight: bold; }
+.result.ok { color: #13786c; }
+.result.ng { color: #c23a7d; }
+.hint { font-size: 12px; color: #6a5f80; }`,
+    js: `const memo = {
+  title: "買い物",
+  count: 3,
+  done: false,
+  tags: ["朝", undefined, "夜"],
+  createdAt: new Date(2026, 11, 17, 9, 0), // 月は 0 から数えるので 11 は12月
+  note: undefined,
+  hello: function () {},
+  score: NaN,
+  items: new Map([["りんご", 2]]),
+};
+
+const space = document.getElementById("space");
+const pick = document.getElementById("pick");
+const revive = document.getElementById("revive");
+const json = document.getElementById("json");
+const type = document.getElementById("type");
+
+// reviver: 1つ1つの値が、もどされるたびに呼ばれる
+function reviveDate(key, value) {
+  if (key === "createdAt" && typeof value === "string") {
+    return new Date(value);
+  }
+  return value; // そのまま返さないと、その値は消えてしまう
+}
+
+function render() {
+  // replacer に配列を渡すと、そのキーだけが入る
+  const keys = pick.checked ? ["title", "count"] : null;
+  const text = JSON.stringify(memo, keys, Number(space.value));
+  json.textContent = text;
+
+  const back = revive.checked ? JSON.parse(text, reviveDate) : JSON.parse(text);
+  if (back.createdAt === undefined) {
+    type.textContent = "ありません(replacer で外したため)";
+  } else if (back.createdAt instanceof Date) {
+    type.textContent = "Date(日付)… " + back.createdAt.toLocaleString("ja-JP");
+  } else {
+    type.textContent = typeof back.createdAt + "(ただの文字)… " + back.createdAt;
+  }
+}
+
+[space, pick, revive].forEach((el) => el.addEventListener("change", render));
+render();
+
+// まちがった JSON は SyntaxError になるので、try...catch でかこむ
+document.getElementById("read").addEventListener("click", () => {
+  const result = document.getElementById("result");
+  try {
+    const data = JSON.parse(document.getElementById("input").value);
+    result.textContent = "読めました(" + typeof data + "): " + JSON.stringify(data);
+    result.className = "result ok";
+  } catch (error) {
+    result.textContent = error.name + ": " + error.message;
+    result.className = "result ng";
+  }
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

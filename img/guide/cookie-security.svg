@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 610" width="560" height="610"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="560" height="610" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="20" y="12" width="150" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="95" y="31" font-size="14" font-weight="700" text-anchor="middle">ブラウザ</text>
+<text x="95" y="46" font-size="11" text-anchor="middle">(Cookie を預かる)</text>
+<rect x="390" y="12" width="150" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="465" y="31" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="465" y="46" font-size="11" text-anchor="middle">(https://example.com)</text>
+<path d="M95 52 L95 470" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M465 52 L465 470" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M98 92 L458 92" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="85" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① POST /login(ログインのフォームを送る)</text>
+<path d="M462 140 L102 140" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="133" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② レスポンス 200 OK</text>
+<text x="280" y="157" font-size="11" text-anchor="middle">Set-Cookie: __Host-session=a3fWa9x; Secure; HttpOnly;</text>
+<text x="280" y="171" font-size="11" text-anchor="middle">SameSite=Lax; Path=/; Max-Age=3600</text>
+<path d="M98 214 L458 214" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="207" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">③ GET /mypage(example.com のページから)</text>
+<text x="280" y="230" font-size="11" text-anchor="middle">Cookie: __Host-session=a3fWa9x ← ブラウザが自動で付ける</text>
+<rect x="20" y="246" width="300" height="44" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="30" y="264" font-size="11.5" font-weight="700">ページの JavaScript で document.cookie を読む</text>
+<text x="30" y="281" font-size="11">→ HttpOnly なので、この Cookie は出てこない</text>
+<rect x="60" y="304" width="440" height="22" rx="6" fill="#fff0f6" stroke="#e85d9e" stroke-width="1.5"/>
+<text x="280" y="320" font-size="12" font-weight="700" text-anchor="middle">ここからは、ほかのサイト(other.example)のページから始まったリクエスト</text>
+<path d="M98 362 L458 362" stroke="#8464e8" stroke-width="3" fill="none" marker-end="url(#pu)"/>
+<text x="280" y="355" font-size="12.5" font-weight="700" text-anchor="middle" fill="#6a4fd0">④ POST /settings(other.example のフォームから)</text>
+<text x="280" y="378" font-size="11" text-anchor="middle">Cookie は付かない(SameSite=Lax の場合)</text>
+<path d="M98 424 L458 424" stroke="#8464e8" stroke-width="3" fill="none" marker-end="url(#pu)"/>
+<text x="280" y="417" font-size="12.5" font-weight="700" text-anchor="middle" fill="#6a4fd0">⑤ GET /(other.example のリンクを押して移動)</text>
+<text x="280" y="440" font-size="11" text-anchor="middle">Cookie は付く(Lax の場合。Strict なら付かない)</text>
+<rect x="10" y="482" width="540" height="120" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="502" font-size="12" xml:space="preserve">※ HTTPS の場合の例。Secure の Cookie は http:// では送られない(localhost は例外)</text>
+<text x="24" y="521" font-size="12" xml:space="preserve">※ ⑤は、ページ全体の移動(トップレベルの移動)で、GET のような安全なメソッドの場合</text>
+<text x="24" y="540" font-size="12" xml:space="preserve">※ SameSite=None なら④⑤とも付く(Secure が必須)</text>
+<text x="24" y="559" font-size="12" xml:space="preserve">※ __Host- の名前は、Secure と Path=/ があり、Domain がないときだけ受け付けられる</text>
+<text x="24" y="578" font-size="12" xml:space="preserve">※ TCP・TLS の接続と、ほかのヘッダーは図では省略</text>
+<text x="24" y="597" font-size="12" xml:space="preserve">※ ④⑤のリクエストも、送っているのはブラウザ(other.example のサーバーではない)</text>
+</g>
+</svg>

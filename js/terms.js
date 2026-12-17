@@ -1037,6 +1037,38 @@ aws s3 cp s3://amzn-s3-demo-bucket/photos/puppy.jpg ./puppy.jpg
 #         └ バケット名 ┘    └ リージョン ┘              └ キー ┘`,
     related: ["aws", "cloud", "hosting", "serverless"],
   },
+  {
+    id: "cookie-security",
+    difficulty: 2,
+    term: "Cookie の安全な設定(Secure・HttpOnly・SameSite)",
+    reading: "クッキー / Set-Cookie / Secure / HttpOnly / SameSite / __Host- プレフィックス",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-17",
+    summary: "ログインの目印などを入れる Cookie に、「HTTPS のときだけ送る(Secure)」「JavaScript から読ませない(HttpOnly)」「ほかのサイトからのリクエストには付けない(SameSite)」などの属性を付けて、盗まれたり悪用されたりしにくくする設定。",
+    description:
+      "Cookie は、サーバーがレスポンスの Set-Cookie ヘッダーでブラウザに預ける、小さなデータです。ブラウザは、そのあと同じサイトへのリクエストに、Cookie ヘッダーで自動的に付けて送ります。HTTP は1回ごとのやりとりを覚えていないので、ログインしたあとも「さっきログインした人です」と伝えるために、セッション(ログインしている状態)を表す ID を Cookie に入れることがよくあります。この ID が盗まれると、ほかの人になりすまされてしまいます。そこで、Set-Cookie には安全のための属性を付けます。MDN によると、Secure を付けた Cookie は HTTPS のリクエストでだけ送られます(localhost は例外)。HttpOnly を付けると、document.cookie などの JavaScript から読めなくなり、XSS(悪いスクリプトをページに入れられる攻撃)で盗まれる危険を減らせます。SameSite は、ほかのサイトから始まったリクエスト(クロスサイトのリクエスト)に Cookie を付けるかどうかを決め、Strict・Lax・None の3つの値があります。CSRF(ほかのサイトから、本人のふりをしたリクエストを送らせる攻撃)への守りの1つになります。さらに、名前の先頭に __Host- を付ける(Cookie プレフィックス)と、Secure・Path=/ があって Domain がない Cookie しか、ブラウザが受け付けなくなります。",
+    points: [
+      "Cookie はサーバーが Set-Cookie で預け、ブラウザが Cookie ヘッダーで自動的に送り返す",
+      "ログインの Cookie には Secure と HttpOnly を付ける(MDN のすすめ)",
+      "SameSite=Strict は同じサイトから始まったリクエストだけ、Lax はほかのサイトからのリンクでの移動にも付く、None はいつも付く(Secure が必須)",
+      "Domain を書くとサブドメインにも送られる。書かないほうが、送る先がせまくなる",
+      "Path は安全のためのしくみではない。Cookie には秘密そのものではなく、意味のない ID を入れる",
+    ],
+    example: `# ログインの目印にする Cookie の例(サーバーのレスポンス)
+Set-Cookie: __Host-session=a3fWa9x; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600
+#           └ 名前=値 ┘           └ HTTPS だけ ┘ └ JS から読めない ┘
+#           SameSite=Lax … ほかのサイトからの POST などには付けない
+#           Max-Age=3600 … 3600秒(1時間)で消える
+
+# そのあとのリクエスト(ブラウザが自動で付ける)
+Cookie: __Host-session=a3fWa9x
+
+# 消すときは、同じ名前・Path で Max-Age=0 を送る
+Set-Cookie: __Host-session=; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`,
+    related: ["http-https", "xss", "csrf", "authentication", "cors"],
+    samples: ["js-localstorage-memo"],
+  },
 ];
 
 /* ---------------------------------------------------------

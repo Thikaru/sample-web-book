@@ -371,4 +371,16 @@ const ADVANCED = {
     combos: [["ログインと認証のしくみを知る", "term.html?id=authentication"], ["HTTP のリクエストとレスポンスのしくみを知る", "term.html?id=http-https"]],
     field: ["KEV に載った脆弱性は、実際に悪用されているので、ほかの脆弱性より先に直すのが一般的な考え方", "インターネットに面した機械は、メーカーのセキュリティ情報を定期的に確かめ、修正版を早めに当てる運用が広く行われている"],
   },
+  "sample:js-json-stringify-parse": {
+    whatIf: [["Map の中身も JSON にしたいときは?", "Map のままでは {} になります。Object.fromEntries(map) でふつうのオブジェクトにするか、[...map] で [キー, 値] の配列にしてから stringify します。"], ["JSON.parse(JSON.stringify(obj)) でコピーしてもよい?", "簡単なデータならコピーできますが、Date は文字に、undefined は消えるなど、すがたが変わります。そのままコピーしたいときは structuredClone() を使います。"], ["stringify の結果が undefined になったら?", "MDN によると、undefined や関数そのものをわたすと、JSON の文字ではなく undefined が返ります。何をわたしたかを確かめます。"]],
+    stumbles: [["JSON.parse で Unexpected token と出る", "JSON の書き方の決まりに合っていません。一重引用符、最後のカンマ、キーを引用符でかこんでいない、などがよくある原因です。"], ["localStorage から読んだら [object Object] だった", "オブジェクトを JSON にしないまま保存しています。setItem の前に JSON.stringify() で文字にします。"], ["保存した日付で計算しようとしたら、エラーや NaN になる", "JSON からもどした日付は、ただの文字です。new Date(文字) で Date にもどしてから計算します。"]],
+    combos: [["localStorage にメモを保存する", "sample.html?id=js-localstorage-memo"], ["fetch() でサーバーとデータをやりとりする", "sample.html?id=js-fetch-api"], ["try...catch でエラーを受け止める", "sample.html?id=js-try-catch-error"], ["structuredClone() で、すがたを変えずにコピーする", "sample.html?id=js-structured-clone"]],
+    field: ["Web の API では、データのやりとりに JSON を使うことが広く行われている", "外から来た JSON は、こわれていたり、思った形でなかったりすることがあるので、parse のエラーと中身の形の両方を確かめるのが一般的"],
+  },
+  "term:cookie-security": {
+    whatIf: [["http:// のページで Secure の Cookie を作ろうとしたら?", "MDN によると、http: のサイトは Secure の Cookie を作れません。まず HTTPS にします(手元の localhost での開発は例外ですが、Safari は対応していません)。"], ["ログインの Cookie を JavaScript から使いたくなったら?", "HttpOnly を外すと XSS で盗まれやすくなります。JavaScript では Cookie を読まず、fetch() でサーバーにたずねて、ログインしているかを返してもらう作りにします。HttpOnly の Cookie も、fetch() のリクエストには付きます。"], ["ほかのサイトに埋めこまれた iframe の中で、ログインが切れてしまう", "SameSite が Lax や Strict だと、ほかのサイトの中からのリクエストには付きません。埋めこみで使う必要があるときだけ、SameSite=None; Secure にします。"]],
+    stumbles: [["SameSite=None にしたのに、Cookie が保存されない", "None には Secure が必要です。Secure を付け、HTTPS でやりとりします。"], ["__Host- の Cookie が保存されない", "Secure がない、Path=/ がない、Domain を書いている、のどれかです。MDN の例でも、この3つのどれかがあると受け付けられません。"], ["Cookie を消したつもりが、消えない", "消すときは、作ったときと同じ名前・Path・Domain で Max-Age=0 を送ります。Path がちがうと、別の Cookie として扱われます。"]],
+    combos: [["XSS のしくみと、HttpOnly で守れること", "term.html?id=xss"], ["CSRF のしくみと、SameSite で守れること", "term.html?id=csrf"], ["ログインと認証のしくみ", "term.html?id=authentication"], ["localStorage との使い分け", "sample.html?id=js-localstorage-memo"]],
+    field: ["ログインのセッションの Cookie には、Secure・HttpOnly・SameSite を付けることが広く行われている", "Cookie には個人情報などを直接入れず、サーバーの側で調べるための ID だけを入れるのが一般的"],
+  },
 };

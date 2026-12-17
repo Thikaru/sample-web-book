@@ -727,4 +727,36 @@ S 260 190, 300 30     … 前の曲がり方をなめらかにつないで (300,
 <li>中身をあらかじめ決められない(ユーザーが入力した文、CMS の記事など) → CSS の <code>overflow-wrap</code></li>
 </ul>
 <p>どちらか一方だけでなく、記事の本文には <code>overflow-wrap: anywhere</code> を付けておき、よく出る長い URL やファイル名には <code>&lt;wbr&gt;</code> を入れる、のように組み合わせることもできます。</p>`,
+  "js-json-stringify-parse": `
+<h4>なぜ、わざわざ「文字」にするの?</h4>
+<p>JavaScript のオブジェクトは、ページが開いているあいだだけ、ブラウザのメモリの中にあるデータです。ページを閉じると消えますし、そのままの形でサーバーへ送ることもできません。そこで、データを決まった書き方の文字に直して、保存したり送ったりします。この「データを文字の形に直すこと」をシリアライズ(直列化)と呼びます。JSON は、そのためによく使われる書き方の1つです。</p>
+<ul>
+<li><code>localStorage</code> は文字しか保存できないので、配列やオブジェクトは JSON にしてから入れます</li>
+<li><code>fetch()</code> でサーバーにデータを送るときも、本文(body)を <code>JSON.stringify()</code> で文字にすることが多いです</li>
+<li>サーバーから返ってきた JSON は、<code>response.json()</code> や <code>JSON.parse()</code> でオブジェクトにもどします</li>
+</ul>
+<h4>JSON の書き方の決まり</h4>
+<p>JSON は JavaScript のオブジェクトに似ていますが、決まりはもっときびしくなっています。MDN の JSON.parse のページでは、次のような書き方は SyntaxError になると説明されています。</p>
+<ul>
+<li>文字を一重引用符(<code>'</code>)でかこむ。JSON では必ず二重引用符(<code>"</code>)を使います</li>
+<li>配列やオブジェクトの最後の要素のうしろに、カンマを書く(<code>[1, 2, 3, ]</code>)</li>
+</ul>
+<p>キー(名前)も必ず <code>"title"</code> のように二重引用符でかこみます。JavaScript のように <code>{title: "買い物"}</code> とは書けません。</p>
+<h4>stringify で、すがたが変わるもの</h4>
+<p>MDN の JSON.stringify のページによると、JSON で表せない値は、次のようにあつかわれます。</p>
+<ul>
+<li><code>undefined</code>・関数・Symbol は、オブジェクトの値なら<strong>消え</strong>、配列の要素なら <code>null</code> になります(配列の数がずれないようにするため)</li>
+<li><code>NaN</code> と <code>Infinity</code> は <code>null</code> になります</li>
+<li><code>Date</code> は <code>toJSON()</code> を持っていて、<code>toISOString()</code> の文字(例: <code>"2026-12-17T00:00:00.000Z"</code>)になります。最後の <code>Z</code> は UTC(世界の基準の時刻)を表します。見本で日本時間の 9:00 を入れると、9時間引かれて 00:00 と書かれるのはこのためです</li>
+<li><code>Map</code> や <code>Set</code> は、自分のプロパティを持たないので <code>{}</code> になり、中身は残りません</li>
+<li>自分自身を指すような、輪になった(循環参照の)オブジェクトや、BigInt(とても大きな整数)をわたすと、TypeError になります</li>
+</ul>
+<p>JSON.parse でもどすと、<code>Date</code> だったものも、ただの文字のままです。<code>Date</code> として使いたいときは、もどしたあとで <code>new Date(文字)</code> にするか、見本のように reviver を使います。</p>
+<h4>replacer と space(stringify の2つめ・3つめの引数)</h4>
+<p>2つめの引数 replacer に<strong>配列</strong>をわたすと、そこに書いたキーだけが入ります。<strong>関数</strong>をわたすと、1つ1つの値について呼ばれ、返した値が使われます。<code>undefined</code> を返すと、その値は入りません。パスワードのような、送りたくない項目を外すときなどに使えます。</p>
+<p>3つめの引数 space は字下げです。数字なら、その数の空白で字下げします(MDN によると10まで)。<code>"\\t"</code> のような文字もわたせます。字下げすると人には読みやすくなりますが、文字の数はふえます。</p>
+<h4>reviver(parse の2つめの引数)</h4>
+<p>reviver は、もどすときに1つ1つの値について呼ばれる関数で、<code>(key, value)</code> を受け取ります。MDN によると、いちばん深いところから順に呼ばれ、最後にいちばん外側の値が、キーが空の文字 <code>""</code> で呼ばれます。返した値がもとの値の代わりになり、<code>undefined</code> を返すと、そのプロパティは消えます。そのため、変えない値は<strong>必ずそのまま返す</strong>必要があります。</p>
+<h4>こわさないための使い方</h4>
+<p>サーバーや、ユーザーの入力、<code>localStorage</code> から来た文字は、いつも正しい JSON とはかぎりません。<code>JSON.parse()</code> は <code>try...catch</code> でかこみ、読めなかったときにどうするか(初期値を使う、など)を決めておきましょう。</p>`,
 };
