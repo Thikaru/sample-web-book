@@ -759,4 +759,33 @@ S 260 190, 300 30     … 前の曲がり方をなめらかにつないで (300,
 <p>reviver は、もどすときに1つ1つの値について呼ばれる関数で、<code>(key, value)</code> を受け取ります。MDN によると、いちばん深いところから順に呼ばれ、最後にいちばん外側の値が、キーが空の文字 <code>""</code> で呼ばれます。返した値がもとの値の代わりになり、<code>undefined</code> を返すと、そのプロパティは消えます。そのため、変えない値は<strong>必ずそのまま返す</strong>必要があります。</p>
 <h4>こわさないための使い方</h4>
 <p>サーバーや、ユーザーの入力、<code>localStorage</code> から来た文字は、いつも正しい JSON とはかぎりません。<code>JSON.parse()</code> は <code>try...catch</code> でかこみ、読めなかったときにどうするか(初期値を使う、など)を決めておきましょう。</p>`,
+  "css-gradients-basic": `
+<h4>グラデーションは「色」ではなく「画像」</h4>
+<p>見た目は色のようですが、CSS の中では <code>url("photo.jpg")</code> と同じ「画像」のなかまです。だから <code>background-color: linear-gradient(...)</code> と書いても効きません。<code>background-image</code> か <code>background</code> に書きます。</p>
+<p>ただし、写真とちがって、グラデーションには決まった大きさがありません。MDN によると、付けた要素の大きさに合わせて描かれます。<code>background-size</code> で小さな大きさを決めれば、その大きさの絵がタイルのように並びます。見本の水玉と市松模様は、この性質を使っています。</p>
+<h4>linear-gradient() — 向きの決め方</h4>
+<ul>
+<li>何も書かないと、上から下(<code>to bottom</code>、<code>180deg</code> と同じ)</li>
+<li><code>to right</code> や <code>to bottom right</code> のように、行き先を言葉で書ける</li>
+<li>角度なら、<code>0deg</code> が上向き(下から上)で、数字がふえると時計回りに回る。<code>90deg</code> は左から右</li>
+</ul>
+<h4>radial-gradient() — 形・大きさ・中心</h4>
+<p>何も書かないと、箱の形に合わせただ円(ellipse)になり、中心は箱のまん中、大きさは「いちばん遠い角まで」(<code>farthest-corner</code>)です。まん丸にしたいときは <code>circle</code>、中心を動かしたいときは <code>at 25% 75%</code> のように書きます。</p>
+<pre><code>background: radial-gradient(circle closest-side at 25% 75%, gold, tomato);</code></pre>
+<h4>conic-gradient() — 回りながら変わる</h4>
+<p>時計の12時の位置から始まり、時計回りに色が変わります。始まりの向きは <code>from 45deg</code>、中心は <code>at</code> で変えられます。色の位置は、長さ(px)ではなく、角度や % で書きます。1周が <code>360deg</code>、つまり <code>100%</code> です。</p>
+<p>radial と名前が似ていて迷いやすいのですが、<strong>radial は中心から外へ</strong>進むにつれて、<strong>conic は中心のまわりを回る</strong>につれて色が変わる、と覚えると区別できます。</p>
+<h4>カラーストップ — 色をどこに置くか</h4>
+<pre><code>linear-gradient(red, gold, blue)            /* 0%・50%・100% に置かれる */
+linear-gradient(red 0%, gold 20%, blue)     /* 金色を早めに出す */
+linear-gradient(red 50%, blue 50%)          /* 同じ位置 = くっきり分かれる */
+linear-gradient(red 0% 50%, blue 50% 100%)  /* 上と同じ見た目を、範囲で書く */
+linear-gradient(red, 20%, blue)             /* 色だけ省くと、まざる中間点を動かせる */</code></pre>
+<p>見本の円グラフは、<code>conic-gradient()</code> に「0% から 50% はピンク、50% から 80% は青、80% から先は黄色」と範囲で書いただけです。</p>
+<h4>repeating- — くり返す</h4>
+<p><code>repeating-linear-gradient()</code> などは、最初の色の位置から最後の色の位置までを1回分として、くり返します。最後の位置を書かないと 100% までが1回分になるので、linear と conic ではくり返しが見えません。<code>20px</code> や <code>20%</code> のように、終わりの位置を必ず書きましょう。</p>
+<h4>重ねる — 先に書いたものが上</h4>
+<p><code>background</code> には、カンマで区切っていくつも画像を書けます。<strong>先に書いたものが上</strong>に重なるので、上の層には <code>transparent</code>(透明)や半透明の色を入れて、下が見えるようにします。見本の「夕やけ」は、黒から透明へのグラデーションを上に重ねて、白い文字を読みやすくしています。写真の上に文字をのせるときにも使える書き方です。</p>
+<h4>大事なことは、文字でも書く</h4>
+<p>MDN は、背景の画像は画面を読み上げるソフト(スクリーンリーダー)に伝わらないため、円グラフを conic-gradient() だけで作るのは正しいやり方ではない、と注意しています。見本のように、数字を文字でも書いておけば、見えない人にも、色の区別がつきにくい人にも伝わります。</p>`,
 };

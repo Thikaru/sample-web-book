@@ -143,7 +143,7 @@
 - [ ] SaaS・PaaS・IaaS
 - [ ] API・SDK・CLI のちがい
 - [ ] MVP と PoC
-- [ ] SLA・SLO・SLI
+- [x] SLA・SLO・SLI
 - [ ] OSS とライセンス
 - [ ] PM・PdM・EM
 - [ ] QA とテスター

@@ -13097,6 +13097,179 @@ document.getElementById("read").addEventListener("click", () => {
   }
 });`,
   },
+  {
+    id: "css-gradients-basic",
+    title: "グラデーションの基本 — linear・radial・conic の3種類で、画像なしの背景を作る",
+    category: "CSS",
+    level: "基礎",
+    date: "2026-12-18",
+    summary:
+      "色が少しずつ変わる背景は、CSS だけで作れます。まっすぐ変わる linear、中心から広がる radial、ぐるっと回る conic の3種類をスライダーで動かしながら、しま模様・水玉・市松模様・円グラフまで作ってみます。",
+    description:
+      "グラデーション(色が少しずつ変わる塗り方)は、CSS の関数で作れます。linear-gradient() はまっすぐな線にそって、radial-gradient() は中心から外へ広がるように、conic-gradient() は中心のまわりを時計の針のように回りながら、色が変わります。MDN によると、どれも色ではなく「画像」のなかまです。そのため background-color には使えず、background-image か、まとめて書く background に書きます。画像ファイルを読みこむのではなく、ブラウザがその場で描くので、拡大してもぼやけず、箱の大きさが変わってもぴったり合います。色と、その色を置く位置の組を「カラーストップ」と呼びます。位置を書かなければ、色は同じ間かくで並びます。となりあう色に同じ位置を書くと、にじまずに、くっきりした境目になります。これを使うと、しま模様や円グラフも作れます。MDN によると、linear-gradient() と radial-gradient() は2015年7月から、conic-gradient() は2020年11月から主なブラウザで使えて、どれも Baseline の「Widely available」です。",
+    points: [
+      "linear はまっすぐ、radial は中心から外へ、conic は中心のまわりを回って色が変わる",
+      "グラデーションは色ではなく画像のなかま。background-color ではなく background に書く",
+      "linear の角度は、0deg が下から上、90deg が左から右。書かなければ上から下(180deg)",
+      "となりあう色に同じ位置を書くと、くっきりした境目になる。「赤 0% 50%」のように位置を2つ書くと、その間は同じ色",
+      "repeating- を付けると、書いた範囲をくり返す。background-size と組み合わせても模様が作れる",
+    ],
+    html: `<h1>3種類のグラデーション</h1>
+
+<div class="preview" id="preview"></div>
+<pre class="code" id="code"></pre>
+
+<div class="controls">
+  <label>種類
+    <select id="kind">
+      <option value="linear">linear(まっすぐ)</option>
+      <option value="radial">radial(中心から外へ)</option>
+      <option value="conic">conic(ぐるっと回る)</option>
+    </select>
+  </label>
+  <label>角度 <output id="angleOut"></output>
+    <input type="range" id="angle" min="0" max="360" step="5" value="90">
+  </label>
+  <label>中心の横の位置 <output id="centerOut"></output>
+    <input type="range" id="center" min="0" max="100" step="5" value="50">
+  </label>
+  <label><input type="checkbox" id="hard"> 境目をくっきりさせる</label>
+  <label><input type="checkbox" id="repeat"> くり返す(repeating-)</label>
+</div>
+
+<h2>グラデーションだけで作った模様</h2>
+<ul class="gallery">
+  <li><div class="tile stripe"></div>しま模様</li>
+  <li><div class="tile dots"></div>水玉</li>
+  <li><div class="tile checker"></div>市松模様</li>
+  <li><div class="tile shade"><span>夕やけ</span></div>文字の下だけ暗く</li>
+</ul>
+
+<h2>円グラフ</h2>
+<div class="chart">
+  <div class="pie"></div>
+  <!-- グラデーションは読み上げられないので、数字は文字でも書く -->
+  <ul class="legend">
+    <li class="a">HTML … 50%</li>
+    <li class="b">CSS … 30%</li>
+    <li class="c">JS … 20%</li>
+  </ul>
+</div>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #4a3f5e;
+}
+h1 { font-size: 18px; }
+h2 { font-size: 14px; margin: 22px 0 8px; }
+
+.preview { height: 150px; border-radius: 16px; }
+.code {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f3f0f8;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+.controls { display: grid; gap: 10px; font-size: 14px; }
+.controls input[type="range"] { display: block; width: 100%; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  text-align: center;
+}
+.tile { height: 90px; margin-bottom: 4px; border-radius: 12px; }
+
+/* しま模様: 0〜10px と 10〜20px の2色を、ななめにくり返す */
+.stripe {
+  background: repeating-linear-gradient(45deg, #ffd76c 0 10px, #fff3c4 10px 20px);
+}
+/* 水玉: 小さな丸を1つ描き、background-size の大きさで並べる */
+.dots {
+  background: radial-gradient(circle, #ff8fb8 6px, transparent 7px) 0 0 / 24px 24px #fff0f6;
+}
+/* 市松模様: 4分の1ずつ色を変えた正方形を並べる */
+.checker {
+  background: repeating-conic-gradient(#8fdccf 0% 25%, #e6faf6 25% 50%) 0 0 / 30px 30px;
+}
+/* 重ねる: 先に書いたものが上になる */
+.shade {
+  display: flex;
+  align-items: end;
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 70%),
+    linear-gradient(#ffb36c, #ff8fb8);
+}
+.shade span { padding: 8px 12px; color: #fff; font-weight: bold; }
+
+.chart { display: flex; align-items: center; gap: 20px; }
+.pie {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(#ff8fb8 0% 50%, #6c8cff 50% 80%, #ffd76c 80%);
+}
+.legend { padding: 0; list-style: none; font-size: 14px; line-height: 1.9; }
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--color);
+}
+.a { --color: #ff8fb8; }
+.b { --color: #6c8cff; }
+.c { --color: #ffd76c; }`,
+    js: `const get = (id) => document.getElementById(id);
+const kind = get("kind");
+const angle = get("angle");
+const center = get("center");
+const hard = get("hard");
+const repeat = get("repeat");
+
+// 色と位置の組(カラーストップ)を作る
+function colorStops() {
+  if (repeat.checked) {
+    return hard.checked
+      ? "#ff8fb8 0% 10%, #6c8cff 10% 20%"
+      : "#ff8fb8 0%, #6c8cff 10%, #ff8fb8 20%";
+  }
+  return hard.checked
+    ? "#ff8fb8 0% 33%, #ffd76c 33% 66%, #6c8cff 66%"
+    : "#ff8fb8, #ffd76c, #6c8cff";
+}
+
+function update() {
+  const at = "at " + center.value + "% 50%";
+  const first = {
+    linear: angle.value + "deg",
+    radial: "circle " + at,
+    conic: "from " + angle.value + "deg " + at,
+  }[kind.value];
+
+  const name = (repeat.checked ? "repeating-" : "") + kind.value + "-gradient";
+  const value = name + "(" + first + ", " + colorStops() + ")";
+
+  get("preview").style.background = value;
+  get("code").textContent = "background: " + value + ";";
+
+  // その種類で使わないスライダーは、動かせないようにする
+  angle.disabled = kind.value === "radial";
+  center.disabled = kind.value === "linear";
+  get("angleOut").textContent = angle.value + "deg";
+  get("centerOut").textContent = center.value + "%";
+}
+
+[kind, angle, center, hard, repeat].forEach((el) => el.addEventListener("input", update));
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------
