@@ -387,6 +387,21 @@ const GLOSSARY = [
   ["レンダラー", "3D の場面などを、画面に出す絵に計算して描く部分。"],
   ["GDScript", "Godot のためのプログラミング言語。"],
   ["OpenXR", "VR や AR の機器を、同じ書き方で使えるようにするための共通の決まり。"],
+  ["closedby", "dialog を、ユーザーのどんな操作で閉じてよいかを決める属性。any・closerequest・none がある。", "sample.html?id=html-dialog-closedby"],
+  ["light dismiss|ライトディスミス", "外側をクリックやタップしただけで閉じる動き。", "sample.html?id=html-dialog-closedby"],
+  ["EC2", "AWS で、コンピューター(サーバー)を必要な分だけ借りるサービス。", "term.html?id=aws"],
+  ["EBS", "AWS で、EC2 のサーバーにつないで使うディスクのサービス。", "topic.html?id=aws-ebs-multi-az-volumes"],
+  ["アベイラビリティーゾーン|AZ", "リージョンの中で、電源やネットワークを分けて作られたデータセンターのまとまり。", "topic.html?id=aws-ebs-multi-az-volumes"],
+  ["データセンター", "たくさんのサーバーを置いて動かすための建物。"],
+  ["レプリケーション", "同じデータを、別の場所にも写して持っておくこと。"],
+  ["フェイルオーバー", "こわれたり止まったりした側から、待っている側に役目を切りかえること。"],
+  ["RPO", "障害のとき、どのくらい前の時点までのデータをなくしてもよいかの目標。0 なら、記録が終わったデータはなくさない。"],
+  ["スナップショット", "ある時点のデータの写し。あとで、その時点の状態を作り直せる。"],
+  ["IOPS", "ディスクが1秒間にこなせる読み書きの回数。"],
+  ["クローラー", "ページを自動で見て回り、情報を集めるプログラム。", "term.html?id=robots-txt-noindex"],
+  ["クロール", "クローラーが、ページを見て回って集めること。", "term.html?id=robots-txt-noindex"],
+  ["noindex", "検索エンジンに「このページを検索結果にのせないで」と伝える指定。", "term.html?id=robots-txt-noindex"],
+  ["X-Robots-Tag", "noindex などのお願いを、HTTP のヘッダーで伝える書き方。PDF や画像にも使える。", "term.html?id=robots-txt-noindex"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

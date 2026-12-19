@@ -57,7 +57,7 @@
 - [ ] 独自ドメインの取り方とつなぎ方
 - [ ] SPF・DKIM・DMARC
 - [ ] SSL/TLS 証明書
-- [ ] robots.txt と noindex
+- [x] robots.txt と noindex
 - [ ] OGP
 - [ ] キャッシュの設定
 - [ ] CDN

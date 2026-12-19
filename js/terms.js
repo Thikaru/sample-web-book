@@ -1103,6 +1103,40 @@ SLO  = 4週間で 99.9% 以上
 99.99% → 約 4分`,
     related: ["status-code", "deploy", "cloud", "aws", "hosting"],
   },
+  {
+    id: "robots-txt-noindex",
+    difficulty: 2,
+    term: "robots.txt と noindex(「見に来ないで」と「のせないで」のちがい)",
+    reading: "ロボッツテキスト・ノーインデックス / Robots Exclusion Protocol / X-Robots-Tag / クローラー",
+    category: "公開・運用",
+    level: "応用",
+    date: "2026-12-19",
+    summary: "検索エンジンへの2つのお願い。robots.txt は「このページを見に来ないで」、noindex は「このページを検索結果にのせないで」。似ているようで役目がちがい、両方を同じページに付けると noindex が効かなくなる。",
+    description:
+      "検索エンジンは、クローラー(ページを自動で見て回るプログラム)でページを集め(クロール)、中身を整理して検索できるように登録し(インデックス)、検索結果に出します。robots.txt は、このうち「集める」ところへのお願いです。サイトのいちばん上に置いたテキストファイルに、見に来てよい場所と、来ないでほしい場所を書きます。noindex は「検索結果にのせる」ところへのお願いで、ページの HTML の <meta> タグか、サーバーが返す HTTP のヘッダーに書きます。まちがえやすいのは、検索結果から消したいページを robots.txt で止めてしまうことです。止められたクローラーは、ページを開かないので noindex の文字も読めません。それなのに、ほかのサイトからリンクがあると、URL だけが検索結果に出ることがあります。検索結果に出したくないなら、robots.txt では止めずに noindex を付けます。そして、どちらもお願いであって、かぎではありません。人に見られて困るものは、パスワードやログインで守ります。",
+    points: [
+      "robots.txt = 見に来ないで(クロール)、noindex = 検索結果にのせないで(インデックス)",
+      "noindex を読んでもらうには、クローラーがそのページを開ける必要がある。robots.txt で止めない",
+      "robots.txt で止めても、ほかからリンクされていれば URL が検索結果に出ることがある",
+      "PDF や画像には <meta> を書けないので、X-Robots-Tag という HTTP ヘッダーで noindex を伝える",
+      "どちらも秘密を守る力はない。見られて困るものは、パスワードやログインで守る",
+    ],
+    example: `# ① robots.txt(https://example.com/robots.txt に置く)
+User-agent: *          # すべてのクローラーへ
+Disallow: /search/     # /search/ で始まる URL には来ないで
+Allow: /search/about   # ただし、ここは来てよい
+
+Sitemap: https://example.com/sitemap.xml
+
+<!-- ② noindex(HTML の <head> の中に書く) -->
+<meta name="robots" content="noindex">
+
+# ③ noindex(PDF などは、サーバーの返すヘッダーで)
+HTTP/1.1 200 OK
+Content-Type: application/pdf
+X-Robots-Tag: noindex`,
+    related: ["public-files", "htaccess", "http-https", "status-code", "authentication"],
+  },
 ];
 
 /* ---------------------------------------------------------

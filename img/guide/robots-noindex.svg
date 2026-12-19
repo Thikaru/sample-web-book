@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 690" width="560" height="690"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker></defs><rect width="560" height="690" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="10" y="10" width="540" height="26" rx="6" fill="#fff0f6" stroke="#e85d9e" stroke-width="1.5"/>
+<text x="280" y="28" font-size="13" font-weight="700" text-anchor="middle">A. /old.html を robots.txt で止めた場合(noindex も書いてある)</text>
+<rect x="20" y="46" width="160" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="100" y="65" font-size="14" font-weight="700" text-anchor="middle">クローラー</text>
+<text x="100" y="80" font-size="11" text-anchor="middle">(検索エンジン)</text>
+<rect x="380" y="46" width="160" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="460" y="65" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="460" y="80" font-size="11" text-anchor="middle">(example.com)</text>
+<path d="M100 86 L100 206" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M460 86 L460 206" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M103 114 L453 114" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="107" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① GET /robots.txt</text>
+<path d="M457 150 L107 150" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="143" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② 200 OK</text>
+<text x="280" y="166" font-size="11" text-anchor="middle">User-agent: * / Disallow: /old.html</text>
+<rect x="20" y="190" width="520" height="62" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="32" y="209" font-size="12.5" font-weight="700">③ クローラーは /old.html を取りに行かない → 中の noindex を読めない</text>
+<text x="32" y="227" font-size="12">ほかのページからリンクされていると、URL だけが</text>
+<text x="32" y="244" font-size="12">検索結果に出ることがある</text>
+<rect x="10" y="274" width="540" height="26" rx="6" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="280" y="292" font-size="13" font-weight="700" text-anchor="middle">B. robots.txt では止めず、/old.html に noindex を付けた場合</text>
+<rect x="20" y="310" width="160" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="100" y="329" font-size="14" font-weight="700" text-anchor="middle">クローラー</text>
+<text x="100" y="344" font-size="11" text-anchor="middle">(検索エンジン)</text>
+<rect x="380" y="310" width="160" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="460" y="329" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="460" y="344" font-size="11" text-anchor="middle">(example.com)</text>
+<path d="M100 350 L100 510" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M460 350 L460 510" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M103 378 L453 378" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="371" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① GET /robots.txt</text>
+<path d="M457 414 L107 414" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="407" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② 200 OK</text>
+<text x="280" y="430" font-size="11" text-anchor="middle">/old.html を止める決まりは書かれていない</text>
+<path d="M103 460 L453 460" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="453" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">③ GET /old.html</text>
+<path d="M457 496 L107 496" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="489" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">④ 200 OK</text>
+<text x="280" y="512" font-size="11" text-anchor="middle">&lt;meta name="robots" content="noindex"&gt; か X-Robots-Tag: noindex</text>
+<rect x="20" y="528" width="520" height="28" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="32" y="547" font-size="12.5" font-weight="700">⑤ クローラーが noindex を読み、/old.html を検索結果から外す</text>
+<rect x="10" y="572" width="540" height="108" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="592" font-size="12">※ Google の検索の場合の例。守るかどうかは、クローラーによってちがう</text>
+<text x="24" y="611" font-size="12">※ /robots.txt は毎回ではなく、ふつう最大24時間はキャッシュしたものを使う</text>
+<text x="24" y="630" font-size="12">※ noindex を付けても、次に見に来るまでは検索結果に残ることがある</text>
+<text x="24" y="649" font-size="12">※ noindex があっても、URL を知っている人はページを開ける</text>
+<text x="24" y="668" font-size="12">※ DNS・TCP・TLS の接続と、ほかのヘッダーは図では省略</text>
+</g>
+</svg>

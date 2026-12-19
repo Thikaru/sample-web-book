@@ -13270,6 +13270,153 @@ function update() {
 [kind, angle, center, hard, repeat].forEach((el) => el.addEventListener("input", update));
 update();`,
   },
+
+  {
+    id: "html-dialog-closedby",
+    title: "dialog の closedby 属性 — 「外側を押したら閉じる」を1語で決める",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    date: "2026-12-19",
+    summary:
+      "ダイアログを、外側のクリックで閉じるか、Esc キーだけで閉じるか、ボタンでしか閉じないか。JS で書いていた判定を、closedby=\"any\" のような1つの属性で決められます。",
+    description:
+      "<dialog>(ページの上に重ねて出す小さな画面を作るタグ)は、showModal() で開くと Esc キーで閉じられますが、外側の暗いところを押しても閉じません。閉じたいときは、押された場所が外側かどうかを JS で計算する必要がありました。closedby 属性は、この「ユーザーのどんな操作で閉じてよいか」を HTML で決めるものです。値は3つで、any は外側のクリック・Esc キーなど・自分で用意したボタンのどれでも閉じます。closerequest は Esc キー(スマホでは「戻る」などの操作)とボタンで閉じます。none は自分で用意したボタンなどでしか閉じません。書かなかったときは、showModal() で開けば closerequest、それ以外の開き方なら none と同じ動きになります。お知らせのように気軽に閉じてよいものは any、うっかり閉じると困るものは closerequest や none、と内容で選び分けます。Chrome と Edge は 134、Firefox は 141、Safari は 27.3 から対応し、2026年12月に主要なブラウザの最新版すべてで使える Baseline(Newly available)になりました。",
+    points: [
+      "closedby=\"any\" で、外側のクリック(light dismiss)でも閉じるようになる",
+      "closerequest は Esc キーなどとボタン、none は自分で用意したボタンなどだけで閉じる",
+      "省略したときは、showModal() なら closerequest、それ以外の開き方なら none と同じ",
+      "どの値でも、閉じるボタンは必ず用意する",
+    ],
+    html: `<h1>🚪 closedby で閉じ方をくらべる</h1>
+<p>3つのダイアログを開いて、<b>外側のクリック</b>・<b>Esc キー</b>・<b>ボタン</b>を試そう。</p>
+
+<div class="cards">
+  <button type="button" data-open="news">📰 お知らせ<code>any</code></button>
+  <button type="button" data-open="memo">📝 メモを書く<code>closerequest</code></button>
+  <button type="button" data-open="rule">📜 大事な確認<code>none</code></button>
+</div>
+
+<h2>きろく</h2>
+<ol id="log" aria-live="polite"></ol>
+
+<!-- 気軽に閉じてよい: 外側・Esc・ボタンのどれでも閉じる -->
+<dialog id="news" closedby="any" aria-labelledby="news-title">
+  <h2 id="news-title">お知らせ</h2>
+  <p>明日は森の図書館がお休みです。外側を押しても閉じます。</p>
+  <button type="button" class="close" value="読んだ">閉じる</button>
+</dialog>
+
+<!-- 外側をうっかり押しても消えない: Esc・ボタンで閉じる -->
+<dialog id="memo" closedby="closerequest" aria-labelledby="memo-title">
+  <h2 id="memo-title">メモを書く</h2>
+  <label>メモ <input type="text" placeholder="書きかけの文字"></label>
+  <button type="button" class="close" value="保存">保存する</button>
+  <button type="button" class="close" value="やめる">やめる</button>
+</dialog>
+
+<!-- 必ず選んでもらう: ボタンだけで閉じる -->
+<dialog id="rule" closedby="none" aria-labelledby="rule-title">
+  <h2 id="rule-title">どちらかを選んでください</h2>
+  <p>外側を押しても、Esc キーを押しても閉じません。</p>
+  <button type="button" class="close" value="はい">はい</button>
+  <button type="button" class="close" value="いいえ">いいえ</button>
+</dialog>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; }
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button {
+  padding: 10px 16px;
+  border: 2px solid #8464e8;
+  border-radius: 12px;
+  background: #fff;
+  color: #3d3450;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #f1ecff; }
+.cards code {
+  display: block;
+  margin-top: 4px;
+  color: #6a4fd0;
+}
+dialog {
+  width: min(320px, 80vw);
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  color: #3d3450;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
+}
+dialog h2 { margin-top: 0; }
+dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 12px;
+  padding: 8px;
+  font-size: 16px;
+}
+/* ダイアログの外側(うしろの幕) */
+dialog::backdrop {
+  background: rgb(61 52 80 / 0.5);
+}
+#log { line-height: 1.8; }`,
+    js: `const log = document.querySelector("#log");
+
+function addLog(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  log.append(li);
+}
+
+// ボタンを押したら、data-open に書いた id のダイアログを開く
+document.querySelectorAll("[data-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const dialog = document.getElementById(button.dataset.open);
+    dialog.returnValue = ""; // 前の答えを消しておく
+    dialog.showModal();
+  });
+});
+
+document.querySelectorAll("dialog").forEach((dialog) => {
+  // 中のボタン: value を「答え」としてわたして閉じる
+  dialog.querySelectorAll(".close").forEach((button) => {
+    button.addEventListener("click", () => dialog.close(button.value));
+  });
+
+  // どんな閉じ方でも、最後に close イベントが届く
+  dialog.addEventListener("close", () => {
+    const how = dialog.returnValue
+      ? "ボタン「" + dialog.returnValue + "」で閉じた"
+      : "ボタンを使わずに閉じた(Esc か外側)";
+    addLog(dialog.getAttribute("closedby") + ": " + how);
+  });
+});
+
+// closedby に対応していないブラウザのための代わりの処理
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  addLog("このブラウザは closedby に未対応なので、JS で外側のクリックを調べます");
+  document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+    dialog.addEventListener("click", (e) => {
+      if (e.target !== dialog) return; // 中の部品を押したとき
+      const box = dialog.getBoundingClientRect();
+      const inside =
+        e.clientX >= box.left && e.clientX <= box.right &&
+        e.clientY >= box.top && e.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+  });
+}`,
+  },
 ];
 
 /* ---------------------------------------------------------
