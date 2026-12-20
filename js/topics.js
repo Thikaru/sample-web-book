@@ -866,6 +866,74 @@ const TOPICS = [
     terms: ["aws", "cloud", "sla-slo-sli", "amazon-s3", "database"],
     samples: [],
   },
+  {
+    id: "safari-27-3-temporal",
+    title: "Safari 27.3 が「Temporal」に対応 — JavaScript の日付が、やっとまちがえにくくなる",
+    category: "Web言語",
+    difficulty: 2,
+    date: "2026-12-20",
+    happened: "2026-12-14",
+    summary:
+      "Safari 27.3 が、JavaScript の新しい日付と時刻の道具「Temporal」に対応しました。Firefox と Chrome は先に対応していたので、主なブラウザの最新版で使えるようになりました。「日付が1日ずれる」「1か月後の計算がおかしい」といった、昔からの困りごとを減らせます。",
+    lead:
+      "2026年12月14日、Apple の Safari 27.3 が公開され、Temporal(テンポラル。日付と時刻を扱う JavaScript の新しい機能)が使えるようになりました。WebKit(Safari の中身のプログラム)の公式ブログは、ここ数年の JavaScript で最も大きな追加の1つだと紹介しています。Temporal は、Firefox では 139(2025年5月)、Chrome では 144(2026年1月)から使えていました。MDN(Web の技術の解説サイト)では、2026年12月に Baseline(主なブラウザで使えるようになった目印)の「Newly available」になっています。",
+    sections: [
+      [
+        "なぜ、新しい道具が必要だったの?",
+        "JavaScript には、はじめから Date という日付の道具があります。でも Date は、どんな日付も「世界共通の、ある一瞬」として覚えます。たとえば誕生日は「12月1日」という日付だけで十分なのに、Date にすると、必ず時刻まで付いてしまいます。",
+        "すると、こんなことが起きます。new Date(\"2026-12-01\") は、UTC(世界の基準の時刻)で12月1日の午前0時という意味になります。これを、時計が UTC よりおくれているアメリカのニューヨークで表示すると、まだ11月30日の夜なので、日付が1日ずれます。WebKit のブログも、この種類のまちがいを例に挙げています。",
+        "MDN は、ほかにも困る点を挙げています。使えるのは UTC と、その端末の地域の時刻だけで、「ニューヨークの時刻」のような指定ができません。setMonth() のような命令は、元の値を書きかえてしまいます。そして月は、1月が 0、12月が 11 です。",
+      ],
+      [
+        "何ができるようになる?",
+        "いちばん大きな変化は、「何を表したいのか」で道具を選べることです。誕生日なら日付だけ、目覚ましなら時刻だけ、会議なら場所つきの日時、と使い分けます。余計な情報が付かないので、ずれようがありません。",
+        "月は 1 から 12 で数えます。計算も、カレンダーの感覚に合います。2026年1月31日に1か月を足すと、Temporal では2月28日です。Date で月だけを2月に変えると、2月31日という日はないので、3月3日になってしまいます。",
+        "値は、作ったあとに変わりません。add()(足す)などの命令は、元の値をそのままにして、新しい値を返します。知らないうちに別の場所の日付まで変わっていた、という失敗を防げます。",
+      ],
+      [
+        "どんな種類があるの?",
+        "おもなものは5つです。PlainDate は日付だけ(2026-12-20)、PlainTime は時刻だけ(09:00)です。Plain は「場所を決めていない」という意味で使われています。Instant は、世界共通の一瞬です。ZonedDateTime は、その一瞬に「どこの時刻で見るか」を合わせたものです。Duration は、「3日」や「2時間」のような長さです。",
+        "ほかに、日付と時刻の PlainDateTime、年と月だけの PlainYearMonth、月と日だけの PlainMonthDay があります。いまの日時は Temporal.Now から取り出します。",
+        "たとえば、お正月まであと何日かは、Temporal.PlainDate.from(\"2026-12-20\").until(\"2027-01-01\").days と書くだけで、12 と出ます。東京の12月25日20時がニューヨークの何時かは、ZonedDateTime の withTimeZone(\"America/New_York\") でわかります。答えは、同じ日の朝6時です。",
+      ],
+      [
+        "しくみをもう少しくわしく — 「1日後」と「24時間後」はちがう",
+        "ふだんは同じに思える2つですが、夏時間(夏の間だけ時計を進める制度)のある地域では、ちがうことがあります。WebKit のブログの例で見てみましょう。",
+        "ニューヨークで、2027年3月13日の朝9時に会議があります。次の日の夜明け前に夏時間が始まり、時計が1時間進みます。この会議に「1日」を足すと、3月14日の朝9時です。「24時間」を足すと、朝10時になります。時計が1時間飛んだので、本当にたった時間で数えると1時間ずれるのです。",
+        "「毎朝9時」のつもりなら1日を足し、「薬を飲んでから24時間」のつもりなら24時間を足す。ZonedDateTime は場所の情報を持っているので、この2つを正しく区別できます。Date では、ミリ秒を足すだけの計算になりやすく、ここでまちがえることがよくありました。",
+        "文字にするときも、場所を残せます。2027-03-13T09:00[America/New_York] のように、最後のかっこの中に地域の名前を書きます。これは RFC 9557(インターネットの決まりを書いた文書の1つ)の形式です。",
+      ],
+      [
+        "すぐに使っていいの?",
+        "最新のブラウザなら使えます。ただし、Safari が対応したのは今月です。更新していないスマホや古いパソコンでは、Temporal がなく、エラーになります。多くの人が使うサイトでは、まだ備えが必要です。",
+        "備えの1つが、ポリフィル(新しい機能がないブラウザで、同じ働きを補うプログラム)です。Temporal の提案のページには、temporal-polyfill などがのっています。ただし、同じページに置いてある確認用のポリフィルは、自分のサイトでは使わないようにと、はっきり書かれています。",
+        "サーバーで動く Node.js は、26(2026年5月)から対応しています。提案は、標準になる最後の段階の「Stage 4」に進んでいて、JavaScript の正式なルールである ECMAScript に入ることが決まっています。",
+      ],
+      [
+        "私たちにできること",
+        "使う人は、iPhone なら「設定」→「一般」→「ソフトウェアアップデート」から更新できます。Safari 27.3 には、435件の不具合の修正も入っています。",
+        "作る人は、まず「この値は、日付だけ? 一瞬? 場所つきの日時?」と考えるくせをつけてみてください。Date を使い続ける場合でも、ずれの原因に気づきやすくなります。新しく日付の計算を書くときは、ブラウザの開発者ツールのコンソールで、Temporal.Now.plainDateISO().toString() と打つところから試せます。",
+        "なお、PlainDate どうしを < でくらべると、エラーになります。まちがった比較をそのまま通さないための作りで、かわりに Temporal.PlainDate.compare() を使います。",
+      ],
+    ],
+    points: [
+      "2026年12月14日の Safari 27.3 で、Temporal が主なブラウザの最新版にそろった",
+      "Date は、何でも「世界共通の一瞬」として覚えるので、日付だけのつもりの値がずれることがある",
+      "Temporal は、日付だけ・時刻だけ・場所つきの日時などを、別々の種類として扱う",
+      "夏時間のある地域では「1日後」と「24時間後」がちがう。Temporal は区別できる",
+      "古いブラウザでは動かない。対応を確かめるか、ポリフィルを用意する",
+    ],
+    sources: [
+      { title: "WebKit Features for Safari 27.3(WebKit 公式ブログ)", url: "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/", kind: "公式" },
+      { title: "Temporal(MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal", kind: "公式" },
+      { title: "Temporal.PlainDate(MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate", kind: "公式" },
+      { title: "Temporal cookbook(MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Representing_dates_times/Cookbook", kind: "公式" },
+      { title: "tc39/proposal-temporal(TC39 の提案のページ)", url: "https://github.com/tc39/proposal-temporal", kind: "公式" },
+    ],
+    checked: "2026-12-20",
+    terms: ["package-manager", "framework-library"],
+    samples: ["js-date-basics", "js-intl-format", "html-time-element"],
+  },
 ];
 
 function findTopic(id) {

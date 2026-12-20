@@ -419,4 +419,22 @@ const ADVANCED = {
     combos: [["公開に必要なほかのファイル", "term.html?id=public-files"], [".htaccess で、ヘッダーやパスワードを設定する", "term.html?id=htaccess"], ["404 や 503 など、ステータスコードの意味", "term.html?id=status-code"], ["ログインで守る", "term.html?id=authentication"]],
     field: ["テスト用のサイトは、検索に出ないように、パスワードなどで守っておくのが一般的", "公開の前の確認の表に「noindex や Disallow を外したか」を入れておくことが多い"],
   },
+  "sample:js-request-animation-frame": {
+    whatIf: [["2秒でぴったり止めたいときは?", "始めた時刻を覚えておき、(いまの時刻 − 始めた時刻) ÷ 2000 で進み具合を 0〜1 で出します。Math.min(進み具合, 1) としておけば、行きすぎません。1 になったら次の予約をしないことで止まります。"], ["別のタブを見てもどってきたら?", "多くのブラウザでは、その間は呼ばれません。もどった最初の1回で、たった時間がとても大きくなるので、Math.min(elapsed, 100) のように上限を決めると、急に飛ぶのを防げます。"], ["動かすものが10個あるときは?", "1つの tick() の中で、10個をまとめて動かせます。別々に予約しても、同じ回なら同じ時刻がわたされます。"]],
+    stumbles: [["1回動いただけで止まる", "呼ばれるのは1回だけです。関数の中で、もう一度 requestAnimationFrame() を呼びます。"], ["requestAnimationFrame(tick()) と書いたら、動きがおかしい", "かっこを付けると、その場で tick を実行してしまいます。requestAnimationFrame(tick) と、関数そのものをわたします。"], ["スタートを何度も押すと、どんどん速くなる", "予約の流れが何本もできています。動いている間は新しく始めないように、番号を覚えて確かめます。"], ["友だちのパソコンでは、動きが2倍速い", "1回ごとに決まった量を足していませんか。120Hz の画面では、60Hz の2倍呼ばれます。たった時間で計算します。"]],
+    combos: [["Canvas に毎回描いて、絵を動かす", "sample.html?id=js-canvas-draw"], ["ページが見えない間の処理を、自分で止める", "sample.html?id=js-page-visibility"], ["決まった動きなら Web Animations API", "sample.html?id=js-web-animations"], ["CSS だけで作るなら @keyframes", "sample.html?id=css-keyframes-animation"]],
+    field: ["決まった動きは CSS、毎回の計算が必要な動きは requestAnimationFrame、という使い分けが広く行われている", "ゲームでは、前の回からたった時間を掛けて動かす書き方が一般的"],
+  },
+  "topic:safari-27-3-temporal": {
+    whatIf: [["今ある Date のコードは、全部書きかえるべき?", "Date がなくなるわけではないので、急ぐ必要はありません。日付の計算や、ちがう国の時刻でまちがいが起きやすいところから、少しずつ移すのが現実的です。date.toTemporalInstant() で Date から変換できます。"], ["2つの日付は、どちらが先かを < でくらべられる?", "くらべられず、エラー(TypeError)になります。Temporal.PlainDate.compare(a, b) を使います。同じ日かどうかは a.equals(b) です。"]],
+    stumbles: [["古いスマホで Temporal is not defined と出る", "そのブラウザは未対応です。typeof Temporal === \"undefined\" で確かめ、ポリフィルを読みこむか、Date を使う処理を残します。"], ["Instant から year を読もうとしたら undefined になる", "Instant は世界共通の「一瞬」なので、年や月を持っていません。toZonedDateTimeISO(\"Asia/Tokyo\") のように、どこの時刻で見るかを決めてから読みます。"]],
+    combos: [["Date オブジェクトの基本", "sample.html?id=js-date-basics"], ["Intl で、日付をその地域らしく表示する", "sample.html?id=js-intl-format"], ["time 要素で、機械にも読める日付を書く", "sample.html?id=html-time-element"]],
+    field: ["サーバーには世界共通の時刻で保存し、画面に出すときに見る人の地域の時刻に直す作りが、広く行われている"],
+  },
+  "term:curl": {
+    whatIf: [["ブラウザでは見えるのに、curl だと中身がほとんどないときは?", "JavaScript で中身を作るページかもしれません。curl は受け取ったものを出すだけで、JavaScript は動かしません。"], ["スクリプトで「失敗したら止める」にしたいときは?", "curl -fsS URL のように書きます。-f で 400 以上を失敗にし、-s で進み具合の表示を消し、-S でエラーの文だけは出します。"], ["返事が来ないまま待ちつづけたくないときは?", "-m 10 のように、待つ時間の上限を秒で決めます。時間切れの終了ステータスは 28 です。"]],
+    stumbles: [["何も表示されない、または「301 Moved Permanently」とだけ出る", "別の URL へ案内されています。-L を付けると、案内された先まで取りに行きます。"], ["URL に & が入っていると、とちゅうで切れる", "& はシェルにとって特別な記号です。URL 全体を 'https://example.com/?a=1&b=2' のように引用符でかこみます。"], ["404 なのに、スクリプトが成功のまま進む", "curl にとっては、返事を受け取れたので成功です。-f を付けると、終了ステータスが 22 になります。"], ["証明書のエラー(60)が出たので、-k を付けたら動いた", "-k は、相手が本物かどうかの確認をやめる指定です。本番では使わず、期限切れなどの原因を直します。"]],
+    combos: [["ステータスコードの意味を調べる", "term.html?id=status-code"], ["結果をパイプで grep に渡して、しぼりこむ", "term.html?id=grep"], ["API の返事を確かめる", "term.html?id=api"], ["ブラウザの JavaScript から同じことをする fetch API", "sample.html?id=js-fetch-api"]],
+    field: ["公開したあとに、curl でステータスコードを確かめる処理を自動化に入れることが多い", "API の説明書では、使い方の例が curl のコマンドで書かれていることが多い", "エラーの相談のときは、curl -v の結果が手がかりになる。ただし、Cookie やトークンが入っていることがあるので、消してから共有する"],
+  },
 };

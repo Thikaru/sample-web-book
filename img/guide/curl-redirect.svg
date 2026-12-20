@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 648" width="560" height="648"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker></defs><rect width="560" height="648" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="10" y="10" width="540" height="26" rx="6" fill="#fff0f6" stroke="#e85d9e" stroke-width="1.5"/>
+<text x="280" y="28" font-size="13" font-weight="700" text-anchor="middle">A. curl https://example.com/old (-L なし)</text>
+<rect x="20" y="46" width="160" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="100" y="65" font-size="14" font-weight="700" text-anchor="middle">curl</text>
+<text x="100" y="80" font-size="11" text-anchor="middle">(クライアント)</text>
+<rect x="380" y="46" width="160" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="460" y="65" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="460" y="80" font-size="11" text-anchor="middle">(example.com)</text>
+<path d="M100 86 L100 196" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/><path d="M460 86 L460 196" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M103 114 L453 114" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="107" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① GET /old</text>
+<path d="M457 150 L107 150" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="143" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② 301 Moved Permanently</text>
+<text x="280" y="166" font-size="11" text-anchor="middle">Location: /new</text>
+<rect x="20" y="182" width="520" height="46" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="32" y="201" font-size="12.5" font-weight="700" text-anchor="start">③ curl は /new を取りに行かずに終わる(終了ステータス 0)</text>
+<text x="32" y="219" font-size="12" text-anchor="start">標準出力に出るのは、301 の返事の中身だけ(空のこともある)</text>
+<rect x="10" y="250" width="540" height="26" rx="6" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="280" y="268" font-size="13" font-weight="700" text-anchor="middle">B. curl -L https://example.com/old (-L あり)</text>
+<rect x="20" y="286" width="160" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="100" y="305" font-size="14" font-weight="700" text-anchor="middle">curl</text>
+<text x="100" y="320" font-size="11" text-anchor="middle">(クライアント)</text>
+<rect x="380" y="286" width="160" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="460" y="305" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<text x="460" y="320" font-size="11" text-anchor="middle">(example.com)</text>
+<path d="M100 326 L100 490" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/><path d="M460 326 L460 490" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M103 354 L453 354" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="347" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① GET /old</text>
+<path d="M457 390 L107 390" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="383" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② 301 Moved Permanently</text>
+<text x="280" y="406" font-size="11" text-anchor="middle">Location: /new</text>
+<path d="M103 436 L453 436" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="429" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">③ GET /new</text>
+<path d="M457 472 L107 472" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="465" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">④ 200 OK</text>
+<text x="280" y="488" font-size="11" text-anchor="middle">HTML(レスポンスボディ)</text>
+<rect x="20" y="504" width="520" height="28" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="32" y="523" font-size="12.5" font-weight="700" text-anchor="start">⑤ curl は /new の中身を標準出力に出す(終了ステータス 0)</text>
+<rect x="10" y="548" width="540" height="90" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="568" font-size="12" text-anchor="start">※ 同じサーバーの中で、/old から /new に移動する場合の例</text>
+<text x="24" y="587" font-size="12" text-anchor="start">※ -f を付けても、301 は失敗にならない(失敗になるのは 400 以上)</text>
+<text x="24" y="606" font-size="12" text-anchor="start">※ -L で従う回数は、ふつう50回まで</text>
+<text x="24" y="625" font-size="12" text-anchor="start">※ DNS・TCP・TLS の接続と、ほかのヘッダーは図では省略</text>
+</g>
+</svg>

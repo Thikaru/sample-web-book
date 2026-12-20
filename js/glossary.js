@@ -402,6 +402,16 @@ const GLOSSARY = [
   ["クロール", "クローラーが、ページを見て回って集めること。", "term.html?id=robots-txt-noindex"],
   ["noindex", "検索エンジンに「このページを検索結果にのせないで」と伝える指定。", "term.html?id=robots-txt-noindex"],
   ["X-Robots-Tag", "noindex などのお願いを、HTTP のヘッダーで伝える書き方。PDF や画像にも使える。", "term.html?id=robots-txt-noindex"],
+  ["requestAnimationFrame", "次に画面を描きかえる前に、関数を1回呼んでもらう命令。", "sample.html?id=js-request-animation-frame"],
+  ["cancelAnimationFrame", "requestAnimationFrame の予約を取り消す命令。", "sample.html?id=js-request-animation-frame"],
+  ["リフレッシュレート", "画面が1秒間に描きかわる回数。60Hz なら60回。", "sample.html?id=js-request-animation-frame"],
+  ["timestamp", "ある時点の時刻を表す値。requestAnimationFrame では、ミリ秒の数でわたされる。", "sample.html?id=js-request-animation-frame"],
+  ["Temporal", "JavaScript の新しい日付と時刻の道具。日付だけ・時刻だけ・場所つきの時刻などを、別々の種類として扱う。", "topic.html?id=safari-27-3-temporal"],
+  ["タイムゾーン", "同じ時刻を使う地域のまとまり。日本は Asia/Tokyo。"],
+  ["夏時間", "夏の間だけ、時計を進める制度。アメリカの多くの地域などで使われている。"],
+  ["ポリフィル", "新しい機能がないブラウザでも使えるように、同じ働きを補うプログラム。"],
+  ["curl", "URL を指定して、サーバーとデータをやりとりするコマンド。", "term.html?id=curl"],
+  ["Location ヘッダー", "リダイレクトのとき、移動先の URL を伝えるヘッダー。", "term.html?id=curl"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

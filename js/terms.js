@@ -1137,6 +1137,42 @@ Content-Type: application/pdf
 X-Robots-Tag: noindex`,
     related: ["public-files", "htaccess", "http-https", "status-code", "authentication"],
   },
+  {
+    id: "curl",
+    difficulty: 2,
+    term: "curl(URL を指定して、サーバーとやりとりするコマンド)",
+    reading: "カール / HTTP リクエスト / API の確認 / リダイレクト / レスポンスヘッダー",
+    category: "コマンド",
+    level: "応用",
+    date: "2026-12-20",
+    summary: "ターミナルから URL を指定して、データを受け取ったり送ったりするコマンド。ブラウザを使わずに、サーバーの返事をそのまま見られるので、サイトや API の調査に役立つ。",
+    description:
+      "curl は、URL を使ってサーバーとデータをやりとりするコマンドです。curl https://example.com と打つと、ブラウザがページを開くときと同じように HTTP のリクエスト(お願い)を送り、返ってきた HTML をそのまま画面に出します。ブラウザは、別の URL への案内(リダイレクト)に自動で従ったり、HTML を絵にしたり、JavaScript を動かしたりします。curl は、そうしたことを勝手にはしません。だからこそ、「サーバーは本当は何を返しているのか」を調べるのに向いています。返事のヘッダー(中身に付いてくる追加の情報)だけを見る、JSON を送って API を試す、ファイルをダウンロードする、といったことが1行でできます。注意したいのは、404 や 500 が返っても、curl にとっては「返事を受け取れたので成功」だということです。スクリプトで失敗を見分けるには、-f を付けます。",
+    points: [
+      "curl URL で、返ってきた中身をそのまま標準出力(ふつうは画面)に出す",
+      "-I はヘッダーだけ、-i はヘッダーと中身、-v は送ったものと受け取ったものを両方見る",
+      "リダイレクトには、ふつうは従わない。-L を付けると、案内された先まで取りに行く",
+      "404 や 500 でも、ふつうは終了ステータスが 0(成功)。-f を付けると 22(失敗)になる",
+      "コマンドに書いたパスワードは、同じ PC のほかの人に見えることがある。直接書かない",
+    ],
+    example: `# 返ってきた中身を、画面に出す
+$ curl https://example.com
+
+# ヘッダーだけを見る(HEAD という方法でお願いする)
+$ curl -I https://example.com
+
+# リダイレクトに従って、最後のページを page.html に保存する
+$ curl -L -o page.html https://example.com
+
+# ステータスコードだけを出す
+$ curl -s -o /dev/null -w '%{response_code}\\n' https://example.com
+200
+
+# JSON を送る(POST になり、必要なヘッダーも付く。curl 7.82.0 から)
+$ curl --json '{"title":"森の本"}' https://api.example.com/books`,
+    related: ["http-https", "status-code", "api", "shell", "grep"],
+    samples: ["js-fetch-api"],
+  },
 ];
 
 /* ---------------------------------------------------------

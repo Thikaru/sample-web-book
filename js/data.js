@@ -13417,6 +13417,174 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   });
 }`,
   },
+
+  {
+    id: "js-request-animation-frame",
+    title: "requestAnimationFrame — 画面の描きかえに合わせて、JS でなめらかに動かす",
+    category: "JS",
+    level: "基礎",
+    difficulty: 2,
+    date: "2026-12-20",
+    summary:
+      "「次に画面を描きかえる前に、この関数を呼んで」とブラウザに頼む命令。1回ごとに決まった px を足す動かし方と、たった時間から計算する動かし方をくらべて、どの画面でも同じ速さにするコツを学びます。",
+    description:
+      "アニメーションは、少しずつちがう絵を次々に見せるパラパラまんがです。requestAnimationFrame()(リクエスト・アニメーション・フレーム)は、次に画面を描きかえる直前に、わたした関数を1回だけ呼んでもらう命令です。呼ばれた関数の中で位置を少し変え、もう一度 requestAnimationFrame() を呼ぶと、動きが続きます。呼ばれる回数は、ふつう画面のリフレッシュレート(1秒間に画面を描きかえる回数)に合います。60Hz の画面が多いものの、75Hz・120Hz・144Hz の画面もあります。そのため「1回ごとに 2px 進む」と書くと、120Hz の画面では2倍の速さになってしまいます。そこで、関数にわたされる時刻(timestamp。単位はミリ秒)を使い、「前回から何ミリ秒たったか × 速さ」で進む量を決めます。見本では、わざと回数を減らして、2つの書き方の差を目で確かめられます。MDN では、2015年7月から主要なブラウザで使える機能(Baseline Widely available)とされています。",
+    points: [
+      "requestAnimationFrame(関数) は、次の描きかえの前に1回だけ呼ばれる。続けるには、関数の中でもう一度頼む",
+      "進む量は「速さ × たった時間」で計算する。1回ごとに決まった量を足すと、画面によって速さが変わる",
+      "止めるときは、返ってきた番号を cancelAnimationFrame() にわたす",
+      "多くのブラウザでは、うしろのタブにいる間は呼ばれない",
+    ],
+    html: `<h1>🦉 2羽のフクロウの競走</h1>
+<p>1秒間に動かす回数を変えて、速さがどうなるか見てみよう。</p>
+
+<div class="lane">
+  <p>A: 1回ごとに 2px 進む</p>
+  <div class="track"><span class="runner" id="a">🦉</span></div>
+  <p>進んだ距離 <output id="a-total">0</output> px</p>
+</div>
+
+<div class="lane">
+  <p>B: 1秒で 120px 進む(時間で計算)</p>
+  <div class="track"><span class="runner" id="b">🦉</span></div>
+  <p>進んだ距離 <output id="b-total">0</output> px</p>
+</div>
+
+<fieldset>
+  <legend>動かす回数</legend>
+  <label><input type="radio" name="limit" value="0" checked> 画面のまま</label>
+  <label><input type="radio" name="limit" value="30"> 1秒に約30回</label>
+  <label><input type="radio" name="limit" value="10"> 1秒に約10回</label>
+</fieldset>
+
+<p>いま、1秒に <output id="fps">-</output> 回動かしています</p>
+<button type="button" id="toggle">スタート</button>
+<button type="button" id="reset">はじめから</button>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+.lane { margin-bottom: 14px; }
+.lane p { margin: 4px 0; }
+.track {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e6f6ef;
+}
+.runner {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-size: 28px;
+  line-height: 36px;
+}
+output {
+  font-weight: bold;
+  color: #6a4fd0;
+}
+fieldset {
+  border: 2px solid #d6cfe3;
+  border-radius: 12px;
+}
+label { display: inline-block; margin-right: 12px; }
+button {
+  padding: 10px 16px;
+  border: 2px solid #8464e8;
+  border-radius: 12px;
+  background: #fff;
+  color: #3d3450;
+  font-size: 15px;
+  cursor: pointer;
+}`,
+    js: `const STEP = 2;      // A: 1回ごとに進む px
+const SPEED = 120;   // B: 1秒間に進む px
+
+const a = document.querySelector("#a");
+const b = document.querySelector("#b");
+const toggle = document.querySelector("#toggle");
+const fps = document.querySelector("#fps");
+
+let requestId = null; // null なら止まっている
+let last = null;      // 前回動かした時刻
+let totalA = 0;
+let totalB = 0;
+let count = 0;        // 回数を数えるため
+let countFrom = null;
+
+function place(runner, total) {
+  // 右はしまで行ったら、左にもどる
+  const width = runner.parentElement.clientWidth;
+  runner.style.transform = "translateX(" + (total % width) + "px)";
+}
+
+function show() {
+  place(a, totalA);
+  place(b, totalB);
+  document.querySelector("#a-total").textContent = Math.round(totalA);
+  document.querySelector("#b-total").textContent = Math.round(totalB);
+}
+
+// timestamp は、ブラウザがわたしてくれる時刻(ミリ秒)
+function tick(timestamp) {
+  requestId = requestAnimationFrame(tick); // 次の1回も頼む
+
+  if (last === null) { // 最初の1回は、時刻を覚えるだけ
+    last = timestamp;
+    countFrom = timestamp;
+    return;
+  }
+
+  const elapsed = timestamp - last;
+  const limit = Number(document.querySelector("[name=limit]:checked").value);
+  if (limit > 0 && elapsed < 1000 / limit - 2) return; // わざと回数を減らす
+
+  last = timestamp;
+  totalA += STEP;                     // 回数で決まる
+  totalB += SPEED * (elapsed / 1000); // たった時間で決まる
+  show();
+
+  count += 1;
+  if (timestamp - countFrom >= 1000) {
+    fps.textContent = Math.round(count / ((timestamp - countFrom) / 1000));
+    count = 0;
+    countFrom = timestamp;
+  }
+}
+
+function start() {
+  if (requestId !== null) return; // 二重に動かさない
+  last = null;
+  count = 0;
+  requestId = requestAnimationFrame(tick);
+  toggle.textContent = "ストップ";
+}
+
+function stop() {
+  if (requestId !== null) cancelAnimationFrame(requestId);
+  requestId = null;
+  toggle.textContent = "スタート";
+}
+
+toggle.addEventListener("click", () => {
+  if (requestId === null) start();
+  else stop();
+});
+
+document.querySelector("#reset").addEventListener("click", () => {
+  totalA = 0;
+  totalB = 0;
+  show();
+});
+
+// 「動きを減らす」設定の人には、自動で始めない
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+reduce.addEventListener("change", () => { if (reduce.matches) stop(); });
+if (!reduce.matches) start();`,
+  },
 ];
 
 /* ---------------------------------------------------------

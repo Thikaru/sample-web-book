@@ -13,7 +13,7 @@
 - [ ] cat・less・tail
 - [x] grep
 - [ ] find
-- [ ] curl
+- [x] curl
 - [ ] chmod と chown
 - [ ] ps と kill
 - [ ] df と du(容量を調べる)
