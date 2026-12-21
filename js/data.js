@@ -13585,6 +13585,191 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 reduce.addEventListener("change", () => { if (reduce.matches) stop(); });
 if (!reduce.matches) start();`,
   },
+  {
+    id: "css-user-invalid",
+    title: ":user-invalid — さわる前から赤くしない、やさしい入力チェック",
+    category: "CSS",
+    level: "基礎",
+    modern: true,
+    difficulty: 2,
+    date: "2026-12-21",
+    summary:
+      "入力欄が「まちがい」のときに色を付ける疑似クラス。:invalid は、まだ何も入れていない欄までページを開いたとたんに赤くしてしまいます。:user-invalid なら、使う人がさわったあとだけ赤くなります。",
+    description:
+      "HTML の入力欄には、required(必須)や type=\"email\"(メールアドレスの形)のように、正しい値の条件を書けます。条件に合わない欄は、CSS の :invalid(インバリッド)という疑似クラス(要素の「今の状態」で選ぶセレクター)で選べます。ところが :invalid は、ページを開いた直後の、まだ何も入れていない必須の欄にもすぐに当てはまります。そのため、:invalid で赤くすると、何もしていないのに最初からエラーだらけの画面になってしまいます。:user-invalid(ユーザー・インバリッド)は、条件に合わないことに加えて「使う人がその欄をさわった」ときだけ当てはまります。送信しようとしたときも当てはまるので、空のまま送ろうとした欄も赤くなります。反対の :user-valid は、さわったあとで正しい値になった欄に当てはまります。これまでは「この欄はもうさわった?」を JavaScript で覚えておく必要がありましたが、CSS だけで書けるようになりました。MDN では、2023年11月から主なブラウザで使える機能(Baseline Widely available)とされています。",
+    points: [
+      ":invalid は「今まちがっている」だけで当てはまる。開いた直後の空の必須欄も赤くなる",
+      ":user-invalid は「まちがっている」+「使う人がさわった、または送信しようとした」ときだけ当てはまる",
+      "正しくなったことを伝えたいときは :user-valid を使う",
+      "色だけでなく、文字のメッセージもいっしょに出すと、色が見分けにくい人にも伝わる",
+    ],
+    html: `<h1>🦉 森の会員登録</h1>
+<p>左と右は、まったく同じフォームです。ちがうのは CSS だけ。</p>
+
+<div class="pair">
+  <form class="early">
+    <h2>:invalid</h2>
+    <label>
+      <span>名前(必須)</span>
+      <input name="name" required>
+      <small class="hint">名前を入れてください</small>
+    </label>
+    <label>
+      <span>メール(必須)</span>
+      <input name="email" type="email" required>
+      <small class="hint">例: owl@example.com の形で</small>
+    </label>
+    <label>
+      <span>年れい(6〜120)</span>
+      <input name="age" type="number" min="6" max="120">
+      <small class="hint">6 から 120 までの数で</small>
+    </label>
+  </form>
+
+  <form class="late" id="late">
+    <h2>:user-invalid</h2>
+    <label>
+      <span>名前(必須)</span>
+      <input name="name" required>
+      <small class="hint">名前を入れてください</small>
+    </label>
+    <label>
+      <span>メール(必須)</span>
+      <input name="email" type="email" required>
+      <small class="hint">例: owl@example.com の形で</small>
+    </label>
+    <label>
+      <span>年れい(6〜120)</span>
+      <input name="age" type="number" min="6" max="120">
+      <small class="hint">6 から 120 までの数で</small>
+    </label>
+    <button>登録する</button>
+    <p id="done" role="status"></p>
+  </form>
+</div>
+
+<h2>右のフォームの今の状態</h2>
+<table>
+  <thead>
+    <tr><th>欄</th><th>:invalid</th><th>:user-invalid</th><th>:user-valid</th></tr>
+  </thead>
+  <tbody id="status"></tbody>
+</table>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+form {
+  padding: 12px;
+  border: 2px solid #d6cfe3;
+  border-radius: 12px;
+}
+label { display: block; margin-bottom: 10px; }
+label span { display: block; font-size: 14px; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 2px solid #b9b0c9;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* まちがいのときに出す文字。ふだんはかくしておく */
+.hint {
+  display: none;
+  color: #c0264b;
+}
+
+/* 左: :invalid は、開いたとたんに当てはまる */
+.early input:invalid {
+  border-color: #e0456b;
+  background: #fff0f3;
+}
+.early input:invalid + .hint { display: block; }
+
+/* 右: :user-invalid は、さわったあとだけ当てはまる */
+.late input:user-invalid {
+  border-color: #e0456b;
+  background: #fff0f3;
+}
+.late input:user-invalid + .hint { display: block; }
+
+/* さわったあとで正しくなったら、緑にする */
+.late input:user-valid { border-color: #1f9e8e; }
+
+button {
+  padding: 10px 16px;
+  border: 2px solid #8464e8;
+  border-radius: 12px;
+  background: #fff;
+  color: #3d3450;
+  font-size: 15px;
+  cursor: pointer;
+}
+table { border-collapse: collapse; margin-top: 4px; }
+th, td {
+  padding: 4px 10px;
+  border: 1px solid #d6cfe3;
+  text-align: center;
+}`,
+    js: `const form = document.querySelector("#late");
+const inputs = form.querySelectorAll("input");
+const status = document.querySelector("#status");
+const done = document.querySelector("#done");
+
+// そのセレクターに当てはまるか。古いブラウザで使えないときは「?」
+function check(input, selector) {
+  try {
+    return input.matches(selector) ? "○" : "−";
+  } catch (error) {
+    return "?";
+  }
+}
+
+// 右のフォームの状態を、表に書き出す
+function update() {
+  status.replaceChildren();
+  inputs.forEach((input) => {
+    const row = document.createElement("tr");
+    const cells = [
+      input.name,
+      check(input, ":invalid"),
+      check(input, ":user-invalid"),
+      check(input, ":user-valid"),
+    ];
+    cells.forEach((text) => {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.append(cell);
+    });
+    status.append(row);
+  });
+}
+
+// 打つたび・欄をはなれたとき・送信しようとしたときに、表を新しくする
+form.addEventListener("input", update);
+form.addEventListener("focusout", () => setTimeout(update));
+form.addEventListener("invalid", () => setTimeout(update), true);
+
+// submit は、すべての欄が正しいときだけ起きる
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // 見本なので、本当には送らない
+  done.textContent = "🎉 すべて正しく入力できました";
+  update();
+});
+
+update();`,
+  },
 ];
 
 /* ---------------------------------------------------------

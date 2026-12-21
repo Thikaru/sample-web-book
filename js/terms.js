@@ -1173,6 +1173,48 @@ $ curl --json '{"title":"森の本"}' https://api.example.com/books`,
     related: ["http-https", "status-code", "api", "shell", "grep"],
     samples: ["js-fetch-api"],
   },
+  {
+    id: "headless-cms",
+    difficulty: 2,
+    term: "ヘッドレス CMS(見た目を持たず、中身だけを API で配る CMS)",
+    reading: "ヘッドレスシーエムエス / Headless CMS / API / JSON / Contentful / microCMS / WordPress REST API",
+    category: "CMS・EC",
+    level: "応用",
+    date: "2026-12-21",
+    summary: "記事や商品の説明などの「中身」の管理だけを受け持ち、ページの見た目は作らない CMS。中身は API で JSON として配り、Web サイトやアプリなど、いくつもの画面で同じ中身を使える。",
+    description:
+      "ふつうの CMS(WordPress をテーマで表示する場合など)は、記事を管理する部分と、それをデザインに当てはめて HTML のページを作る部分が、1つのしくみにまとまっています。ヘッドレス CMS は、このうち「ページを作る部分」を持ちません。ヘッド(head = 頭)は、ここでは見た目を作って見せる部分のことで、それが無いので「ヘッドレス」と呼ばれます。記事は管理画面で書いて保存し、ほかのプログラムからは API(決まった形でお願いすると、データを返してくれる窓口)で取り出します。返ってくるのは、ふつう JSON というデータの形です。そのデータをどう見せるかは、フロントエンド(使う人の目に見える側)を作る人が自由に決めます。同じ記事を、Web サイトにもスマホアプリにも店頭の画面にも出せるのが強みです。そのかわり、見た目を作る部分は自分たちで作り、どこかに置いて動かす必要があります。",
+    points: [
+      "CMS のうち「中身の管理」だけを受け持ち、ページの見た目は作らない",
+      "中身は API で、ふつう JSON として受け取る。REST API や GraphQL がよく使われる",
+      "1つの中身を、Web サイト・アプリなど、いくつもの画面で使い回せる",
+      "見た目を作るフロントエンドは、自分たちで作って公開する必要がある",
+      "WordPress にも REST API があり、ヘッドレス CMS のように中身だけを取り出せる",
+    ],
+    example: `# WordPress の REST API で、投稿を1件だけ取り出す例
+# (_fields で、返してほしい項目をしぼっている)
+$ curl 'https://example.com/wp-json/wp/v2/posts?per_page=1&_fields=id,date,slug,link'
+
+# 返ってくる JSON の形のイメージ(値は例)
+[
+  {
+    "id": 1,
+    "date": "2026-12-21T09:00:00",
+    "slug": "hello-forest",
+    "link": "https://example.com/hello-forest/"
+  }
+]
+
+// フロントエンドの JavaScript で受け取って、自分のデザインで表示する
+const res = await fetch("https://example.com/wp-json/wp/v2/posts?per_page=1&_fields=date,link");
+const posts = await res.json();
+const a = document.createElement("a");
+a.href = posts[0].link;
+a.textContent = posts[0].date + " の記事";
+document.body.append(a);`,
+    related: ["cms", "wordpress", "api", "framework-library", "hosting", "curl"],
+    samples: ["js-fetch-api", "js-json-stringify-parse"],
+  },
 ];
 
 /* ---------------------------------------------------------

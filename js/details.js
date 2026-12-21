@@ -838,4 +838,25 @@ requestAnimationFrame(tick);   // 最初の1回を頼む</code></pre>
 <p>画面の動きで、めまいや吐き気が起きる人がいます。そのため、OS には「動きを減らす」設定があります。CSS のメディアクエリは設定の変化に自動で合わせてくれますが、JS で作った動きは自分で止める必要があります。見本では <code>matchMedia("(prefers-reduced-motion: reduce)")</code> で調べ、設定がある人には自動で始めず、途中で設定が変わったら止めています。</p>
 <h4>いつ使う?</h4>
 <p>ボタンの色を変える、ふわっと出す、といった決まった動きなら、CSS の transition や @keyframes のほうが短く書けます。<code>requestAnimationFrame()</code> が向いているのは、Canvas のゲームや、数字を数え上げる表示のように、毎回の計算が必要なものです。</p>`,
+  "css-user-invalid": `
+<h4>:invalid は「今の値」だけを見ている</h4>
+<p>入力欄に <code>required</code> や <code>type="email"</code>、<code>min</code> / <code>max</code> を書くと、ブラウザが値を自動でチェックします(制約検証)。<code>:invalid</code> は、そのチェックで「合っていない」欄に当てはまります。空の必須欄は、ページを開いた瞬間から「合っていない」ので、すぐに当てはまります。</p>
+<p>web.dev の解説も、この点を問題としてあげています。<code>:invalid</code> だけで色を付けると、まだ何も入れていない人に「まちがっています」と伝えてしまうからです。</p>
+<h4>:user-invalid は「さわったかどうか」も見る</h4>
+<p>MDN の説明では、<code>:user-invalid</code> は、値が条件に合わない欄のうち、<strong>使う人がさわったあと</strong>のものに当てはまります。また、送信しようとしたときから、次にその欄をさわるまでの間も当てはまります。だから、空のまま「登録する」を押すと、さわっていない欄も赤くなります。</p>
+<ul>
+<li><code>:invalid</code>: 条件に合わない(さわったかは関係ない)</li>
+<li><code>:user-invalid</code>: 条件に合わない + さわった(または送信しようとした)</li>
+<li><code>:user-valid</code>: 条件に合う + さわった</li>
+</ul>
+<p>web.dev の解説では、「しっかりさわったあと」に当てはまる、と書かれています。1文字打つたびに変わるのか、欄をはなれたときに変わるのかは、見本の下の表で確かめてみましょう。</p>
+<h4>メッセージも CSS で出し分ける</h4>
+<p>見本では、入力欄のすぐうしろに <code>&lt;small class="hint"&gt;</code> を置き、ふだんは <code>display: none</code> でかくしています。<code>input:user-invalid + .hint</code> は「:user-invalid の入力欄のすぐ次にある .hint」という意味なので、まちがっている欄のメッセージだけが出ます。</p>
+<pre><code>.hint { display: none; }
+input:user-invalid + .hint { display: block; }</code></pre>
+<p>赤い色だけだと、色の見分けがむずかしい人には伝わりません。文字のメッセージを付けるのが大切です。</p>
+<h4>JavaScript でも同じ状態を調べられる</h4>
+<p><code>element.matches(":user-invalid")</code> と書くと、その要素が今当てはまるかを <code>true</code> / <code>false</code> で返します。使えないブラウザでは、知らないセレクターとしてエラーになるので、見本では <code>try...catch</code> でかこんでいます。</p>
+<h4>対応しているブラウザ</h4>
+<p>MDN では Baseline の「Widely available」で、2023年11月から主なブラウザで使えるとされています。仕様は、HTML の仕様と Selectors Level 4(セレクターの仕様)に書かれています。</p>`,
 };

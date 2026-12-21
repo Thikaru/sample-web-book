@@ -412,6 +412,17 @@ const GLOSSARY = [
   ["ポリフィル", "新しい機能がないブラウザでも使えるように、同じ働きを補うプログラム。"],
   ["curl", "URL を指定して、サーバーとデータをやりとりするコマンド。", "term.html?id=curl"],
   ["Location ヘッダー", "リダイレクトのとき、移動先の URL を伝えるヘッダー。", "term.html?id=curl"],
+  [":user-invalid|:user-valid", "使う人がさわったあとで、入力の条件に合わない(:user-valid は合う)欄を選ぶ、CSS の疑似クラス。", "sample.html?id=css-user-invalid"],
+  [":invalid", "入力の条件に合わない欄を選ぶ、CSS の疑似クラス。まだ何も入れていない欄にも、すぐ当てはまる。", "sample.html?id=css-user-invalid"],
+  ["制約検証", "required や type などで決めた条件に、入力が合っているかを、ブラウザが自動で確かめるしくみ。", "sample.html?id=css-user-invalid"],
+  ["use-after-free|ユースアフターフリー", "もう返したはずのメモリを、まだ使ってしまう誤り。データがこわれたり、乗っ取りに使われたりする。"],
+  ["サービス拒否|DoS", "サーバーを落としたり重くしたりして、サービスを使えなくする攻撃。"],
+  ["リモートコード実行|RCE", "外から送ったデータだけで、相手のコンピューターに好きな命令を動かせてしまうこと。"],
+  ["リバースプロキシ", "サーバーの手前で通信を受け取り、中のサーバーへ取り次ぐサーバー。nginx などがよく使われる。"],
+  ["ミドルウェア", "OS とアプリの間や、届いたリクエストとアプリの処理の間に入って、共通の仕事を受け持つソフト。"],
+  ["ヘッドレス CMS", "見た目を作らず、記事などの中身だけを API で配る CMS。", "term.html?id=headless-cms"],
+  ["REST API", "URL ごとにデータを用意し、GET や POST などの決まった方法で読み書きする API の作り方。", "term.html?id=headless-cms"],
+  ["GraphQL", "ほしい項目を、お願いの中で指定してデータを受け取れる API のしくみ。", "term.html?id=headless-cms"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(
