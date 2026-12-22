@@ -423,6 +423,20 @@ const GLOSSARY = [
   ["ヘッドレス CMS", "見た目を作らず、記事などの中身だけを API で配る CMS。", "term.html?id=headless-cms"],
   ["REST API", "URL ごとにデータを用意し、GET や POST などの決まった方法で読み書きする API の作り方。", "term.html?id=headless-cms"],
   ["GraphQL", "ほしい項目を、お願いの中で指定してデータを受け取れる API のしくみ。", "term.html?id=headless-cms"],
+  ["tabindex", "Tab キーでフォーカスが止まるかどうかと、その順番を決める HTML の属性。0 と -1 だけを使うのが基本。", "sample.html?id=html-tabindex"],
+  ["アクセシビリティツリー", "ブラウザがページから作り、スクリーンリーダーなどにわたす「部品の名前と役割の一覧」。"],
+  ["focusin", "要素にフォーカスが入ったときに起きるイベント。focus とちがい、親の要素へ伝わる。"],
+  ["UDP", "接続を作らずにデータをすぐ送る通信の約束ごと。届いたかは確かめない。", "term.html?id=tcp-udp"],
+  ["ポート番号", "1台の機械の中で、どのアプリあての通信かを表す番号。HTTPS は 443 番がよく使われる。", "term.html?id=tcp-udp"],
+  ["スリーウェイハンドシェイク", "TCP で、SYN・SYN+ACK・ACK の3つのやりとりをして接続を作る手順。", "term.html?id=tcp-udp"],
+  ["ACK", "TCP で「ここまで受け取りました」と相手に知らせる合図。", "term.html?id=tcp-udp"],
+  ["再送", "届いたことが確かめられなかったデータを、もう一度送ること。", "term.html?id=tcp-udp"],
+  ["パケット", "ネットワークで運ぶために、小さく分けたデータのひとかたまり。"],
+  ["QUIC", "UDP の上で、確かめや再送、暗号化を自分で行う通信の約束ごと。HTTP/3 で使われる。", "term.html?id=tcp-udp"],
+  ["HTTP/3", "QUIC の上で動く、新しい版の HTTP。", "term.html?id=tcp-udp"],
+  ["コンピューター操作|computer use", "AI が画面を見て、クリックや入力をしてパソコンを操作する機能。", "topic.html?id=openai-skydive-computer-use"],
+  ["画面収録", "Mac で、アプリが画面の内容を見たり記録したりするための許可。"],
+  ["OSWorld", "AI がパソコンの作業をどれだけこなせるかを測るテスト(ベンチマーク)。"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

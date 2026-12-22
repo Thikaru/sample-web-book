@@ -97,7 +97,7 @@
 ## 低レイヤー・ネットワーク
 
 - [ ] IP アドレスとポート番号
-- [ ] TCP と UDP のちがい
+- [x] TCP と UDP のちがい
 - [ ] TLS のハンドシェイク
 - [ ] HTTP/2 と HTTP/3(QUIC)
 - [x] WebSocket

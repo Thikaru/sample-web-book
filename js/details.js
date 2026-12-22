@@ -859,4 +859,28 @@ input:user-invalid + .hint { display: block; }</code></pre>
 <p><code>element.matches(":user-invalid")</code> と書くと、その要素が今当てはまるかを <code>true</code> / <code>false</code> で返します。使えないブラウザでは、知らないセレクターとしてエラーになるので、見本では <code>try...catch</code> でかこんでいます。</p>
 <h4>対応しているブラウザ</h4>
 <p>MDN では Baseline の「Widely available」で、2023年11月から主なブラウザで使えるとされています。仕様は、HTML の仕様と Selectors Level 4(セレクターの仕様)に書かれています。</p>`,
+  "html-tabindex": `
+<h4>Tab キーで動く「順番」は、どう決まる?</h4>
+<p>Tab キーを押すと、ブラウザはフォーカスできる要素を順番にたどります。何も指定していなければ、その順番は HTML に書いた順番です。MDN によると、<code>&lt;a href&gt;</code>・<code>&lt;button&gt;</code>・<code>&lt;input&gt;</code>・<code>&lt;select&gt;</code>・<code>&lt;textarea&gt;</code> などは、もとから <code>tabindex="0"</code> と同じようにあつかわれます。なので、これらにわざわざ <code>tabindex="0"</code> を書く必要はありません。</p>
+<h4>3種類の値</h4>
+<ul>
+<li><strong>0</strong>: Tab で止まる。順番は HTML の書く順番どおり。</li>
+<li><strong>-1</strong>(マイナスの数): Tab では止まらない。でも JavaScript の <code>focus()</code> やクリックでフォーカスできる。マイナスなら -1 でなくても同じ働きですが、ふつうは -1 と書きます。</li>
+<li><strong>1 以上</strong>(最大 32767): 数の小さい順に、0 の要素より先に回ってくる。同じ数どうしは HTML の順番。</li>
+</ul>
+<h4>見本の「3. 正の数」で何が起きた?</h4>
+<p>「C(tabindex="1")」をクリックしてから Tab を押すと、となりの A ではなく、左の「B(tabindex="2")」へ動きます。もう一度押すと、こんどはいちばん上の button へ飛びます。Tab の順番は「1 → 2 → … → 0 の要素(HTML の順番)」なので、C(1)の次は B(2)、その次は 0 の要素の先頭、というわけです。見た目の順番とはまったくちがいます。</p>
+<p>見た目の順番と Tab の順番がずれると、キーボードで操作する人は、いまどこにいるのか分からなくなります。MDN は、正の数を使わず、HTML を正しい順番で書くように勧めています。CSS の flex の order などで見た目の順番だけを入れかえることも、同じ理由ですすめられていません。</p>
+<h4>-1 は「目を向けてほしい場所」に使う</h4>
+<p>フォームを送ってエラーになったとき、エラーメッセージを出すだけでは、スクリーンリーダーを使う人や、画面の別の場所を見ている人は気づかないことがあります。見本では、エラーの <code>div</code> に <code>tabindex="-1"</code> を付けておき、出すときに <code>error.focus()</code> でフォーカスを移しています。Tab の順番には入らないので、ふだんのキーボード操作のじゃまにはなりません。</p>
+<pre><code>&lt;div id="error" tabindex="-1" hidden&gt;メールアドレスが入っていません。&lt;/div&gt;
+
+error.hidden = false;
+error.focus();</code></pre>
+<h4>div をボタンにしない</h4>
+<p><code>&lt;div tabindex="0"&gt;</code> は Tab で止まるようになりますが、それだけです。MDN は、こうした要素はアクセシビリティツリー(スクリーンリーダーなどにわたされる、ページの部品の一覧)に「ボタン」として出てこないので、支援技術から操作できないと書いています。Enter キーやスペースキーで押せるようにするのも、自分で書かなければなりません。押せるものは <code>&lt;button&gt;</code>、移動するものは <code>&lt;a href&gt;</code> を使えば、こうしたことはブラウザがやってくれます。</p>
+<h4>JavaScript から読む・変える</h4>
+<p><code>element.tabIndex</code> で、いまの値が数で読めます。見本では <code>focusin</code> イベント(フォーカスが入るたびに起きて、親へ伝わるイベント)で、フォーカスが来た要素の <code>tabIndex</code> を表示しています。button には何も書いていないのに 0 と出るのは、もとからフォーカスできる要素だからです。</p>
+<h4>対応しているブラウザ</h4>
+<p>MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています。仕様は WHATWG の HTML Living Standard に書かれています。なお MDN は、<code>&lt;dialog&gt;</code> 要素には tabindex を付けないように、とも書いています。</p>`,
 };

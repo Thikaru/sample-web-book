@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 740" width="560" height="740"><defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker></defs><rect width="560" height="740" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="6" y="6" width="548" height="430" rx="14" fill="none" stroke="#e4dcef" stroke-width="2"/>
+<text x="280" y="28" font-size="14" font-weight="700" text-anchor="middle">A. TCP の例(先に接続を作ってから送る)</text>
+<rect x="20" y="40" width="150" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="95" y="65" font-size="14" font-weight="700" text-anchor="middle">クライアント</text>
+<rect x="390" y="40" width="150" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="465" y="65" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<path d="M95 80 L95 420" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M465 80 L465 420" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="280" y="96" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① SYN(SEQ=100)</text>
+<path d="M98 104 L458 104" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="138" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">② SYN+ACK(SEQ=300, ACK=101)</text>
+<path d="M462 146 L102 146" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="280" y="180" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">③ ACK(SEQ=101, ACK=301)</text>
+<path d="M98 188 L458 188" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<rect x="60" y="200" width="440" height="22" rx="6" fill="#f3f0f8" stroke="#9a90ad" stroke-width="1.5"/>
+<text x="280" y="216" font-size="12" font-weight="700" text-anchor="middle">接続ができた(①〜③がスリーウェイハンドシェイク)</text>
+<text x="280" y="244" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">④ データ1(セグメント)</text>
+<path d="M98 252 L458 252" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="284" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">⑤ ACK(データ1を受け取った)</text>
+<path d="M462 292 L102 292" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<text x="315" y="324" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">⑥ データ2 … とちゅうで失われた</text>
+<path d="M98 332 L190 332" stroke="#e85d9e" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<path d="M181 323 L199 341 M199 323 L181 341" stroke="#d64545" stroke-width="3.5"/>
+<text x="280" y="368" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">⑦ ACK が来ないので、データ2を再送</text>
+<path d="M98 376 L458 376" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="404" font-size="12.5" font-weight="700" text-anchor="middle" fill="#13786c">⑧ ACK(データ2を受け取った)</text>
+<path d="M462 412 L102 412" stroke="#1f9e8e" stroke-width="3" fill="none" marker-end="url(#gr)"/>
+<rect x="6" y="440" width="548" height="250" rx="14" fill="none" stroke="#e4dcef" stroke-width="2"/>
+<text x="280" y="462" font-size="14" font-weight="700" text-anchor="middle">B. UDP の例(接続を作らずに、すぐ送る)</text>
+<rect x="20" y="474" width="150" height="40" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2.5"/>
+<text x="95" y="499" font-size="14" font-weight="700" text-anchor="middle">クライアント</text>
+<rect x="390" y="474" width="150" height="40" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2.5"/>
+<text x="465" y="499" font-size="14" font-weight="700" text-anchor="middle">サーバー</text>
+<path d="M95 514 L95 640" stroke="#c99a06" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M465 514 L465 640" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="280" y="532" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">① データグラム1</text>
+<path d="M98 540 L458 540" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="325" y="572" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">② データグラム2 … とちゅうで失われた</text>
+<path d="M98 580 L190 580" stroke="#e85d9e" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<path d="M181 571 L199 589 M199 571 L181 589" stroke="#d64545" stroke-width="3.5"/>
+<text x="280" y="612" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c23a7d">③ データグラム3</text>
+<path d="M98 620 L458 620" stroke="#e85d9e" stroke-width="3" fill="none" marker-end="url(#pk)"/>
+<text x="280" y="660" font-size="11.5" font-weight="700" text-anchor="middle">ACK も再送もない。2 が届かなかったことを、UDP は知らせない</text>
+<text x="280" y="678" font-size="11" font-weight="400" text-anchor="middle">(送り直すかどうかは、UDP を使うアプリが自分で決める)</text>
+<text x="280" y="710" font-size="11" font-weight="400" text-anchor="middle" fill="#6a5f80">どちらも1つの例。IP より下の層、TCP の接続の終わり(FIN)、</text>
+<text x="280" y="726" font-size="11" font-weight="400" text-anchor="middle" fill="#6a5f80">データの SEQ・ACK の番号、ポート番号は省略。①〜③の番号は RFC 9293 の例と同じ</text>
+</g>
+</svg>

@@ -13770,6 +13770,123 @@ form.addEventListener("submit", (event) => {
 
 update();`,
   },
+  {
+    id: "html-tabindex",
+    title: "tabindex — Tab キーで止まる場所と順番を決める",
+    category: "HTML",
+    level: "基礎",
+    difficulty: 2,
+    date: "2026-12-22",
+    summary:
+      "tabindex 属性は、Tab キーでフォーカスが止まるかどうかを決めます。使うのは 0 と -1 だけ、正の数は使わない、が基本です。",
+    description:
+      "マウスを使わずにキーボードだけでページを操作する人は、Tab キーで「次のボタン」「次の入力欄」へフォーカス(いま操作の対象になっている場所)を動かします。button・input・href のある a などは、何も書かなくても Tab で止まります。tabindex は、その止まり方を変える HTML のグローバル属性(どの要素にも付けられる属性)です。tabindex=\"0\" を付けると、ふつうは止まらない要素も、HTML に書いた順番どおりに Tab で止まるようになります。tabindex=\"-1\" を付けると Tab では止まりませんが、JavaScript の focus() やクリックではフォーカスできます。エラーメッセージへ目を向けてもらいたいときなどに使います。1 以上の正の数(最大 32767)を付けると、その要素が数の小さい順に先に回ってきますが、ページ全体の順番がくずれるので、MDN は使わないように勧めています。また MDN は、div をボタンのように見せて tabindex=\"0\" を付けるだけでは、支援技術(スクリーンリーダーなど)から操作できないとも書いています。ボタンなら button を使うのが先です。MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています。",
+    points: [
+      "button・input・href のある a などは、tabindex を書かなくても Tab で止まる(tabindex=\"0\" と同じあつかい)",
+      "tabindex=\"0\" は「HTML の順番どおりに Tab で止まる」。tabindex=\"-1\" は「Tab では止まらないが、focus() でフォーカスできる」",
+      "正の数は、ページ全体の順番を変えてしまうので使わない。順番は HTML の書く順番で整える",
+      "div に tabindex=\"0\" を付けても、ボタンにはならない。押せるものは button で作る",
+      "JavaScript からは element.tabIndex で値を読める",
+    ],
+    html: `<p class="tip">この見本の中をクリックしてから、<kbd>Tab</kbd> キーを何度か押してみよう(もどるときは <kbd>Shift</kbd> + <kbd>Tab</kbd>)。</p>
+
+<h3>1. 0 と「書かない」</h3>
+<div class="row">
+  <button type="button">button(もとから止まる)</button>
+  <div class="box" tabindex="0">div + tabindex="0"</div>
+  <div class="box plain">div(tabindex なし)</div>
+  <a href="#">a(href あり)</a>
+</div>
+
+<h3>2. -1 — Tab では止まらないが、JS で focus() できる</h3>
+<button type="button" id="send">送信する(わざとエラーにする)</button>
+<div id="error" class="error" tabindex="-1" hidden>メールアドレスが入っていません。</div>
+
+<h3>3. 正の数(まねしない例)</h3>
+<p class="tip">C をクリックしてから Tab を押すと、どこへ動く?</p>
+<div class="row bad">
+  <button type="button">A(なし)</button>
+  <button type="button" tabindex="2">B(tabindex="2")</button>
+  <button type="button" tabindex="1">C(tabindex="1")</button>
+</div>
+
+<p class="now">いまのフォーカス: <output id="now">(まだなし)</output></p>
+<ol id="order"></ol>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 12px 16px;
+  line-height: 1.6;
+  color: #3b3350;
+}
+h3 { font-size: 15px; margin: 18px 0 8px; }
+.tip { background: #fff3c4; padding: 8px 12px; border-radius: 10px; }
+kbd {
+  border: 1px solid #b9b0c9;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 0.9em;
+  background: #fff;
+}
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .box, a {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+button { border: 2px solid #8464e8; background: #f1ecff; cursor: pointer; }
+.box { border: 2px dashed #1f9e8e; background: #e3f8f4; }
+.box.plain { border-color: #b9b0c9; background: #f5f3f8; color: #7a7090; }
+a { color: #c23a7d; }
+.bad button { border-color: #d64545; background: #ffecec; }
+.error {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 5px solid #d64545;
+  background: #ffecec;
+  border-radius: 6px;
+}
+
+/* キーボードでフォーカスしたときに、はっきり見せる */
+:focus-visible {
+  outline: 3px solid #e85d9e;
+  outline-offset: 3px;
+}
+.error:focus { outline: 3px solid #d64545; outline-offset: 3px; }
+
+.now { margin-top: 18px; font-weight: bold; }
+#order { font-size: 13px; color: #5d5470; padding-left: 1.6em; }`,
+    js: `const now = document.getElementById("now");
+const order = document.getElementById("order");
+const send = document.getElementById("send");
+const error = document.getElementById("error");
+
+// focusin は、ページの中のどこかにフォーカスが入るたびに起きる
+document.addEventListener("focusin", (event) => {
+  const el = event.target;
+  const name = el.textContent.trim().slice(0, 24);
+  // tabIndex プロパティで、その要素のいまの値がわかる
+  now.textContent = \`\${name}(tabIndex = \${el.tabIndex})\`;
+
+  const item = document.createElement("li");
+  item.textContent = name;
+  order.append(item);
+  // 記録は新しい8件だけ残す
+  while (order.children.length > 8) order.firstElementChild.remove();
+});
+
+// -1 の要素は、Tab では止まらないが focus() でフォーカスを移せる
+send.addEventListener("click", () => {
+  error.hidden = false;
+  error.focus();
+});
+
+// a(href="#")を押しても、ページの先頭へ飛ばないようにする
+document.querySelector("a").addEventListener("click", (event) => {
+  event.preventDefault();
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

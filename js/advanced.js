@@ -455,4 +455,21 @@ const ADVANCED = {
     combos: [["fetch API で JSON を取りに行く", "sample.html?id=js-fetch-api"], ["curl で API の返事を確かめる", "term.html?id=curl"], ["CORS のしくみ", "term.html?id=cors"], ["XSS を防ぐ", "term.html?id=xss"]],
     field: ["記事を書く人は CMS の管理画面、画面を作る人はフロントエンド、と分けて開発する形で使われることが多い", "Web サイトとアプリで同じお知らせを出すために、中身を1か所で管理する目的で選ばれることが多い"],
   },
+  "sample:html-tabindex": {
+    whatIf: [["tabindex=\"-1\" の要素をクリックしたら?", "MDN によると、クリックでもフォーカスできます。Tab の順番に入らないだけです。"], ["button に tabindex=\"-1\" を付けたら?", "Tab では止まらなくなります。キーボードだけで使う人がそのボタンを押せなくなるので、見えていて押せるボタンには付けません。"], ["hidden や display: none の要素に tabindex=\"0\" を付けたら?", "見えていない要素には、Tab で止まりません。見本のエラーメッセージも、hidden を外してから focus() しています。"]],
+    stumbles: [["focus() を呼んだのに、フォーカスが移らない", "div などのふつうの要素は、そのままではフォーカスできません。tabindex=\"-1\" を付けてから focus() を呼びます。要素が hidden のままになっていないかも確かめます。"], ["Tab の順番が、見た目とちがう", "どこかに tabindex=\"1\" などの正の数がないか探します。CSS の order や position で、見た目の順番だけを入れかえていないかも確かめます。"], ["div のボタンに tabindex=\"0\" を付けたのに、Enter で押せない", "tabindex はフォーカスできるようにするだけです。button 要素に作り直すと、Enter やスペースでも押せるようになります。"]],
+    combos: [["キーボードの操作を JavaScript で受け取る", "sample.html?id=js-keyboard-events"], [":focus-visible で、フォーカスの線を見やすくする", "sample.html?id=css-focus-visible"], ["inert で、ある範囲をまとめて操作できなくする", "sample.html?id=html-inert-attribute"], ["dialog で、フォーカスの移動をブラウザに任せる", "sample.html?id=html-dialog-modal"]],
+    field: ["押せる部品は button、移動するものは a で作り、tabindex は 0 と -1 だけを使う、という決まりにしているチームが多い", "公開の前に、マウスを使わず Tab キーだけでページを一通り操作して確かめる方法が、広く行われている"],
+  },
+  "term:tcp-udp": {
+    whatIf: [["UDP で送ったデータが、順番を入れかえて届いたら?", "UDP は並べ直しません。アプリが番号を付けて送り、受け取った側で並べ直すなど、必要なら自分で作ります。"], ["TCP で、相手がずっと返事をしなかったら?", "RFC 9293 では、再送をくり返して決まった回数や時間を超えると、接続をあきらめて閉じるように決めています。"], ["HTTP/3 を使えば、TCP はいらなくなる?", "HTTP/3 は QUIC を通して UDP を使いますが、HTTP/3 が使えない相手や経路では、TCP の上の HTTP/1.1 や HTTP/2 も使われます。"]],
+    stumbles: [["「UDP は信頼できないから使わない」と考えてしまう", "UDP は、確かめや再送を自分でしない、というだけです。QUIC のように、UDP の上に必要なしくみを作って使うこともできます。"], ["ポート番号が合っているのにつながらない", "TCP の 443 番と UDP の 443 番は、別のものとしてあつかわれます。ファイアウォールなどで、どちらを開けているかを確かめます。"]],
+    combos: [["TCP の上で、つながったままやりとりする WebSocket", "term.html?id=websocket"], ["TCP の上で動く HTTP と HTTPS", "term.html?id=http-https"], ["名前から IP アドレスを調べる DNS", "term.html?id=dns"], ["curl -v で、接続のようすを見る", "term.html?id=curl"]],
+    field: ["サーバーにつながらないときは、「TCP の接続ができているか」「TLS が通ったか」「HTTP の返事が来たか」と、下の段から順に確かめるのが一般的"],
+  },
+  "topic:openai-skydive-computer-use": {
+    whatIf: [["AI が操作している最中に、まちがいに気づいたら?", "画面の Stop ボタンを押すか、Mac では Esc を1秒以内に2回押して止めます。文字の入力中は Stop ボタンを使います。"], ["画面を見せたくないアプリがあるときは?", "Skydive を閉じてから、そのアプリを使います。Mac では、システム設定の「プライバシーとセキュリティ」で、画面収録とアクセシビリティの許可をいつでも外せます。"]],
+    stumbles: [["サイドバーに Skydive が出てこない", "ヘルプセンターによると、プランや席、地域の条件を確かめ、ChatGPT を最新にしてから起動し直します。"], ["Mac でクリックや入力をしてくれない", "画面収録とは別に、アクセシビリティの許可が必要です。一覧に無いときは、アイコンを一覧にドラッグしてから有効にします。"]],
+    combos: [["キーボードだけで操作できるページにする tabindex", "sample.html?id=html-tabindex"], ["押せる部品は button で作る", "sample.html?id=html-button-type"]],
+  },
 };
