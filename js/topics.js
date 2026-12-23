@@ -1058,6 +1058,70 @@ const TOPICS = [
     ],
     checked: "2026-12-22",
     samples: ["html-tabindex", "html-button-type"],
+  },  {
+    id: "web-install-api-chrome-edge-158",
+    title: "Chrome と Edge 158 の「Web Install API」— ページのボタンから、Web アプリをインストールできるように",
+    category: "Web・ブラウザ",
+    difficulty: 2,
+    date: "2026-12-24",
+    happened: "2026-11",
+    summary:
+      "Chrome と Microsoft Edge のバージョン158から、ページに置いたボタンや JavaScript から、Web アプリをインストールしてもらえる「Web Install API」が使えるようになりました。別のサイトのアプリを入れることもできます。どんなしくみで、勝手にインストールされないように守っているのかを見ていきます。",
+    lead:
+      "Chrome 158 が2026年11月に安定版になり、その中に「Web Install API」が入りました。2026年12月10日には Microsoft Edge のチームが公式ブログで、Edge と Chrome の158以降で、Windows・macOS・Linux・ChromeOS で使えるようになったと紹介しています。Edge と Chrome のチームが、両方のブラウザのもとになっている Chromium(クロミウム。Chrome や Edge の土台になっている、オープンソースのブラウザ)にいっしょに作りこんだものです。Web Install API には2つの入り口があります。HTML に <install></install> と書くだけでインストールのボタンになる <install> 要素と、自分で作ったボタンから呼ぶ navigator.install() という JavaScript の関数です。",
+    sections: [
+      [
+        "そもそも「Web アプリをインストールする」とは?",
+        "Web サイトの中には、PWA(Progressive Web App。インストールすると、ふつうのアプリのように自分のウィンドウで開ける Web サイト)として作られているものがあります。インストールすると、Windows ならスタートメニューやタスクバーにアイコンが出て、ブラウザのタブではなく、専用のウィンドウで開きます。Edge のブログによると、それでも中で動かしているのはブラウザなので、Web のプライバシーやセキュリティの守りはそのまま働きます。",
+        "どんなアプリなのか(名前・アイコン・最初に開く URL など)は、Web アプリマニフェスト(アプリの情報を書いた JSON のファイル)に書きます。",
+      ],
+      [
+        "なぜ新しいしくみが必要だったの?",
+        "これまで、PWA をインストールする入り口は、ブラウザのメニューやアドレスバーの小さなアイコンなど、ブラウザごとにちがう場所にあって、見つけにくいものでした。Web Install API の説明書(explainer)は、このことを問題の1つにあげています。",
+        "サイトの側から「インストールしませんか」と出すには、beforeinstallprompt というイベントを使う方法がありました。でも説明書によると、このイベントで入れられるのは、いま開いているアプリだけです。たとえば、いろいろなサイトのアプリを集めた「アプリのカタログ」のページから、ほかのサイトのアプリを入れることはできませんでした。また、HTML だけで書ける、決まったインストールのボタンもありませんでした。",
+      ],
+      [
+        "何ができるようになる?",
+        "1つ目は、自分のアプリのインストールです。Edge のブログによると、同じサイトのアプリなら <install></install> と書くだけで、ブラウザが用意したインストールのボタンが出ます。見た目のおおもとはブラウザが決めますが、ある程度は自分のサイトに合わせて変えられます。自分でデザインしたボタンを使いたいときは、押されたときに navigator.install() を呼びます。",
+        "2つ目は、ほかのサイトのアプリのインストールです。<install> 要素の manifest 属性や、navigator.install({ manifest: \"マニフェストの URL\" }) のように、入れたいアプリのマニフェストの URL をわたします。Edge のブログは、アプリストアのようなカタログのページで、ページを離れずにアプリを入れられる例を紹介しています。",
+        "ただし、MDN の <install> 要素のページでは、この機能は「実験的」で、Baseline ではない(広く使われている一部のブラウザでは動かない)とされています。いまのところ、Chromium をもとにしたブラウザの機能だと考えておきましょう。",
+      ],
+      [
+        "どんな技術が使われている?",
+        "中心になるのは、Web アプリマニフェストの id です。id は、アプリを見分けるための名前です。説明書によると、id が書かれていないときは、かわりに start_url(最初に開く URL)が使われます。すると、start_url を変えただけで「別のアプリ」とみなされてしまいます。説明書は、2024年の時点で id を書いていた Web アプリは約4%しかなかった、と書いています。",
+        "そこで navigator.install() を引数なしで呼んで自分のアプリを入れるときは、マニフェストに id が必要です。ほかのサイトのアプリを入れるときは、manifest の URL に加えて manifestId もわたせます。マニフェストに id が書かれていれば、manifestId は省けます。",
+        "<install> 要素は、位置情報を使うための <geolocation> などと同じ「パーミッション要素」(ブラウザが見た目と動きを管理する、許可のためのボタン)の決まりにそって作られています。仕様は WICG(新しい Web の機能を話し合って育てる W3C のグループ)で書かれていて、説明書では、W3C の WebApps ワーキンググループで標準にすることを目指している、とされています。",
+      ],
+      [
+        "しくみをもう少しくわしく — 勝手にインストールされないために",
+        "ページが好きなときに「インストールして」と出せると、広告のポップアップのように使う人をこまらせることができてしまいます。そこで説明書では、navigator.install() は、使う人がクリックなどの操作をした直後(ユーザーアクティベーション)でないと動かず、NotAllowedError というエラーで断られる、と決めています。",
+        "navigator.install() は Promise(あとで結果が出る約束)を返します。インストールできれば成功し、使う人が取りやめたときは AbortError、マニフェストが読めない・形がおかしい・id が合わないときは DataError で失敗します。また、sandbox の付いた iframe や、ほかのオリジンの iframe の中からは使えません。",
+        "ほかのオリジンのアプリを入れるときは、「インストール」という新しい許可が必要です。Edge のブログによると、navigator.install() は使う人の許可の対象で、<install> のボタンは許可を求める画面を出しません。説明書によると、使う人が許可を断ると、そのオリジンからの navigator.install() は、そのあとずっと取りやめになります。",
+        "プライバシーのための決まりもあります。説明書によると、マニフェストを読みに行くときは Cookie を送りません。プライベートブラウズ(シークレットモードなど)では使えず、インストールされたアプリが、インストールさせたサイトの許可を引きつぐこともありません。会社などでは、WebAppInstallByUserEnabled というポリシーで、使う人によるインストールそのものを止められます。Chrome Status には、web-app-installation という Permissions Policy で、オリジンや iframe ごとに使えるかどうかを決められる、とも書かれています。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "使う人は、「インストール」のボタンを押しても、ブラウザの確かめの画面が出てから入ることを覚えておきましょう。知らないサイトが、ほかのアプリを入れる許可を求めてきたら、すぐに許可しないことが大切です。",
+        "PWA を作っている人は、まずマニフェストに id を書いておきましょう。Web Install API を使わなくても、アプリを見分けるための大事な情報です。navigator.install() を使うときは、if (\"install\" in navigator) のように、使えるブラウザかどうかを確かめてから呼び、使えないブラウザには、いままでどおりの説明やリンクを出します。Edge のブログには、ほかのサイトのアプリを入れる <install> の中に、ふつうのリンクを入れておく書き方も紹介されています。",
+      ],
+    ],
+    points: [
+      "Chrome と Edge の158から、Web Install API(<install> 要素と navigator.install())が使える。Windows・macOS・Linux・ChromeOS が対象",
+      "ページのボタンから、自分のアプリだけでなく、ほかのサイトの Web アプリもインストールしてもらえる",
+      "navigator.install() は、クリックなどの操作の直後でないと NotAllowedError になる。ほかのオリジンのアプリには、使う人の許可がいる",
+      "自分のアプリを入れるには、Web アプリマニフェストに id が必要",
+      "MDN では実験的な機能で、Baseline ではない。使えるかを確かめてから呼ぶ",
+    ],
+    sources: [
+      { title: "Making the web a better place to discover and install apps(Microsoft Edge Blog)", url: "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/", kind: "公式" },
+      { title: "Web Install API(explainer・説明書)", url: "https://microsoftedge.github.io/MSEdgeExplainers/WebInstall/explainer.html", kind: "公式" },
+      { title: "Chrome 158 Release Notes(Chrome Platform Status)", url: "https://chromestatus.com/release-notes/158", kind: "公式" },
+      { title: "HTMLInstallElement(MDN)", url: "https://developer.mozilla.org/docs/Web/API/HTMLInstallElement", kind: "公式" },
+      { title: "New to the web platform in November(web.dev)", url: "https://web.dev/blog/web-platform-11-2026", kind: "公式" },
+    ],
+    checked: "2026-12-24",
+    terms: ["api", "cors"],
+    samples: ["html-button-type", "js-promise-combinators"],
   },
 ];
 

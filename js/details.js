@@ -883,4 +883,36 @@ error.focus();</code></pre>
 <p><code>element.tabIndex</code> で、いまの値が数で読めます。見本では <code>focusin</code> イベント(フォーカスが入るたびに起きて、親へ伝わるイベント)で、フォーカスが来た要素の <code>tabIndex</code> を表示しています。button には何も書いていないのに 0 と出るのは、もとからフォーカスできる要素だからです。</p>
 <h4>対応しているブラウザ</h4>
 <p>MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています。仕様は WHATWG の HTML Living Standard に書かれています。なお MDN は、<code>&lt;dialog&gt;</code> 要素には tabindex を付けないように、とも書いています。</p>`,
+  "js-formdata": `
+<h4>FormData は「送信されるはずの中身」を作る</h4>
+<p>フォームの送信ボタンを押すと、ブラウザは入力欄の <code>name</code> と値の組を集めて、サーバーへ送ります。<code>new FormData(form)</code> は、その「集める」ところだけを JavaScript で行うしくみです。なので、どの部品が入るかは、ふつうの送信と同じルールで決まります。</p>
+<ul>
+<li><strong>name が無い部品は入らない。</strong>見本の「メモ」は値があっても入りません。</li>
+<li><strong>disabled の部品は入らない。</strong>見本の「会員番号」は <code>has("member")</code> が <code>false</code> になります。</li>
+<li><strong>チェックの入っていないチェックボックスは入らない。</strong>MDN によると、name も値も送られません。「お知らせ」のチェックを外すと、<code>news</code> の行が消えます。</li>
+<li><strong>value の無いチェックボックスの値は "on"。</strong>見本の <code>news = on</code> がそれです。</li>
+<li><strong>radio は、選ばれている1つだけが入る。</strong></li>
+</ul>
+<h4>同じ name が何回も出てくる</h4>
+<p>「興味のあること」のように、同じ <code>name</code> のチェックボックスを2つチェックすると、<code>interest = game</code> と <code>interest = design</code> の2組が入ります。FormData は、同じ名前の組をいくつでも持てるからです。</p>
+<ul>
+<li><code>get("interest")</code>: 最初の1つ(<code>"game"</code>)だけ</li>
+<li><code>getAll("interest")</code>: すべてを配列で(<code>["game", "design"]</code>)</li>
+</ul>
+<p>これを <code>Object.fromEntries(data)</code> でふつうのオブジェクトにすると、オブジェクトは同じキーを1つしか持てないので、あとから来た <code>"design"</code> だけが残ります。見本の③で確かめてみましょう。同じ name を複数使うフォームでは、<code>getAll()</code> を使います。</p>
+<h4>押されたボタンも入れる</h4>
+<p>送信ボタンが2つあるとき、サーバーは「どちらが押されたか」を知りたいことがあります。ふつうの送信では、押されたボタンに <code>name</code> があれば、その組も送られます。<code>new FormData(form, event.submitter)</code> と2つ目に押されたボタンをわたすと、同じように <code>intent=send</code> などが入ります。MDN によると、わたすボタンは、そのフォームの送信ボタンでなければなりません。送信ボタンでないものをわたすと <code>TypeError</code>、ほかのフォームのボタンなら <code>NotFoundError</code> になります。</p>
+<h4>そのまま fetch() で送れる</h4>
+<pre><code>form.addEventListener("submit", async (event) =&gt; {
+  event.preventDefault();
+  const res = await fetch("/api/entry", {
+    method: "POST",
+    body: new FormData(form, event.submitter),
+  });
+});</code></pre>
+<p>FormData を <code>body</code> にわたすと、フォームの <code>enctype</code> を <code>multipart/form-data</code>(文字やファイルを、区切りの印で分けてまとめて送る形)にしたときと同じ形で送られます。<code>&lt;input type="file"&gt;</code> で選んだファイルも、そのまま入ります。MDN は、このとき Content-Type ヘッダーは自動で付くので、自分で設定しなくてよい、と書いています。</p>
+<h4>文字だけなら URLSearchParams に</h4>
+<p><code>new URLSearchParams(data)</code> にわたすと、<code>name=クロウル&amp;course=html&amp;…</code> のような、GET の送信と同じ形の文字になります(日本語などは、URL で使える形に変換されます)。検索フォームの中身を URL に付けたいときに便利です。ファイルを入れている場合は、この形では送れません。</p>
+<h4>対応しているブラウザ</h4>
+<p>MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています。Web Worker(ページの裏で動く別の JavaScript)の中でも使えます。</p>`,
 };

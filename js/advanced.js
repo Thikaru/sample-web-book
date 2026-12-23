@@ -471,5 +471,21 @@ const ADVANCED = {
     whatIf: [["AI が操作している最中に、まちがいに気づいたら?", "画面の Stop ボタンを押すか、Mac では Esc を1秒以内に2回押して止めます。文字の入力中は Stop ボタンを使います。"], ["画面を見せたくないアプリがあるときは?", "Skydive を閉じてから、そのアプリを使います。Mac では、システム設定の「プライバシーとセキュリティ」で、画面収録とアクセシビリティの許可をいつでも外せます。"]],
     stumbles: [["サイドバーに Skydive が出てこない", "ヘルプセンターによると、プランや席、地域の条件を確かめ、ChatGPT を最新にしてから起動し直します。"], ["Mac でクリックや入力をしてくれない", "画面収録とは別に、アクセシビリティの許可が必要です。一覧に無いときは、アイコンを一覧にドラッグしてから有効にします。"]],
     combos: [["キーボードだけで操作できるページにする tabindex", "sample.html?id=html-tabindex"], ["押せる部品は button で作る", "sample.html?id=html-button-type"]],
+  },  "sample:js-formdata": {
+    whatIf: [["readonly の入力欄は入る?", "入ります。MDN によると、送信されないのは disabled の部品です。readonly は、値を変えられないだけで、送信には入ります。"], ["チェックを外したチェックボックスも「false」として送りたいときは?", "HTML だけでは、チェックの外れた状態を送る書き方はありません。サーバー側で「name が無ければ false」とあつかうか、送る前に data.set(\"news\", \"off\") のように自分で足します。"], ["フォームを使わずに FormData を作れる?", "new FormData() で空のものを作り、append(\"name\", \"値\") で足していけます。ファイル(Blob や File)も足せます。"]],
+    stumbles: [["値が入ってこない", "input に name 属性が付いているかを確かめます。id だけでは入りません。"], ["fetch で送ったら、サーバーが中身を読めない", "headers に Content-Type を自分で書いていないかを確かめます。FormData を body にわたすときは、ブラウザが自動で付けます。"], ["同じ name の値が1つしか取れない", "get() は最初の1つだけを返します。すべてほしいときは getAll() を使います。Object.fromEntries() でも、最後の1つしか残りません。"]],
+    combos: [["fetch() と組み合わせて、ページを読みなおさずに送る", "sample.html?id=js-fetch-api"], ["送信ボタンの種類と event.submitter", "sample.html?id=html-button-type"], ["URLSearchParams で、検索の条件を URL に入れる", "sample.html?id=js-url-searchparams"], ["送る前に、入力をチェックする", "sample.html?id=js-form-validation"]],
+    field: ["フォームの submit イベントで preventDefault() し、new FormData(form) を fetch() で送る書き方は、お問い合わせフォームなどで広く使われている", "ファイルのような文字でないデータを送るときは、multipart/form-data の形で送る(MDN の Learn より)。FormData を使えば、この形を自分で組み立てなくてよい"],
+  },
+  "term:csp": {
+    whatIf: [["CSP を付けたら、自分のサイトのボタンが動かなくなった", "onclick=\"...\" のように、HTML の属性に書いた処理は止まります。addEventListener() に書きかえるか、まず Report-Only で、どこが止まるかを調べます。"], ["Content-Security-Policy と Report-Only の両方を送ったら?", "MDN によると、両方とも働きます。本番のルールで止めながら、ためしたい新しいルールは Report-Only で報告だけ受け取る、という使い方ができます。"], ["CSP があれば、入力の文字をそのまま innerHTML に入れてもよい?", "いいえ。CSP はもう1枚の守りです。文字は textContent などで、文字として表示するのが基本です。"]],
+    stumbles: [["nonce をつけたのに、スクリプトが止まる", "ヘッダーの nonce と、script の nonce 属性の値が同じかを確かめます。MDN は、共有のキャッシュが同じ nonce の返事を使い回さないように、Cache-Control: private を付ける例を示しています。"], ["'unsafe-inline' を書いたのに、直接書いたスクリプトが動かない", "nonce か hash を書いていると、ブラウザは 'unsafe-inline' を無視します。nonce か hash で許します。"]],
+    combos: [["CSP が守る相手、XSS", "term.html?id=xss"], ["Cookie の HttpOnly と組み合わせて、Cookie を盗まれにくくする", "term.html?id=cookie-security"], ["iframe の sandbox と組み合わせて、埋めこんだページの力を弱める", "sample.html?id=html-iframe-sandbox"], ["onclick のかわりに addEventListener を使う", "sample.html?id=js-event-delegation"]],
+    field: ["いきなり止めずに、Report-Only で報告を集めてから本番のヘッダーに切りかえる進め方がよく使われる"],
+  },
+  "topic:web-install-api-chrome-edge-158": {
+    whatIf: [["Web Install API が使えないブラウザでは?", "navigator.install が無いので、呼ぶとエラーになります。\"install\" in navigator で確かめ、使えないときは、ブラウザのメニューからのインストールのしかたなどを案内します。"], ["ページを開いたとたんに navigator.install() を呼んだら?", "クリックなどの操作の直後ではないので、NotAllowedError で断られます。"]],
+    stumbles: [["DataError になる", "マニフェストの URL が正しいか、JSON の形がおかしくないか、マニフェストに id があるか(無いときは manifestId をわたしているか)を確かめます。"]],
+    combos: [["押せる部品は button で作り、その click で navigator.install() を呼ぶ", "sample.html?id=html-button-type"], ["Promise の成功と失敗を try...catch で受け取る", "sample.html?id=js-try-catch-error"]],
   },
 };

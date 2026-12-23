@@ -437,6 +437,19 @@ const GLOSSARY = [
   ["コンピューター操作|computer use", "AI が画面を見て、クリックや入力をしてパソコンを操作する機能。", "topic.html?id=openai-skydive-computer-use"],
   ["画面収録", "Mac で、アプリが画面の内容を見たり記録したりするための許可。"],
   ["OSWorld", "AI がパソコンの作業をどれだけこなせるかを測るテスト(ベンチマーク)。"],
+  ["FormData", "フォームの中身を、name と値の組の一覧として取り出す JavaScript のしくみ。", "sample.html?id=js-formdata"],
+  ["multipart/form-data", "文字やファイルを、区切りの印で分けてまとめて送る、フォームの送り方の形。", "sample.html?id=js-formdata"],
+  ["URLSearchParams", "「name=値&…」の形の、URL の ? のあとの部分をあつかう JavaScript のしくみ。", "sample.html?id=js-url-searchparams"],
+  ["Content-Security-Policy-Report-Only|Content-Security-Policy", "CSP のルールをブラウザに伝えるレスポンスヘッダー。Report-Only は止めずに報告だけする。", "term.html?id=csp"],
+  ["nonce|ノンス", "返事のたびに作り直す、使い捨てのでたらめな値。CSP で「サイトが書いたスクリプト」の印に使う。", "term.html?id=csp"],
+  ["strict CSP", "許可するサイトを並べるかわりに、nonce か hash でスクリプトを許す、厳しい CSP の書き方。", "term.html?id=csp"],
+  ["クリックジャッキング", "見えない枠に別のページを重ね、知らないうちにボタンを押させる攻撃。", "term.html?id=csp"],
+  ["HSTS", "「このサイトは必ず https で開いて」とブラウザに覚えてもらうしくみ。"],
+  ["PWA|Progressive Web App", "インストールすると、ふつうのアプリのように自分のウィンドウで開ける Web サイト。", "topic.html?id=web-install-api-chrome-edge-158"],
+  ["Web アプリマニフェスト", "Web アプリの名前・アイコン・最初に開く URL などを書いた JSON のファイル。", "topic.html?id=web-install-api-chrome-edge-158"],
+  ["Web Install API", "ページのボタンや JavaScript から、Web アプリをインストールしてもらうしくみ。", "topic.html?id=web-install-api-chrome-edge-158"],
+  ["ユーザーアクティベーション", "使う人がクリックやキー入力をした直後の状態。強い機能はこのときだけ使える。"],
+  ["Chromium|クロミウム", "Chrome や Edge の土台になっている、オープンソースのブラウザ。"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(

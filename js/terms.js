@@ -1248,6 +1248,42 @@ UDP のヘッダー(8 バイト。RFC 768 より)
   長さ(16ビット)          … ヘッダーとデータを合わせたバイト数
   チェックサム(16ビット)`,
     related: ["http-https", "dns", "websocket", "curl"],
+  },  {
+    id: "csp",
+    difficulty: 3,
+    term: "CSP(コンテンツセキュリティポリシー)",
+    reading: "シーエスピー / Content Security Policy / Content-Security-Policy ヘッダー",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-24",
+    summary: "サイトがブラウザに「このページでは、ここから来たスクリプトや画像だけを使ってよい」と伝えるルール。悪いスクリプトがまぎれこんでも、ブラウザが動かさないようにして、XSS の被害を小さくする。",
+    description:
+      "XSS(クロスサイトスクリプティング。ページに悪いスクリプトを入れられてしまう攻撃)を防ぐ基本は、入力された文字を、文字として正しく表示することです。でも、どこか1か所でもまちがえると、悪いスクリプトが動いてしまいます。CSP は、そうなったときの「もう1枚の守り」です。サーバーはページを返すときに、Content-Security-Policy というレスポンスヘッダー(返事に付ける追加の情報)で、「スクリプトはこのサイトのものだけ」「画像はこのサイトと example.com からだけ」といったルールを伝えます。ブラウザはページを読みながら、ルールに合わないスクリプトや画像の読みこみを止めます。MDN によると、script-src や default-src を書くと、HTML の中に直接書いたスクリプト、onclick のような属性に書いた処理、javascript: で始まる URL、eval() なども、許可しないかぎり動かなくなります。MDN が勧めているのは、許可するサイトを並べる書き方より、nonce(ノンス。返事のたびに作り直す、使い捨てのでたらめな値)か hash(スクリプトの中身から計算した値)で「このスクリプトはサイトが書いたもの」と示す、strict CSP(厳しい CSP)という書き方です。CSP はほかに、ほかのサイトに枠で埋めこまれるのを止める(frame-ancestors)、http の読みこみを https に切りかえる(upgrade-insecure-requests)、といったことにも使えます。いきなり止めるのがこわいときは、Content-Security-Policy-Report-Only ヘッダーで、止めずに「ルール違反があった」という報告だけを受け取れます。",
+    points: [
+      "CSP は、XSS を防ぐ「もう1枚の守り」。文字を正しく表示する、などの基本の守りのかわりにはならない",
+      "ふつうは Content-Security-Policy レスポンスヘッダーで送る。<meta http-equiv> でも書けるが、使えない機能がある",
+      "default-src は、script-src・img-src などを書いていない種類の読みこみに使われる「ひかえ」のルール",
+      "script-src を書くと、HTML に直接書いたスクリプト・onclick などの属性・eval() も止まる。'unsafe-inline' で許すと、CSP の意味が大きくへる",
+      "おすすめは nonce か hash を使う strict CSP。nonce は返事のたびに、予想できない新しい値にする",
+      "まずは Content-Security-Policy-Report-Only で、止めずに報告だけ受け取って確かめる",
+    ],
+    example: `strict CSP の例(MDN の例をもとにしたもの。nonce の値はレスポンスごとに作り直す)
+Content-Security-Policy:
+  script-src 'nonce-r4nd0m';
+  object-src 'none';
+  base-uri 'none';
+
+<script nonce="r4nd0m" src="/app.js"></script>   ← nonce が合うので動く
+<script>alert(1)</script>                         ← nonce が無いので止まる
+
+ほかのサイトの枠(iframe)に埋めこまれないようにする
+Content-Security-Policy: frame-ancestors 'none'
+
+止めずに、違反の報告だけを受け取る(試すとき)
+Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports"
+Content-Security-Policy-Report-Only: default-src 'self'; report-to csp-endpoint`,
+    related: ["xss", "http-https", "cookie-security", "cors", "secrets"],
+    samples: ["html-iframe-sandbox", "js-event-delegation"],
   },
 ];
 

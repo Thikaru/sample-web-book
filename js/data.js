@@ -13887,6 +13887,128 @@ document.querySelector("a").addEventListener("click", (event) => {
   event.preventDefault();
 });`,
   },
+  {
+    id: "js-formdata",
+    title: "FormData — フォームの中身を、name ごとにまとめて取り出す",
+    category: "JS",
+    level: "応用",
+    difficulty: 2,
+    date: "2026-12-24",
+    summary:
+      "new FormData(form) と書くだけで、フォームに入力された値を「name と値の組」の一覧として取り出せます。fetch() にそのまま渡して送ることもできます。",
+    description:
+      "お問い合わせフォームなどを JavaScript で送るとき、入力欄を1つずつ document.getElementById() で探して value を読むと、欄が増えるたびにコードも増えます。FormData は、フォームの中身を「name 属性と値の組」の一覧としてまとめて受け取るためのしくみです。new FormData(form) と書くと、そのフォームがふつうに送信されたときに送られるのと同じ組が集まります。MDN によると、入るのは name があり、disabled(使えない状態)になっていない部品だけです。チェックボックスは、チェックが入っていないと name も値も送られず、value を書いていないと値は \"on\" になります。同じ name のチェックボックスがいくつもチェックされていると、同じ name の組がその数だけ入ります。get() は最初の1つ、getAll() はすべての値を返します。for...of でそのまま1組ずつ取り出せて、fetch() の body にわたすと、フォームの enctype を multipart/form-data にしたときと同じ形で送られます。そのとき Content-Type のヘッダーは自動で付くので、自分で書く必要はありません。new URLSearchParams(data) にわたせば、GET の送信と同じ「name=値&…」の形の文字にもできます。MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています。",
+    points: [
+      "new FormData(form) で、フォームの「name と値の組」がまとめて取れる",
+      "name が無い部品と、disabled の部品は入らない。チェックの入っていないチェックボックスも入らない",
+      "同じ name が複数あるときは、get() は最初の1つ、getAll() はすべてを配列で返す",
+      "new FormData(form, event.submitter) で、押された送信ボタンの name と値も入れられる",
+      "fetch() の body にそのままわたせる。Content-Type は自動で付くので、自分で書かない",
+      "Object.fromEntries(data) は便利だが、同じ name の値は最後の1つしか残らない",
+    ],
+    html: `<form id="form">
+  <label>お名前 <input name="name" value="クロウル"></label>
+  <label>メール <input type="email" name="email" value="owl@example.com"></label>
+
+  <fieldset>
+    <legend>コース(radio・1つだけ)</legend>
+    <label><input type="radio" name="course" value="html" checked> HTML</label>
+    <label><input type="radio" name="course" value="css"> CSS</label>
+    <label><input type="radio" name="course" value="js"> JS</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>興味のあること(checkbox・同じ name)</legend>
+    <label><input type="checkbox" name="interest" value="game" checked> ゲーム</label>
+    <label><input type="checkbox" name="interest" value="design" checked> デザイン</label>
+    <label><input type="checkbox" name="interest" value="server"> サーバー</label>
+  </fieldset>
+
+  <label><input type="checkbox" name="news" checked> お知らせを受け取る(value なし)</label>
+  <label>会員番号(disabled)<input name="member" value="A-001" disabled></label>
+  <label>メモ(name なし)<input value="この値は入らない"></label>
+
+  <div class="buttons">
+    <button name="intent" value="send">送信する</button>
+    <button name="intent" value="draft">下書き保存</button>
+  </div>
+</form>
+
+<div class="out">
+  <h3>① for...of で1組ずつ</h3>
+  <ul id="pairs"></ul>
+  <h3>② get() と getAll()</h3>
+  <pre id="getall"></pre>
+  <h3>③ Object.fromEntries()</h3>
+  <pre id="object"></pre>
+  <h3>④ URLSearchParams にすると</h3>
+  <pre id="query"></pre>
+  <p id="who" class="who">入力を変えると、すぐに上の表示が変わります。ボタンを押すと、押したボタンの組も入ります。</p>
+</div>`,
+    css: `body { font-family: sans-serif; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+form { display: grid; gap: 8px; padding: 12px; border: 2px solid #c4b5fd; border-radius: 12px; background: #faf7ff; }
+form > label { display: grid; gap: 2px; font-size: 0.9rem; }
+fieldset { border: 1px solid #ddd6fe; border-radius: 8px; font-size: 0.9rem; }
+fieldset label { margin-right: 8px; }
+input:not([type]), input[type="email"] { padding: 4px 6px; border: 1px solid #a78bfa; border-radius: 6px; }
+input:disabled { background: #eee; color: #888; }
+.buttons { display: flex; gap: 8px; }
+button { padding: 6px 12px; border: none; border-radius: 8px; background: #7c3aed; color: #fff; cursor: pointer; }
+button[value="draft"] { background: #9ca3af; }
+.out { padding: 12px; border-radius: 12px; background: #f0fdf4; border: 2px solid #86efac; }
+.out h3 { margin: 10px 0 4px; font-size: 0.9rem; color: #166534; }
+.out h3:first-child { margin-top: 0; }
+#pairs { margin: 0; padding-left: 18px; font-family: monospace; font-size: 0.85rem; }
+pre { margin: 0; padding: 6px 8px; background: #fff; border-radius: 6px; font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; }
+.who { font-size: 0.8rem; color: #555; }`,
+    js: `const form = document.getElementById("form");
+const pairs = document.getElementById("pairs");
+const getall = document.getElementById("getall");
+const object = document.getElementById("object");
+const query = document.getElementById("query");
+const who = document.getElementById("who");
+
+function show(submitter) {
+  // フォームと、押されたボタン(無ければ null)から FormData を作る
+  const data = new FormData(form, submitter);
+
+  // ① FormData は for...of で [name, 値] の組を順に取り出せる
+  pairs.innerHTML = "";
+  for (const [key, value] of data) {
+    const li = document.createElement("li");
+    li.textContent = \`\${key} = \${value}\`;
+    pairs.append(li);
+  }
+
+  // ② get() は最初の1つ、getAll() はすべて
+  getall.textContent =
+    'get("interest")    → ' + JSON.stringify(data.get("interest")) + "\\n" +
+    'getAll("interest") → ' + JSON.stringify(data.getAll("interest")) + "\\n" +
+    'has("member")      → ' + data.has("member") + "(disabled なので入らない)";
+
+  // ③ ふつうのオブジェクトにすると、同じ name は最後の1つだけになる
+  object.textContent = JSON.stringify(Object.fromEntries(data), null, 1);
+
+  // ④ GET で送るときと同じ「name=値&...」の形
+  query.textContent = new URLSearchParams(data).toString();
+}
+
+// 入力が変わるたびに表示しなおす(このときは押されたボタンが無い)
+form.addEventListener("input", () => show(null));
+
+form.addEventListener("submit", (event) => {
+  // 本当に送信すると、ページが読み込みなおされてしまうので止める
+  event.preventDefault();
+  // event.submitter は、押された送信ボタン
+  show(event.submitter);
+  who.textContent = "「" + event.submitter.textContent + "」が押されたので、intent の組も入りました。";
+
+  // 本物のサイトなら、ここでそのまま送れる(この見本では送らない)
+  // fetch("/api/entry", { method: "POST", body: new FormData(form, event.submitter) });
+});
+
+show(null);`,
+  },
 ];
 
 /* ---------------------------------------------------------
