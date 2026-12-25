@@ -394,7 +394,7 @@ openBtn.addEventListener("click", () => {
     date: "2026-07-04",
     summary: "属性を2つ書くだけでポップオーバー完成。2025年にBaseline入りした注目機能。",
     description:
-      "要素に popover 属性、ボタンに popovertarget 属性を書くだけで、開閉・外側クリックで閉じる・Escで閉じる・最前面表示を全部ブラウザがやってくれます。Popover APIは2025年1月に全主要ブラウザが対応する「Baseline」入りを果たし、同年4月には安定版(Widely Available)になった、いま注目のHTML機能です。",
+      "要素に popover 属性、ボタンに popovertarget 属性を書くだけで、開閉・外側クリックで閉じる・Escで閉じる・最前面表示を全部ブラウザがやってくれます。MDN では Baseline の「Widely available」とされ、2024年4月から主要ブラウザで使えるようになった、いま注目のHTML機能です。",
     points: [
       "popover 属性 + popovertarget 属性のペアで動く(JS不要)",
       "外側クリックやEscキーで自動的に閉じる(light dismiss)",
@@ -1024,7 +1024,7 @@ h1 { font-size: 15px; color: #7c6f96; }
     date: "2026-07-05",
     summary: "読了プログレスバーがJSなしで動く。Interop 2026注目の最先端CSS。",
     description:
-      "animation-timeline: scroll() を使うと、アニメーションの進行を「時間」ではなく「スクロール量」に連動させられます。ページ上部の読了バーや、スクロールで現れる演出がCSSだけで書けます。ChromeとSafariは対応済みですが、Firefoxは2026年半ば時点でまだフラグ付き(Interop 2026の重点項目)なので、実戦では「動かなくても困らない演出」に使うのが安全です。プレビューはChrome系ブラウザでご覧ください。",
+      "animation-timeline: scroll() を使うと、アニメーションの進行を「時間」ではなく「スクロール量」に連動させられます。ページ上部の読了バーや、スクロールで現れる演出がCSSだけで書けます。Chrome・Safari に続いて、2026年10月の Firefox 159 で主要ブラウザがそろい、MDN では Baseline 2026 の「Newly available」になりました。まだ新しいので、古いブラウザでは動かないことがあります。実戦では「動かなくても困らない演出」に使うのが安全です。",
     points: [
       "animation-timeline: scroll() でスクロール量に連動",
       "従来はJSのscrollイベントが必須だった処理がCSSだけに",
@@ -2875,11 +2875,19 @@ const list = document.querySelector("#list");
 const KEY = "memo-app";
 
 // ① 起動時: 保存されていたメモを復元(無ければ空の配列)
-let memos = JSON.parse(localStorage.getItem(KEY)) || [];
+// サイトのプレビューの枠のように、保存が許されていない場所では localStorage が使えない
+let memos = [];
+let canSave = true;
+try {
+  memos = JSON.parse(localStorage.getItem(KEY)) || [];
+} catch (error) {
+  canSave = false;
+  form.insertAdjacentHTML("afterend", "<p>⚠️ ここでは保存できないので、リロードすると消えます。コードを HTML ファイルにして、自分のパソコンのブラウザで開くと保存できます。</p>");
+}
 
 // ② 変更のたびに保存して描き直す
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(memos));
+  if (canSave) localStorage.setItem(KEY, JSON.stringify(memos));
   render();
 }
 
@@ -6086,11 +6094,11 @@ updateCount();`,
     summary:
       "ネストしたオブジェクトや配列を、参照を共有しない「本当のコピー」として複製できる標準API。JSON変換にありがちな落とし穴も回避できる見本。",
     description:
-      "JavaScriptでオブジェクトを複製するとき、ネストした階層まで含めて完全に独立したコピー(ディープコピー)を作りたい場面は多くあります。従来は JSON.parse(JSON.stringify(obj)) という書き方がよく使われてきましたが、この方法にはいくつも落とし穴があります。Date型は文字列に変わってしまい、Map・Setは正しく複製できず空のオブジェクトになり、undefinedのプロパティは消え、循環参照があるオブジェクトを渡すとエラーになります。structuredClone() は、こうした問題を解決するためにブラウザ標準として用意されたグローバル関数で、ブラウザ内部で使われている「構造化複製アルゴリズム」をJavaScriptから直接呼び出せるようにしたものです。Date・RegExp・Map・Set・ArrayBuffer・循環参照を持つオブジェクトなどを正しく複製でき、外部ライブラリ(lodashのcloneDeepなど)を使わずにディープコピーができます。ただし万能ではなく、関数やDOMノード、Errorオブジェクトの一部など「複製できない値」を含むオブジェクトを渡すとDataCloneErrorが発生する点には注意が必要です。structuredClone()は2022年3月時点でMDNのBaseline判定においてWidely Availableとなっており、主要ブラウザで長く安定して使える機能です。",
+      "JavaScriptでオブジェクトを複製するとき、ネストした階層まで含めて完全に独立したコピー(ディープコピー)を作りたい場面は多くあります。従来は JSON.parse(JSON.stringify(obj)) という書き方がよく使われてきましたが、この方法にはいくつも落とし穴があります。Date型は文字列に変わってしまい、Map・Setは正しく複製できず空のオブジェクトになり、undefinedのプロパティは消え、循環参照があるオブジェクトを渡すとエラーになります。structuredClone() は、こうした問題を解決するためにブラウザ標準として用意されたグローバル関数で、ブラウザ内部で使われている「構造化複製アルゴリズム」をJavaScriptから直接呼び出せるようにしたものです。Date・RegExp・Map・Set・ArrayBuffer・循環参照を持つオブジェクトなどを正しく複製でき、外部ライブラリ(lodashのcloneDeepなど)を使わずにディープコピーができます。ただし万能ではなく、関数やDOMノード、Errorオブジェクトの一部など「複製できない値」を含むオブジェクトを渡すとDataCloneErrorが発生する点には注意が必要です。structuredClone()は2022年3月から主要ブラウザで使えるようになり、MDN では Baseline の「Widely available」とされている、主要ブラウザで長く安定して使える機能です。",
     points: [
       "structuredClone(obj) と書くだけで、ネストしたオブジェクトも含めて参照を共有しない独立したコピーが作れる(複製側を変更しても元データは影響を受けない)",
       "JSON.parse(JSON.stringify())と違い、Date・Map・Set・循環参照のあるオブジェクトも正しく複製できる。一方で関数やDOMノードは複製できずDataCloneErrorになる",
-      "ブラウザ標準のグローバル関数なのでライブラリ不要。2022年3月時点でBaseline Widely Available",
+      "ブラウザ標準のグローバル関数なのでライブラリ不要。2022年3月から主要ブラウザで使える(MDN では Baseline Widely available)",
     ],
     html: `<div class="wrap">
   <h1>structuredClone() で安全にディープコピー</h1>
