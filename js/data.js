@@ -14009,6 +14009,168 @@ form.addEventListener("submit", (event) => {
 
 show(null);`,
   },
+  {
+    id: "css-scope",
+    title: "@scope — CSS の効く範囲を「この部品の中だけ」に区切る",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    difficulty: 3,
+    date: "2026-12-25",
+    summary:
+      "@scope は、CSS のルールが効く範囲を「この要素の中だけ」「ここから、ここまで」と区切るしくみです。入れ子になったテーマでは、近いほうの範囲のルールが勝つので、思わぬ色の上書きが起きにくくなります。",
+    description:
+      "CSS は、ふつうはページ全体に効きます。たとえば .card h3 と書くと、カードの中にある h3 は、カードの中に入れた記事の本文の h3 まで、すべて選ばれてしまいます。@scope(アット・スコープ)は、ルールが効く範囲を区切る at ルール(@ で始まる、CSS への特別な指示)です。@scope (.card) { ... } と書くと、中のルールは .card の中にある要素だけに効きます。この .card を「スコープルート(範囲の根もと)」と呼びます。さらに @scope (.card) to (.card-content) { ... } のように to のあとに「スコープリミット(範囲の終わり)」を書くと、.card-content より内側には効かなくなります。真ん中に穴があいた形なので、MDN では「ドーナツスコープ」と呼ばれています。もう1つの大事な決まりが「近さ(スコーピングプロキシミティ)」です。明るいテーマの箱の中に暗いテーマの箱があり、その中にまた明るい箱がある、という入れ子のとき、ふつうのセレクターでは、あとに書いたルールが勝ってしまいます。@scope で書くと、要素からスコープルートまでの近さがくらべられ、いちばん近いテーマのルールが勝ちます。また、@scope そのものは詳細度(どのルールを優先するかを決める、セレクターの強さ)を上げません。MDN によると、@scope は Baseline 2026 の「Newly available」で、2026年3月から最新の主なブラウザで使えるようになりました。古いブラウザでは動かないことがあります。",
+    points: [
+      "@scope (A) { ... } の中のルールは、A とその中の要素だけに効く",
+      "@scope (A) to (B) { ... } と書くと、B より内側には効かない(ドーナツスコープ)",
+      "スコープの中の :scope は、スコープルート(A)そのものを指す",
+      "ルールがぶつかったら、スコープルートが近いほうが勝つ。ただし詳細度・!important・カスケードレイヤーのほうが先にくらべられる",
+      "区切るのは「セレクターが選ぶ範囲」だけ。color のように受けつがれる性質は、範囲の外にも受けつがれる",
+    ],
+    html: `<h1>🦉 @scope で、CSS の効く範囲を区切る</h1>
+<p id="support" class="support"></p>
+
+<h2>① 入れ子のテーマ — 近いほうが勝つ</h2>
+<p>左と右は、同じ HTML です。いちばん内側の箱の文字を見くらべてみましょう。</p>
+<div class="pair">
+  <section class="plain">
+    <h3>ふつうのセレクター</h3>
+    <div class="light-theme box">
+      <p>明るい箱の文字</p>
+      <div class="dark-theme box">
+        <p>暗い箱の文字</p>
+        <div class="light-theme box">
+          <p class="inner">いちばん内側(明るい箱)</p>
+        </div>
+      </div>
+    </div>
+    <p class="result"></p>
+  </section>
+
+  <section class="scoped">
+    <h3>@scope</h3>
+    <div class="light-theme box">
+      <p>明るい箱の文字</p>
+      <div class="dark-theme box">
+        <p>暗い箱の文字</p>
+        <div class="light-theme box">
+          <p class="inner">いちばん内側(明るい箱)</p>
+        </div>
+      </div>
+    </div>
+    <p class="result"></p>
+  </section>
+</div>
+
+<h2>② ドーナツスコープ — カードの「わく」だけに効かせる</h2>
+<article class="card">
+  <h3>カードの見出し</h3>
+  <p>ここはカードの部品の文。@scope のルールが効く。</p>
+  <div class="card-content">
+    <h3>中に入れた記事の見出し</h3>
+    <p>ここは、ほかの人が中身を入れる場所。to (.card-content) から内側なので、カードのルールは効かない。</p>
+  </div>
+</article>
+
+<h2>③ style の中の @scope — 親の要素だけに効く</h2>
+<div class="note">
+  <style>
+    @scope {
+      :scope {
+        padding: 8px 12px;
+        border: 2px dashed #e0a800;
+        border-radius: 12px;
+        background: #fff7e0;
+      }
+      p { font-weight: bold; }
+    }
+  </style>
+  <p>この p は太字。style のすぐ親の div の中だから。</p>
+</div>
+<p>この p は太字にならない。外にあるから。</p>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin: 20px 0 6px; }
+h3 { font-size: 15px; margin: 0 0 8px; }
+.support { font-size: 14px; }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.box {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.box p { margin: 4px 0; }
+.result { font-size: 13px; }
+
+/* 左: ふつうのセレクター。
+   いちばん内側の p は、両方のルールに当てはまる。
+   詳細度が同じなので、あとに書いた .dark-theme p が勝ってしまう */
+.plain .light-theme { background: #f3f0fa; }
+.plain .dark-theme { background: #3d3450; }
+.plain .light-theme p { color: #3d3450; }
+.plain .dark-theme p { color: #ffffff; }
+
+/* 右: @scope。スコープルートが近いほうが勝つ。
+   いちばん内側の p は、明るい箱まで1つ、暗い箱まで2つ。
+   なので、明るい箱のルールが勝つ */
+@scope (.scoped .light-theme) {
+  :scope { background: #f3f0fa; }
+  p { color: #3d3450; }
+}
+@scope (.scoped .dark-theme) {
+  :scope { background: #3d3450; }
+  p { color: #ffffff; }
+}
+
+/* ② .card から、.card-content の手前までに効く */
+@scope (.card) to (.card-content) {
+  :scope {
+    padding: 12px 16px;
+    border: 2px solid #8464e8;
+    border-radius: 14px;
+  }
+  h3 {
+    color: #8464e8;
+    border-bottom: 2px solid #d6cfe3;
+  }
+  p { color: #1f9e8e; }
+}
+.card-content {
+  padding: 8px 12px;
+  border: 2px dashed #b9b0c9;
+  border-radius: 10px;
+}`,
+    js: `const support = document.querySelector("#support");
+
+// @scope のルールは、JavaScript では CSSScopeRule として見える
+if ("CSSScopeRule" in window) {
+  support.textContent = "✅ このブラウザは @scope に対応しています";
+} else {
+  support.textContent = "⚠️ このブラウザは @scope にまだ対応していません。右の結果も左と同じになり、②③のわくも出ません";
+}
+
+// 文字の色が、暗い色か白っぽい色かを調べる
+function tone(element) {
+  const [r, g, b] = getComputedStyle(element).color.match(/\\d+/g).map(Number);
+  const light = (r * 299 + g * 587 + b * 114) / 1000;
+  return light > 150 ? "白っぽい文字 → 明るい箱の上で読みにくい ✗" : "暗い文字 → 明るい箱の上で読みやすい ○";
+}
+
+// 左右それぞれ、いちばん内側の p の色を書き出す
+document.querySelectorAll(".plain, .scoped").forEach((section) => {
+  const inner = section.querySelector(".inner");
+  section.querySelector(".result").textContent = "いちばん内側: " + tone(inner);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

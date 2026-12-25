@@ -1285,6 +1285,44 @@ Content-Security-Policy-Report-Only: default-src 'self'; report-to csp-endpoint`
     related: ["xss", "http-https", "cookie-security", "cors", "secrets"],
     samples: ["html-iframe-sandbox", "js-event-delegation"],
   },
+  {
+    id: "git-log-blame",
+    difficulty: 2,
+    term: "git log と git blame(変更の歴史と「この行はいつ・だれが」を調べる)",
+    reading: "ギット ログ / ギット ブレイム / git log --oneline --graph -p -S -L / git blame -L -w -M -C --ignore-rev",
+    category: "開発ツール",
+    level: "応用",
+    date: "2026-12-25",
+    summary: "git log は、コミットの歴史を新しい順に見るコマンド。git blame は、ファイルの1行1行が「どのコミットで、だれが、いつ」今の形になったかを見るコマンド。バグの原因やコードの理由を調べるときに使う。",
+    description:
+      "Git(ファイルの変更の記録をとる道具)は、コミット(変更の記録)を1つずつ積み重ねて、プロジェクトの歴史を残しています。その歴史を読むための代表的なコマンドが、git log と git blame です。Git の公式ドキュメントによると、git log は、指定したコミットからたどれるコミットの記録を表示します。何も指定しなければ、いまいる場所(HEAD)からたどり、新しいものから順に並べます。--oneline で1行ずつ短く、-p で中身の差分つきで、-- のあとにファイル名を書けば、そのファイルに関係するコミットだけを表示できます。git blame は、ファイルの各行に、その行を最後に変えたコミットの情報を付けて表示します。公式ドキュメントによると、ふつうは行ごとに、コミットの短い名前・作者の名前と日時・行番号が、行の中身の前に出ます。「この行は、なぜこう書いてあるんだろう?」と思ったら git blame でコミットを見つけ、git log や git show でそのコミットのメッセージと変更を読む、という流れでよく使われます。ここでは、2026年12月時点の Git の公式ドキュメント(git-log・git-blame)にもとづいて説明します。",
+    points: [
+      "git log は、HEAD から親のコミットをたどり、新しい順に表示する。--oneline・--graph・-p・-n などで見やすくする",
+      "git log -- ファイル名 で、そのファイルに関係するコミットだけ。--follow を付けると、名前を変える前の歴史もたどる(ファイル1つのときだけ)",
+      "git blame は、各行を「最後にその行を変えたコミット」に結びつける。-L で行の範囲をしぼれる",
+      "消された行は git blame に出ない。消された文字は、git log -S\"文字\"(公式ドキュメントでいう pickaxe・つるはし)で探す",
+      "blame は「だれのせいか」を責めるためではなく、変更の理由(コミットメッセージ)を見つけるために使う",
+    ],
+    example: `# 歴史を1行ずつ、枝分かれの図つきで見る
+git log --oneline --graph -n 10
+
+# 2週間以内の、作者が owl のコミットだけ
+git log --since="2 weeks ago" --author=owl
+
+# app.js に関係するコミットを、差分つきで(名前の変更もたどる)
+git log -p --follow -- js/app.js
+
+# 「submitForm」という文字が増えたり消えたりしたコミットを探す
+git log --oneline -S"submitForm"
+
+# app.js の 40〜60行目が、どのコミットで今の形になったか
+git blame -L 40,60 js/app.js
+# b2b2b2b2 (owl 2026-12-20 10:15:02 +0900 41)   form.addEventListener("submit", send);
+
+# 見つけたコミットのメッセージと変更を読む
+git show b2b2b2b2`,
+    related: ["git-commands", "git-github", "git-trouble", "git-stash"],
+  },
 ];
 
 /* ---------------------------------------------------------

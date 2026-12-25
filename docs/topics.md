@@ -33,7 +33,7 @@
 - [x] git stash
 - [ ] git revert と git reset
 - [ ] git rebase
-- [ ] git log と git blame
+- [x] git log と git blame
 - [ ] .gitignore
 - [ ] pull request とレビューの進め方
 - [ ] 緊急修正(hotfix)の流れ
