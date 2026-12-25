@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="560" height="520" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="280" y="22" font-size="15" font-weight="700" text-anchor="middle">A. 前もって準備する(インデックスづくり)</text>
+<rect x="10" y="32" width="540" height="96" rx="12" fill="none" stroke="#c99a06" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="22" y="48" width="96" height="64" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="70" y="76" font-size="14" font-weight="700" text-anchor="middle">文書</text>
+<text x="70" y="96" font-size="11" text-anchor="middle">社内資料など</text>
+<rect x="148" y="48" width="104" height="64" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="200" y="76" font-size="14" font-weight="700" text-anchor="middle">チャンク</text>
+<text x="200" y="96" font-size="11" text-anchor="middle">小さく分けた断片</text>
+<rect x="282" y="48" width="108" height="64" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="336" y="72" font-size="13" font-weight="700" text-anchor="middle">埋め込みモデル</text>
+<text x="336" y="92" font-size="11" text-anchor="middle">文 → ベクトル</text>
+<rect x="420" y="44" width="120" height="34" rx="8" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="480" y="66" font-size="12" font-weight="700" text-anchor="middle">ベクトルDB</text>
+<rect x="420" y="84" width="120" height="34" rx="8" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="480" y="106" font-size="12" font-weight="700" text-anchor="middle">キーワード索引</text>
+<path d="M120 80 L142 80" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<path d="M254 80 L276 80" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<path d="M392 70 L414 62" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<path d="M254 100 Q330 130 414 102" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)" stroke-dasharray="5 4"/>
+<text x="280" y="160" font-size="15" font-weight="700" text-anchor="middle">B. 質問が来たとき(毎回)</text>
+<rect x="18" y="172" width="90" height="34" rx="8" fill="#f3f0f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="63" y="194" font-size="13" font-weight="700" text-anchor="middle">使う人</text>
+<rect x="138" y="172" width="110" height="34" rx="8" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="193" y="194" font-size="13" font-weight="700" text-anchor="middle">アプリ</text>
+<rect x="278" y="172" width="130" height="34" rx="8" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="343" y="194" font-size="12" font-weight="700" text-anchor="middle">検索(DB・索引)</text>
+<rect x="438" y="172" width="108" height="34" rx="8" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="492" y="194" font-size="13" font-weight="700" text-anchor="middle">LLM</text>
+<path d="M63 208 L63 372" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M193 208 L193 372" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M343 208 L343 372" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M492 208 L492 372" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M65 228 L187 228" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<text x="126" y="222" font-size="11.5" text-anchor="middle">① 質問</text>
+<path d="M195 254 L337 254" stroke="#e85d9e" stroke-width="2.5" fill="none" marker-end="url(#pk)"/>
+<text x="268" y="248" font-size="11.5" text-anchor="middle">② 質問で検索</text>
+<path d="M341 280 L199 280" stroke="#1f9e8e" stroke-width="2.5" fill="none" marker-end="url(#gr)"/>
+<text x="268" y="274" font-size="11.5" text-anchor="middle">③ 近いチャンク上位K件</text>
+<text x="268" y="298" font-size="10.5" text-anchor="middle" fill="#6b5f80">(リランクで並べ直すこともある)</text>
+<path d="M195 320 L486 320" stroke="#e85d9e" stroke-width="2.5" fill="none" marker-end="url(#pk)"/>
+<text x="340" y="314" font-size="11.5" text-anchor="middle">④ 質問 + 見つけたチャンクを入れたプロンプト</text>
+<path d="M490 346 L199 346" stroke="#8464e8" stroke-width="2.5" fill="none" marker-end="url(#pu)"/>
+<text x="340" y="340" font-size="11.5" text-anchor="middle">⑤ チャンクをもとにした答え(出典つき)</text>
+<path d="M191 368 L69 368" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<text x="126" y="362" font-size="11.5" text-anchor="middle">⑥ 答え</text>
+<rect x="10" y="388" width="540" height="124" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="410" font-size="12.5" xml:space="preserve">A は文書が変わったときだけ。B は質問のたびに行う</text>
+<text x="24" y="432" font-size="12.5" xml:space="preserve">LLM は検索をしない。検索するのはアプリ。LLM は渡された文を読んで答える</text>
+<text x="24" y="454" font-size="12" xml:space="preserve">※ 意味で探す「ベクトル検索」と、言葉で探す「キーワード検索(BM25 など)」の</text>
+<text x="42" y="472" font-size="12" xml:space="preserve">両方を使い、結果をまとめる作り方(ハイブリッド検索)の例</text>
+<text x="24" y="494" font-size="12" xml:space="preserve">※ ツール使用で、LLM が「検索して」と頼み、アプリが検索する作り方もある</text>
+</g>
+</svg>

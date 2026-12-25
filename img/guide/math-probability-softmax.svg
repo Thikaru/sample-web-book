@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker></defs><rect width="560" height="440" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="280" y="24" font-size="15" font-weight="700" text-anchor="middle">softmax: スコア(ロジット)を、合計 1 の確率に変える(温度 T = 1 の例)</text>
+<text x="80" y="52" font-size="12.5" font-weight="700" text-anchor="middle">① スコア z</text>
+<text x="230" y="52" font-size="12.5" font-weight="700" text-anchor="middle">② e の z 乗</text>
+<text x="420" y="52" font-size="12.5" font-weight="700" text-anchor="middle">③ 合計 11.213 で割る = 確率</text>
+<text x="20" y="84" font-size="13">晴れ</text>
+<text x="20" y="120" font-size="13">くもり</text>
+<text x="20" y="156" font-size="13">雨</text>
+<rect x="66" y="66" width="56" height="26" rx="6" fill="#fff3c4" stroke="#c99a06" stroke-width="1.5"/><text x="94" y="84" font-size="13.5" font-weight="700" text-anchor="middle">2.0</text>
+<rect x="66" y="102" width="56" height="26" rx="6" fill="#fff3c4" stroke="#c99a06" stroke-width="1.5"/><text x="94" y="120" font-size="13.5" font-weight="700" text-anchor="middle">1.0</text>
+<rect x="66" y="138" width="56" height="26" rx="6" fill="#fff3c4" stroke="#c99a06" stroke-width="1.5"/><text x="94" y="156" font-size="13.5" font-weight="700" text-anchor="middle">0.1</text>
+<path d="M128 115 L168 115" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="176" y="66" width="108" height="26" rx="6" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="1.5"/><text x="230" y="84" font-size="13" text-anchor="middle">e^2.0 ≈ 7.389</text>
+<rect x="176" y="102" width="108" height="26" rx="6" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="1.5"/><text x="230" y="120" font-size="13" text-anchor="middle">e^1.0 ≈ 2.718</text>
+<rect x="176" y="138" width="108" height="26" rx="6" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="1.5"/><text x="230" y="156" font-size="13" text-anchor="middle">e^0.1 ≈ 1.105</text>
+<path d="M290 115 L318 115" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="326" y="68" width="145" height="22" rx="4" fill="#8464e8"/><text x="478" y="84" font-size="13" font-weight="700">0.659</text>
+<rect x="326" y="104" width="53" height="22" rx="4" fill="#8464e8"/><text x="386" y="120" font-size="13" font-weight="700">0.242</text>
+<rect x="326" y="140" width="22" height="22" rx="4" fill="#8464e8"/><text x="355" y="156" font-size="13" font-weight="700">0.099</text>
+<text x="420" y="184" font-size="12" text-anchor="middle" fill="#6b5f80">3つを足すと 1(どれも 0〜1 のあいだ)</text>
+<text x="280" y="208" font-size="14" font-weight="700" text-anchor="middle">温度 T を変えると(スコアを T で割ってから softmax)</text>
+<text x="100" y="232" font-size="12.5" font-weight="700" text-anchor="middle">T = 0.5(とがる)</text>
+<text x="280" y="232" font-size="12.5" font-weight="700" text-anchor="middle">T = 1(そのまま)</text>
+<text x="460" y="232" font-size="12.5" font-weight="700" text-anchor="middle">T = 2(平らになる)</text>
+<g>
+<line x1="30" y1="330" x2="170" y2="330" stroke="#9a90ad" stroke-width="1.5"/>
+<rect x="40" y="243.6" width="30" height="86.4" fill="#e85d9e"/><rect x="85" y="318.3" width="30" height="11.7" fill="#e85d9e"/><rect x="130" y="328.1" width="30" height="1.9" fill="#e85d9e"/>
+<text x="55" y="346" font-size="11" text-anchor="middle">0.864</text><text x="100" y="346" font-size="11" text-anchor="middle">0.117</text><text x="145" y="346" font-size="11" text-anchor="middle">0.019</text>
+</g>
+<g>
+<line x1="210" y1="330" x2="350" y2="330" stroke="#9a90ad" stroke-width="1.5"/>
+<rect x="220" y="264.1" width="30" height="65.9" fill="#8464e8"/><rect x="265" y="305.8" width="30" height="24.2" fill="#8464e8"/><rect x="310" y="320.1" width="30" height="9.9" fill="#8464e8"/>
+<text x="235" y="346" font-size="11" text-anchor="middle">0.659</text><text x="280" y="346" font-size="11" text-anchor="middle">0.242</text><text x="325" y="346" font-size="11" text-anchor="middle">0.099</text>
+</g>
+<g>
+<line x1="390" y1="330" x2="530" y2="330" stroke="#9a90ad" stroke-width="1.5"/>
+<rect x="400" y="279.8" width="30" height="50.2" fill="#1f9e8e"/><rect x="445" y="299.6" width="30" height="30.4" fill="#1f9e8e"/><rect x="490" y="310.6" width="30" height="19.4" fill="#1f9e8e"/>
+<text x="415" y="346" font-size="11" text-anchor="middle">0.502</text><text x="460" y="346" font-size="11" text-anchor="middle">0.304</text><text x="505" y="346" font-size="11" text-anchor="middle">0.194</text>
+</g>
+<text x="280" y="364" font-size="11" text-anchor="middle" fill="#6b5f80">棒は左から 晴れ・くもり・雨</text>
+<rect x="10" y="374" width="540" height="58" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="396" font-size="12.5" xml:space="preserve">式: p_i = e^(z_i / T) ÷ (すべての j の e^(z_j / T) の合計)。T = 1 がふつうの softmax</text>
+<text x="24" y="418" font-size="12.5" xml:space="preserve">T が小さいほど、いちばん高いスコアに確率が集まり、T が大きいほど差が小さくなる</text>
+</g>
+</svg>
