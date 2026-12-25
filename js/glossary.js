@@ -569,7 +569,7 @@ function explainWords(root) {
   const here = location.pathname.split("/").pop() + location.search;
   const done = new Set();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, (node) =>
-    node.parentElement.closest("a, button, code, pre, h1, h2, h3, h4, figcaption, textarea, select, .badge")
+    node.parentElement.closest("a, button, code, pre, h1, h2, h3, h4, figcaption, textarea, select, .badge, math")
       ? NodeFilter.FILTER_REJECT
       : NodeFilter.FILTER_ACCEPT
   );

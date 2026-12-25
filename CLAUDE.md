@@ -40,6 +40,7 @@
 ├── js/backup.js        … データの引っこし(書き出しと読み込み)
 ├── js/util.js          … 共通の小さな部品(escapeHtml)
 ├── js/memo.js          … 全ページ共通のメモ帳(新しいページでも最後に読み込む)
+├── js/vendor/temml.min.js … 数式(LaTeX の書き方)を MathML にする部品(MIT。term.html で読みこむ。css/temml.css と組)
 ├── deploy.command      … Mac でダブルクリックすると main を push して公開する
 ├── js/editor.js        … タブ切替エディタ + ライブプレビューの共通部品
 └── js/sample-page.js   … today.html / sample.html の共通描画処理
@@ -83,6 +84,8 @@
 - 見本・用語・図解を足すときは `js/advanced.js` に、応用(こんなときは・つまずき・組み合わせ・現場)を書く
 - 用語と図解には `difficulty`(1〜3)を付ける。見本も、むずかしいものは `difficulty: 3` を付ける
 - 見本を足すときは `js/sample-page.js` の `SAMPLE_GUIDES` に、使われる場面と手順を書く
+- 数式は、ただの文字(`y = x^2` や `e^2.0` など)で書かずに、LaTeX の書き方で囲む。用語ページ(`js/terms.js`・`js/term-details.js`・`js/advanced.js`)の文章では、文中の式を `\\( … \\)`、大事な式や計算の例を1行に大きく出すときは `\\[ … \\]` で書く(JS の文字列の中なのでバックスラッシュは2つ)。行列は `\\begin{pmatrix} … \\end{pmatrix}`、長い式は `aligned` で行を分けて、スマホの幅ではみ出さないようにする。お金の `$` は数式ではないのでそのまま書く
+- さわれる見本(demo)の中は、数式を `<math>` 要素(MathML)で直接書く(見本の中では temml は使えない)
 
 ## 図の描き方(必ず守る)
 

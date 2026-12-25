@@ -1931,9 +1931,13 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
     grid-template-columns: 1fr;
   }
 
-  .editor-pane,
-  .preview-pane {
+  .editor-pane {
     min-height: 340px;
+  }
+
+  /* スマホでは、計算や数式の見本が下まで見えるように、プレビューを少し高くする */
+  .preview-pane {
+    min-height: 480px;
   }
 }
 
@@ -1959,4 +1963,23 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
 .topic-checked {
   color: var(--text-dim);
   font-size: 13px;
+}
+
+/* ---------- 数式(js/vendor/temml.min.js が作る MathML) ---------- */
+.detail-box math {
+  font-size: 1.12em;
+  color: var(--text);
+}
+.detail-box math.tml-display {
+  margin: 14px 0;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.25em;
+}
+/* せまい画面では、1行の数式を少し小さくして、はみ出しにくくする */
+@media (max-width: 480px) {
+  .detail-box math.tml-display { font-size: 1.1em; }
 }
