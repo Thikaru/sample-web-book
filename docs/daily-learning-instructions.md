@@ -5,13 +5,14 @@
 
 ## ゴール
 
-毎日、次の3本を1件ずつ追加し、GitHub の `main` に**確認なしで直接 push** する。
+毎日、次の A・B・C を1件ずつと、D の AI開発の用語を4件追加し、GitHub の `main` に**確認なしで直接 push** する(1日に合計7件)。
 
 | | 追加するもの | ファイル | ページ |
 |---|---|---|---|
 | A | コード見本(HTML・CSS・JS で作れるテクニックや技術) | `js/data.js` ほか | `samples.html` / `sample.html?id=` |
 | B | ホットトピック(最近の出来事を、しくみから説明する記事) | `js/topics.js` | `topics.html` / `topic.html?id=` |
-| C | 専門知識(エンジニアが知っておくと便利な用語・技術) | `js/terms.js` ほか | `knowledge.html` / `term.html?id=` |
+| C | 専門知識(エンジニアが知っておくと便利な用語・技術。AI開発以外の分類) | `js/terms.js` ほか | `knowledge.html` / `term.html?id=` |
+| D | AI開発の専門知識を4件(`category: "AI開発"` の用語) | `js/terms.js` ほか | `knowledge.html` / `term.html?id=` |
 
 このサイトはオーナー個人の学習用サイト。読む人は Web の専門用語を知らない前提で、
 やさしい所から始めて「そういうことか」と納得できるくわしさまで書く。
@@ -33,10 +34,13 @@
 2. 今日の日付を**日本時間**で決める: `TZ=Asia/Tokyo date +%F`(以下 TODAY)
 3. 今日の分があるか調べる:
    ```sh
-   grep -c "date: \"$TODAY\"" js/data.js js/terms.js js/topics.js
+   grep -c "date: \"$TODAY\"" js/data.js js/topics.js
+   node -e 'const fs=require("fs");const s=fs.readFileSync("js/terms.js","utf8");const t=new Function(s+";return TERMS")().filter(x=>x.date===process.argv[1]);console.log("C:",t.filter(x=>x.category!=="AI開発").length,"D:",t.filter(x=>x.category==="AI開発").length)' "$TODAY"
    ```
-   - A は `js/data.js` の `SAMPLES`、B は `js/topics.js` の `TOPICS`、C は `js/terms.js` の `TERMS` に、`date` が TODAY のものがあれば「その分はもうある」
-   - **もうある分は追加しない**。3つともあれば、何も変更せず・コミットせずに終わる(「今日の分はもう追加済み」と報告する)
+   - A は `js/data.js` の `SAMPLES`、B は `js/topics.js` の `TOPICS` に、`date` が TODAY のものがあれば「その分はもうある」
+   - C は `js/terms.js` の `TERMS` に、`date` が TODAY で `category` が `"AI開発"` 以外のものがあれば「もうある」
+   - D は `js/terms.js` の `TERMS` に、`date` が TODAY で `category` が `"AI開発"` のものが4件あれば「もうある」。4件より少なければ、足りない数だけ足す
+   - **もうある分は追加しない**。A〜D がすべてそろっていれば、何も変更せず・コミットせずに終わる(「今日の分はもう追加済み」と報告する)
    - 1つ以上足りなければ、足りない分だけを作る
 
 ### A. コード見本を1件
@@ -62,7 +66,7 @@
 ### B. ホットトピックを1件
 
 1. `js/topics.js` の既存の記事をすべて確認し、**同じ出来事は二度と書かない**(続報を書くときは、新しく分かったことを中心にし、前の記事があることを本文で触れる)
-2. ここ1か月くらいの出来事から、くわしく知らない人が多そうなものを1つ選ぶ。分類は前回と続かないように回す:
+2. **できるだけ新しい出来事**を選ぶ。まず、ここ1週間(TODAY から7日以内)に発表・公開されたものから探し、なければ2週間以内、それでもなければ1か月以内まで広げる。くわしく知らない人が多そうなものを1つ選ぶ。WebSearch では、検索語に今の年月を入れ、`mode: "extended"` も使って新しい情報を探す。分類は前回と続かないように回す:
    - Web・ブラウザ(新しいブラウザの機能、仕様の決定など)
    - Web言語(HTML・CSS・JavaScript・TypeScript・Node.js などの新しい版)
    - セキュリティ(話題になった攻撃・脆弱性・情報漏えいなど)
@@ -95,12 +99,24 @@
    - 使った専門用語が `js/glossary.js` に無ければ足す
    - 関係する既存の用語・入門記事とは `related` でつなぐ
 
+### D. AI開発の専門知識を4件
+
+AI を使った開発に役立つ用語・技術を、毎日4件、`js/terms.js` に足す。書き方は C と同じ(`term-details.js`・`advanced.js`・`glossary.js`・図もすべて書く)。
+
+1. 題材は `docs/topics.md` の「AI開発」から選び、書いたら `[x]` にする。足りなければ書き足してよい。既存の用語(`category: "AI開発"` のもの、`ai-` で始まる id)と重複させない
+2. 4件は、難しさがかたよらないようにする(目安: `difficulty` 1 を1件以上、2 を1件以上、3 を1件以上)。同じ日の4件は、できれば関係のある題材にして `related` でつなぐ
+3. `category` は `"AI開発"`、`id` は `ai-` で始める。`date` は TODAY
+4. 公式の資料(Anthropic・OpenAI・Google などの公式ドキュメント、論文、仕様)を読んで確かめてから書く。モデルの名前・料金・上限などの数字は、すぐ変わるので、読んだ資料にあるものだけを「〜時点」と書く
+5. オーナーの希望: 初心者から中級者、できれば上級者まで。わかりやすさを大事にしながら、知っていることから「こうすればいいのでは」と自分で判断できるところまで書く。そのため `term-details.js` の `more` は【初級】→【中級】→【上級】の順に見出しを並べ、必ず「知っていると、こう判断できる」という見出しで、具体的な判断の例(〜なときは〜する。なぜなら〜)を複数書く
+6. 攻撃に使える具体的な手順(プロンプトインジェクションの具体的な文など)は書かない。しくみと守り方まで
+
 ### 確認
 
 - 構文: `for f in js/*.js; do node --check "$f" || exit 1; done`
 - 重複: 新しい `id` が、それぞれのファイルで1つだけであること(`grep -c 'id: "<新しいid>"'`)
 - 可能なら、ローカルで `python3 -m http.server` などを立てて、`samples.html`・`sample.html?id=`・`topics.html`・`topic.html?id=`・`knowledge.html`・`term.html?id=` を開き、エラーなく表示されることを確かめる
 - 図の重複: 新しい用語の `figure` の図が、同じ用語の `more` の `image` にも入っていないこと
+- D: 今日の日付の `category: "AI開発"` の用語が4件あること
 - `git status` で、下の「触ってよいファイル」以外が変わっていないこと
 
 触ってよいファイル: `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`docs/topics.md`・`img/guide/`
@@ -108,11 +124,11 @@
 ### コミットと push
 
 1. 1回のコミットにまとめる。メッセージの例:
-   `ADD: YYYY-MM-DD の見本「…」・ホットトピック「…」・専門知識「…」`
+   `ADD: YYYY-MM-DD の見本「…」・ホットトピック「…」・専門知識「…」・AI開発「…」「…」「…」「…」`
 2. `git pull --rebase origin main` してから `git push origin main`(PR は作らない。確認も挟まない)
 3. push が失敗したら、もう一度 `git pull --rebase origin main` して1回だけ push し直す
 4. それでも失敗したら、**失敗した理由(エラーの文をそのまま)と、作った変更が残っている場所**を最後の報告の先頭に書く。この報告がオーナーへの通知になる
-5. 成功したら、push したコミットのハッシュと、追加した3本のタイトルと URL を報告する
+5. 成功したら、push したコミットのハッシュと、追加した7件(A・B・C と D の4件)のタイトルと URL を報告する
 
 ## やってはいけないこと
 
