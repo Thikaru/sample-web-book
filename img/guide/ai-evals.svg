@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c99a06"/></marker></defs><rect width="560" height="560" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<rect x="30" y="14" width="150" height="84" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="105" y="38" font-size="13" font-weight="700" text-anchor="middle">① テストケース</text>
+<text x="105" y="58" font-size="10.5" text-anchor="middle">入力 + 期待する答え</text>
+<text x="105" y="74" font-size="10.5" text-anchor="middle">(または基準表)</text>
+<text x="105" y="90" font-size="10.5" text-anchor="middle">エッジケースも入れる</text>
+<path d="M182 56 L200 56" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="205" y="14" width="150" height="84" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="280" y="38" font-size="13" font-weight="700" text-anchor="middle">② 答えさせる</text>
+<text x="280" y="58" font-size="10.5" text-anchor="middle">プロンプト v1 / v2</text>
+<text x="280" y="74" font-size="10.5" text-anchor="middle">+ モデル</text>
+<text x="280" y="90" font-size="10" text-anchor="middle">(何回か解かせることも)</text>
+<path d="M357 56 L375 56" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="380" y="14" width="150" height="84" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="455" y="38" font-size="13" font-weight="700" text-anchor="middle">③ 出てきた答え</text>
+<text x="455" y="60" font-size="10.5" text-anchor="middle">文章・ラベル・JSON など</text>
+<text x="455" y="78" font-size="10.5" text-anchor="middle">テストケースごとに1つ</text>
+<path d="M455 100 L455 128" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="30" y="132" width="500" height="186" rx="12" fill="none" stroke="#9a90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="44" y="152" font-size="13" font-weight="700">④ 採点する(どれか、または組み合わせ)</text>
+<rect x="40" y="162" width="154" height="122" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="117" y="184" font-size="13" font-weight="700" text-anchor="middle">コードで採点</text>
+<text x="117" y="204" font-size="10.5" text-anchor="middle">完全一致・文字列の一致</text>
+<text x="117" y="220" font-size="10.5" text-anchor="middle">正規表現・スキーマの確認</text>
+<text x="117" y="250" font-size="10.5" text-anchor="middle">◎ 速い・確か</text>
+<text x="117" y="268" font-size="10.5" text-anchor="middle">△ 細かい判断はできない</text>
+<rect x="203" y="162" width="154" height="122" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="280" y="184" font-size="13" font-weight="700" text-anchor="middle">LLM で採点</text>
+<text x="280" y="204" font-size="10.5" text-anchor="middle">基準表を見せて</text>
+<text x="280" y="220" font-size="10" text-anchor="middle">correct / incorrect や 1〜5</text>
+<text x="280" y="250" font-size="10.5" text-anchor="middle">◎ 速い・柔軟</text>
+<text x="280" y="268" font-size="10.5" text-anchor="middle">△ かたよりがある</text>
+<rect x="366" y="162" width="154" height="122" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="443" y="184" font-size="13" font-weight="700" text-anchor="middle">人が採点</text>
+<text x="443" y="204" font-size="10.5" text-anchor="middle">LLM の採点が合っているか</text>
+<text x="443" y="220" font-size="10.5" text-anchor="middle">確かめるものさしにもなる</text>
+<text x="443" y="250" font-size="10.5" text-anchor="middle">◎ 質が高い・柔軟</text>
+<text x="443" y="268" font-size="10.5" text-anchor="middle">△ 時間とお金がかかる</text>
+<path d="M443 286 Q443 309 420 309 L292 309 Q280 309 280 292" stroke="#c99a06" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ye)"/>
+<text x="356" y="301" font-size="10" text-anchor="middle" fill="#8a6a00">校正(人の採点とくらべる)</text>
+<path d="M415 320 L415 340" stroke="#9a90ad" stroke-width="2.5" fill="none" marker-end="url(#gy)"/>
+<rect x="300" y="344" width="230" height="74" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="415" y="366" font-size="13" font-weight="700" text-anchor="middle">⑤ スコアにまとめる</text>
+<text x="415" y="386" font-size="10.5" text-anchor="middle">正解率・待ち時間・料金</text>
+<text x="415" y="404" font-size="10.5" text-anchor="middle">例: v1 は 82%、v2 は 91%</text>
+<path d="M298 381 L266 381" stroke="#1f9e8e" stroke-width="2.5" fill="none" marker-end="url(#gr)"/>
+<rect x="30" y="344" width="230" height="74" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="145" y="366" font-size="13" font-weight="700" text-anchor="middle">⑥ くらべて決める</text>
+<text x="145" y="386" font-size="10.5" text-anchor="middle">前の版とくらべて採用するか、</text>
+<text x="145" y="404" font-size="10.5" text-anchor="middle">直して②からやりなおすか</text>
+<path d="M30 381 L16 381 L16 116 L280 116 L280 104" stroke="#e85d9e" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#pk)"/>
+<text x="150" y="112" font-size="10" text-anchor="middle" fill="#c2185b">変えたら、同じテストでもう一度</text>
+<rect x="10" y="432" width="540" height="118" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="454" font-size="12" xml:space="preserve">※ 採点は、いちばん速く・確かで・たくさん回せる方法を選ぶ(Anthropic の資料)</text>
+<text x="24" y="476" font-size="12" xml:space="preserve">※ プロンプトやモデルを変えるたびに、同じテストケースで回す(回帰テスト)</text>
+<text x="24" y="498" font-size="12" xml:space="preserve">※ 答えがゆれるときは、同じ問題を何回か解かせて、合格の割合を見る</text>
+<text x="24" y="520" font-size="12" xml:space="preserve">※ 先に成功基準(何ができたら成功か)を、測れる形で決めておく</text>
+<text x="24" y="540" font-size="12" xml:space="preserve">※ 82%・91% は説明のための例</text>
+</g>
+</svg>

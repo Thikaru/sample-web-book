@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 660" width="560" height="660"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker></defs><rect width="560" height="660" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="280" y="22" font-size="15" font-weight="700" text-anchor="middle">ハルシネーションが起きる理由と、減らす工夫が効く場所</text>
+<text x="20" y="50" font-size="12.5" font-weight="700">なぜ起きる?(OpenAI の論文「Why Language Models Hallucinate」の説明)</text>
+<rect x="20" y="60" width="252" height="104" rx="10" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="146" y="82" font-size="13" font-weight="700" text-anchor="middle">事前学習</text>
+<text x="32" y="104" font-size="11">・次のトークンの予測を学ぶ。文章には</text>
+<text x="32" y="120" font-size="11" xml:space="preserve">  「正しい/まちがい」の目じるしがない</text>
+<text x="32" y="140" font-size="11">・誕生日のように、めったに出てこない</text>
+<text x="32" y="156" font-size="11" xml:space="preserve">  事実は、パターンから当てられない</text>
+<rect x="288" y="60" width="252" height="104" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="414" y="82" font-size="13" font-weight="700" text-anchor="middle">事後学習と評価(テスト)</text>
+<text x="300" y="104" font-size="11">・多くの評価は正答率だけで点をつける</text>
+<text x="300" y="120" font-size="11">・「わかりません」も、まちがいも 0 点</text>
+<text x="300" y="140" font-size="11">・だから、当てずっぽうで答えるほうが</text>
+<text x="300" y="156" font-size="11" xml:space="preserve">  点が高く見える → そう育ってしまう</text>
+<text x="20" y="194" font-size="12.5" font-weight="700">正答率だけでは見えないちがい(SimpleQA の結果の例)</text>
+<text x="20" y="211" font-size="10.5" fill="#6b5f80">OpenAI の記事にある数字(出典は GPT-5 の system card)。棄権 = 答えずに「わからない」とした割合</text>
+<text x="20" y="240" font-size="11.5" font-weight="700">gpt-5-thinking-mini</text>
+<rect x="150" y="226" width="197.6" height="22" fill="#d6cfe3"/>
+<rect x="347.6" y="226" width="83.6" height="22" fill="#1f9e8e"/>
+<rect x="431.2" y="226" width="98.8" height="22" fill="#e85d9e"/>
+<text x="248.8" y="241" font-size="11" text-anchor="middle">棄権 52%</text>
+<text x="389.4" y="241" font-size="11" text-anchor="middle" fill="#fff">正解 22%</text>
+<text x="480.6" y="241" font-size="11" text-anchor="middle" fill="#fff">まちがい 26%</text>
+<text x="20" y="276" font-size="11.5" font-weight="700">OpenAI o4-mini</text>
+<rect x="150" y="262" width="3.8" height="22" fill="#d6cfe3"/>
+<rect x="153.8" y="262" width="91.2" height="22" fill="#1f9e8e"/>
+<rect x="245" y="262" width="285" height="22" fill="#e85d9e"/>
+<text x="199.4" y="277" font-size="11" text-anchor="middle" fill="#fff">正解 24%</text>
+<text x="387.5" y="277" font-size="11" text-anchor="middle" fill="#fff">まちがい 75%(棄権 1%)</text>
+<text x="20" y="304" font-size="11">正解の割合はほぼ同じでも、わからないときに当てずっぽうで答えると、まちがいがずっと多くなる</text>
+<text x="20" y="342" font-size="12.5" font-weight="700">減らす工夫が効く場所(アプリで AI を使う場合の例)</text>
+<rect x="20" y="354" width="96" height="52" rx="9" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="68" y="376" font-size="12" font-weight="700" text-anchor="middle">① 根拠</text>
+<text x="68" y="394" font-size="10" text-anchor="middle">資料・検索・ツール</text>
+<path d="M118 380 L126 380" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="130" y="354" width="96" height="52" rx="9" fill="#fff3c4" stroke="#c99a06" stroke-width="2"/>
+<text x="178" y="376" font-size="12" font-weight="700" text-anchor="middle">② プロンプト</text>
+<text x="178" y="394" font-size="10" text-anchor="middle">指示と資料</text>
+<path d="M228 380 L236 380" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="240" y="354" width="96" height="52" rx="9" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="288" y="376" font-size="12" font-weight="700" text-anchor="middle">③ LLM</text>
+<text x="288" y="394" font-size="10" text-anchor="middle">答えと引用を出す</text>
+<path d="M338 380 L346 380" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="350" y="354" width="96" height="52" rx="9" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="398" y="376" font-size="12" font-weight="700" text-anchor="middle">④ 確かめる</text>
+<text x="398" y="394" font-size="10" text-anchor="middle">アプリと人</text>
+<path d="M448 380 L456 380" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="460" y="354" width="80" height="52" rx="9" fill="#f3f0f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="500" y="376" font-size="12" font-weight="700" text-anchor="middle">⑤ 評価</text>
+<text x="500" y="394" font-size="10" text-anchor="middle">まとめて測る</text>
+<rect x="10" y="420" width="540" height="232" rx="10" fill="#faf8fd" stroke="#d6cfe3" stroke-width="1.5"/>
+<text x="24" y="443" font-size="12" font-weight="700">① 根拠をわたす</text>
+<text x="24" y="461" font-size="11">RAG で関係する資料を探して入れる。Web 検索などのツールで調べさせる</text>
+<text x="24" y="485" font-size="12" font-weight="700">② プロンプトで</text>
+<text x="24" y="503" font-size="11">「わからなければ、わからないと答えてよい」と書く。わたした資料だけで答えさせる</text>
+<text x="24" y="519" font-size="11">長い資料では、先に関係する文を一字一句そのままぬき出させてから答えさせる</text>
+<text x="24" y="543" font-size="12" font-weight="700">③ 答えに引用を付けさせる(Claude の API なら Citations 機能も使える)</text>
+<text x="24" y="567" font-size="12" font-weight="700">④ 確かめる</text>
+<text x="24" y="585" font-size="11">主張ごとに、支える引用が資料にあるか調べ、なければ消す。同じ質問を何回か出して</text>
+<text x="24" y="601" font-size="11">くらべる(Best-of-N)。大事な判断に使う情報は、人が確かめる</text>
+<text x="24" y="625" font-size="12" font-weight="700">⑤ 評価で、まちがいを「わからない」より重く数える(論文の提案)</text>
+<text x="24" y="643" font-size="10.5" fill="#6b5f80">※ どれもハルシネーションを減らすが、なくしはしない(Anthropic の資料)</text>
+</g>
+</svg>

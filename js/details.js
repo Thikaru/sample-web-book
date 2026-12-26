@@ -932,4 +932,61 @@ error.focus();</code></pre>
 <p>@scope は、セレクターが選ぶ要素の範囲を区切るだけで、受けつぎ(親の color や font-family が子にも伝わること)は止めません。MDN も、受けつがれる性質はスコープリミットをこえて伝わる、と書いています。見本の②でカードの文字色を <code>:scope</code> に付けていたら、中の記事にも同じ色が受けつがれます。中に色をうつしたくないときは、見本のように、色を付けたい要素(p など)を直接選びます。</p>
 <h4>対応しているブラウザ</h4>
 <p>MDN では、Baseline 2026 の「Newly available」で、2026年3月から最新の主なブラウザで使えるとされています。古いブラウザでは @scope の中のルールがまるごと無視されるので、大事な見た目は、@scope が無くてもこわれないように作っておくと安心です。JavaScript からは、@scope のルールは <code>CSSScopeRule</code> として見えます。見本では、これがあるかどうかで対応を調べています。</p>`,
+  "html-svg-animate": `
+<h4>図形の「中」に、動きを書く</h4>
+<p>SVG のアニメーション要素は、動かしたい図形のタグの中に入れます。たとえば <code>&lt;circle&gt;</code> の中に <code>&lt;animate&gt;</code> を書くと、その円が動きます。CSS のように「どの要素を動かすか」をセレクターで探す必要がなく、絵と動きが同じ場所にまとまるのが特徴です。もとは SMIL(絵や音を時間にそって組み合わせて見せるための、XML の言葉)という仕様の書き方を SVG に取り入れたもので、いまの仕様は SVG Animations Level 2 です。</p>
+<pre><code>&lt;circle cx="20" cy="30" r="12" fill="#8464e8"&gt;
+  &lt;animate attributeName="cx" from="20" to="280"
+    dur="3s" repeatCount="indefinite" /&gt;
+&lt;/circle&gt;</code></pre>
+<ul>
+<li><code>attributeName</code>: 動かす属性の名前(ここでは横の位置 <code>cx</code>)</li>
+<li><code>from</code> / <code>to</code>: はじめの値と、終わりの値</li>
+<li><code>dur</code>: 1回にかける時間。<code>3s</code> なら3秒</li>
+<li><code>repeatCount</code>: くり返す回数。<code>indefinite</code> にすると、ずっとくり返します。MDN によると、<code>2.5</code> のような小数も書けます</li>
+</ul>
+<p>同じ図形の中に、アニメーション要素をいくつも入れられます。見本の①では、1つの円の大きさ(<code>r</code>)と色(<code>fill</code>)を、別々の速さで同時に変えています。途中の値も決めたいときは、<code>values="10;24;10"</code> のように、セミコロンで区切って並べます。</p>
+<h4>4つのアニメーション要素</h4>
+<ul>
+<li><strong>&lt;animate&gt;</strong>: 属性の値を、時間とともに変える。位置・大きさ・色など。</li>
+<li><strong>&lt;animateTransform&gt;</strong>: <code>transform</code>(図形の回転・拡大・移動・ゆがみ)を変える。<code>type</code> に <code>translate</code>・<code>scale</code>・<code>rotate</code>・<code>skewX</code>・<code>skewY</code> のどれかを書きます。<code>rotate</code> の値は「角度 中心のx 中心のy」の順で、見本の②では <code>from="0 70 55" to="360 70 55"</code> で、四角の真ん中を中心に1回転させています。</li>
+<li><strong>&lt;animateMotion&gt;</strong>: 道すじ(パス)にそって動かす。道すじは <code>path</code> 属性に直接書くか、見本の③のように中に <code>&lt;mpath href="#route"&gt;</code> を入れて、ページにある <code>&lt;path&gt;</code> を使います。<code>rotate="auto"</code> にすると、進む向きに合わせて図形が回ります。<code>rotate="0"</code>(何も書かないときと同じ)では、向きは変わりません。</li>
+<li><strong>&lt;set&gt;</strong>: 決めた時間だけ、値をパッと切りかえる。MDN によると、<code>visibility</code> のように、途中の値を作れない(補間できない)属性にも使えます。途中の値を作れる属性なら、ふつうは <code>&lt;animate&gt;</code> のほうが向いています。</li>
+</ul>
+<h4>begin で「いつ始めるか」を決める</h4>
+<p><code>begin</code> を書かないと、ページを開いたときに始まります(MDN によると、初めの値は <code>0s</code>)。<code>begin="1s"</code> なら1秒あとです。見本の③では、ピンクの矢印だけ1秒おくれて出発させています。さらに、ほかの要素やほかの動きを合図にできます。</p>
+<ul>
+<li><code>begin="go.click"</code>: id が <code>go</code> の要素がクリックされたとき</li>
+<li><code>begin="grow.end"</code>: id が <code>grow</code> のアニメーションが終わったとき(<code>grow.begin</code> なら始まったとき)</li>
+<li><code>begin="grow.end+1s"</code>: 終わってから1秒あと</li>
+<li><code>begin="0s;third.end"</code>: セミコロンで区切ると、どれか1つが来るたびに始まります。MDN には、3つの動きを順番にぐるぐる回す例があります</li>
+</ul>
+<p>見本の④は、ボタンのクリックで棒がのび(<code>grow</code>)、のびきったら <code>&lt;set&gt;</code> で棒の色と「完了!」の文字を切りかえています。JavaScript を1行も使わずに、「押したら始まり、終わったら次へ」が書けます。</p>
+<h4>fill は「色」ではない</h4>
+<p>いちばんまちがえやすいのが <code>fill</code> です。図形に書く <code>fill</code> は塗りの色ですが、アニメーション要素に書く <code>fill</code> は「動きが終わったあとの姿」を決めます。</p>
+<ul>
+<li><code>fill="freeze"</code>: 最後の姿のまま止まる。見本の④の棒は、これでのびたまま残ります。</li>
+<li><code>fill="remove"</code>(何も書かないときと同じ): 動きが終わると、もとの姿にもどる。④の色と文字は、2秒たつともとにもどります。</li>
+</ul>
+<h4>values・keyTimes・calcMode で、動き方を変える</h4>
+<p><code>keyTimes</code> は、<code>values</code> のそれぞれの値に「全体の時間のどのあたりで着くか」を 0〜1 の数で決めます。MDN によると、数は <code>values</code> と同じ個数にし、前の数より小さくしてはいけません。ふつうの動き(<code>linear</code>)では、最初を 0、最後を 1 にします。見本の⑤の B は <code>keyTimes="0;0.2;1"</code> なので、はじめの2割の時間で9割進み、残りをゆっくり進みます。</p>
+<p><code>calcMode</code> は、値と値のあいだの作り方です。</p>
+<ul>
+<li><code>linear</code>: まっすぐ、なめらかに変える。<code>&lt;animate&gt;</code> と <code>&lt;animateTransform&gt;</code> では、何も書かないとこれになります。</li>
+<li><code>discrete</code>: 途中の値を作らず、パッと次の値へ飛ぶ。⑤の C です。</li>
+<li><code>paced</code>: 全体が同じ速さになるように進める。<code>&lt;animateMotion&gt;</code> では、何も書かないとこれになります。このとき <code>keyTimes</code> は無視されます。</li>
+<li><code>spline</code>: <code>keySplines</code> に書いた曲線で、速さの変化を付ける。</li>
+</ul>
+<p>なお MDN は、Safari では <code>keyTimes</code> の値を、セミコロンの前に空白を入れずに書くように、と注意しています。</p>
+<h4>止める手段を用意する</h4>
+<p>MDN の <code>&lt;animate&gt;</code> のページでは、ちらつく動きや動き続けるものは、注意が散りやすい人や、めまいを感じやすい人などにとってつらいことがあるので、動きを止めたり、なくしたりできる方法を用意し、<code>prefers-reduced-motion</code>(動きを減らす設定にしているかを調べるしくみ)も使うよう勧めています。SVG のアニメーション要素は CSS の <code>animation</code> ではないので、CSS の <code>animation: none</code> では止まりません。見本では、JavaScript の <code>svg.pauseAnimations()</code> で止めています。これは、その <code>&lt;svg&gt;</code> の中の時計を止めるメソッドで、<code>unpauseAnimations()</code> で続きから動きます。時計は <code>&lt;svg&gt;</code> ごとにあるので、見本ではページの中の <code>&lt;svg&gt;</code> を1つずつ止めています。</p>
+<h4>CSS アニメーションや Web Animations API との使い分け</h4>
+<ul>
+<li>ふつうの HTML の要素を動かす → CSS の <code>@keyframes</code> や <code>transition</code></li>
+<li>どんな要素でも、道すじにそって動かす → CSS の <code>offset-path</code></li>
+<li>JavaScript で、再生・停止・速さ・巻きもどしを細かく操る → Web Animations API</li>
+<li>SVG の図の中だけで動きを完結させたい。「押したら始まる」「A が終わったら B」のような順番を、絵といっしょに書いておきたい → SVG のアニメーション要素</li>
+</ul>
+<h4>対応しているブラウザ</h4>
+<p>MDN では、<code>&lt;animate&gt;</code>・<code>&lt;animateTransform&gt;</code>・<code>&lt;animateMotion&gt;</code> が Baseline の「Widely available」で、2020年1月から主なブラウザで使えるとされています。<code>&lt;set&gt;</code> と <code>pauseAnimations()</code> は2015年7月から、<code>&lt;mpath&gt;</code> は2018年10月からです(<code>&lt;mpath&gt;</code> は、一部の機能の対応にちがいがあるとも書かれています)。</p>`,
 };

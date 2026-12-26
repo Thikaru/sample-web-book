@@ -14179,6 +14179,185 @@ document.querySelectorAll(".plain, .scoped").forEach((section) => {
   section.querySelector(".result").textContent = "いちばん内側: " + tone(inner);
 });`,
   },
+  {
+    id: "html-svg-animate",
+    title: "SVG の <animate> — CSS も JS も使わずに、図形を HTML の中で動かす",
+    category: "HTML",
+    level: "応用",
+    date: "2026-12-26",
+    summary:
+      "SVG の図形の中に <animate> などの「アニメーション要素」を書くと、CSS も JavaScript も使わずに、円を動かす・図形を回す・線にそって進ませる、といった動きが作れます。「クリックしたら始める」「前の動きが終わったら次へ」も、属性だけで書けます。",
+    description:
+      "SVG(拡大してもぼやけない、線や図形の情報でできた画像)には、図形を動かすための専用の要素があります。もとは SMIL(スマイル。絵や音を、時間にそって組み合わせて見せるための XML の言葉)で決められたしくみで、いまは SVG Animations Level 2 という仕様にまとめられています。使い方は、動かしたい図形のタグの中に、アニメーション要素を入れるだけです。<animate> は属性の値(円の位置 cx や、色 fill など)を時間とともに変えます。<animateTransform> は図形を回す・大きくする・ずらす動き、<animateMotion> は決めた道すじ(パス)にそって進む動き、<set> は決めた時間だけ値をパッと切りかえる動きです。どの属性を動かすかは attributeName、何から何へ変えるかは from と to(途中の値も決めたいときは values)、何秒かけるかは dur、何回くり返すかは repeatCount で書きます。いつ始めるかを決める begin がとくに便利で、\"ボタンのid.click\" と書けばクリックしたとき、\"前の動きのid.end\" と書けば前の動きが終わったときに始まります。ほかの見本との使い分けは、次のように考えるとよいでしょう。ふつうの HTML の要素を動かすなら CSS の @keyframes、どんな要素でも道すじにそって動かすなら CSS の offset-path、JavaScript で再生・停止・速さを細かく操るなら Web Animations API。SVG の <animate> は、動きを SVG の図の中だけで完結させたいとき、とくに「押したら始まり、終わったら次へ」のような順番を、絵といっしょに HTML に書いておきたいときに向いています。MDN によると、<animate>・<animateTransform>・<animateMotion> は Baseline の「Widely available」で、2020年1月から主なブラウザで使えます。<set> は 2015年7月から使えます。",
+    points: [
+      "動かしたい図形の中に <animate> を入れ、attributeName・from/to・dur で「どの属性を・何から何へ・何秒で」を決める",
+      "回す・大きくするのは <animateTransform>、道すじにそって進むのは <animateMotion>、パッと切りかえるのは <set>",
+      "begin=\"id.click\" でクリックしたとき、begin=\"id.end\" で前の動きが終わったときに始められる",
+      "アニメーション要素の fill は「色」ではなく「終わったあとの姿」。freeze で最後の姿のまま止まり、何も書かない(remove)ともとにもどる",
+      "values と keyTimes で途中の値と時刻を決め、calcMode で「なめらかに変わる」か「パッと飛ぶ」かを選ぶ",
+      "動きが苦手な人のために、止める手段を用意する。この見本では、JS の pauseAnimations() で一時停止できるようにしている",
+    ],
+    html: `<h1>🦉 SVG の &lt;animate&gt; で、図形を動かす</h1>
+<p id="support" class="support"></p>
+<p><button id="pause" type="button">⏸ ぜんぶ一時停止</button></p>
+
+<h2>① &lt;animate&gt; — 属性の値を、時間で変える</h2>
+<svg viewBox="0 0 300 120" role="img" aria-label="左から右へ動く紫の円と、大きさと色が変わる円">
+  <line x1="20" y1="30" x2="280" y2="30" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4" />
+  <!-- cx(横の位置)を 20 から 280 へ、3秒で。ずっとくり返す -->
+  <circle cx="20" cy="30" r="12" fill="#8464e8">
+    <animate attributeName="cx" from="20" to="280" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <!-- values で途中の値も決める。1つの図形に、いくつも入れられる -->
+  <circle cx="150" cy="85" r="10" fill="#8464e8">
+    <animate attributeName="r" values="10;24;10" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="fill" values="#8464e8;#1f9e8e;#e85d9e;#8464e8" dur="6s" repeatCount="indefinite" />
+  </circle>
+</svg>
+
+<h2>② &lt;animateTransform&gt; — 回す・大きくする</h2>
+<svg viewBox="0 0 300 110" role="img" aria-label="回る四角と、大きくなったり小さくなったりする四角">
+  <!-- rotate の値は「角度 中心のx 中心のy」 -->
+  <rect x="40" y="25" width="60" height="60" rx="8" fill="#1f9e8e">
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 70 55" to="360 70 55" dur="4s" repeatCount="indefinite" />
+  </rect>
+  <text x="70" y="106" text-anchor="middle">rotate</text>
+  <!-- scale は (0, 0) を中心に大きくなるので、g で中心を (220, 55) に動かしておく -->
+  <g transform="translate(220 55)">
+    <rect x="-25" y="-25" width="50" height="50" rx="8" fill="#e85d9e">
+      <animateTransform attributeName="transform" type="scale"
+        values="1;1.5;1" dur="1.5s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <text x="220" y="106" text-anchor="middle">scale</text>
+</svg>
+
+<h2>③ &lt;animateMotion&gt; — 道すじにそって進む</h2>
+<svg viewBox="0 0 300 130" role="img" aria-label="曲がった道すじにそって進む2つの矢印">
+  <path id="route" d="M20,100 C70,0 130,0 150,60 S240,130 280,30"
+    fill="none" stroke="#d6cfe3" stroke-width="2" stroke-dasharray="4 4" />
+  <!-- rotate="0": 向きは変わらない -->
+  <path d="M-9,-6 L10,0 -9,6 -4,0 Z" fill="#1f9e8e">
+    <animateMotion dur="5s" repeatCount="indefinite" rotate="0">
+      <mpath href="#route" />
+    </animateMotion>
+  </path>
+  <!-- rotate="auto": 進む向きに合わせて回る。1秒おくれて出発 -->
+  <path d="M-9,-6 L10,0 -9,6 -4,0 Z" fill="#e85d9e">
+    <animateMotion dur="5s" begin="1s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#route" />
+    </animateMotion>
+  </path>
+  <text x="290" y="122" text-anchor="end"><tspan fill="#1f9e8e">■ rotate="0"</tspan>  <tspan fill="#e85d9e">■ rotate="auto"</tspan></text>
+</svg>
+
+<h2>④ begin と fill — 押したら始まり、終わったら次へ</h2>
+<svg viewBox="0 0 300 110" role="img" aria-label="押すと棒がのびる。のびきると色が変わり、完了と出る">
+  <g id="go" class="go">
+    <rect x="10" y="10" width="90" height="34" rx="17" fill="#8464e8" />
+    <text x="55" y="32" text-anchor="middle" fill="#ffffff">ここを押す</text>
+  </g>
+  <rect x="10" y="60" width="280" height="20" rx="10" fill="#f3f0fa" />
+  <rect x="10" y="60" width="0" height="20" rx="10" fill="#8464e8">
+    <!-- go がクリックされたら始まる。fill="freeze" で、のびたまま止まる -->
+    <animate id="grow" attributeName="width" from="0" to="280" dur="2s"
+      begin="go.click" fill="freeze" />
+    <!-- grow が終わったら、2秒だけ色を切りかえる(fill を書かないので、もとにもどる) -->
+    <set attributeName="fill" to="#1f9e8e" begin="grow.end" dur="2s" />
+  </rect>
+  <text x="150" y="102" text-anchor="middle" visibility="hidden" fill="#1f9e8e">
+    完了!(2秒で消える)
+    <set attributeName="visibility" to="visible" begin="grow.end" dur="2s" />
+  </text>
+</svg>
+
+<h2>⑤ keyTimes と calcMode — 動き方を変える</h2>
+<svg viewBox="0 0 300 130" role="img" aria-label="同じ距離を、ちがう動き方で進む3つの円">
+  <g class="lane">
+    <text x="20" y="18">A: from/to だけ(同じ速さ)</text>
+    <circle cx="30" cy="30" r="9" fill="#8464e8">
+      <animate attributeName="cx" from="30" to="270" dur="4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g class="lane">
+    <text x="20" y="58">B: keyTimes(はじめの2割の時間で、9割進む)</text>
+    <circle cx="30" cy="70" r="9" fill="#1f9e8e">
+      <animate attributeName="cx" values="30;246;270" keyTimes="0;0.2;1" dur="4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  <g class="lane">
+    <text x="20" y="98">C: calcMode="discrete"(パッと飛ぶ)</text>
+    <circle cx="30" cy="110" r="9" fill="#e85d9e">
+      <animate attributeName="cx" values="30;90;150;210;270" keyTimes="0;0.2;0.4;0.6;0.8"
+        calcMode="discrete" dur="4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+</svg>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin: 20px 0 6px; }
+.support { font-size: 14px; }
+
+/* CSS は見た目だけ。動きは、すべて SVG の中のアニメーション要素 */
+svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  background: #faf8ff;
+  border: 1px solid #e4def0;
+  border-radius: 12px;
+}
+svg text { font-size: 11px; }
+/* fill 属性のない文字だけ、サイトの文字色にする */
+svg text:not([fill]) { fill: #3d3450; }
+.go { cursor: pointer; }
+.go text { font-weight: bold; }
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border: 2px solid #8464e8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8464e8;
+  cursor: pointer;
+}`,
+    js: `// 動きそのものは、SVG のアニメーション要素だけで動いています。
+// ここでは「一時停止」のボタンと、対応しているかの表示だけを作ります。
+const support = document.querySelector("#support");
+const pauseButton = document.querySelector("#pause");
+const svgs = document.querySelectorAll("svg");
+
+if ("SVGAnimateElement" in window) {
+  support.textContent = "✅ このブラウザは SVG のアニメーション要素に対応しています";
+} else {
+  support.textContent = "⚠️ このブラウザは SVG のアニメーション要素に対応していないようです";
+}
+
+let paused = false;
+
+function setPaused(value) {
+  paused = value;
+  // pauseAnimations() は、その <svg> の中の時計を止める。
+  // <svg> ごとに時計があるので、1つずつ止める
+  svgs.forEach((svg) => (paused ? svg.pauseAnimations() : svg.unpauseAnimations()));
+  pauseButton.textContent = paused ? "▶ ぜんぶ再開" : "⏸ ぜんぶ一時停止";
+}
+
+pauseButton.addEventListener("click", () => setPaused(!paused));
+
+// 「視差効果を減らす」などの設定の人には、はじめは止めておく。
+// SMIL の動きは CSS の animation ではないので、CSS では止められない
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setPaused(true);
+  support.textContent += "(動きを減らす設定なので、止めてあります)";
+}`,
+  },
 ];
 
 /* ---------------------------------------------------------

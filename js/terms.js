@@ -1722,6 +1722,239 @@ const mse = y.reduce((sum, v, i) => sum + (v - pred[i]) ** 2, 0) / y.length;
 console.log(mse.toFixed(3));              // 1.417(4 − 2 の差の2乗 4 が大きく効く)`,
     related: ["math-derivative-gradient-descent", "math-probability-softmax", "ai-tokens-context", "math-matrix-multiplication"],
   },
+  {
+    id: "unity-frame-rate-deltatime",
+    difficulty: 2,
+    term: "フレームレートと Time.deltaTime(Unity で、どのパソコンでも同じ速さに動かす)",
+    reading: "フレームレート / FPS / エフピーエス / デルタタイム / Time.deltaTime / Time.fixedDeltaTime / Time.timeScale / Time.unscaledDeltaTime / Time.maximumDeltaTime / Application.targetFrameRate / QualitySettings.vSyncCount",
+    category: "ゲーム開発",
+    level: "応用",
+    date: "2026-12-26",
+    summary: "フレームレートは、1秒間に画面を描きかえる回数。回数はパソコンや場面によって変わるので、Unity では、動く量に Time.deltaTime(前のフレームからたった秒数)をかけて、「1秒あたりの速さ」で書く。",
+    description:
+      "ゲームの画面は、少しずつちがう絵を次々に見せるパラパラまんがです。この1枚1枚をフレーム、1秒間に描くフレームの数をフレームレート(FPS・Frames Per Second)と言います。Unity(ゲームや 3D アプリを作るための開発ソフト)の公式マニュアルによると、フレームレートは、動かす機械の性能や、1枚を描くのにかかる計算の重さで変わります。たとえば、画面に出ているキャラクターが1体のときより、100体のときのほうが遅くなることがあります。そのため、毎フレーム呼ばれる Update(Unity が毎フレーム呼んでくれる関数)の中で「1回に 0.1 進む」と書くと、フレームレートの高いパソコンほど速く動いてしまいます。そこで使うのが Time.deltaTime です。前のフレームから今のフレームまでにたった秒数が入っているので、「1秒に進みたい量 × Time.deltaTime」を毎フレーム足すと、フレームレートが変わっても、1秒間に進む量がそろいます。物理の計算は、フレームとは別の決まった間かく(Time.fixedDeltaTime。初期値は 0.02秒)で FixedUpdate といっしょに進みます。ゲーム全体の時間の進む速さは Time.timeScale で変えられ、0 にすると一時停止のようにできます。ここでは、2026年12月時点の Unity 6.7(6000.7)の公式マニュアルとスクリプトリファレンスにもとづいて説明します。",
+    points: [
+      "フレームレート(FPS)は、1秒間に描くフレームの数。機械の性能や場面の重さで変わり、ゲームの途中でもゆれる",
+      "Update は毎フレーム1回。「1回に◯進む」と書くと、FPS が高いほど速くなる。「1秒に◯進む × Time.deltaTime」と書くと、速さがそろう",
+      "物理(Rigidbody に力を加えるなど)は FixedUpdate に書く。間かくは Time.fixedDeltaTime で、初期値は 0.02秒(1秒に50回)",
+      "Time.timeScale を 0.5 にするとスローモーション、0 にすると一時停止のようになる。Time.deltaTime もそれに合わせて小さくなり、0 なら 0 になる",
+      "一時停止中も動かしたいメニューの動きなどには、Time.timeScale の影響を受けない Time.unscaledDeltaTime を使う",
+      "フレームレートの上限は QualitySettings.vSyncCount(画面の描きかえに合わせる設定)か Application.targetFrameRate で決める。どちらが効くかは機種によってちがう",
+    ],
+    example: `using UnityEngine;
+
+public class Mover : MonoBehaviour
+{
+    public float speed = 6f;        // 1秒に進む量
+
+    void Update()
+    {
+        // × 1フレームに 0.1 進む(FPS が高いほど速くなる)
+        // transform.Translate(0.1f, 0, 0);
+
+        // ○ 1秒に speed 進む(FPS が変わっても速さがそろう)
+        transform.Translate(speed * Time.deltaTime, 0, 0);
+    }
+}
+
+// ポーズ(一時停止)ボタン
+// Time.timeScale = 0f;  … Time.deltaTime が 0 になり、FixedUpdate も呼ばれなくなる
+// Time.timeScale = 1f;  … もとの速さにもどす`,
+    related: ["unity-monobehaviour-lifecycle", "api", "framework-library"],
+    samples: ["js-request-animation-frame"],
+  },
+  {
+    id: "ai-llm-basics",
+    difficulty: 1,
+    term: "LLM(大規模言語モデル)とは — 次のトークンを予測するしくみ",
+    reading: "エルエルエム / Large Language Model / 大規模言語モデル / 次のトークン予測 / 自己回帰 / autoregressive / 事前学習 / pretraining / ファインチューニング / RLHF / 温度 / temperature / 知識のカットオフ",
+    category: "AI開発",
+    level: "基礎",
+    date: "2026-12-26",
+    summary: "LLM は、大量の文章で「次に来るトークン(言葉のかけら)は何か」を予測するように学習したプログラム。答えるときも、次のトークンの確率を計算して1つ選び、つなげることを1トークンずつくり返して文章を作っている。",
+    description:
+      "ChatGPT や Claude の中心にあるのが、LLM(大規模言語モデル。Large Language Model)です。Anthropic の用語集は、LLM を、とても多くのパラメータ(学習で決まる数)を持ち、大量の文章で学習した言語モデルだと説明しています。Google の Machine Learning Crash Course は、LLM を、トークン(文字や単語のかけら)を予測するモデルだと説明し、本質的には、とても高性能な入力の予測変換(オートコンプリート)のようなものだとしています。作り方は、大きく2つの段階に分かれます。1つ目は事前学習(pretraining)です。Anthropic の用語集によると、Claude の土台になるモデルは、文書の前の部分を見て、次の言葉を予測するように学習します。この時点のモデルは、文章の続きを書くのは得意でも、質問に答えたり指示に従ったりするのは、もともと得意ではありません。そこで2つ目の段階として、ファインチューニング(追加の学習)や RLHF(人の評価をもとにした強化学習)で、役に立つアシスタントとしてふるまうように仕上げます。使うときは、入力の文章を見て、次のトークンの候補ごとに確率を計算し、1つ選んで文の最後に足します。そして、足した文全体をもう一度入力にして、次の1トークンを選びます。このように、自分が出した結果を次の入力に使ってくり返すことを、自己回帰(autoregressive)と呼びます。大事なのは、LLM は答えるときに、学習した文章をデータベースのように検索しているわけではない、ということです。学習で調整された数(パラメータ)を使って、「次に来そうなトークン」を計算しているだけです。そのため、もっともらしいけれどまちがった文を作ってしまうこと(ハルシネーション)があり、学習に使ったデータより新しいことは知りません。",
+    points: [
+      "LLM は「次のトークンを予測する」ように学習したモデル。答えも、次のトークンを1つずつ選んでつなげて作る(自己回帰)",
+      "事前学習: 大量の文章で、次の言葉の予測を学ぶ。この段階のモデルは、指示に従うのはもともと得意ではない",
+      "事後学習: ファインチューニングや RLHF で、指示に従う・役に立つアシスタントに仕上げる。OpenAI の InstructGPT では、事前学習の2%未満の計算量とデータで行われた",
+      "次のトークンは、候補ごとの点数を softmax で確率にしてから選ぶ。温度(temperature)が低いほど確率の高い候補に集まり、高いほどばらつく",
+      "答えるとき、学習した文章を検索しているのではない。だから、まちがえることがあり(ハルシネーション)、学習データより新しいことは知らない",
+      "Anthropic の資料には、モデルごとに「信頼できる知識のカットオフ(知識がいちばん豊富で信頼できる時点)」が書かれている。たとえば Claude Opus 5.6 は 2026年10月(2026年12月時点の資料)",
+    ],
+    example: `// 「次のトークンを選んで足す」をくり返す流れ(考え方を表したおもちゃの例)
+// 本物の LLM は、ここを大量のパラメータを使った計算で行う
+const toyModel = {
+  "今日 の 天気 は": { "晴れ": 2.0, "くもり": 1.0, "雨": 0.1 },  // 点数(ロジット)の例
+  "今日 の 天気 は 晴れ": { "です": 2.5, "。": 1.5 },
+  "今日 の 天気 は 晴れ です": { "。": 3.0, "ね": 1.0 },
+};
+
+function softmax(scores, T) {
+  const exps = scores.map((s) => Math.exp(s / T)); // 温度 T で割ってから e の何乗か
+  const sum = exps.reduce((a, b) => a + b, 0);
+  return exps.map((e) => e / sum);                 // 合計 1 の確率にする
+}
+
+function sample(words, probs) {                    // 確率にしたがって1つ選ぶ
+  let r = Math.random();
+  for (let i = 0; i < words.length; i++) {
+    if (r < probs[i]) return words[i];
+    r -= probs[i];
+  }
+  return words[words.length - 1];
+}
+
+let text = "今日 の 天気 は";
+for (let step = 0; step < 5; step++) {             // 5 は max_tokens のような上限
+  const table = toyModel[text];
+  if (!table) break;                               // 続きがなければ終わり
+  const words = Object.keys(table);
+  const probs = softmax(Object.values(table), 1.0);
+  const next = sample(words, probs);
+  text = text + " " + next;                        // 出力を入力の最後に足す(自己回帰)
+  console.log(next, probs.map((p) => p.toFixed(2)));
+}
+console.log(text); // 例: 今日 の 天気 は 晴れ です 。`,
+    related: ["ai-tokens-context", "math-probability-softmax", "ai-prompt-basics", "ai-hallucination", "ai-rag", "ai-embeddings", "math-matrix-multiplication", "math-loss-cross-entropy"],
+  },
+  {
+    id: "ai-hallucination",
+    difficulty: 2,
+    term: "ハルシネーション(もっともらしいまちがい)と減らし方",
+    reading: "ハルシネーション / hallucination / 幻覚 / 作話 / confabulation / 根拠づけ / グラウンディング / grounding / 引用 / Citations / 棄権 / キャリブレーション",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-26",
+    summary: "ハルシネーションは、AI(LLM)が、事実ではないことを、自信ありげにもっともらしく答えてしまうこと。なくすことはできないが、「わからないと言ってよい」と伝える、資料をわたして引用させる、答えを確かめる、といった工夫で減らせる。",
+    description:
+      "LLM(大規模言語モデル。次に来る言葉を予測して文章を作る AI)は、ときどき、事実ではないことを、それらしく自信をもって答えます。これをハルシネーション(幻覚という意味の英語)と呼びます。Anthropic の資料は、事実とちがう文や、わたした資料と食いちがう文を作ってしまうこととしています。OpenAI の研究者たちが2025年9月に出した論文「Why Language Models Hallucinate」と、その解説の記事は、原因を2つに分けて説明しています。1つ目は事前学習(大量の文章で次の言葉の予測を学ぶ段階)です。学習に使う文章には「これは正しい」「これはまちがい」という目じるしがありません。つづりやかっこの対応のように、決まったパターンがあることは、モデルを大きくするほどまちがえなくなります。でも、ある人の誕生日のように、パターンがなく、めったに出てこない事実は、予測しようがありません。2つ目は評価のしかたです。多くのベンチマーク(性能をくらべるためのテスト)は正答率だけで点をつけるので、「わかりません」と答えても、まちがえても、同じ0点です。それなら当てずっぽうで答えたほうが、たまに当たるぶん点が高く見えます。モデルはこうしたテストでよい点を取るように仕上げられるので、わからないときにも答えてしまうくせがつく、というのが論文の説明です。減らし方として、Anthropic の資料は、①「わからない」と言ってよいと伝える、②長い資料では、先に関係する文をそのままぬき出させる、③主張ごとに引用を付けさせ、引用が見つからない主張は取り消させる、などをあげています。そのうえで、これらの工夫は減らすけれども、なくしはしないので、大事な情報は必ず確かめるように書いています。",
+    points: [
+      "ハルシネーション = 事実ではないことを、もっともらしく自信ありげに答えること。モデルが大きくなっても、ゼロにはならない",
+      "原因1(事前学習): 文章には正しい・まちがいの目じるしがなく、めったに出てこない事実は、パターンから予測できない",
+      "原因2(評価): 正答率だけのテストでは「わかりません」も0点。当てずっぽうが得になり、モデルもそう仕上がりやすい",
+      "減らし方: 「わからない」と言ってよいと伝える/資料をわたして、その資料だけで答えさせる(RAG)/引用を付けさせて確かめる/ツールで調べさせる",
+      "確かめ方: 引用が本当に資料にあるか、同じ質問の答えどうしが食いちがわないか(Best-of-N)を見る。大事な判断に使う情報は、人が確かめる",
+      "温度(temperature)は、選び方のばらつきを決める設定。下げると確率の高い言い方に寄るが、確率が高い答えが正しいとは限らない",
+    ],
+    example: `<!-- ハルシネーションを減らすプロンプトの例(資料にもとづいて答えさせる) -->
+<documents>
+  <document index="1">(社内の休暇規程の本文)</document>
+  <document index="2">(申請システムの使い方の本文)</document>
+</documents>
+
+<instructions>
+1. 質問に関係する文を、<documents> から一字一句そのままぬき出して、
+   <quotes> の中に番号つきで書いてください。
+   関係する文がなければ「関係する文はありません」と書いてください。
+2. <quotes> の文だけを使って、<answer> の中に答えてください。
+   文の終わりには、使った引用の番号を [1] のように付けてください。
+3. 資料に書かれていないことは、推測で補わずに
+   「資料からはわかりません」と答えてください。
+</instructions>
+
+質問: 有給休暇は、何日前までに申請すればよいですか?
+
+<!-- アプリの側で確かめること -->
+<!-- ・<quotes> の文が、本当に資料の中にあるか(文字列で探す) -->
+<!-- ・<answer> の各文に、引用の番号が付いているか -->`,
+    related: ["ai-llm-basics", "ai-rag", "ai-tool-use-agents", "ai-prompt-basics", "ai-evals", "ai-structured-output", "math-probability-softmax", "ai-tokens-context"],
+  },
+  {
+    id: "ai-structured-output",
+    difficulty: 2,
+    term: "構造化出力(JSON で答えさせる・JSON Schema)",
+    reading: "こうぞうかしゅつりょく / Structured Outputs / JSON outputs / JSON モード / JSON mode / JSON Schema / strict / strict tool use / 制約付きデコーディング / constrained decoding / output_config.format / text.format / response_format",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-26",
+    summary: "AI の答えを、前もって決めた形の JSON で返させるしくみ。JSON Schema で「どんな項目が・どんな型で・かならずあるか」を決めてわたすと、API の提供元が、その形からはみ出さないように答えを作らせる。プログラムが答えをそのまま読めるようになる。",
+    description:
+      "AI(LLM。大量の文章から学んで、続きの言葉を予想して文章を作るプログラム)の答えは、ふつうは自由な文章です。人が読むならそれでよいのですが、答えをプログラムが読んで、データベースに保存したり、画面に出したりするときは困ります。「名前は田中さんで、メールは…」という文章からは、プログラムは名前だけを確実に取り出せません。そこで、答えを JSON(データを { \"name\": \"田中\" } のように、名前と値の組で書く形式)で返させます。さらに、JSON Schema(JSON がどんな項目と型を持つべきかを決める書き方)で形を決めてわたし、その形を守らせるのが構造化出力(Structured Outputs)です。やり方には段階があります。①プロンプトで「JSON で答えて」とたのむだけ。たいていは守られますが、前に「はい、こちらです」と書いたり、項目がぬけたりすることがあります。②OpenAI の JSON モード。JSON として正しい文字の並びになることは保証されますが、どの項目があるかまでは保証されません。③スキーマを守らせる構造化出力。OpenAI では text.format(Chat Completions では response_format)に type: \"json_schema\" と strict: true を、Anthropic では output_config.format に type: \"json_schema\" を書きます。どちらも、道具の引数(ツール使用)を守らせる strict: true も用意しています。OpenAI の2024年8月の発表では、スキーマを文法(どんな並びが正しいかを決めた規則)に変え、AI が1トークンずつ答えを作るたびに、文法に合わないトークンを選べないようにする、と説明しています。これを制約付きデコーディング(constrained decoding)と呼びます。ただし、守られるのは「形」だけです。値が事実として正しいかは保証されないので、アプリの側でも確かめます。",
+    points: [
+      "答えをプログラムが読むなら、プロンプトでたのむだけより、スキーマを守らせる構造化出力を使う",
+      "JSON モードは「JSON として正しい」ことだけを保証する。項目がそろうことまで保証するのは、スキーマを使う構造化出力",
+      "使える JSON Schema の書き方は、提供元ごとにちがう。どちらも、オブジェクトには additionalProperties: false が必要(2026年12月時点の公式の資料)",
+      "断られたとき(refusal)や、答えの長さの上限(max_tokens)で止まったときは、形が守られないことがある。stop_reason などを確かめてから読む",
+      "スキーマが守るのは形だけ。値が正しいか、文字数や数の範囲が合っているかは、アプリでも確かめる",
+    ],
+    example: `// Anthropic の Messages API で、答えの形を決める例(2026年12月時点の公式の資料の形)
+{
+  "model": "claude-opus-5-6",
+  "max_tokens": 1024,
+  "messages": [{ "role": "user",
+    "content": "このメールから、名前・メール・興味のあるプラン・デモを希望しているかを取り出して: …" }],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name":           { "type": "string" },
+          "email":          { "type": "string", "format": "email" },
+          "plan_interest":  { "type": "string", "enum": ["Free", "Pro", "Enterprise"] },
+          "demo_requested": { "type": "boolean" },
+          "phone":          { "type": ["string", "null"] }
+        },
+        "required": ["name", "email", "plan_interest", "demo_requested", "phone"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+
+// OpenAI の Responses API では、同じスキーマを text.format にわたす
+// "text": { "format": { "type": "json_schema", "name": "contact",
+//                       "strict": true, "schema": { …同じ… } } }
+
+// アプリの側(考え方)
+// if (stop_reason !== "end_turn") → 読まない(refusal・max_tokens など)
+// const data = JSON.parse(答えの文字);
+// 文字数・数の範囲・「そのプランは本当にあるか」などは、ここで自分で確かめる`,
+    related: ["ai-tool-use-agents", "ai-prompt-basics", "ai-evals", "ai-hallucination", "ai-llm-basics", "ai-tokens-context", "math-probability-softmax", "api"],
+    samples: ["js-json-stringify-parse", "js-form-validation"],
+  },
+  {
+    id: "ai-evals",
+    difficulty: 3,
+    term: "評価(eval)の作り方 — AI の答えをテストする",
+    reading: "イーバル / エバル / eval / evals / 評価 / 成功基準 / テストケース / 採点 / grader / LLM-as-a-judge / ルーブリック / 回帰テスト / pass@k",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-26",
+    summary: "AI を使ったアプリが「ちゃんと動いているか」を、感覚ではなく数字で確かめるためのテスト。成功の基準を決め、テストの問題(テストケース)を集め、AI の答えをコード・AI・人のどれかで採点し、プロンプトやモデルを変えるたびにくり返して、前とくらべる。",
+    description:
+      "ふつうのプログラムは、同じ入力なら同じ出力を返すので、「この入力ならこの答え」というテストが書けます。AI(LLM)は、同じ入力でも毎回少しちがう答えを返すことがあり、答えも文章なので、「正しいか」を決めるのがむずかしくなります。それでも、プロンプトを少し直したり、新しいモデルに変えたりするたびに、よくなったのか悪くなったのかを知る必要があります。そのためのしくみが評価(eval。evaluation の略)です。OpenAI の公式ガイドは、eval を「答えが毎回ゆれる AI でも、正確さや信頼性を確かめるための、形の決まったテスト」と説明し、何となく良さそうだと感じるだけの確かめ方(vibe-based)を、さけるべきやり方にあげています。Anthropic の公式の資料は、まず成功基準(何ができたら成功かの、具体的で測れる目標)を決め、それを測るテストを作るところから始めるよう勧めています。作り方の流れは、①成功基準を決める、②テストケース(入力と、期待する答えや採点の基準の組)を集める。めずらしい入力や、こまった入力(エッジケース)も入れる、③AI に答えさせる、④採点する。採点には、コードで答えをくらべる方法、別の AI に基準表(ルーブリック)を見せて採点させる方法(LLM-as-a-judge)、人が採点する方法がある、⑤正解率などの数字にして、前の版とくらべる、です。そして、プロンプトやモデルを変えるたびにこれをくり返します。ふつうのプログラムの回帰テスト(直したところ以外がこわれていないかを確かめるテスト)と同じ考え方です。",
+    points: [
+      "最初に成功基準を決める。「よい答え」ではなく「感情の分類が正しい」「1万回のうち問題のある答えが0.1%未満」のように、具体的で測れる形にする",
+      "テストケースは、実際の使われ方に近づけ、エッジケース(関係のない入力・長すぎる入力・人でも判断が分かれる入力など)も入れる",
+      "採点は、いちばん速くて確かで、たくさん回せる方法を選ぶ。コードで採点できるならコード、むずかしい判断は LLM、人の採点は LLM の採点が合っているかを確かめるのに使う",
+      "LLM に採点させるときは、くわしい基準表をわたし、「correct / incorrect」や「1〜5」のように答えの形を決める。人の採点とくらべて、ずれていないかを確かめる",
+      "プロンプトやモデルを変えるたびに、同じ eval を回して前とくらべる。答えがゆれるので、同じ問題を何回か解かせることもある",
+    ],
+    example: `# いちばん小さな eval(感情の分類を、完全一致で採点する考え方)
+tests = [
+    {"input": "料理がとてもおいしかった。また来たい", "expected": "よい"},
+    {"input": "40分待たされたうえに、注文がまちがっていた", "expected": "わるい"},
+    {"input": "駅から近い。味はふつう",                 "expected": "どちらでもない"},
+    {"input": "",                                       "expected": "どちらでもない"},  # エッジケース: 空の入力
+]
+
+def grade(output, expected):            # コードによる採点(完全一致)
+    return output.strip() == expected   # 前後の空白だけはそろえる
+
+def run_eval(prompt_version):
+    passed = 0
+    for t in tests:
+        output = ask_ai(prompt_version, t["input"])   # AI に答えさせる
+        if grade(output, t["expected"]):
+            passed += 1
+    return passed / len(tests)          # 正解率
+
+print("v1:", run_eval("v1"))   # 例: 0.75
+print("v2:", run_eval("v2"))   # 例: 1.0  → v2 のほうがよい。ほかの基準も見てから採用する`,
+    related: ["ai-prompt-basics", "ai-structured-output", "ai-hallucination", "ai-llm-basics", "ai-rag", "ai-tool-use-agents", "github-actions"],
+  },
 ];
 
 /* ---------------------------------------------------------
