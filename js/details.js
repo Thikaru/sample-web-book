@@ -989,4 +989,41 @@ error.focus();</code></pre>
 </ul>
 <h4>対応しているブラウザ</h4>
 <p>MDN では、<code>&lt;animate&gt;</code>・<code>&lt;animateTransform&gt;</code>・<code>&lt;animateMotion&gt;</code> が Baseline の「Widely available」で、2020年1月から主なブラウザで使えるとされています。<code>&lt;set&gt;</code> と <code>pauseAnimations()</code> は2015年7月から、<code>&lt;mpath&gt;</code> は2018年10月からです(<code>&lt;mpath&gt;</code> は、一部の機能の対応にちがいがあるとも書かれています)。</p>`,
+  "js-math-random": `
+<h4>Math.random() が返すもの</h4>
+<p><code>Math.random()</code> は、引数なしで呼ぶと、<strong>0 以上 1 未満</strong>の小数を1つ返します。MDN によると、どの値もだいたい同じ確からしさで出ます(一様分布)。<code>0</code> は出ることがありますが、<code>1</code> は出ません。この「1 は出ない」が、整数にするときの式のもとになっています。</p>
+<h4>整数にする基本の形</h4>
+<p>小数を何倍かして、<code>Math.floor()</code>(小数点以下を切り捨てる)で整数にします。</p>
+<ul>
+<li><code>Math.random() * 6</code> は 0 以上 6 未満の小数(5.999… までで、6 にはならない)</li>
+<li><code>Math.floor(Math.random() * 6)</code> は 0・1・2・3・4・5 のどれか</li>
+<li>それに <code>+ 1</code> をすると 1〜6 のサイコロ</li>
+</ul>
+<p>一般に、<code>min</code> 以上 <code>max</code> 以下の整数は、次の形で作れます。<code>max - min + 1</code> は「出てほしい数の個数」です(10〜20 なら 11 個)。</p>
+<pre><code>Math.floor(Math.random() * (max - min + 1)) + min</code></pre>
+<p>MDN の例では、さらに <code>Math.ceil(min)</code> と <code>Math.floor(max)</code> で、<code>min</code> と <code>max</code> を先に整数にそろえています。見本の <code>randomInt()</code> も同じです。</p>
+<h4>なぜ Math.round() ではだめなの?</h4>
+<p><code>Math.round(Math.random() * 5) + 1</code> でも 1〜6 は出ます。でも、四捨五入では、0 になるのは 0〜0.5 の小さな区間だけ、5 になるのも 4.5〜5 の区間だけです。ほかの数(1〜4)は、たとえば 0.5〜1.5 のように、その2倍の幅があります。そのため、はしの 1 と 6 は、ほかの数の半分くらいしか出ません。MDN も、<code>Math.floor()</code> の代わりに <code>Math.round()</code> を使うと、かたよった分布になると注意しています。見本の③で 6000回ふると、上の ○ はどれも 1000回前後、下の × は 1 と 6 が 600回前後になるのが見えます。</p>
+<h4>配列をまぜる — フィッシャー–イェーツのシャッフル</h4>
+<p>配列をでたらめに並びかえるときは、うしろから1つずつ、「0 番目から自分の番号までの、どれか1つ」と入れかえていきます。</p>
+<pre><code>for (let i = a.length - 1; i &gt; 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1)); // 0〜i のどれか
+  [a[i], a[j]] = [a[j], a[i]];
+}</code></pre>
+<p>いちばんうしろの席には、全員の中から1人が同じ確からしさで選ばれ、次の席には残りの中から1人が選ばれ……とくり返すので、どの並び方も同じ確からしさになります。<code>j</code> の範囲を「0〜i」ではなく「0〜最後」にしてしまうと、かたよりが出るので注意します。見本では <code>slice()</code> でコピーしてからまぜているので、もとの配列 <code>members</code> は変わりません。</p>
+<h4>Math.random() を使ってはいけない場面</h4>
+<p><code>Math.random()</code> が返すのは、本当の偶然ではなく、計算で作った「でたらめに見える数」(擬似乱数)です。MDN は、<code>Math.random()</code> は暗号に使えるほど安全な乱数ではないので、安全にかかわることには使わないように、と書いています。パスワードの初期値、合言葉、ログインに使うトークンのように、他の人に予想されては困る値には、Web Crypto API の <code>crypto.getRandomValues()</code> を使います。</p>
+<ul>
+<li><code>crypto.getRandomValues(配列)</code> は、整数の型付き配列(<code>Uint8Array</code>・<code>Uint32Array</code> など)を、安全な乱数でうめて返します</li>
+<li>小数の配列(<code>Float32Array</code> など)は使えません</li>
+<li>MDN によると、1回にうめられるのは 65,536 バイトまでで、それをこえると <code>QuotaExceededError</code> になります</li>
+<li>暗号の鍵を作るときは、<code>getRandomValues()</code> ではなく <code>SubtleCrypto.generateKey()</code> を使うよう、MDN はすすめています</li>
+</ul>
+<h4>安全な乱数を「0〜n 未満」にするときの注意</h4>
+<p><code>Uint32Array</code> の値は 0〜4,294,967,295 の整数です。これを <code>% 32</code>(32 で割った余り)にすると 0〜31 になりますが、全体の数が 32 で割りきれないときは、小さい余りが少しだけ多く出てしまいます。見本の <code>secureInt()</code> では、「n の倍数でいちばん大きいところ」より上の値が出たら、引きなおしています。こうすると、どの余りも同じ確からしさになります(見本の文字は 32 文字なので、ちょうど割りきれますが、文字数を変えても大丈夫なようにしています)。</p>
+<h4>同じ並びをもう一度出したいときは?</h4>
+<p>MDN によると、<code>Math.random()</code> の「たね(シード)」はブラウザが決め、自分で決めたりもどしたりはできません。テストのために「毎回同じでたらめな並び」がほしいときは、たねを決められる擬似乱数の関数を自分で用意するか、そういうライブラリを使います。</p>
+<h4>対応しているブラウザ</h4>
+<p>MDN では、<code>Math.random()</code> も <code>crypto.getRandomValues()</code> も Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。</p>
+`,
 };

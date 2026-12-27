@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 612" width="560" height="612"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="560" height="612" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="280" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">429 が返ったときの、やり直しの流れ(例)</text>
+<rect x="20" y="44" width="150" height="44" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="95" y="71" font-size="12.5" font-weight="700" text-anchor="middle" xml:space="preserve">① リクエストを送る</text>
+<path d="M172 66 L236 66" stroke="#e85d9e" stroke-width="2.5" fill="none" marker-end="url(#pk)"/>
+<rect x="240" y="44" width="150" height="44" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="315" y="64" font-size="12.5" font-weight="700" text-anchor="middle" xml:space="preserve">Claude の API</text>
+<text x="315" y="80" font-size="10.5" text-anchor="middle" xml:space="preserve">上限をこえていたら</text>
+<path d="M315 90 L315 112" stroke="#8464e8" stroke-width="2.5" fill="none" marker-end="url(#pu)"/>
+<rect x="220" y="114" width="190" height="46" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="315" y="134" font-size="12" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace" xml:space="preserve">② 429 rate_limit_error</text>
+<text x="315" y="151" font-size="10.5" text-anchor="middle" xml:space="preserve">(retry-after: 秒数 が付くことも)</text>
+<path d="M315 162 L315 184" stroke="#8464e8" stroke-width="2.5" fill="none" marker-end="url(#pu)"/>
+<rect x="150" y="186" width="330" height="50" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="315" y="206" font-size="12.5" font-weight="700" text-anchor="middle" xml:space="preserve">③ error.details.error_code を見る</text>
+<text x="315" y="224" font-size="10.5" text-anchor="middle" xml:space="preserve">enforced_spend_limit_reached?(1か月の上限)</text>
+<path d="M482 211 L520 211" stroke="#e85d9e" stroke-width="2.5" fill="none" marker-end="url(#pk)"/>
+<text x="526" y="196" font-size="10.5" fill="#c2185b" xml:space="preserve">はい</text>
+<rect x="440" y="246" width="110" height="64" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="495" y="268" font-size="11.5" font-weight="700" text-anchor="middle" xml:space="preserve">やり直さない</text>
+<text x="495" y="285" font-size="10.5" text-anchor="middle" xml:space="preserve">管理者に知らせる</text>
+<text x="495" y="300" font-size="9.5" text-anchor="middle" xml:space="preserve">(来月まで直らない)</text>
+<path d="M530 222 L530 244" stroke="#e85d9e" stroke-width="2.5" fill="none" marker-end="url(#pk)"/>
+<path d="M315 238 L315 262" stroke="#1f9e8e" stroke-width="2.5" fill="none" marker-end="url(#gr)"/>
+<text x="326" y="254" font-size="10.5" fill="#137a6d" xml:space="preserve">いいえ</text>
+<rect x="110" y="264" width="320" height="70" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="270" y="286" font-size="12.5" font-weight="700" text-anchor="middle" xml:space="preserve">④ 待つ</text>
+<text x="270" y="305" font-size="11" text-anchor="middle" xml:space="preserve">retry-after があれば、その秒数</text>
+<text x="270" y="322" font-size="11" text-anchor="middle" xml:space="preserve">なければ 指数バックオフ + ジッター</text>
+<path d="M270 336 L270 358" stroke="#1f9e8e" stroke-width="2.5" fill="none" marker-end="url(#gr)"/>
+<rect x="110" y="360" width="320" height="46" rx="10" fill="#d9f7f2" stroke="#1f9e8e" stroke-width="2"/>
+<text x="270" y="380" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">⑤ もう一度送る(回数に上限を付ける)</text>
+<text x="270" y="397" font-size="10.5" text-anchor="middle" xml:space="preserve">上限をこえたら、あきらめてエラーを知らせる</text>
+<path d="M108 383 C 40 383, 40 66, 18 66" stroke="#1f9e8e" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<text x="14" y="230" font-size="10.5" fill="#137a6d" xml:space="preserve">①へ</text>
+<rect x="10" y="420" width="540" height="104" rx="12" fill="none" stroke="#9a90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="440" font-size="12.5" font-weight="700" xml:space="preserve">指数バックオフの例(はじめ 0.5秒・最大 8秒)</text>
+<rect x="40" y="502.0" width="40" height="4.0" rx="3" fill="#8464e8"/>
+<text x="60" y="520" font-size="10" text-anchor="middle" xml:space="preserve">1回目</text>
+<text x="60" y="498.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">0.5秒</text>
+<rect x="120" y="498" width="40" height="8" rx="3" fill="#8464e8"/>
+<text x="140" y="520" font-size="10" text-anchor="middle" xml:space="preserve">2回目</text>
+<text x="140" y="494" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">1秒</text>
+<rect x="200" y="490" width="40" height="16" rx="3" fill="#8464e8"/>
+<text x="220" y="520" font-size="10" text-anchor="middle" xml:space="preserve">3回目</text>
+<text x="220" y="486" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">2秒</text>
+<rect x="280" y="474" width="40" height="32" rx="3" fill="#8464e8"/>
+<text x="300" y="520" font-size="10" text-anchor="middle" xml:space="preserve">4回目</text>
+<text x="300" y="470" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">4秒</text>
+<rect x="360" y="442" width="40" height="64" rx="3" fill="#8464e8"/>
+<text x="380" y="520" font-size="10" text-anchor="middle" xml:space="preserve">5回目</text>
+<text x="380" y="438" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">8秒</text>
+<rect x="440" y="442" width="40" height="64" rx="3" fill="#8464e8"/>
+<text x="460" y="520" font-size="10" text-anchor="middle" xml:space="preserve">6回目</text>
+<text x="460" y="438" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">8秒</text>
+<text x="24" y="544" font-size="10.5" xml:space="preserve">※ ジッター: 実際に待つ時間は 0〜その秒数の中で、でたらめに決める(同じ時刻にやり直しが集まらない)</text>
+<text x="24" y="562" font-size="10.5" xml:space="preserve">※ やり直すのは 429・529・一時的な 500 など。400・401・403 は、やり直しても直らない</text>
+<text x="24" y="580" font-size="10.5" xml:space="preserve">※ Anthropic の SDK は、はじめから2回までやり直す(0.5〜8秒の指数バックオフ)。やり直しは1か所だけに</text>
+<text x="24" y="598" font-size="10.5" xml:space="preserve">※ 2026年12月時点の Anthropic の資料と、AWS Well-Architected フレームワークにもとづく</text>
+</g>
+</svg>

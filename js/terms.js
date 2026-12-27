@@ -1955,6 +1955,216 @@ print("v1:", run_eval("v1"))   # 例: 0.75
 print("v2:", run_eval("v2"))   # 例: 1.0  → v2 のほうがよい。ほかの基準も見てから採用する`,
     related: ["ai-prompt-basics", "ai-structured-output", "ai-hallucination", "ai-llm-basics", "ai-rag", "ai-tool-use-agents", "github-actions"],
   },
+  {
+    id: "cron",
+    difficulty: 2,
+    term: "cron(決まった時間にコマンドを動かす)",
+    reading: "クーロン / クロン / cron / crontab / クローンタブ / crond / cronie / @reboot / @daily / MAILTO / CRON_TZ / 定期実行",
+    category: "コマンド",
+    level: "応用",
+    date: "2026-12-27",
+    summary: "cron は、「毎朝5時」「平日の22時」のように決めた時間に、コマンドを自動で動かす Linux などのしくみ。予定は crontab というファイルに、分・時・日・月・曜日の5つの値とコマンドを1行で書く。",
+    description:
+      "サーバーでは、「毎晩バックアップを取る」「1時間ごとに古いログを消す」のように、決まった時間にくり返す作業がたくさんあります。これを人の代わりにやってくれるのが cron です。cron は、裏で動き続けるプログラム(デーモン。cronie では crond という名前)で、予定の一覧を見て、決めた時間が来たコマンドを動かします。予定の一覧を crontab(クーロンタブ。cron table の略)と呼び、crontab -e というコマンドで編集します。crontab の1行は、「分 時 日 月 曜日 コマンド」の形です。たとえば「30 4 * * * コマンド」は毎日4時30分、「0 22 * * 1-5 コマンド」は平日の22時に動きます。* は「どれでも」、1-5 は範囲、1,15 は一覧、*/2 は「2つおき」を表します。ここでは、多くの Linux で使われている cron の実装 cronie の公式マニュアル(crontab(1) と crontab(5))にもとづいて説明します。cronie は、昔からある Vixie Cron をもとにしています。cron にはほかにもいくつかの実装があり、使える書き方など、細かいところがちがうことがあります。",
+    points: [
+      "1行は「分 時 日 月 曜日 コマンド」。分は 0〜59、時は 0〜23、日は 1〜31、月は 1〜12、曜日は 0〜7(0 と 7 が日曜日)",
+      "* は「どれでも」、1-5 は範囲、1,15 は一覧、*/2 や 0-23/2 は「2つおき」",
+      "crontab -e で編集、crontab -l で一覧、crontab -r で全部消す(-i を付けると消す前に確かめてくれる)",
+      "日と曜日の両方をしぼると「どちらかに当てはまれば」動く(かつ、ではない)。「30 4 1,15 * 5」は、毎月1日と15日と、毎週金曜日",
+      "コマンドの中の % は改行の意味になる。date +%F のように % を使うときは \\% と書く",
+      "@daily(毎日0時)・@hourly(毎時0分)・@reboot(起動したとき1回)のような短い書き方もある",
+    ],
+    example: `# crontab -e で開いた画面に、1行に1つずつ予定を書く
+# 分 時 日 月 曜日  コマンド
+
+# 毎日 0時5分に、スクリプトを動かして、結果をファイルに足す
+5 0 * * *  $HOME/bin/daily.job >> $HOME/tmp/out 2>&1
+
+# 平日(月〜金)の 22時ちょうど
+0 22 * * 1-5  $HOME/bin/report.sh
+
+# 2時間おきの 23分(0:23, 2:23, 4:23 ...)
+23 0-23/2 * * *  $HOME/bin/check.sh
+
+# % は改行の意味になるので、日付のコマンドでは \\% と書く
+0 3 * * *  tar czf $HOME/backup/site-$(date +\\%F).tar.gz $HOME/site
+
+# 短い書き方
+@reboot  $HOME/bin/start-worker.sh
+
+# 確かめる
+# $ crontab -l    … 今の予定を表示
+# $ crontab -e    … 編集(保存して閉じると登録される)`,
+    related: ["linux-commands", "shell", "github-actions", "file-permission", "ssh"],
+  },
+  {
+    id: "ai-system-prompt-roles",
+    difficulty: 1,
+    term: "システムプロンプトとロール(system・user・assistant)",
+    reading: "システムプロンプト / system prompt / system / ロール / role / user / assistant / 役割をあたえる / ロールプロンプト / マルチターン / 会話の履歴 / ステートレス / プリフィル / prefill",
+    category: "AI開発",
+    level: "基礎",
+    date: "2026-12-27",
+    summary: "AI の API にわたす会話は、だれの言葉かを表す「ロール」で区切る。user は使う人の言葉、assistant は AI の答え。アプリ全体の決まりや AI の役割は、会話とは別の system(システムプロンプト)に書く。",
+    description:
+      "チャットの画面では、ふつうに話しかけるだけですが、プログラムから AI(LLM。大量の文章で学習し、次に来る言葉を予測して文章を作る AI)を使うときは、会話を「メッセージの並び」としてわたします。1つ1つのメッセージには、ロール(role。だれの言葉か)が付いています。Anthropic の Claude の API(Messages API)では、ロールは user(使う人)と assistant(AI)の2つです。それとは別に、system という欄があり、ここにアプリ全体の決まりや、AI の役割を書きます。これがシステムプロンプトです。Anthropic の資料によると、システムプロンプトで役割を決めると、AI のふるまいや話し方が、その用途に合うようにしぼられ、1文だけでも効果があります。大事なのは、API は会話を覚えていない(ステートレス)ということです。Anthropic の資料によると、Messages API は、ふつうは前の会話を覚えていないので、毎回、会話の全体(それまでの user と assistant のメッセージすべて)を送ります。AI の返事を、そのまま assistant のメッセージとして足し、次の user のメッセージを足して送る、をくり返すことで、会話が続いているように見えるのです。ここでは、2026年12月時点の Anthropic の資料にもとづいて説明します。",
+    points: [
+      "ロール = メッセージがだれの言葉か。Claude の API では user(使う人)と assistant(AI)",
+      "システムプロンプト = 会話とは別の system 欄に書く、アプリ全体の決まりや AI の役割。役割を1文書くだけでも効く",
+      "API はふつう会話を覚えていない(ステートレス)。毎回、それまでの会話をすべて送る",
+      "AI の返事は、そのまま assistant として足す。手で書きかえない(考えた過程や道具の呼び出しもそのまま返す)",
+      "長い資料はプロンプトの上のほうに、質問は最後に置くと、答えがよくなることがある(Anthropic の資料では最大30%)",
+      "会話の途中で決まりを足すときは、system 欄を書きかえず、対応するモデルなら role: \"system\" のメッセージを足せる",
+    ],
+    example: `// Claude の Messages API にわたす中身の例(JavaScript のオブジェクトで書いた形)
+const request = {
+  model: "claude-opus-5-6",          // 使うモデル(2026年12月時点の資料の例)
+  max_tokens: 1024,
+  // ① アプリ全体の決まりと役割 → system
+  system: "あなたは、小学生に理科を教える先生です。むずかしい言葉には、かんたんな説明をそえてください。",
+  // ② 会話の全体 → messages(user と assistant を順に)
+  messages: [
+    { role: "user", content: "雲はなぜ白いの?" },
+    { role: "assistant", content: "雲は、とても小さな水のつぶの集まりで……" }, // 前の返事をそのまま足す
+    { role: "user", content: "じゃあ、雨の前の雲はなぜ黒いの?" },              // 今回の質問
+  ],
+};
+
+// 返事が来たら、次の回のために会話に足しておく
+// request.messages.push({ role: "assistant", content: response.content });
+// request.messages.push({ role: "user", content: "次の質問" });`,
+    related: ["ai-prompt-basics", "ai-llm-basics", "ai-tokens-context", "ai-prompt-caching", "ai-streaming", "ai-rate-limits-retry", "api"],
+  },
+  {
+    id: "ai-streaming",
+    difficulty: 2,
+    term: "ストリーミング(AI の答えを少しずつ受け取る)",
+    reading: "ストリーミング / streaming / stream: true / SSE / Server-Sent Events / サーバー送信イベント / text/event-stream / message_start / content_block_delta / text_delta / input_json_delta / message_stop / ping / overloaded_error",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-27",
+    summary: "ストリーミングは、AI の答えが全部できるのを待たずに、できたところから少しずつ受け取るやり方。チャットで文字がだんだん出てくるのはこれ。Claude の API では stream: true にすると、SSE という形で、小さな知らせ(イベント)が順番に届く。",
+    description:
+      "LLM(次の言葉を予測して文章を作る AI)は、答えを1トークン(言葉のかけら)ずつ作ります。長い答えだと、全部できるまでに何十秒もかかることがあります。そのあいだ画面に何も出ないと、使う人は「止まった?」と不安になります。そこで、できたところから少しずつ送ってもらうのがストリーミングです。Anthropic の資料によると、Claude の Messages API では、リクエストに \"stream\": true を付けると、答えが SSE(Server-Sent Events。サーバーからブラウザなどへ、1本のつながりで次々に知らせを送るしくみ)で少しずつ届きます。届く順番は決まっていて、まず message_start(答えの始まり)、次に答えのかたまり(content block)ごとに content_block_start → content_block_delta(増えた分)をいくつか → content_block_stop、そして message_delta、最後に message_stop です。文字は content_block_delta の中の text_delta として、少しずつ届きます。途中には ping(つながっているかの合図)や、エラー(たとえば混みあっているときの overloaded_error)が来ることもあります。資料によると、長い時間がかかるリクエスト(とくに10分をこえるもの)には、ストリーミングか Message Batches API を使うことがすすめられています。ここでは、2026年12月時点の Anthropic の資料と、SSE の形については MDN にもとづいて説明します。",
+    points: [
+      "ストリーミング = 答えができたところから少しずつ受け取る。待ち時間が同じでも、最初の文字が早く出るので、使う人が待ちやすい",
+      "Claude の API では \"stream\": true。SSE(Server-Sent Events)で、イベントが決まった順番で届く",
+      "順番: message_start → (content_block_start → content_block_delta … → content_block_stop)をかたまりの数だけ → message_delta → message_stop",
+      "文字は text_delta で少しずつ届く。道具の引数は input_json_delta で JSON のかけらが届くので、つなげてから最後に読む",
+      "途中で error イベント(overloaded_error など)が来ることがある。知らない種類のイベントは、むししても動くように書く",
+      "SDK の stream() と get_final_message() を使うと、イベントを1つずつ書かなくても、全部そろった答えを受け取れる",
+    ],
+    example: `event: message_start
+data: {"type": "message_start", "message": {"id": "msg_…", "role": "assistant", "content": [], …}}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "こんに"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "ちは!"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 0}
+
+event: message_delta
+data: {"type": "message_delta", "delta": {"stop_reason": "end_turn"}, "usage": {"output_tokens": 6}}
+
+event: message_stop
+data: {"type": "message_stop"}
+
+(届く形を説明のために短くした例。「…」は省略。1つの知らせは、空の行で区切られる)`,
+    related: ["ai-system-prompt-roles", "ai-rate-limits-retry", "ai-prompt-caching", "ai-tokens-context", "ai-tool-use-agents", "ai-structured-output", "websocket", "http-https"],
+  },
+  {
+    id: "ai-rate-limits-retry",
+    difficulty: 2,
+    term: "レート制限とリトライ(429・指数バックオフ)",
+    reading: "レート制限 / rate limit / 429 / Too Many Requests / rate_limit_error / retry-after / リトライ / 再試行 / 指数バックオフ / exponential backoff / ジッター / jitter / RPM / ITPM / OTPM / トークンバケット / 529 / overloaded_error / 利用上限 / spend limit",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-27",
+    summary: "AI の API には「1分に何回・何トークンまで」という上限(レート制限)がある。こえると 429 というエラーが返るので、retry-after に書かれた秒数を待ってからやり直す(リトライ)。待つ時間を少しずつ長くし(指数バックオフ)、ばらつかせ(ジッター)、回数にも上限を付ける。",
+    description:
+      "API(プログラムから別のサービスを使うための窓口)を、たくさんの人が同時に使っても止まらないように、提供元は使える量に上限を決めています。これをレート制限と言います。Anthropic の資料によると、Claude の API には2種類の上限があります。1つは、1か月に使えるお金の上限(spend limit)、もう1つが、決まった時間に送れる量の上限(rate limit)です。rate limit は、1分あたりのリクエストの数(RPM)、入力のトークン数(ITPM)、出力のトークン数(OTPM)で決まり、どれか1つでもこえると、HTTP の 429(Too Many Requests。リクエストが多すぎる)というエラーが返ります。返事に retry-after というヘッダーがあれば、その秒数だけ待ってからやり直します。上限は、トークンバケット(使った分が少しずつ補充される、水のたまるバケツのようなしくみ)で管理されるので、決まった時刻にまとめて元にもどるのではなく、時間とともに少しずつ回復します。また、「1分に60回」のような上限は、「1秒に1回」のように、もっと短い時間で見られることもあり、短い時間に一気に送ると、1分の合計が上限より少なくても 429 になることがあります。429 のほかにも、サーバーが混みあっているときの 529(overloaded_error)や、一時的な 500 のエラーがあります。こうした「待てば直るかもしれない」エラーは、時間をおいてやり直します。ここでは、2026年12月時点の Anthropic の資料と、やり直し方の考え方については AWS の Well-Architected フレームワークにもとづいて説明します。",
+    points: [
+      "レート制限 = 決まった時間に使える量の上限。Claude の API では RPM(回数)・ITPM(入力トークン)・OTPM(出力トークン)で決まる",
+      "こえると 429(rate_limit_error)。retry-after ヘッダーがあれば、その秒数待ってからやり直す",
+      "1か月のお金の上限(spend cap)に届いたときの 429 には retry-after がなく、来月まで何度やり直しても失敗する。error.details.error_code で見分ける",
+      "やり直しは、待つ時間をだんだん長くする(指数バックオフ)、ばらつかせる(ジッター)、回数に上限を付ける、の3つをセットにする",
+      "やり直してよいのは、待てば直るかもしれないエラー(429・529・一時的な 500 など)。400 や 401 のように、送った内容がまちがっているエラーはやり直しても直らない",
+      "Anthropic の SDK は、はじめから2回までやり直す(合計3回)。retry-after があればそれに従い、なければ 0.5秒から8秒のあいだで指数バックオフする",
+    ],
+    example: `// 429 や 529 のときだけ、待ってからやり直す例(考え方を表したもの)
+async function callWithRetry(send, maxRetries = 3) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await send();                       // API を呼ぶ関数
+    if (res.ok) return res;
+
+    const retryable = [429, 500, 529].includes(res.status);
+    if (!retryable || attempt >= maxRetries) throw new Error("失敗: " + res.status);
+
+    // retry-after があれば、その秒数を使う
+    const after = Number(res.headers.get("retry-after"));
+    // なければ指数バックオフ(0.5秒 → 1秒 → 2秒 …、最大8秒)+ ジッター
+    const backoff = Math.min(8, 0.5 * 2 ** attempt);
+    const wait = Number.isFinite(after) && after > 0 ? after : Math.random() * backoff;
+
+    await new Promise((r) => setTimeout(r, wait * 1000));
+  }
+}
+// 注意: 1か月の上限に届いたときの 429 は retry-after がなく、待っても直らない。
+//       本物のアプリでは、エラーの本文の error.details.error_code も見て、やり直さずに知らせる`,
+    related: ["ai-system-prompt-roles", "ai-streaming", "ai-prompt-caching", "ai-tokens-context", "status-code", "api", "http-https"],
+  },
+  {
+    id: "ai-prompt-caching",
+    difficulty: 3,
+    term: "プロンプトキャッシュ(同じ前置きを使い回して、速く安くする)",
+    reading: "プロンプトキャッシュ / prompt caching / キャッシュ / cache_control / ephemeral / キャッシュブレークポイント / breakpoint / プレフィックス / prefix / TTL / cache_creation_input_tokens / cache_read_input_tokens / 自動キャッシュ / キャッシュヒット",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-27",
+    summary: "毎回同じ長い前置き(道具の説明・システムプロンプト・資料など)を AI の API に送るとき、その前置きの計算結果を、提供元のサーバーにしばらく取っておいて使い回すしくみ。2回目からは、その部分の料金が大きく下がり、答えも速く返りやすくなる。",
+    description:
+      "AI のアプリでは、毎回のリクエストの最初の部分が、ほとんど同じことがよくあります。長いシステムプロンプト、道具(ツール)の説明、マニュアルの全文、それまでの会話などです。LLM(次の言葉を予測する AI)は、答える前に、入力をはじめから読んで計算します。同じ前置きを毎回はじめから計算するのはむだです。そこで、前置きの部分(プレフィックス。先頭の部分)を計算した結果を、しばらく取っておいて使い回すのが、プロンプトキャッシュです。Anthropic の資料によると、Claude の API では、tools → system → messages の順に、先頭から「cache_control を付けた所(キャッシュブレークポイント)」までが、1つのまとまりとして保存されます。保存してから5分のあいだに、先頭からまったく同じ内容のリクエストが来ると、その部分を読みこむだけですみます(キャッシュヒット)。使うたびに5分がのび、追加の料金で1時間にもできます。料金は、ふつうの入力の料金をもとに、5分のキャッシュに書くときは 1.25倍、1時間なら 2倍、キャッシュから読むときは 0.1倍(モデルによっては、もっと安い)です。ただし、先頭から1文字でもちがうと別のものとあつかわれ、使い回せません。そのため「変わらないものを前に、毎回変わるものを後ろに」並べることが大切です。ここでは、2026年12月時点の Anthropic の資料にもとづいて説明します。",
+    points: [
+      "先頭から同じ部分(プレフィックス)の計算結果を、提供元のサーバーに取っておいて使い回す。2回目からは安く、速くなりやすい",
+      "Claude の API では tools → system → messages の順。cache_control を付けた所までが保存される。目じるし(ブレークポイント)は4つまで",
+      "長さは5分(使うたびにのびる)。\"ttl\": \"1h\" で1時間にもできる(書く料金が上がる)",
+      "料金の倍率は、書く 1.25倍(5分)・2倍(1時間)、読む 0.1倍が基本(2026年12月時点。Opus 5.6・Sonnet 5.6 などでは読むのが 0.05倍)",
+      "1文字でもちがうと使い回せない。日時のように毎回変わるものは、目じるしより後ろに置く。道具やシステムプロンプトを途中で変えると、それより後ろがすべて無効になる",
+      "短すぎるプロンプトはキャッシュされない(最新のモデルでは 512 トークン未満など)。エラーにはならないので、usage の数で確かめる",
+    ],
+    example: `// 長いマニュアルを system に入れて、何度も質問する例(Claude の Messages API の中身)
+const request = {
+  model: "claude-sonnet-5-6",
+  max_tokens: 1024,
+  system: [
+    { type: "text", text: "あなたは、この製品のサポート係です。マニュアルにもとづいて答えてください。" },
+    {
+      type: "text",
+      text: "(ここにマニュアルの全文。何万トークンもある)",
+      cache_control: { type: "ephemeral" },     // ← ここまでを保存する目じるし
+    },
+  ],
+  messages: [
+    { role: "user", content: "電源が入らないときは?" }, // 毎回変わる部分は目じるしの後ろ
+  ],
+};
+
+// 返事の usage を見て、効いているか確かめる
+// 1回目: { cache_creation_input_tokens: 52000, cache_read_input_tokens: 0,     input_tokens: 12 }
+// 2回目: { cache_creation_input_tokens: 0,     cache_read_input_tokens: 52000, input_tokens: 15 }
+// (数字は説明のための例)
+// 入力の合計 = cache_read_input_tokens + cache_creation_input_tokens + input_tokens`,
+    related: ["ai-system-prompt-roles", "ai-rate-limits-retry", "ai-streaming", "ai-tokens-context", "ai-rag", "ai-tool-use-agents", "ai-prompt-basics"],
+  },
 ];
 
 /* ---------------------------------------------------------

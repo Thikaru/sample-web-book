@@ -1253,6 +1253,72 @@ const TOPICS = [
     terms: ["package-manager", "framework-library", "shell"],
     samples: ["js-structured-clone", "js-json-stringify-parse"],
   },
+  {
+    id: "unity-7-beta",
+    title: "Unity 7 のベータ版が公開 — 古い描画のしくみ「Built-in」がなくなり、光の明るさも「物理の単位」へ",
+    category: "Unity・ゲーム",
+    difficulty: 2,
+    date: "2026-12-27",
+    happened: "2026-12-14",
+    summary:
+      "Unity の次の大きな版 Unity 7 の、だれでも試せるベータ版(7000.0.0b1)が公開されました。長く使われてきた描画のしくみ Built-in Render Pipeline は Unity 7 では使えなくなり、HDRP も「非推奨」に。URP の光の計算も物理にそった形に直され、そのままだと画面が約3.14倍(π倍)暗くなります。",
+    lead:
+      "2026年12月14日、Unity の公式フォーラム(Unity Discussions)で、Unity 7 のパブリックベータ(だれでも試せる、正式版の前の版)が始まったと発表されました。最初の版の番号は 7000.0.0b1 です。Unity 7 は、2026年7月の Unite Seoul で発表され、10月5日からはアルファ版(ベータよりさらに前の、試作の版)が出ていました。このサイトでは、Unity 6 の最後の版 Unity 6.7 LTS の記事で、Unity 7 への準備を紹介しています。今回のベータは、その Unity 7 を、正式版の前に多くの人に試してもらい、残っている問題を見つけて直すためのものです。公式の告知によると、ベータの新しい版は、毎週出す予定です(大きな問題があれば、その週は飛ばすことがあります)。",
+    sections: [
+      [
+        "なぜ起きたの?(背景)",
+        "Unity では、同じゲームの絵を作るためのしくみ(レンダーパイプライン。3D の形・光・影から、画面の絵を作るまでの手順のまとまり)が、長いあいだ3つありました。昔からある Built-in Render Pipeline、スマホから PC まで広く使える URP(Universal Render Pipeline)、高い性能の機械向けの HDRP(High Definition Render Pipeline)です。3つあると、作る人は「どれを選ぶか」に迷い、Unity の側も、新しい機能を3つ分作らなければなりません。",
+        "Unity 7 では、これを URP に1本化する方向がはっきりしました。グラフィックスについての公式の投稿によると、Built-in Render Pipeline は Unity 7 では使えません。HDRP は Unity 7 で「非推奨(これから先はなくす予定なので、新しく使うのはすすめない)」になり、最初の Unity 7 LTS(長く直し続ける版。2027年の終わりごろの見こみ)まではサポートされたあと、取りのぞかれます。HDRP の機能の一部は、2027年のうちに URP にも入れていく予定だと書かれています。",
+        "もう1つの大きな変化は、C# のプログラムを動かす土台です。Unity はこれまで、Mono(C# を動かす、古くからある実行環境)を使ってきました。Unity 7 では、これが Microsoft の新しい .NET の実行環境 CoreCLR に変わります。アルファ版のフォーラムでは、Unity の担当者が、CoreCLR で動くエディターで C# 14 と .NET 10 を使えるようにしていく、と答えています。",
+      ],
+      [
+        "何が変わる?(影響)",
+        "いちばん影響が大きいのは、Built-in Render Pipeline で作ったプロジェクトです。公式の投稿によると、Unity 7 で開いても、レンダーパイプラインの設定(Render Pipeline Asset)がないと、Scene ビューも Game ビューも真っ黒のままになります。Unity は、Unity 6.7 のうちに URP へ移してから Unity 7 で開くことをすすめています。Unity 7 で Built-in のプロジェクトを開くと、Project Auditor(プロジェクトの問題を調べる道具)の「Migrate to URP」という、URP へ移す手伝いの画面が出ます。",
+        "Built-in を使いつづけたい人のために、Unity 6.7 LTS では、Built-in が 2028年の終わりまでサポートされます(延長サポートは 2029年の終わりまで)。HDRP は、少なくとも 2029年の終わりまでサポートされます(延長サポートは 2030年の終わりまで)。急に使えなくなるのではなく、何年かかけて移っていける形です。",
+        "なくなる機能もあります。CPU で光の焼きこみ(ベイク。光の当たり方を前もって計算して、絵として保存しておくこと)をする Progressive CPU Lightmapper、動きの中で光の照り返しを計算する Enlighten(Unity 6.7 が最後のサポート版)、Optix Denoiser(ベイクした光のざらつきを消す道具の1つ)が取りのぞかれました。Enlighten の代わりには、URP の Surface Cache GI(前もって焼かなくても、動きの中で光の照り返しを表すしくみ)などが案内されています。",
+        "見た目にも変化があります。URP の光の計算が物理にそった形(1/π の正規化)に直されたので、ほかに何も変えなければ、シーンは約 π 倍(約3.14倍)暗く表示されます。公式の投稿によると、既存のプロジェクトは開いたときに自動で調整されますが、自動で直せない設定は Render Pipeline Converter(Window > Rendering)で直します。",
+      ],
+      [
+        "どんな技術が使われている?",
+        "グラフィックスの公式の投稿には、新しい技術がたくさん並んでいます。いくつかを紹介します。1つ目は Unity Graphics Kernel(UGK)です。Vulkan・DirectX 12・Metal のような新しいグラフィックス API(プログラムから GPU に絵を描かせるための窓口)向けの、新しい土台です。まずは早期アクセスとして、Vulkan(Android・Windows)、DirectX 12(Windows)、Metal(iOS・macOS)で試せます。",
+        "2つ目はアップスケーラー(小さく描いた絵を、きれいに大きくする技術)です。もとからある Unity STP・NVIDIA DLSS 4.5・AMD FSR・Apple MetalFX などに、Intel XeSS が加わりました。どれを優先して使うかを、一覧で決められます。",
+        "3つ目は、シェーダーの「動的なキーワード」です。シェーダー(GPU で動く、色や光の計算をする小さなプログラム)は、霧・影・ライトマップなどの機能のオン・オフの組み合わせごとに、別々の版(バリアント)を前もって作っていました。組み合わせが増えるほど、ビルドの時間がのびます。URP の 42 個のキーワードを、別々の版を作らずに、動かしているときに分かれ道(分岐)で切りかえられるようにしました。Unity の社内のテストでは、バリアントの数が約 65,000 から 20,000 に、ゲームを作り上げる(ビルドする)時間が 43分から 18分に減ったそうです。そのかわり、GPU の計算が少し増えることがあります。この機能は Unity 6.7 にも入っています。",
+        "4つ目は影です。ふちがやわらかくぼける影を作る PCSS(Percentage Closer Soft Shadows)が入り、影のやわらかさを影の絵(シャドウマップ)の大きさに対する割合で決めるようにして、解像度を変えてもぼけの幅がそろうようになりました。遠くと近くで分けて作る影(カスケード)のつなぎ目も、なめらかにつながるようになりました。",
+      ],
+      [
+        "しくみをもう少しくわしく — なぜ「π倍暗く」なるの?",
+        "光が当たったざらざらした面(紙や壁のような面)は、受けた光を、いろいろな向きに散らします。物理では、このような面を「ランバート面」と呼び、どの向きから見ても同じ明るさに見えるように、光を半球の全体に広げて返すと考えます。半球の全体に広げた光をすべて足しあわせる計算をすると、π(円周率)という数が出てきます。そこで、1つの向きに返る光の量は、受けた光を π で割ったものになります。これが「1/π の正規化」です。",
+        "公式の投稿によると、これまでの URP は、この 1/π をかけていませんでした。そのため、ライトは、設定した強さ(Intensity)の約 π 倍明るく表示されていました。Unity 7 では正しく 1/π をかけるので、同じ設定のままだと、約 π 倍暗くなります。焼きこんだ光(ベイクしたライティング)も、本当の明るさ(放射照度)を保存する形になりました。",
+        "これに合わせて、光の強さを、現実の単位で決められるようになりました。太陽のような向きだけの光(ディレクショナルライト)はルクス(照らされた面の明るさの単位)、電球のような点の光やスポットライトはカンデラ(光源がある向きに出す光の強さの単位)、などです。公式の投稿によると、これまでの単位のないディレクショナルライトはルクスに、ポイントライトはカンデラに、1対1で置きかえられます。現実の単位を使うと、写真や照明の資料の数字を、そのままゲームの中の光の目安にしやすくなります。",
+        "C# の土台の変化も見ておきます。Unity 6.7 のマニュアルは、CoreCLR を、.NET Foundation が管理する、いま主流の .NET の実行環境だと説明しています。Mono とくらべると、コードを動かしながら機械語に変える JIT コンパイラーがより新しく(RyuJIT。最初は手早く変換し、よく使う部分をあとでより速いコードに変換しなおす「段階的なコンパイル」をする)、使わなくなったメモリをかたづけるしくみ(ガベージコレクター)も、新しい世代別のものになります。報道や解説によると、Unity 7 では、スクリプトを書きかえたときの読みこみなおし(これまでのドメインリロード)が、変わった部分だけを読みこみなおす「Code Reload」に変わります。アルファ版のフォーラムでも、Unity の担当者が、ドメインリロードはコードリロードと ALC(AssemblyLoadContext。プログラムの部品を、まとめて読みこんだり外したりする単位)の読みこみなおしに置きかわる、と答えています。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "ベータ版は、問題を見つけるための試しの版です。発売中のゲームや、しめきりのある作品のプロジェクトを、そのままベータ版で開くのはやめておきます。試すときは、Git などでプロジェクトを保存してから、コピーで試すと安心です。",
+        "Built-in Render Pipeline を使っているなら、まず Unity 6.7 のうちに URP へ移すのが、公式のすすめる順番です。光の明るさが変わるので、Unity 7 で開いたら、明るさが前と同じかどうか、自動で直らなかった設定がないかを、Render Pipeline Converter で確かめます。",
+        "見つけた問題は、公式の告知のとおり、まずイシュートラッカー(わかっている問題の一覧)とフォーラムで同じものがないかを探し、あれば投票、なければ、問題が起きる最小のプロジェクトを付けてバグ報告をします。こうした報告が、正式版をよくしていきます。",
+        "これから Unity を学ぶ人は、URP で始めるのがよさそうです。Unity 7 で中心になるのは URP だからです。Unity 6.7 LTS の記事とあわせて読むと、Unity 6 から 7 への流れがつかみやすくなります。",
+      ],
+    ],
+    points: [
+      "2026年12月14日、Unity 7 のパブリックベータ(7000.0.0b1)が公開された。新しい版は毎週出す予定",
+      "Built-in Render Pipeline は Unity 7 では使えない。Render Pipeline Asset がないと画面が真っ黒になる。Unity 6.7 で URP に移してから開くのがおすすめ",
+      "HDRP は Unity 7 で非推奨。最初の Unity 7 LTS までサポートされたあと取りのぞかれる",
+      "URP の光の計算に 1/π の正規化が入り、同じ設定のままだと約 π 倍暗くなる。光の強さはルクスやカンデラなどの現実の単位で決められる",
+      "シェーダーの動的キーワードで、Unity の社内テストではバリアントが約 65,000 から 20,000、ビルド時間が 43分から 18分に減った",
+      "C# を動かす土台は Mono から CoreCLR へ。スクリプトの読みこみなおしは Code Reload になる",
+    ],
+    sources: [
+      { title: "Unity 7 Beta (Preview) is now available(Unity Discussions)", url: "https://discussions.unity.com/t/unity-7-beta-preview-is-now-available/1743981", kind: "公式" },
+      { title: "Graphics updates with the Unity 7 Beta (Preview) release - feedback request(Unity Discussions)", url: "https://discussions.unity.com/t/graphics-updates-with-the-unity-7-beta-preview-release-feedback-request/1743136", kind: "公式" },
+      { title: "Unity 7.0 Alpha is now available(Unity Discussions)", url: "https://discussions.unity.com/t/unity-7-0-alpha-is-now-available/1738310", kind: "公式" },
+      { title: "CoreCLR scripting back end (Experimental)(Unity 6.7 マニュアル)", url: "https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/scripting-backends/coreclr", kind: "公式" },
+      { title: "Unity 7 Promises Zero Rebuild as Engine Beats Unreal to Market by a Year(Tech Times)", url: "https://www.techtimes.com/articles/321162/20260721/unity-7-promises-zero-rebuild-engine-beats-unreal-market-year.htm", kind: "報道" },
+      { title: "Unity 7 Beta: CoreCLR Editor, C# 14 and What to Test Now(AI Game Dev)", url: "https://ai-game.dev/blog/unity-7-beta-coreclr-csharp-14", kind: "解説" },
+    ],
+    checked: "2026-12-27",
+    terms: ["unity-monobehaviour-lifecycle", "unity-frame-rate-deltatime", "framework-library", "git-github"],
+  },
 ];
 
 function findTopic(id) {

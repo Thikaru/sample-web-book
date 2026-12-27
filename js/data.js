@@ -14358,6 +14358,207 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   support.textContent += "(動きを減らす設定なので、止めてあります)";
 }`,
   },
+  {
+    id: "js-math-random",
+    title: "Math.random() — サイコロ・くじびき・シャッフルを作る「でたらめな数」の使い方",
+    category: "JS",
+    level: "基礎",
+    date: "2026-12-27",
+    summary:
+      "Math.random() は、0 以上 1 未満のでたらめな小数を返す命令です。Math.floor() と組み合わせると「1〜6 のサイコロ」のような整数が作れ、並びかえ(シャッフル)にも使えます。ただし、パスワードのような安全が大事な値には使わず、crypto.getRandomValues() を使います。",
+    description:
+      "ゲームのサイコロ、くじびき、今日のおすすめをランダムに出す、といった「でたらめに選ぶ」処理は、Math.random() から始まります。MDN によると、Math.random() は、0 以上 1 未満の小数を、だいたい同じ確からしさ(一様)で返します。0 は出ることがありますが、1 は出ません。このままでは 0.7302… のような小数なので、「何倍かして、Math.floor()(小数点以下を切り捨てる命令)で整数にする」のが基本の形です。たとえば Math.floor(Math.random() * 6) は 0〜5 のどれかになり、それに 1 を足すと 1〜6 のサイコロになります。MDN は、ここで Math.round()(四捨五入)を使うと、出やすさがかたよってしまうと注意しています。この見本では、6000回ふってその差をグラフで見られます。また、配列をでたらめに並びかえるには、うしろから順に「自分より前のどれかと入れかえる」やり方(フィッシャー–イェーツのシャッフル)を使うと、どの並びも同じ確からしさになります。注意したいのは、Math.random() が作るのは、計算で作った「でたらめに見える数」(擬似乱数)で、MDN は、安全にかかわること(パスワード・合言葉・トークンなど)には使わないように、と書いていることです。そのような値には、Web Crypto API の crypto.getRandomValues() を使います。MDN によると、Math.random() と crypto.getRandomValues() は、どちらも Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。",
+    points: [
+      "Math.random() は 0 以上 1 未満の小数を返す。0 は出ることがあるが、1 は出ない",
+      "min 以上 max 以下の整数は Math.floor(Math.random() * (max - min + 1)) + min。Math.floor で切り捨てるのがポイント",
+      "Math.round(四捨五入)を使うと、はしの数が出にくくなり、かたよる(MDN も注意している)",
+      "配列のシャッフルは、うしろから「0〜自分の番号」のどれかと入れかえるフィッシャー–イェーツのやり方にする",
+      "Math.random() は安全にかかわる値には使わない。パスワードや合言葉には crypto.getRandomValues() を使う",
+      "Math.random() には、決まった並びを出すための「たね(シード)」を自分で決める方法がない(MDN)",
+    ],
+    html: `<h1>🎲 Math.random() で、でたらめな数を作る</h1>
+
+<section class="box">
+  <h2>① サイコロ(1〜6)</h2>
+  <div class="dice-row">
+    <span id="die" class="die" aria-live="polite">?</span>
+    <button id="roll" type="button">ふる</button>
+  </div>
+  <p id="dieText" class="note">ボタンを押すと、1〜6 のどれかが出ます。</p>
+</section>
+
+<section class="box">
+  <h2>② 好きな範囲の整数</h2>
+  <p class="range">
+    <label>最小 <input id="min" type="number" value="10"></label>
+    <label>最大 <input id="max" type="number" value="20"></label>
+    <button id="pick" type="button">えらぶ</button>
+  </p>
+  <p>結果: <strong id="picked">-</strong></p>
+</section>
+
+<section class="box">
+  <h2>③ 6000回ふって、出やすさをくらべる</h2>
+  <button id="many" type="button">6000回ふる</button>
+  <div class="charts">
+    <div>
+      <h3>○ Math.floor(Math.random() * 6) + 1</h3>
+      <div id="floorChart" class="chart"></div>
+    </div>
+    <div>
+      <h3>× Math.round(Math.random() * 5) + 1</h3>
+      <div id="roundChart" class="chart"></div>
+    </div>
+  </div>
+  <p class="note">どちらも 1〜6 が出ますが、下の × のほうは 1 と 6 が出にくくなります。</p>
+</section>
+
+<section class="box">
+  <h2>④ くじびきの順番(シャッフル)</h2>
+  <ol id="names"></ol>
+  <button id="shuffle" type="button">まぜる</button>
+</section>
+
+<section class="box">
+  <h2>⑤ 安全な乱数で、合言葉を作る</h2>
+  <p>合言葉: <code id="code">-</code></p>
+  <button id="makeCode" type="button">作る(crypto.getRandomValues)</button>
+  <p class="note">パスワードや合言葉のように、他の人に当てられては困る値には、Math.random() ではなくこちらを使います。</p>
+</section>`,
+    css: `body { font-family: sans-serif; padding: 12px; color: #3b3355; background: #fbfaff; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1rem; margin: 0 0 8px; color: #6a4bd0; }
+h3 { font-size: 0.78rem; margin: 6px 0; font-family: monospace; font-weight: normal; }
+.box { margin-bottom: 14px; padding: 12px; border: 2px solid #ddd6fe; border-radius: 12px; background: #fff; }
+.dice-row { display: flex; align-items: center; gap: 14px; }
+.die { display: inline-grid; place-items: center; width: 64px; height: 64px; font-size: 52px; line-height: 1; border-radius: 12px; background: #f3efff; }
+.die.spin { animation: spin 0.35s ease-out; }
+@keyframes spin { from { transform: rotate(-200deg) scale(0.6); } to { transform: rotate(0) scale(1); } }
+button { padding: 6px 14px; border: none; border-radius: 8px; background: #7c3aed; color: #fff; font-size: 0.9rem; cursor: pointer; }
+button:hover { background: #6d28d9; }
+.range { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.range input { width: 70px; padding: 4px; border: 1px solid #a78bfa; border-radius: 6px; }
+.note { margin: 6px 0 0; font-size: 0.82rem; color: #6b5f80; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+.chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 4px 4px 0; border-bottom: 2px solid #c4b5fd; }
+.bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 0.7rem; }
+.bar span { display: block; width: 100%; border-radius: 4px 4px 0 0; background: #8464e8; transition: height 0.3s; }
+.bar.bad span { background: #e85d9e; }
+.bar b { font-weight: normal; margin-bottom: 2px; }
+.bar i { font-style: normal; margin-top: 2px; }
+#names { margin: 0 0 8px; padding-left: 24px; }
+#names li { padding: 2px 0; }
+code { padding: 2px 6px; border-radius: 6px; background: #f3efff; font-size: 1.1rem; letter-spacing: 0.08em; }`,
+    js: `// min 以上 max 以下の整数を、でたらめに1つ返す(MDN の getRandomIntInclusive と同じ考え方)
+function randomInt(min, max) {
+  const lo = Math.ceil(min);
+  const hi = Math.floor(max);
+  return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+}
+
+// ① サイコロ
+const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+const die = document.getElementById("die");
+document.getElementById("roll").addEventListener("click", () => {
+  const n = randomInt(1, 6);
+  die.textContent = faces[n - 1];
+  die.classList.remove("spin");
+  void die.offsetWidth; // アニメーションを、もう一度はじめから動かすため
+  die.classList.add("spin");
+  document.getElementById("dieText").textContent = n + " が出ました";
+});
+
+// ② 好きな範囲の整数
+document.getElementById("pick").addEventListener("click", () => {
+  const min = Number(document.getElementById("min").value);
+  const max = Number(document.getElementById("max").value);
+  const out = document.getElementById("picked");
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {
+    out.textContent = "最小 ≦ 最大 になるように入れてください";
+    return;
+  }
+  out.textContent = randomInt(min, max);
+});
+
+// ③ 6000回ふって数える
+const floorWay = () => Math.floor(Math.random() * 6) + 1;  // ○ 1〜6 が同じくらい
+const roundWay = () => Math.round(Math.random() * 5) + 1;  // × 1 と 6 が半分くらいしか出ない
+
+function count(times, how) {
+  const counts = [0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < times; i++) {
+    counts[how() - 1]++;
+  }
+  return counts;
+}
+
+function drawChart(el, counts, bad) {
+  el.replaceChildren();
+  const top = 2000; // 棒の高さの目もり(1000回が半分の高さ)
+  counts.forEach((c, i) => {
+    const bar = document.createElement("div");
+    bar.className = bad ? "bar bad" : "bar";
+    const num = document.createElement("b");
+    num.textContent = c;
+    const fill = document.createElement("span");
+    fill.style.height = Math.min(100, (c / top) * 100) + "%";
+    const label = document.createElement("i");
+    label.textContent = i + 1;
+    bar.append(num, fill, label);
+    el.append(bar);
+  });
+}
+
+function rollMany() {
+  drawChart(document.getElementById("floorChart"), count(6000, floorWay), false);
+  drawChart(document.getElementById("roundChart"), count(6000, roundWay), true);
+}
+document.getElementById("many").addEventListener("click", rollMany);
+rollMany();
+
+// ④ フィッシャー–イェーツのシャッフル(もとの配列は変えずに、新しい配列を返す)
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1)); // 0〜i のどれか
+    [a[i], a[j]] = [a[j], a[i]];                    // i 番目と j 番目を入れかえる
+  }
+  return a;
+}
+
+const members = ["あおい", "かいと", "さくら", "たける", "なな", "はると"];
+function showNames(list) {
+  const ol = document.getElementById("names");
+  ol.replaceChildren(...list.map((name) => {
+    const li = document.createElement("li");
+    li.textContent = name;
+    return li;
+  }));
+}
+document.getElementById("shuffle").addEventListener("click", () => showNames(shuffle(members)));
+showNames(members);
+
+// ⑤ 安全な乱数: 0 以上 max 未満の整数(かたよらないように、はみ出た値は引きなおす)
+function secureInt(max) {
+  const range = 4294967296;                      // Uint32 が取れる値の数(2 の 32 乗)
+  const limit = range - (range % max);           // max の倍数で、いちばん大きいところまでを使う
+  const buf = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buf);
+  } while (buf[0] >= limit);
+  return buf[0] % max;
+}
+
+// まちがえやすい 0 と O、1 と I を抜いた 32 文字
+const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+document.getElementById("makeCode").addEventListener("click", () => {
+  let code = "";
+  for (let i = 0; i < 8; i++) {
+    code += letters[secureInt(letters.length)];
+  }
+  document.getElementById("code").textContent = code;
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------
