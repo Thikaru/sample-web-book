@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="600" height="470" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">ハイブリッド検索: 2つの順位表を RRF でまとめる</text>
+<rect x="170" y="42" width="260" height="36" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="300.0" y="64.0" font-size="11.5" font-weight="700" text-anchor="middle" xml:space="preserve">質問「TS-999 のエラーの直し方」</text>
+<path d="M240 80 L140 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<path d="M360 80 L460 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="20" y="108" width="260" height="130" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="34" y="128" font-size="11.5" font-weight="700" fill="#5b3fc4" xml:space="preserve">ベクトル検索(意味が近いもの)</text>
+<text x="34" y="152" font-size="11" xml:space="preserve">1位  エラーの基本的な直し方</text>
+<text x="34" y="176" font-size="11" xml:space="preserve">2位  TS-999 のエラーの直し方</text>
+<text x="34" y="200" font-size="11" xml:space="preserve">3位  ログの見方</text>
+<rect x="320" y="108" width="260" height="130" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="334" y="128" font-size="11.5" font-weight="700" fill="#8a6400" xml:space="preserve">キーワード検索 BM25(同じ言葉)</text>
+<text x="334" y="152" font-size="11" xml:space="preserve">1位  TS-999 のエラーの直し方</text>
+<text x="334" y="176" font-size="11" xml:space="preserve">2位  TS-999 が出る原因</text>
+<text x="334" y="200" font-size="11" xml:space="preserve">3位  エラーの基本的な直し方</text>
+<path d="M150 240 L260 268" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<path d="M450 240 L340 268" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="20" y="272" width="560" height="58" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="34" y="292" font-size="11" font-weight="700" fill="#137a6d" xml:space="preserve">RRF: それぞれの表で 1 ÷(k + 順位)を足す(k は Elasticsearch のはじめの値 60 の例)</text>
+<text x="34" y="314" font-size="10.5" xml:space="preserve">TS-999 のエラーの直し方 = 1/62 + 1/61 ≈ 0.0325    エラーの基本的な直し方 = 1/61 + 1/63 ≈ 0.0323</text>
+<path d="M300 332 L300 352" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<rect x="20" y="356" width="560" height="64" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="34" y="376" font-size="11" xml:space="preserve">まとめた順位: 1位 TS-999 のエラーの直し方 / 2位 エラーの基本的な直し方 / 3位 TS-999 が出る原因 …</text>
+<text x="34" y="398" font-size="11" font-weight="700" fill="#137a6d" xml:space="preserve">両方の表に出てくる文書が上に来る → 上位のチャンクを AI にわたす</text>
+<text x="20" y="440" font-size="10.5" xml:space="preserve">※ 点数ではなく順位だけを使うので、点の大きさがちがう検索どうしでも合わせられる</text>
+<text x="20" y="458" font-size="10.5" xml:space="preserve">※ 例の文書と順位は説明のための作りもの</text>
+</g>
+</svg>

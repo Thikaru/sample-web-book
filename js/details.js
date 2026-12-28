@@ -1026,4 +1026,50 @@ error.focus();</code></pre>
 <h4>対応しているブラウザ</h4>
 <p>MDN では、<code>Math.random()</code> も <code>crypto.getRandomValues()</code> も Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。</p>
 `,
+  "css-counters": `
+<h4>3つのプロパティと2つの関数</h4>
+<p>MDN の「Using CSS counters」によると、CSS カウンターは次の道具でできています。</p>
+<ul>
+<li><code>counter-reset: 名前</code> … カウンターを新しく作ります。はじめの値は <code>0</code> です。<code>counter-reset: page 3</code> のように数を書くと、その数から始まります。<code>counter-reset: section page 3 topic</code> のように、いくつも並べて書けます</li>
+<li><code>counter-increment: 名前</code> … カウンターを増やします。数を書かなければ <code>1</code> ずつ、<code>counter-increment: section -1</code> のようにマイナスを書けば減ります</li>
+<li><code>counter-set: 名前 20</code> … 今あるカウンターを、その値にします(なければ作ります)</li>
+<li><code>counter(名前)</code> … いちばん内側のカウンターの値を表示します。<code>counter(名前, upper-roman)</code> のように、2つ目に書き方を書けます</li>
+<li><code>counters(名前, "区切り")</code> … 同じ名前のカウンターを、外側から順に区切りの文字でつなげて表示します</li>
+</ul>
+<p>表示するのは <code>content</code> プロパティなので、ふつうは <code>::before</code> か <code>::after</code>(要素の前やうしろに、CSS で中身を足す疑似要素)の中で使います。</p>
+<pre><code>.doc { counter-reset: chapter; }
+.doc h3 { counter-increment: chapter; }
+.doc h3::before { content: "第" counter(chapter) "章 "; }</code></pre>
+
+<h4>「節」の番号を、章ごとに 1 にもどす</h4>
+<p>見本の①では、<code>h3</code>(章)に <code>counter-reset: section</code> を書いています。章が出てくるたびに、節のカウンターを新しく 0 から作り直すので、「1-1, 1-2, 2-1」のように、章ごとに節の番号が 1 から始まります。</p>
+<p>ここで大事なのが、カウンターの「届く範囲(スコープ)」です。MDN によると、要素は、親からだけでなく、すぐ前の兄弟の要素からもカウンターを受けつぎます。<code>h3</code> と <code>h4</code> は親子ではなく、同じ <code>article</code> の中に並ぶ兄弟ですが、<code>h3</code> で作った <code>section</code> カウンターは、うしろに続く <code>h4</code> に届きます。</p>
+
+<h4>入れ子の番号 — counter() と counters() のちがい</h4>
+<p>見本の②では、<code>ol</code> ごとに <code>counter-reset: step</code> を書いています。MDN によると、親がすでに同じ名前のカウンターを持っているときに <code>counter-reset</code> すると、新しいカウンターは前のカウンターの「内側」に入れ子で作られます。</p>
+<ul>
+<li><code>counter(step)</code> は、いちばん内側の値だけを出すので、「1, 2, 1, 2」のようになります</li>
+<li><code>counters(step, ".")</code> は、外から順に全部つなげるので、「2, 2.1, 2.2, 2.2.1」のようになります</li>
+</ul>
+
+<h4>数えられない要素 — display: none</h4>
+<p>MDN によると、カウンターは、箱(ボックス)を作る要素でしか働きません。<code>display: none</code> の要素は、<code>counter-increment</code> を書いても数えられません。見本の①で章を消すと番号がつまるのと同じで、かくした要素も番号を使わないので、うしろの番号がつまります。</p>
+
+<h4>チェックした数を数える</h4>
+<p>見本の③は、CSS のセレクターと組み合わせた使い方です。すべての <code>input</code> で <code>total</code> を、<code>:checked</code>(チェックされている)の <code>input</code> では <code>done</code> も増やし、最後の <code>p</code> の <code>::after</code> に表示しています。表示する要素は、数える要素より<strong>うしろ</strong>に置きます。カウンターは文書の上から順に数えるので、前に置くと、まだ数えていない値が出てしまいます。</p>
+
+<h4>番号の書き方</h4>
+<p>MDN によると、<code>counter()</code> の2つ目には、<code>list-style-type</code> と同じ名前(<code>decimal</code>・<code>upper-roman</code>・<code>lower-alpha</code> など)や、<code>@counter-style</code> で自分で作った書き方を使えます。何も書かなければ <code>decimal</code>(1, 2, 3)です。見本の④では、CSS 変数(<code>--style</code>)を使って、JavaScript から書き方を切りかえています。</p>
+
+<h4>数を減らす — カウントダウン</h4>
+<p>見本の⑤は、<code>counter-reset: down 4</code> で 4 から始め、<code>counter-increment: down -1</code> で1つずつ減らしています。最初の <code>li</code> で 1 減るので、「3, 2, 1」になります。</p>
+<p>MDN には、<code>counter-reset: reversed(名前)</code> という書き方も出てきます。これは、はじめの値を「要素の数」にする書き方です。MDN の例では、使えないブラウザのために <code>@supports not (counter-reset: reversed(section))</code> でかわりの表示を用意しています。使うときは、対応しているブラウザを確かめてからにします。</p>
+
+<h4>HTML の &lt;ol&gt; との使い分け</h4>
+<p>MDN によると、<code>&lt;ol&gt;</code> は、目には見えない <code>list-item</code> という名前のカウンターを、自分で作っています。<code>&lt;li&gt;</code> ごとに自動で増えるので、ふつうの番号付きリストなら、CSS カウンターを書かなくても番号が付きます。</p>
+<p>「手順の1番目」のように、番号そのものが文書の意味の一部なら、まず HTML で <code>&lt;ol&gt;</code> を使います。CSS カウンターは、その番号の見せ方を変えたいときや、見出しのように <code>&lt;ol&gt;</code> ではない要素に番号を付けたいときに使う、と考えるとまよいません。</p>
+
+<h4>対応しているブラウザ</h4>
+<p>web-features(Baseline の情報をまとめた一覧)では、CSS カウンターは Baseline の「Widely available」で、2018年1月から主なブラウザで使えるとされています。</p>
+`,
 };

@@ -14559,6 +14559,198 @@ document.getElementById("makeCode").addEventListener("click", () => {
   document.getElementById("code").textContent = code;
 });`,
   },
+  {
+    id: "css-counters",
+    title: "CSS カウンター — 見出しや手順に、CSS だけで自動の番号を付ける",
+    category: "CSS",
+    level: "応用",
+    date: "2026-12-28",
+    summary:
+      "CSS カウンターは、CSS の中で数を数えて、::before などに「第1章」「2.1」のような番号を表示するしくみです。見出しを足したり消したりしても、番号は自動で付け直されます。チェックした数を数えることもできます。",
+    description:
+      "説明書や長い記事では、「1. はじめに」「2. 準備」「2.1 道具」のように、見出しに番号を付けたくなります。HTML に番号を手で書くと、途中に見出しを1つ足しただけで、うしろの番号を全部直さなければなりません。CSS カウンター(CSS counters)を使うと、CSS が数を数えて、自動で番号を付けてくれます。MDN によると、使う道具は3つのプロパティと2つの関数です。counter-reset で数を入れる「入れもの(カウンター)」を作り(はじめは 0)、counter-increment で数を増やし(何も書かなければ 1 ずつ)、counter-set で数を好きな値にします。そして ::before や ::after(要素の前やうしろに、CSS で中身を足す疑似要素)の content に counter(名前) と書くと、その数が表示されます。counters(名前, \".\") を使うと、入れ子になったカウンターを「2.1.3」のようにつなげて表示できます。番号の書き方は、upper-roman(Ⅰ・Ⅱ…のローマ数字)や lower-alpha(a・b・c…)のように、リストの list-style-type と同じ名前で変えられます。CSS カウンターは、Baseline の「Widely available」で、web-features によると 2018年1月から主なブラウザで使えます。",
+    points: [
+      "counter-reset でカウンターを作る(はじめは 0。counter-reset: sec 3 なら 3 から)",
+      "counter-increment で増やす。何も書かなければ 1 ずつ。-1 と書けば減らせる",
+      "::before などの content に counter(名前) で表示。counter(名前, upper-roman) で書き方を変えられる",
+      "counters(名前, \".\") は、入れ子のカウンターを外から順に「2.1.3」のようにつなげる",
+      "display: none の要素は数えられない。チェックした input だけを数える、といった使い方もできる",
+      "番号は CSS が足す飾り。文書の順番として意味がある番号のリストは、まず HTML の <ol> を使う",
+    ],
+    html: `<h1>🔢 CSS カウンターで、自動の番号</h1>
+
+<section class="box">
+  <h2 class="demo-title">① 見出しに「第1章」「1-1」を付ける</h2>
+  <article id="doc" class="doc">
+    <h3>はじめに</h3>
+    <h4>このページについて</h4>
+    <h4>読み方</h4>
+    <h3>準備</h3>
+    <h4>道具をそろえる</h4>
+  </article>
+  <p class="buttons">
+    <button id="addChapter" type="button">章を足す</button>
+    <button id="addSection" type="button">節を足す</button>
+    <button id="removeFirst" type="button">最初の章を消す</button>
+  </p>
+  <p class="note">HTML には番号を書いていません。足したり消したりすると、番号が自動で付け直されます。</p>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">② 入れ子の番号「2.1.3」(counters 関数)</h2>
+  <ol class="nested">
+    <li>材料を用意する</li>
+    <li>生地を作る
+      <ol>
+        <li>粉をふるう</li>
+        <li>卵をまぜる
+          <ol>
+            <li>白身を泡立てる</li>
+            <li>黄身を足す</li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li>焼く</li>
+  </ol>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">③ チェックした数を、CSS だけで数える</h2>
+  <div class="todo">
+    <label><input type="checkbox" checked> 顔を洗う</label>
+    <label><input type="checkbox"> 朝ごはんを食べる</label>
+    <label><input type="checkbox"> 歯をみがく</label>
+    <label><input type="checkbox"> 持ち物を確かめる</label>
+    <p class="total"></p>
+  </div>
+  <p class="note">この数は JavaScript で数えていません。:checked の input だけで counter-increment しています。</p>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">④ 番号の書き方を変える</h2>
+  <p>
+    <label>書き方
+      <select id="style">
+        <option value="decimal">decimal(1, 2, 3)</option>
+        <option value="decimal-leading-zero">decimal-leading-zero(01, 02)</option>
+        <option value="upper-roman">upper-roman(I, II, III)</option>
+        <option value="lower-alpha">lower-alpha(a, b, c)</option>
+      </select>
+    </label>
+  </p>
+  <ul id="styled" class="styled">
+    <li>春</li>
+    <li>夏</li>
+    <li>秋</li>
+    <li>冬</li>
+  </ul>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">⑤ 数を減らす(カウントダウン)</h2>
+  <ul class="countdown">
+    <li>じゅんび</li>
+    <li>よーい</li>
+    <li>どん!</li>
+  </ul>
+  <p class="note">counter-reset: down 4 で 4 から始め、counter-increment: down -1 で 1 ずつ減らしています。</p>
+</section>`,
+    css: `body { font-family: sans-serif; padding: 12px; color: #3b3355; background: #fbfaff; }
+h1 { font-size: 1.3rem; }
+.demo-title { font-size: 1rem; margin: 0 0 8px; color: #6a4bd0; }
+.box { margin-bottom: 14px; padding: 12px; border: 2px solid #ddd6fe; border-radius: 12px; background: #fff; }
+.note { font-size: 0.82rem; color: #6b6480; margin: 6px 0 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+button { padding: 6px 12px; border: none; border-radius: 8px; background: #7c3aed; color: #fff; font-size: 0.85rem; cursor: pointer; }
+button:hover { background: #6d28d9; }
+
+/* ① 見出しの番号 */
+.doc { counter-reset: chapter; }          /* 章のカウンターを作る(0) */
+.doc h3 {
+  counter-increment: chapter;             /* 章が出るたびに +1 */
+  counter-reset: section;                 /* 章が変わったら、節を 0 にもどす */
+  margin: 10px 0 4px; font-size: 1rem;
+}
+.doc h3::before {
+  content: "第" counter(chapter) "章 ";
+  color: #7c3aed;
+}
+.doc h4 { counter-increment: section; margin: 2px 0 2px 1em; font-size: 0.92rem; font-weight: normal; }
+.doc h4::before {
+  content: counter(chapter) "-" counter(section) " ";
+  color: #e85d9e; font-weight: bold;
+}
+
+/* ② 入れ子の番号 */
+.nested, .nested ol { counter-reset: step; list-style: none; padding-left: 1.2em; margin: 4px 0; }
+.nested li { counter-increment: step; margin: 3px 0; }
+.nested li::before {
+  content: counters(step, ".") " ";      /* 外から順に . でつなぐ */
+  font-weight: bold; color: #1f9e8e;
+}
+
+/* ③ チェックした数 */
+.todo { counter-reset: done total; display: grid; gap: 4px; }
+.todo input { counter-increment: total; }           /* すべての input を数える */
+.todo input:checked { counter-increment: total done; } /* チェック済みは両方 +1 */
+.todo .total { margin: 6px 0 0; font-weight: bold; }
+.todo .total::after {
+  content: "できた数: " counter(done) " / " counter(total);
+  color: #c2185b;
+}
+
+/* ④ 書き方 */
+.styled { counter-reset: season; list-style: none; padding-left: 0; display: flex; gap: 8px; }
+.styled li { counter-increment: season; padding: 6px 10px; border-radius: 8px; background: #f3efff; }
+.styled li::before { content: counter(season, var(--style, decimal)) ". "; font-weight: bold; color: #7c3aed; }
+
+/* ⑤ カウントダウン */
+.countdown { counter-reset: down 4; list-style: none; padding-left: 0; }
+.countdown li { counter-increment: down -1; margin: 3px 0; }
+.countdown li::before {
+  content: counter(down);
+  display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 6px;
+  border-radius: 50%; background: #1f9e8e; color: #fff; font-weight: bold;
+}`,
+    js: `// 番号は CSS が数えるので、JS は「見出しを足す・消す」だけ。番号の計算はしていない
+const doc = document.getElementById("doc");
+let added = 0;
+
+document.getElementById("addChapter").addEventListener("click", () => {
+  added++;
+  const h3 = document.createElement("h3");
+  h3.textContent = "足した章 " + added;
+  doc.append(h3);
+});
+
+document.getElementById("addSection").addEventListener("click", () => {
+  added++;
+  const h4 = document.createElement("h4");
+  h4.textContent = "足した節 " + added;
+  doc.append(h4); // 最後の章の節として番号が付く
+});
+
+document.getElementById("removeFirst").addEventListener("click", () => {
+  const first = doc.querySelector("h3");
+  if (!first) return;
+  // 最初の章と、その次の章までのあいだの節もいっしょに消す
+  let next = first.nextElementSibling;
+  while (next && next.tagName === "H4") {
+    const remove = next;
+    next = next.nextElementSibling;
+    remove.remove();
+  }
+  first.remove();
+});
+
+// ④ 書き方は CSS 変数 --style で切りかえる
+const select = document.getElementById("style");
+const styled = document.getElementById("styled");
+select.addEventListener("change", () => {
+  styled.style.setProperty("--style", select.value);
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

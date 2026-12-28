@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="600" height="470" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">チャンク分割: 長い資料を、検索しやすい大きさに分ける</text>
+<rect x="20" y="44" width="560" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="300.0" y="68.2" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">長い資料(マニュアル・報告書など)</text>
+<path d="M300 86 L300 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="20" y="108" width="210" height="44" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="125.0" y="134.2" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">チャンク1</text>
+<rect x="185" y="160" width="210" height="44" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="290.0" y="186.2" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">チャンク2</text>
+<rect x="350" y="212" width="210" height="44" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="455.0" y="238.2" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">チャンク3</text>
+<rect x="185" y="108" width="45" height="44" fill="#e85d9e" fill-opacity="0.18"/>
+<rect x="350" y="160" width="45" height="44" fill="#e85d9e" fill-opacity="0.18"/>
+<rect x="185" y="160" width="45" height="44" fill="#e85d9e" fill-opacity="0.18"/>
+<rect x="350" y="212" width="45" height="44" fill="#e85d9e" fill-opacity="0.18"/>
+<text x="20" y="180" font-size="10.5" fill="#c2185b" xml:space="preserve">色のこい所 = となりと重なる部分</text>
+<text x="20" y="196" font-size="10.5" fill="#c2185b" xml:space="preserve">(オーバーラップ)</text>
+<text x="20" y="278" font-size="11" xml:space="preserve">例: OpenAI のファイル検索の、何も決めないとき(2026年12月時点の資料)</text>
+<text x="20" y="294" font-size="11" xml:space="preserve">     チャンクは最大 800 トークン、重なりは 400 トークン(重なりは大きさの半分まで)</text>
+<rect x="20" y="310" width="270" height="62" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="34" y="330" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">大きすぎる</text>
+<text x="34" y="348" font-size="11" xml:space="preserve">いろいろな話がまざって、</text>
+<text x="34" y="364" font-size="11" xml:space="preserve">肝心の1文がうもれる</text>
+<rect x="310" y="310" width="270" height="62" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="324" y="330" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">小さすぎる</text>
+<text x="324" y="348" font-size="11" xml:space="preserve">「その会社の売り上げは 3% のびた」</text>
+<text x="324" y="364" font-size="11" xml:space="preserve">→ どの会社の、いつの話?</text>
+<rect x="20" y="384" width="560" height="52" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="34" y="404" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">文脈を足す(Anthropic の Contextual Retrieval)</text>
+<text x="34" y="424" font-size="11" xml:space="preserve">「ACME 社の 2023年第2四半期の報告書の一部。」+ チャンク本文 → 保存</text>
+<text x="20" y="458" font-size="10.5" xml:space="preserve">※ 大きさ・区切る場所・重なりは、eval で測って決める</text>
+</g>
+</svg>

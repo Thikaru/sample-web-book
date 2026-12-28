@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 436" width="600" height="436"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="600" height="436" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">リランキング: 2段階で検索する(Anthropic の記事の例)</text>
+<rect x="20" y="52" width="90" height="60" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="65.0" y="86.2" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">質問</text>
+<path d="M112 82 L130 82" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="134" y="44" width="140" height="76" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="204.0" y="71.2" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">1段目の検索</text>
+<text x="204.0" y="85.7" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">ベクトル・BM25</text>
+<text x="204.0" y="100.2" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">速いが大まか</text>
+<path d="M276 82 L294 82" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<rect x="298" y="52" width="70" height="60" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="333.0" y="78.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">候補</text>
+<text x="333.0" y="93.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">150件</text>
+<path d="M370 82 L388 82" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="392" y="44" width="110" height="76" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="447.0" y="71.2" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">2段目</text>
+<text x="447.0" y="85.7" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">リランカー</text>
+<text x="447.0" y="100.2" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">正確だがおそい</text>
+<path d="M504 82 L520 82" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<rect x="524" y="52" width="60" height="60" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="554.0" y="78.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">上位</text>
+<text x="554.0" y="93.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">20件</text>
+<text x="20" y="146" font-size="11" xml:space="preserve">リランカーは、質問と候補を1組ずつ見て、関係の深さの点を付け直して並べ直す</text>
+<text x="20" y="164" font-size="10.5" xml:space="preserve">(クロスエンコーダーの例。Sentence Transformers の資料: 正確だが、組み合わせごとに計算がいる)</text>
+<text x="20" y="182" font-size="11" xml:space="preserve">上位 20 件だけを LLM にわたして、答えを作ってもらう</text>
+<rect x="20" y="198" width="560" height="166" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="34" y="220" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">上位20件に正しいチャンクが入らなかった割合(Anthropic の記事の実験)</text>
+<text x="34" y="256" font-size="11" xml:space="preserve">エンベディングだけ</text>
+<rect x="300" y="244" width="228.0" height="16" rx="4" fill="#1f9e8e" fill-opacity="0.4"/>
+<text x="536.0" y="257" font-size="11" font-weight="700" xml:space="preserve">5.7%</text>
+<text x="34" y="290" font-size="11" xml:space="preserve">文脈付きエンベディング + 文脈付き BM25</text>
+<rect x="300" y="278" width="116.0" height="16" rx="4" fill="#1f9e8e" fill-opacity="0.6000000000000001"/>
+<text x="424.0" y="291" font-size="11" font-weight="700" xml:space="preserve">2.9%</text>
+<text x="34" y="324" font-size="11" xml:space="preserve">さらにリランキング</text>
+<rect x="300" y="312" width="76.0" height="16" rx="4" fill="#1f9e8e" fill-opacity="0.8"/>
+<text x="384.0" y="325" font-size="11" font-weight="700" xml:space="preserve">1.9%</text>
+<text x="34" y="354" font-size="10.5" xml:space="preserve">(Gemini Text 004 のエンベディングの例。数字が小さいほどよい)</text>
+<rect x="20" y="376" width="560" height="44" rx="12" fill="none" stroke="#e85d9e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="34" y="396" font-size="11" fill="#c2185b" xml:space="preserve">注意: リランキングの分だけ待ち時間と料金がふえる。候補を多くするほど、出来はよく</text>
+<text x="34" y="412" font-size="11" fill="#c2185b" xml:space="preserve">なりやすいが、時間とお金もかかる → 件数は eval とログで測って決める</text>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker></defs><rect width="600" height="450" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">pgvector: PostgreSQL の表で、近いベクトルを探す</text>
+<text x="20" y="54" font-size="12" font-weight="700" xml:space="preserve">表 items</text>
+<rect x="20" y="62" width="300" height="30" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="34" y="82" font-size="11" font-weight="700" xml:space="preserve">id</text>
+<text x="80" y="82" font-size="11" font-weight="700" xml:space="preserve">content</text>
+<text x="190" y="82" font-size="11" font-weight="700" xml:space="preserve">embedding vector(3)</text>
+<rect x="20" y="92" width="300" height="28" fill="#fff" stroke="#ddd6fe"/>
+<text x="34" y="111" font-size="11" xml:space="preserve">1</text>
+<text x="80" y="111" font-size="11" xml:space="preserve">ネコの飼い方</text>
+<text x="190" y="111" font-size="11" xml:space="preserve">[1,2,3]</text>
+<rect x="20" y="120" width="300" height="28" fill="#fff" stroke="#ddd6fe"/>
+<text x="34" y="139" font-size="11" xml:space="preserve">2</text>
+<text x="80" y="139" font-size="11" xml:space="preserve">イヌの散歩</text>
+<text x="190" y="139" font-size="11" xml:space="preserve">[4,5,6]</text>
+<rect x="20" y="148" width="300" height="28" fill="#fff" stroke="#ddd6fe"/>
+<text x="34" y="167" font-size="11" xml:space="preserve">3</text>
+<text x="80" y="167" font-size="11" xml:space="preserve">…</text>
+<text x="190" y="167" font-size="11" xml:space="preserve">[…]</text>
+<rect x="350" y="62" width="230" height="44" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="465.0" y="80.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">質問のベクトル</text>
+<text x="465.0" y="95.3" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">[3,1,2]</text>
+<path d="M465 108 L465 130" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="350" y="134" width="230" height="64" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="364" y="152" font-size="11" font-weight="700" fill="#137a6d" xml:space="preserve">距離を計る演算子</text>
+<text x="364" y="170" font-size="10.5" xml:space="preserve">&lt;-&gt; L2 距離  &lt;=&gt; コサイン距離</text>
+<text x="364" y="188" font-size="10.5" xml:space="preserve">&lt;#&gt; 内積にマイナスを付けたもの</text>
+<path d="M324 166 L346 166" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<text x="20" y="200" font-size="11.5" xml:space="preserve">SELECT * FROM items</text>
+<text x="20" y="218" font-size="11.5" xml:space="preserve">ORDER BY embedding &lt;-&gt; '[3,1,2]' LIMIT 5;</text>
+<text x="20" y="236" font-size="11" fill="#137a6d" xml:space="preserve">→ 距離が小さい(近い)順に5件</text>
+<rect x="20" y="256" width="270" height="150" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="34" y="278" font-size="12" font-weight="700" xml:space="preserve">インデックスなし</text>
+<text x="34" y="300" font-size="11" xml:space="preserve">= 正確な検索</text>
+<text x="34" y="320" font-size="11" xml:space="preserve">・全部の行と距離を計算</text>
+<text x="34" y="340" font-size="11" xml:space="preserve">・取りこぼしなし</text>
+<text x="34" y="360" font-size="11" xml:space="preserve">・行が多いとおそい</text>
+<rect x="310" y="256" width="270" height="150" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="324" y="278" font-size="12" font-weight="700" fill="#5b3fc4" xml:space="preserve">インデックスあり = 近似の検索</text>
+<text x="324" y="300" font-size="10.5" xml:space="preserve">HNSW: 速さと取りこぼしのバランスがよい</text>
+<text x="324" y="318" font-size="10.5" xml:space="preserve">  作るのはおそくメモリも多い。空の表でも作れる</text>
+<text x="324" y="342" font-size="10.5" xml:space="preserve">IVFFlat: 作るのが速くメモリが少ない</text>
+<text x="324" y="360" font-size="10.5" xml:space="preserve">  検索の性能は低め。データを入れてから作る</text>
+<text x="324" y="384" font-size="10.5" fill="#c2185b" xml:space="preserve">どちらも少し取りこぼすことがある</text>
+<text x="20" y="430" font-size="10.5" xml:space="preserve">※ pgvector の README(0.8.0)にもとづく。本物のエンベディングは数百〜数千次元</text>
+</g>
+</svg>

@@ -2165,6 +2165,193 @@ const request = {
 // 入力の合計 = cache_read_input_tokens + cache_creation_input_tokens + input_tokens`,
     related: ["ai-system-prompt-roles", "ai-rate-limits-retry", "ai-streaming", "ai-tokens-context", "ai-rag", "ai-tool-use-agents", "ai-prompt-basics"],
   },
+  {
+    id: "passkey",
+    difficulty: 2,
+    term: "パスキー(パスワードのかわりに、鍵のペアでログインする)",
+    reading: "パスキー / passkey / passkeys / WebAuthn / ウェブオースン / FIDO / FIDO2 / ファイド / 公開鍵 / 秘密鍵 / 認証器 / authenticator / リライングパーティ / Relying Party / RP ID / チャレンジ / 同期パスキー / デバイスバウンドパスキー / 生体認証 / Touch ID / Windows Hello / セキュリティキー / navigator.credentials / 条件付きメディエーション",
+    category: "セキュリティ",
+    level: "応用",
+    date: "2026-12-28",
+    summary: "パスキーは、パスワードのかわりに使うログインの方法。サイトごとに「公開鍵」と「秘密鍵」のペアを作り、秘密鍵はスマホやパソコンの中だけに置く。ログインのときは、指紋や顔、画面ロックの PIN で本人だと確かめてから、秘密鍵で「はんこ」を押して送る。",
+    description:
+      "パスワードには、弱点がいくつもあります。覚えやすい短いものは当てられやすく、同じパスワードを使い回すと、1つのサイトからもれただけで、ほかのサイトにも入られます。本物そっくりの偽サイト(フィッシング)に、自分で打ちこんでしまうこともあります。パスキーは、この問題をまとめて小さくするための、新しいログインの方法です。MDN によると、パスキーは、1人の利用者の1つのサイトのアカウントにひもづいた、公開鍵と秘密鍵のペアです(公開鍵暗号。片方の鍵で「はんこ(署名)」を押すと、もう片方の鍵で、それが本物か確かめられるしくみ)。秘密鍵は、利用者の手元の認証器(Touch ID や Windows Hello のような端末に入ったしくみ、USB のセキュリティキー、パスワード管理のアプリなど)にだけしまわれ、サイトのサーバーには公開鍵だけが置かれます。ログインのときは、サーバーが毎回ちがう「チャレンジ(でたらめな値)」を送り、認証器がそれに秘密鍵で署名して返し、サーバーが公開鍵で確かめます。サーバーにはパスワードのような「両方が知っている秘密」がないので、サーバーのデータがもれても、ログインに使えるものはもれません。また、パスキーは作ったサイトのドメインにしばられていて、MDN の例では、example.com 用のパスキーは、にせの examp1e.com では使えません。FIDO Alliance(パスワードにたよらないログインの決まりを作る、業界の団体)によると、指紋や顔の確認は端末の中で行われ、サーバーには送られません。Web では、WebAuthn(Web Authentication API)という、ブラウザの機能を使って作ります。",
+    points: [
+      "パスキー = サイトごとに作る、公開鍵と秘密鍵のペア。秘密鍵は手元の認証器に、公開鍵だけがサーバーに置かれる",
+      "ログインは、サーバーのチャレンジ(毎回ちがう値)に、認証器が秘密鍵で署名し、サーバーが公開鍵で確かめる",
+      "作ったサイトのドメイン(RP ID)にしばられるので、にせのドメインでは使えない。フィッシングに強い",
+      "指紋・顔・PIN の確認は端末の中で行われ、サーバーには「確認できた」という結果だけが伝わる",
+      "同期パスキー(パスワード管理のサービスで、ほかの端末にも同期される)と、デバイスバウンドパスキー(セキュリティキーなど、その機器から出ない)がある",
+      "パスキーでも、アカウントを取りもどす手順(リカバリー)は守れない。パスワードを消す前に、予備のパスキーなどを用意してもらう",
+    ],
+    example: `// 登録: サーバーからもらった options(チャレンジなど)で、パスキーを作る
+// (options の中身はサーバーで作る。チャレンジは、必ずサーバーで毎回作る)
+const credential = await navigator.credentials.create({
+  publicKey: options,   // rp(サイトの名前と ID)・user・challenge など
+});
+// credential をサーバーに送る → サーバーが確かめて、公開鍵を保存する
+
+// ログイン: 入力欄の自動入力(オートフィル)に、パスキーを出す
+// <input type="text" name="username" autocomplete="username webauthn">
+const assertion = await navigator.credentials.get({
+  publicKey: options,       // challenge・rpId など
+  mediation: "conditional", // 入力欄の候補にパスキーを出す
+});
+// assertion(署名)をサーバーに送る → サーバーが公開鍵で確かめて、ログイン`,
+    related: ["authentication", "http-https", "cookie-security", "secrets", "xss"],
+  },
+  {
+    id: "ai-chunking",
+    difficulty: 1,
+    term: "チャンク分割(資料を、検索しやすい大きさに切り分ける)",
+    reading: "チャンク分割 / チャンキング / chunking / チャンク / chunk / チャンクサイズ / chunk size / オーバーラップ / overlap / 重なり / 分割 / テキストスプリッター / text splitter / 区切り / 文脈 / コンテキスト付きチャンク / Contextual Retrieval",
+    category: "AI開発",
+    level: "基礎",
+    date: "2026-12-28",
+    summary: "RAG で、長い資料を検索しやすい小さなかたまり(チャンク)に切り分けること。切る大きさ・切る場所・前後をどれだけ重ねるかで、見つかる答えの質が大きく変わる。",
+    description:
+      "RAG(AI に答えさせる前に、資料から関係する部分を検索してわたす作り方)では、前もって資料を小さなかたまりに分けておきます。このかたまりがチャンク、分けることがチャンク分割(チャンキング)です。なぜ分けるのでしょうか。100ページの説明書を丸ごと1つとして検索すると、「どこかに関係ありそう」としかわかりません。段落くらいの大きさに分けておけば、質問にいちばん近い部分だけを選んで、AI にわたせます。Anthropic の記事(Contextual Retrieval)によると、チャンクはふつう数百トークン(トークンは、AI が文を数える単位)以下にします。そして、チャンクの大きさ・区切る場所・チャンクどうしの重なり(オーバーラップ)のすべてが、検索の出来に影響するので、使い方に合わせて調整するように、と書いています。たとえば OpenAI のファイル検索(ベクトルストア)では、2026年12月時点の資料で、何も決めないときは 1 つのチャンクを最大 800 トークン、前後の重なりを 400 トークンにして分けます。重なりは、チャンクの大きさの半分までと決められています。",
+    points: [
+      "チャンク = 検索のために、資料を小さく分けたかたまり。分けることをチャンク分割という",
+      "大きすぎると、関係ない文がまざって肝心の文がうもれる。小さすぎると、意味がわかるのに必要な前後が切れる",
+      "オーバーラップ(重なり)= となりのチャンクと、はしの部分を重ねて持たせること。区切りで文が切れても、どちらかに全体が入る",
+      "見出し・段落・文のような、文章の区切りで切ると、意味のまとまりがこわれにくい",
+      "チャンクに「どの資料の、どこの部分か」という文脈を足すと、検索の失敗が減ることがある(Anthropic の Contextual Retrieval)",
+      "正解の数字はない。いくつかの大きさをためし、eval(テスト)で検索の当たり具合をくらべて決める",
+    ],
+    example: `// 文字数で切り、前後を重ねる、いちばんかんたんなチャンク分割(考え方の例)
+// ※ 本物では、文字数ではなくトークン数で数えることが多い
+function splitIntoChunks(text, size = 200, overlap = 50) {
+  const chunks = [];
+  const step = size - overlap;          // 次のチャンクは、size - overlap 文字だけ進める
+  for (let start = 0; start < text.length; start += step) {
+    chunks.push(text.slice(start, start + size));
+    if (start + size >= text.length) break; // 最後まで入ったら終わり
+  }
+  return chunks;
+}
+
+// 区切りを大事にするなら、まず段落(空行)で分けてから、長すぎる段落だけを切る
+const paragraphs = text.split(/\\n\\s*\\n/);`,
+    related: ["ai-rag", "ai-embeddings", "ai-tokens-context", "ai-hybrid-search", "ai-reranking", "ai-vector-database-pgvector", "ai-evals", "ai-prompt-caching"],
+  },
+  {
+    id: "ai-vector-database-pgvector",
+    difficulty: 2,
+    term: "ベクトルデータベース(pgvector で、意味の近いデータを探す)",
+    reading: "ベクトルデータベース / vector database / ベクトルDB / pgvector / ピージーベクター / PostgreSQL / ポストグレス / vector 型 / halfvec / 距離 / L2 距離 / コサイン距離 / 内積 / <-> / <=> / <#> / HNSW / IVFFlat / 近似最近傍探索 / ANN / ef_search / probes / インデックス / iterative scan",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-28",
+    summary: "ベクトルデータベースは、文章などを数の並びにした「ベクトル」を保存し、意味の近いものを速く探せるデータベース。pgvector を使うと、ふつうの PostgreSQL の表に vector の列を足して、SQL で近いものを探せる。",
+    description:
+      "エンベディング(文章の意味を表す数の並び)を作ったら、どこかに保存して、質問に近いものを探せるようにする必要があります。この仕事をするのがベクトルデータベースです。専用のサービスもありますが、ここでは、広く使われているデータベース PostgreSQL(ポストグレス)に足して使う拡張機能 pgvector を例にします。pgvector の公式の説明(README)によると、pgvector はオープンソースの拡張機能で、ベクトルを、ほかのデータといっしょに PostgreSQL にしまえます。CREATE EXTENSION vector; で使えるようにし、embedding vector(3) のように、次元数(数がいくつ並ぶか)を決めた列を作ります。近いものを探すときは、ORDER BY embedding <-> '[3,1,2]' LIMIT 5 のように、距離の小さい順に並べて上から取ります。距離の計り方は演算子で選び、<-> は L2 距離(まっすぐの距離)、<=> はコサイン距離(向きのちがい)、<#> は内積にマイナスを付けたもの、です。何もしなければ、全部の行と距離を計算する「正確な検索」になり、取りこぼしはありませんが、行が多いとおそくなります。インデックス(索引)を作ると、少し取りこぼすかわりにずっと速い「近似最近傍探索」になります。pgvector には HNSW と IVFFlat の2種類のインデックスがあります。",
+    points: [
+      "pgvector は PostgreSQL の拡張機能。CREATE EXTENSION vector; のあと、vector(次元数) の列にベクトルをしまう",
+      "距離の演算子: <-> は L2 距離、<=> はコサイン距離、<#> は内積にマイナスを付けたもの。ORDER BY … LIMIT で近い順に取る",
+      "インデックスなし = 正確な検索(取りこぼしなし・行が多いとおそい)。インデックスあり = 近似の検索(速い・少し取りこぼす)",
+      "HNSW: 速さと取りこぼしの少なさのバランスがよいが、作るのに時間とメモリがかかる。空の表でも作れる",
+      "IVFFlat: 作るのが速くメモリも少ないが、検索の性能は HNSW より低め。データを入れてから作る",
+      "インデックスを作ると、結果が少し変わることがある。WHERE でしぼると、件数が足りなくなることもある",
+    ],
+    example: `-- pgvector を使えるようにする
+CREATE EXTENSION vector;
+
+-- 3次元のベクトルを入れる表(本物のエンベディングは数百〜数千次元)
+CREATE TABLE items (id bigserial PRIMARY KEY, content text, embedding vector(3));
+INSERT INTO items (content, embedding) VALUES
+  ('ネコの飼い方', '[1,2,3]'),
+  ('イヌの散歩',   '[4,5,6]');
+
+-- 質問のベクトルに近い順に5件(<-> は L2 距離)
+SELECT id, content FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;
+
+-- コサイン類似度を見たいときは 1 - コサイン距離
+SELECT content, 1 - (embedding <=> '[3,1,2]') AS similarity FROM items;
+
+-- HNSW のインデックス(コサイン距離で探すなら vector_cosine_ops)
+CREATE INDEX ON items USING hnsw (embedding vector_cosine_ops);
+SET hnsw.ef_search = 100;  -- ふつうは 40。大きいほど取りこぼしが減り、おそくなる`,
+    related: ["ai-embeddings", "math-vectors-dot-product", "database", "ai-rag", "ai-chunking", "ai-hybrid-search", "ai-reranking"],
+  },
+  {
+    id: "ai-hybrid-search",
+    difficulty: 2,
+    term: "ハイブリッド検索(キーワード検索とベクトル検索を合わせる)",
+    reading: "ハイブリッド検索 / hybrid search / キーワード検索 / 全文検索 / full-text search / BM25 / TF-IDF / ベクトル検索 / セマンティック検索 / 意味検索 / RRF / Reciprocal Rank Fusion / 逆順位融合 / ランク融合 / rank fusion / rank_constant / tsvector / ts_rank",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-28",
+    summary: "意味で探すベクトル検索と、言葉が同じものを探すキーワード検索(BM25 など)を両方行い、結果を1つの順位にまとめる探し方。言い方がちがっても見つかり、型番やエラーコードのような「ぴったり同じ言葉」も見落としにくい。",
+    description:
+      "ベクトル検索(エンベディングで、意味の近い文を探す検索)は、「ネコの飼い方」で「猫を家で育てるには」を見つけられる、とても便利な探し方です。でも、苦手なこともあります。Anthropic の記事(Contextual Retrieval)によると、「エラーコード TS-999」のような、ぴったり同じ言葉を探したいときに、ベクトル検索は、エラーコード全般の話を見つけてしまい、TS-999 そのものを見落とすことがあります。そこで、言葉が一致するものを探すキーワード検索と組み合わせるのが、ハイブリッド検索です。キーワード検索でよく使われる BM25 は、記事によると TF-IDF(その言葉が、その文書に何回出てくるか、ほかの文書ではどれだけめずらしいか、で点を付ける方法)をもとにした点の付け方で、文書の長さもならして考えます。ハイブリッド検索では、2つの検索をそれぞれ行い、出てきた2つの順位表を1つにまとめます(ランク融合)。まとめ方でよく使われるのが RRF(Reciprocal Rank Fusion。逆順位融合)です。Elasticsearch の資料によると、RRF は、それぞれの順位表での「順位」だけを使って点を足すので、点数の大きさがちがう検索どうしでも、そのまま合わせられ、調整もほとんどいりません。Anthropic の記事の実験では、エンベディングだけより、エンベディングと BM25 を組み合わせたほうが、検索の失敗が少なくなっています。",
+    points: [
+      "ベクトル検索 = 意味が近いものを探す。キーワード検索(BM25)= 同じ言葉が入っているものを探す。得意なものがちがう",
+      "型番・エラーコード・人の名前・専門用語は、キーワード検索のほうが見つけやすい",
+      "2つの検索の結果(順位表)を1つにまとめることを、ランク融合という。重なったものは1つにする",
+      "RRF は、順位だけを使ってまとめる方法。点数の大きさがちがう検索どうしでも合わせやすい(Elasticsearch の資料では k のはじめの値は 60)",
+      "Anthropic の実験では、エンベディング + BM25 のほうが、エンベディングだけより検索の失敗が少なかった",
+      "PostgreSQL なら、pgvector のベクトル検索と、全文検索(tsvector)を組み合わせて作れる",
+    ],
+    example: `// RRF(Reciprocal Rank Fusion)で、2つの順位表を1つにまとめる
+// 点 = それぞれの表で 1 / (k + 順位) を足したもの(順位は 1 から)
+function rrf(rankings, k = 60) {
+  const score = new Map();
+  for (const list of rankings) {
+    list.forEach((id, i) => {
+      const rank = i + 1;
+      score.set(id, (score.get(id) || 0) + 1 / (k + rank));
+    });
+  }
+  return [...score.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+}
+
+const vector  = ["doc-B", "doc-A", "doc-D"];  // ベクトル検索の順位
+const keyword = ["doc-C", "doc-B", "doc-E"];  // キーワード検索(BM25)の順位
+console.log(rrf([vector, keyword]));
+// → doc-B が1位(両方の表に出てくるので、点が足される)`,
+    related: ["ai-rag", "ai-embeddings", "ai-vector-database-pgvector", "ai-reranking", "ai-chunking", "grep", "database"],
+  },
+  {
+    id: "ai-reranking",
+    difficulty: 3,
+    term: "リランキング(検索の候補を、質問とくらべて並べ直す)",
+    reading: "リランキング / リランク / reranking / rerank / 再順位付け / リランカー / reranker / クロスエンコーダー / cross-encoder / バイエンコーダー / bi-encoder / 2段階検索 / relevance_score / top_n / top-K / Cohere Rerank / 再現率 / recall@20",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-28",
+    summary: "検索で多めに集めた候補を、専用のモデル(リランカー)で質問と1つずつくらべて点を付け直し、本当に関係の深いものだけを上に並べ直すこと。RAG の答えがよくなるが、そのぶん時間とお金がかかる。",
+    description:
+      "ベクトル検索やハイブリッド検索は、たくさんの資料から、関係がありそうなものを速く集めるのが得意です。ただ、速さのために、質問と資料を別々に数の並びにしてからくらべているので、細かい関係までは見ていません。そこで、まず検索で多めに候補を集め(1段目)、その候補だけを、もっとていねいにくらべるモデルで点を付け直して並べ直す(2段目)、という2段階の作り方がよく使われます。この2段目がリランキング(リランク)で、そのためのモデルをリランカーと呼びます。Anthropic の記事(Contextual Retrieval)では、まず上位 150 件のチャンクを集め、質問といっしょにリランカーにわたして1つずつ点を付け、上位 20 件だけを AI にわたしています。記事の実験では、リランキングを加えると、検索の失敗の割合が、何もしない場合の 5.7% から 1.9% まで下がりました(文脈を足したエンベディングと BM25 も組み合わせた結果。67% 少ない)。ただし記事は、点数付けは並べて同時に行えても、リランキングの分だけ待ち時間がのび、候補を多くするほど、出来はよくなるが、お金と待ち時間がふえると注意しています。Cohere の Rerank の資料によると、リランカーには、質問(query)と資料の一覧(documents)をわたし、関係の深い順に、資料の番号(index)と関係の深さの点(relevance_score)を返してもらいます。",
+    points: [
+      "2段階: 1段目の検索で多めに集め(例: 150件)、2段目のリランカーで並べ直して、上位だけを使う(例: 20件)",
+      "リランカーは、質問と資料を1組ずつ見てくらべるので、検索より細かい関係までわかるが、そのぶんおそい",
+      "だから、全部の資料ではなく、検索でしぼった候補だけにかける",
+      "Anthropic の実験では、リランキングを加えると、検索の失敗が 5.7% から 1.9% に下がった(文脈付きエンベディング + BM25 との組み合わせ)",
+      "候補の数・残す数は、出来と待ち時間・料金のつり合いで決める。eval で測って調整する",
+      "Cohere Rerank では、query と documents をわたし、index と relevance_score が関係の深い順に返る",
+    ],
+    example: `# リランキングの流れ(考え方を表した擬似コード)
+
+question = "TS-999 のエラーが出たときの直し方は?"
+
+# 1段目: 速い検索で、多めに候補を集める(ハイブリッド検索など)
+candidates = hybrid_search(question, top_k=150)
+
+# 2段目: リランカーで、質問と1つずつくらべて点を付け直す
+results = reranker.rerank(
+    query=question,
+    documents=[c.text for c in candidates],
+    top_n=20,                      # 上位20件だけ返してもらう
+)
+# results の例: [{"index": 12, "relevance_score": 0.94}, {"index": 3, "relevance_score": 0.81}, ...]
+
+top_chunks = [candidates[r["index"]] for r in results]
+
+# 3: 上位のチャンクだけをプロンプトに入れて、AI に答えてもらう
+answer = llm(prompt_with(question, top_chunks))`,
+    related: ["ai-rag", "ai-hybrid-search", "ai-embeddings", "ai-chunking", "ai-vector-database-pgvector", "ai-evals", "ai-tokens-context"],
+  },
 ];
 
 /* ---------------------------------------------------------
