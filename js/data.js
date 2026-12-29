@@ -14751,6 +14751,172 @@ select.addEventListener("change", () => {
   styled.style.setProperty("--style", select.value);
 });`,
   },
+  {
+    id: "html-headings",
+    title: "見出し(h1〜h6)— 大きさではなく「文書の組み立て」を表すタグ",
+    category: "HTML",
+    level: "基礎",
+    date: "2026-12-29",
+    summary:
+      "h1〜h6 は、文章の「章・節・項」のような組み立てを表すタグです。h1 がいちばん上、h6 がいちばん下。レベルをとばさずに使うと、目次を自動で作れたり、画面を読み上げる道具で見出しから見出しへ飛べたりします。",
+    description:
+      "本には「第1章」「1-1」「1-1-1」のような見出しがあり、どこに何が書いてあるかが一目でわかります。Web ページでこの役目をするのが、h1・h2・h3・h4・h5・h6 の6つの見出しのタグです。MDN によると、h1 がいちばん上のレベル、h6 がいちばん下のレベルで、ページにはふつう、そのページの内容を表す h1 を1つだけ置きます(<title> に近い役目です)。その下の大きなまとまりを h2、h2 の中の小さなまとまりを h3、のように、レベルをとばさずに使います。MDN は、h2 のあとにいきなり h4 を置くような「レベルをとばす」使い方をしないように書いています。理由の1つが、スクリーンリーダー(画面の文字を読み上げる道具)です。スクリーンリーダーを使う人は、見出しから見出しへ飛んで、ページの中身をざっと確かめることがよくあります。レベルがとんでいると、「この間に何か読みのがしたかな?」とまよわせてしまいます。もう1つ大事なのが、「文字を大きくしたいから h1 を使う」をしないことです。見出しのタグは文字の大きさではなく、文書の組み立て(意味)を表すものなので、大きさは CSS の font-size で変えます。h1〜h6 は、MDN では Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。",
+    points: [
+      "h1〜h6 は、文書の組み立て(章・節・項)を表す。h1 がいちばん上、h6 がいちばん下",
+      "h1 は、ページの内容を表す見出しとして、ふつう1ページに1つ",
+      "レベルはとばさない。h2 の次の小さなまとまりは h3(h4 にしない)",
+      "文字の大きさのために見出しのタグを選ばない。大きさは CSS の font-size で変える",
+      "見出しが正しく並んでいると、目次を自動で作れ、スクリーンリーダーでも見出しから見出しへ飛べる",
+      "nav や section に aria-labelledby で見出しを結びつけると、そのまとまりの名前にもなる",
+    ],
+    html: `<h1>📑 見出しで、文書を組み立てる</h1>
+
+<section class="box">
+  <h2 class="demo-title">① 見出しから、目次を自動で作る</h2>
+  <nav class="toc" aria-labelledby="tocTitle">
+    <p id="tocTitle" class="toc-title">もくじ(JS が見出しを読んで作る)</p>
+    <ol id="toc"></ol>
+  </nav>
+  <article id="doc" class="doc">
+    <h2 id="cake-tools">道具をそろえる</h2>
+    <p>ボウルと泡立て器、型を用意します。</p>
+    <h3 id="cake-bowl">ボウルの選び方</h3>
+    <p>大きめのものが使いやすいです。</p>
+    <h2 id="cake-make">生地を作る</h2>
+    <p>材料を順番にまぜます。</p>
+    <h3 id="cake-egg">卵をまぜる</h3>
+    <p>白身と黄身を分けてから…</p>
+    <h3 id="cake-flour">粉を入れる</h3>
+    <p>ふるってから入れます。</p>
+    <h2 id="cake-bake">焼く</h2>
+    <p>170℃ で焼きます。</p>
+  </article>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">② 見出しのレベルを調べる</h2>
+  <p class="buttons">
+    <button id="showBad" type="button">よくない例を見る</button>
+    <button id="showGood" type="button">よい例を見る</button>
+  </p>
+  <div id="sample" class="sample"></div>
+  <ul id="report" class="report"></ul>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">③ 大きさは CSS で変える</h2>
+  <h3 class="small-heading">この h3 は、CSS で小さくしています</h3>
+  <p class="note-strong">ここは見出しではないので p。大きく見せたいだけなら CSS を使う</p>
+  <p class="note">見出しのタグは「どのレベルのまとまりか」で選び、見た目は CSS で決めます。</p>
+</section>`,
+    css: `body { font-family: sans-serif; padding: 12px; color: #3b3355; background: #fbfaff; }
+h1 { font-size: 1.3rem; }
+.demo-title { font-size: 1rem; margin: 0 0 8px; color: #6a4bd0; }
+.box { margin-bottom: 14px; padding: 12px; border: 2px solid #ddd6fe; border-radius: 12px; background: #fff; }
+.note { font-size: 0.82rem; color: #6b6480; margin: 6px 0 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+button { padding: 6px 12px; border: none; border-radius: 8px; background: #7c3aed; color: #fff; font-size: 0.85rem; cursor: pointer; }
+button:hover { background: #6d28d9; }
+
+/* ① 目次と本文 */
+.toc { padding: 8px 12px; border-radius: 10px; background: #f3efff; margin-bottom: 8px; }
+.toc-title { margin: 0 0 4px; font-weight: bold; font-size: 0.9rem; }
+.toc ol { margin: 0; padding-left: 1.4em; }
+.toc ol ol { padding-left: 1.2em; list-style: lower-alpha; }
+.toc a { color: #6a4bd0; }
+.doc h2 { font-size: 1.05rem; margin: 12px 0 4px; border-left: 5px solid #7c3aed; padding-left: 6px; }
+.doc h3 { font-size: 0.95rem; margin: 8px 0 2px 1em; color: #1f9e8e; }
+.doc p { margin: 2px 0 2px 1em; font-size: 0.9rem; }
+
+/* ② 調べる */
+.sample { padding: 8px; border: 2px dashed #ddd6fe; border-radius: 10px; }
+.sample > * { margin: 4px 0; }
+.sample [data-level]::before {
+  content: "h" attr(data-level) " ";
+  font-size: 0.75rem; color: #fff; background: #9a90ad; border-radius: 4px; padding: 0 4px; margin-right: 4px;
+}
+.report { padding-left: 1.2em; font-size: 0.88rem; }
+.report .ng { color: #c2185b; font-weight: bold; }
+.report .ok { color: #137a6d; font-weight: bold; }
+
+/* ③ 大きさは CSS */
+.small-heading { font-size: 0.9rem; margin: 4px 0; }
+.note-strong { font-size: 1.2rem; font-weight: bold; color: #e85d9e; margin: 4px 0; }`,
+    js: `// ① 本文の h2・h3 を読んで、入れ子の目次を作る
+const toc = document.getElementById("toc");
+let currentList = null; // いまの h2 の下に作る、h3 用のリスト
+
+document.querySelectorAll("#doc h2, #doc h3").forEach((heading) => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + heading.id;          // 見出しの id へ飛ぶリンク
+  a.textContent = heading.textContent;
+  li.append(a);
+
+  if (heading.tagName === "H2") {
+    toc.append(li);
+    currentList = document.createElement("ol");
+    li.append(currentList);
+  } else if (currentList) {
+    currentList.append(li);           // h3 は、直前の h2 の下に入れる
+  }
+});
+
+// ② 見出しのレベルを、上から順に調べる
+const bad = [
+  ["h1", "ケーキの作り方"],
+  ["h3", "道具をそろえる"],              // h1 の次に h3(h2 をとばしている)
+  ["h2", "生地を作る"],
+  ["h5", "卵をまぜる"],                  // h2 の次に h5(h3・h4 をとばしている)
+  ["h1", "焼く"],                        // 2つ目の h1
+];
+const good = [
+  ["h1", "ケーキの作り方"],
+  ["h2", "道具をそろえる"],
+  ["h2", "生地を作る"],
+  ["h3", "卵をまぜる"],
+  ["h2", "焼く"],
+];
+
+const sample = document.getElementById("sample");
+const report = document.getElementById("report");
+
+function check(list) {
+  // 見本の中では、本物の h1〜h5 ではなく p で見せる(このページの見出しの並びをこわさないため)
+  sample.replaceChildren(...list.map(([tag, text]) => {
+    const p = document.createElement("p");
+    p.dataset.level = tag.slice(1);
+    p.textContent = text;
+    p.style.marginLeft = (Number(tag.slice(1)) - 1) + "em";
+    return p;
+  }));
+
+  const messages = [];
+  let previous = 0;
+  let h1Count = 0;
+  for (const [tag, text] of list) {
+    const level = Number(tag.slice(1));
+    if (level === 1) h1Count++;
+    if (previous > 0 && level > previous + 1) {
+      messages.push(["ng", "「" + text + "」: h" + previous + " の次に h" + level + "。h" + (previous + 1) + " にする"]);
+    }
+    previous = level;
+  }
+  if (h1Count !== 1) messages.push(["ng", "h1 が " + h1Count + " 個あります。ふつうは1ページに1つ"]);
+  if (messages.length === 0) messages.push(["ok", "レベルのとびはありません。h1 も1つです"]);
+
+  report.replaceChildren(...messages.map(([kind, text]) => {
+    const li = document.createElement("li");
+    li.className = kind;
+    li.textContent = text;
+    return li;
+  }));
+}
+
+document.getElementById("showBad").addEventListener("click", () => check(bad));
+document.getElementById("showGood").addEventListener("click", () => check(good));
+check(bad);`,
+  },
 ];
 
 /* ---------------------------------------------------------

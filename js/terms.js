@@ -2352,6 +2352,191 @@ top_chunks = [candidates[r["index"]] for r in results]
 answer = llm(prompt_with(question, top_chunks))`,
     related: ["ai-rag", "ai-hybrid-search", "ai-embeddings", "ai-chunking", "ai-vector-database-pgvector", "ai-evals", "ai-tokens-context"],
   },
+  {
+    id: "aws-iam",
+    difficulty: 2,
+    term: "AWS IAM(だれが・何を・どこに できるかを決める)",
+    reading: "AWS IAM / アイアム / Identity and Access Management / IAM ユーザー / IAM ロール / IAM ポリシー / ルートユーザー / root user / プリンシパル / principal / 認証 / 認可 / 最小権限 / least privilege / 一時的な認証情報 / AWS STS / アクセスキー / 明示的な拒否 / explicit deny / 暗黙の拒否 / implicit deny / Allow / Deny / Action / Resource / Condition / 信頼ポリシー / trust policy / アイデンティティベースのポリシー / リソースベースのポリシー / バケットポリシー / IAM Identity Center / IAM Access Analyzer",
+    category: "クラウド",
+    level: "応用",
+    date: "2026-12-29",
+    summary: "AWS IAM は、AWS の中で「だれが(プリンシパル)」「どの操作を(アクション)」「どれに対して(リソース)」してよいかを決めるしくみ。何も許可しなければ全部できず、JSON で書いたポリシーで、必要なことだけを許可する。",
+    description:
+      "AWS(Amazon のクラウド)には、データを置く S3 やサーバーを動かす EC2 など、たくさんのサービスがあります。会社のみんなが、どれでも消したり作ったりできたら危ないですし、プログラムに渡した合いかぎがもれたら大変です。そこで使うのが IAM(Identity and Access Management)です。AWS の公式の資料によると、IAM は、AWS のリソース(S3 のバケットや EC2 のサーバーのような、AWS の中のもの)へのアクセスを安全に管理するサービスで、だれがサインインできるか(認証)と、だれが何をしてよいか(認可)を決めます。AWS のアカウントを作ると、まず「ルートユーザー」という、すべてにアクセスできる特別なサインインができます。資料は、ふだんの作業にはルートユーザーを使わないように強くすすめています。かわりに、IAM ユーザーや IAM ロール(必要なときだけ引き受けて使う「役目」。一時的な合いかぎがもらえる)を用意し、ポリシー(許可や拒否を JSON で書いた文書)を付けて、できることを決めます。AWS では、何も許可されていないことは、はじめから全部「拒否」です(暗黙の拒否)。ポリシーの Allow(許可)で、できることを1つずつ足していきます。そして、どこかのポリシーに当てはまる Deny(拒否)があれば、Allow があっても拒否されます(明示的な拒否)。IAM・IAM Identity Center・AWS STS は、資料によると追加の料金なしで使えます。",
+    points: [
+      "IAM = AWS の中で、だれが(プリンシパル)・何を(アクション)・どれに(リソース)できるかを決めるしくみ",
+      "ルートユーザーはすべてにアクセスできる特別なサインイン。ふだんの作業には使わない",
+      "IAM ユーザーは長く使える合いかぎ(パスワードやアクセスキー)を持つ。IAM ロールは、引き受けたときだけ一時的な合いかぎがもらえる",
+      "はじめは全部拒否(暗黙の拒否)。ポリシーの Allow で、必要なことだけを許可する",
+      "当てはまる Deny が1つでもあれば、Allow があっても拒否(明示的な拒否が勝つ)",
+      "最小権限(必要なことだけを許可する)と、一時的な認証情報・MFA の利用が、公式のおすすめ",
+    ],
+    example: `// IAM ポリシーの例(AWS の資料の例を短くしたもの)
+// 自分の名前のバケットは何でもできるが、名前に log が入るバケットは拒否
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowS3Self",
+      "Effect": "Allow",                 // 許可
+      "Action": "s3:*",                  // S3 のすべての操作
+      "Resource": [
+        "arn:aws:s3:::amzn-s3-demo-bucket-carlossalazar",
+        "arn:aws:s3:::amzn-s3-demo-bucket-carlossalazar/*"
+      ]
+    },
+    {
+      "Sid": "DenyS3Logs",
+      "Effect": "Deny",                  // 拒否(Allow より強い)
+      "Action": "s3:*",
+      "Resource": "arn:aws:s3:::*log*"   // 名前に log が入るバケット
+    }
+  ]
+}
+// ※ 本物のポリシーの JSON には、// のコメントは書けない`,
+    related: ["aws", "cloud", "amazon-s3", "secrets", "authentication", "passkey", "github-actions"],
+  },
+  {
+    id: "ai-api-key-safety",
+    difficulty: 1,
+    term: "API キーの安全な扱い方と料金の上限",
+    reading: "API キー / APIキー / API key / エーピーアイキー / 環境変数 / .env / シークレット / secret / 秘密の値 / キーのもれ / 漏えい / キーの無効化 / ローテーション / rotation / シークレットスキャン / secret scanning / Gitleaks / 料金の上限 / spend limit / 月の上限 / ワークスペース / workspace / 使用量 / Usage / ログ / Claude Console / 429 / 請求",
+    category: "AI開発",
+    level: "基礎",
+    date: "2026-12-29",
+    summary: "AI の API を呼ぶための API キーは、クレジットカードの番号のような「お金のかかる合いかぎ」。コードやブラウザに書かずにサーバーの環境変数に置き、もれたらすぐ消す。料金の上限も決めておくと、もれたときや、まちがったプログラムの被害を小さくできる。",
+    description:
+      "AI のモデルを自分のプログラムから使うときは、API キー(API を使う人を見分けるための、長い秘密の文字列)をリクエストに付けて送ります。Anthropic のヘルプの記事は、API キーをクレジットカードの番号にたとえています。だれかがキーを手に入れて使うと、その料金は、キーの持ち主に請求されるからです。記事によると、キーはだれとも共有せず(Anthropic にも教えない)、必要な人にはその人用のキーを作ります。キーはコードや設定ファイルに直接書かず、環境変数(プログラムの外から渡す設定の値)や暗号化されたシークレットの置き場に入れ、.env ファイルは .gitignore に入れて Git にのせないようにします。また、開発用・テスト用・本番用でキーを分けると、1つを止めても、ほかは動き続けます。記事は、90日ごとのように、決まった間隔でキーを作り直す(ローテーション)ことや、ソースコードの置き場でシークレットスキャン(秘密の値がまざっていないかを自動で探すしくみ)を使うこともすすめています。Anthropic は GitHub のシークレットスキャンと組んでいて、公開のリポジトリで Claude の API キーが見つかると、そのキーは自動で無効になり、持ち主にメールが届きます。お金の守りとしては、料金の上限(spend limit)があります。2026年12月時点の Anthropic の資料によると、組織には利用の段階(Start・Build・Scale)ごとに月の上限があり、それより低い上限を自分で決めることもできます。",
+    points: [
+      "API キー = API を使う人を見分ける秘密の文字列。もれると、他人の使った料金が自分に来る",
+      "コード・設定ファイル・ブラウザの JavaScript に書かない。サーバーの環境変数やシークレットの置き場に入れる",
+      ".env は .gitignore に入れる。シークレットスキャンで、まちがって push したキーを見つける",
+      "用途ごと(開発・テスト・本番)にキーを分け、決まった間隔で作り直す",
+      "もれたら、すぐに消して(無効にして)、新しいキーに切りかえる",
+      "料金の上限と、使用量やログの確認で、もれたときやバグの被害を小さくする",
+    ],
+    example: `# .env(このファイルは .gitignore に入れて、Git にのせない)
+ANTHROPIC_API_KEY=sk-ant-xxxxxxxx
+
+# .gitignore
+.env
+
+// サーバー(Node.js)で、環境変数からキーを読む
+// ※ ブラウザで動く JavaScript には、キーを書かない(だれでも見られる)
+const apiKey = process.env.ANTHROPIC_API_KEY;
+if (!apiKey) throw new Error("ANTHROPIC_API_KEY が設定されていません");
+
+// ブラウザ → 自分のサーバー → AI の API の順に送る
+// (キーを持つのは、自分のサーバーだけ)`,
+    related: ["secrets", "ai-rate-limits-retry", "ai-model-selection", "ai-tokens-context", "github-actions", "aws-iam"],
+  },
+  {
+    id: "ai-model-selection",
+    difficulty: 2,
+    term: "モデルの選び方(大きいモデルと小さいモデル・速さと料金)",
+    reading: "モデルの選び方 / モデル選択 / model selection / 大きいモデル / 小さいモデル / Opus / Sonnet / Haiku / Fable / 料金 / 速さ / レイテンシ / latency / 能力 / effort / コスト / 100万トークンあたり / MTok / 効率から / 能力から / アドバイザー / オーケストレーター / モデルの組み合わせ / eval",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-29",
+    summary: "AI のモデルには、かしこいが高くておそいものから、速くて安いものまである。できること・速さ・料金の3つでくらべ、自分の問題で作ったテスト(eval)で確かめて決める。いちばん強いモデルが、いつもいちばんよいとは限らない。",
+    description:
+      "AI の会社は、ふつう、大きさのちがういくつかのモデルを出しています。大きなモデルは、むずかしい問題が得意ですが、料金が高く、答えるのもおそめです。小さなモデルは、速くて安いかわりに、むずかしい問題では力が足りないことがあります。Anthropic の資料「Choosing the right model」は、モデルを選ぶときに、できること(必要な機能や力)・速さ・料金(開発と本番の予算)の3つをくらべるように書いています。選び方は2つあります。1つ目は「効率から」で、Claude Haiku 5.5 のような速くて安いモデルで作り始め、よく試して、足りないところがあるときだけ大きなモデルに上げます。試作や、すぐ答えてほしいアプリ、たくさんの単純な仕事に向きます。2つ目は「能力から」で、Claude Opus 5.6 のような力の強いモデルで作り始め、プロンプトを整えてから、effort(どれだけがんばるかの設定)を下げたり、小さいモデルに変えたりします。むずかしい推論や、正しさが料金より大事な仕事に向きます。2026年12月時点の資料の一覧では、100万トークンあたりの料金(入力/出力)は、Opus 5.6 が 4ドル/20ドル、Sonnet 5.6 が 2ドル/10ドル、Haiku 5.5 が 0.10ドル/0.50ドルからです。資料は、どちらの選び方でも、自分の使い方に合ったテストを作ることが、いちばん大事な手順だと書いています。",
+    points: [
+      "くらべるのは、できること・速さ・料金の3つ",
+      "効率から: 速くて安いモデルで始め、足りないときだけ上げる(試作・速さが大事・数が多い仕事)",
+      "能力から: 強いモデルで始め、うまくいったら effort を下げたり、小さいモデルにしたりする(むずかしい仕事)",
+      "モデルを変える前に、effort の調整を試すとよい(資料:そのほうがうまくいくことが多い)",
+      "決めるのは「自分の問題で作ったテスト(eval)」。ベンチマークの点数や、新しさだけで決めない",
+      "安いモデルと強いモデルを組み合わせて、ほとんどのトークンを安い料金で使う方法もある",
+    ],
+    example: `// 1か月の料金を、ざっくり見積もる(2026年12月時点の資料の料金)
+// 1回: 入力 2,000 トークン・出力 500 トークン、1日 1,000 回、30日
+const prices = {                     // 100万トークンあたりのドル(入力, 出力)
+  "claude-opus-5-6":   [4, 20],
+  "claude-sonnet-5-6": [2, 10],
+};
+const perCall = (p) => (2000 * p[0] + 500 * p[1]) / 1_000_000;
+for (const [model, p] of Object.entries(prices)) {
+  console.log(model, "1か月 約", (perCall(p) * 1000 * 30).toFixed(0), "ドル");
+}
+// claude-opus-5-6   1か月 約 540 ドル
+// claude-sonnet-5-6 1か月 約 270 ドル
+// ※ 考える文(thinking)も出力として数えるので、実際はもっとかかることがある`,
+    related: ["ai-evals", "ai-reasoning-thinking-effort", "ai-tokens-context", "ai-llm-basics", "ai-api-key-safety", "ai-prompt-caching", "ai-multimodal-vision-pdf"],
+  },
+  {
+    id: "ai-multimodal-vision-pdf",
+    difficulty: 2,
+    term: "マルチモーダル(画像や PDF を AI に読ませる)",
+    reading: "マルチモーダル / multimodal / ビジョン / vision / 画像認識 / 画像入力 / image / PDF / PDF サポート / document / スクリーンショット / 図 / グラフ / 表 / base64 / URL / Files API / file_id / ビジュアルトークン / visual token / 解像度 / リサイズ / JPEG / PNG / GIF / WebP",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-29",
+    summary: "文字だけでなく、画像や PDF もいっしょに AI にわたして、読ませたり質問したりすること。画像は小さなマスに分けて「ビジュアルトークン」として数えられるので、大きな画像ほど料金がかかる。PDF は、ページごとの画像と文字の両方として読まれる。",
+    description:
+      "マルチモーダルは、「いくつもの種類(モード)」という意味で、文字・画像・音声など、ちがう種類のデータをいっしょに扱えることです。Claude の API では、メッセージの中に、文字のブロックと並べて、画像のブロックや PDF のブロック(document)を入れられます。Anthropic の資料によると、画像のわたし方は3つあります。base64(画像のデータを文字の形にしたもの)でリクエストの中に入れる、インターネット上の画像の URL を書く、Files API で前もってアップロードして file_id で指す、の3つです。使える画像の形式は JPEG・PNG・GIF・WebP で、動く GIF は最初の1コマだけが使われます。画像は、画素(ピクセル)ではなく、28×28 ピクセルのマス(パッチ)ごとに読まれ、このマス1つが「ビジュアルトークン」1つになります。なので、大きな画像ほどトークンが多くなり、料金も上がります。大きすぎる画像は、モデルの上限に合わせて、縦横の比をたもったまま小さくされます。PDF は、資料によると、ページごとに画像に変えられ、そのページから取り出した文字といっしょに読まれます。そのため、PDF の中のグラフや図についても質問できます。資料は、画像も PDF も、質問の文より前に置くとよい、と書いています。",
+    points: [
+      "マルチモーダル = 文字だけでなく、画像や PDF などもいっしょに扱えること",
+      "画像のわたし方: base64・URL・Files API の file_id の3つ",
+      "画像は 28×28 ピクセルのマスごとに数える。トークンの数 = 横のマスの数 × 縦のマスの数",
+      "大きすぎる画像は、比をたもって小さくされる。小さな文字が読めなくなることがあるので、前もって切りぬく・縮める",
+      "PDF は、ページごとの画像 + 取り出した文字として読まれる。図やグラフについても聞ける",
+      "人の名前を当てる・正確な数を数える・正確な位置を出す、は苦手(資料の「限界」)",
+    ],
+    example: `// 画像と質問を、いっしょに送る(Messages API のリクエストの形)
+const request = {
+  model: "claude-sonnet-5-6",
+  max_tokens: 1024,
+  messages: [{
+    role: "user",
+    content: [
+      { type: "image",                    // ① 画像を先に
+        source: { type: "url", url: "https://example.com/graph.png" } },
+      { type: "text",                     // ② 質問をあとに
+        text: "このグラフで、いちばん売り上げが多い月は?" },
+    ],
+  }],
+};
+// PDF なら { type: "document", source: { type: "url", url: "…pdf" } }
+
+// 画像のトークンの目安: ⌈横 / 28⌉ × ⌈縦 / 28⌉
+// 1000 × 1000 ピクセル → 36 × 36 = 1,296 トークン`,
+    related: ["ai-tokens-context", "ai-model-selection", "ai-prompt-caching", "ai-structured-output", "ai-hallucination", "ai-chunking"],
+  },
+  {
+    id: "ai-reasoning-thinking-effort",
+    difficulty: 3,
+    term: "推論モデルと拡張思考(考えてから答える・effort で考える量を決める)",
+    reading: "推論モデル / reasoning model / 拡張思考 / extended thinking / アダプティブ thinking / adaptive thinking / 適応型思考 / thinking / 思考 / thinking ブロック / 要約された thinking / summarized / signature / 署名 / effort / エフォート / low / medium / high / xhigh / max / budget_tokens / max_tokens / インターリーブ思考 / interleaved thinking / Chain of Thought / 思考の連鎖",
+    category: "AI開発",
+    level: "応用",
+    date: "2026-12-29",
+    summary: "答えを書く前に、問題を考える文(thinking)を書いてから答えるモデルのしくみ。むずかしい問題で正しさが上がるかわりに、時間とトークン(料金)がかかる。最近の Claude では、問題に合わせて考える量が変わり、effort で「どれだけがんばるか」を決める。",
+    description:
+      "人も、むずかしい計算は、いきなり答えを書くより、途中の式を書いたほうがまちがえにくくなります。LLM(次の言葉を予測して文を作る AI)でも同じで、答えの前に、考える文を書かせると、むずかしい問題で正しく答えやすくなります。この「考えてから答える」ことを、Claude では thinking(拡張思考)と呼びます。Anthropic の資料によると、考えた内容は、答えより前の thinking ブロックとして返ってきます。最近のモデルでは、アダプティブ(適応型)な thinking が使われ、問題のむずかしさに合わせて、考える量をモデル自身が変えます。かんたんな事実の質問ならほとんど考えず、むずかしいバグならじっくり考えます。前の方式の、考える量を budget_tokens で決める「拡張思考」は、資料では古いモデル向けで、非推奨とされています。2026年12月時点の資料では、Claude Opus 5.6 と Sonnet 5.6 は thinking が常にオンで、考える量は effort という設定(low・medium・high・xhigh・max)で決めます。effort は、考える文だけでなく、答えの文や、道具を呼ぶ回数にも効きます。大事なのは料金です。資料によると、考えた文は、画面に出さなくても出力のトークンとして料金がかかり、max_tokens(1回の出力の上限)にもふくまれます。",
+    points: [
+      "推論モデル = 答えの前に考える文(thinking)を書いてから答えるモデル。むずかしい問題で正しさが上がる",
+      "アダプティブな thinking では、問題のむずかしさに合わせて、考える量をモデルが変える",
+      "effort(low〜max)で、どれだけがんばるかを決める。高いほど力が出るが、おそく高くなる",
+      "考えた文も出力トークンとして料金がかかり、max_tokens にふくまれる。上限に先に届くと、答えが出ないこともある",
+      "thinking ブロックの中身は、ふだんは空。display: \"summarized\" で要約が入る(元の言葉そのままではない)",
+      "道具を使うときは、結果を見たあとにも考えられる(インターリーブ思考)。thinking ブロックは消さずに返す",
+    ],
+    example: `// effort を決めて、考えてから答えてもらう(Messages API の形)
+const request = {
+  model: "claude-opus-5-6",
+  max_tokens: 16000,                    // 考える文 + 答え の合計の上限
+  thinking: { type: "adaptive", display: "summarized" }, // 考えた要約を見る
+  output_config: { effort: "medium" },  // low / medium / high / xhigh / max
+  messages: [{ role: "user", content: "このバグの原因を考えて…" }],
+};
+
+// 返ってくる content の並び(イメージ)
+// [ { type: "thinking", thinking: "(考えた内容の要約)", signature: "…" },
+//   { type: "text", text: "原因は、…です。" } ]
+// → type で見分けて読む。1つ目が答えとは限らない`,
+    related: ["ai-llm-basics", "ai-model-selection", "ai-tokens-context", "ai-streaming", "ai-tool-use-agents", "ai-prompt-caching", "ai-evals"],
+  },
 ];
 
 /* ---------------------------------------------------------

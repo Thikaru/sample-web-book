@@ -1380,6 +1380,69 @@ const TOPICS = [
     checked: "2026-12-28",
     terms: ["github-actions", "secrets", "git-github", "authentication", "database"],
   },
+  {
+    id: "claude-opus-5-6-sonnet-5-6",
+    title: "Claude Opus 5.6 と Sonnet 5.6 が公開 — 「考える」のが当たり前になり、どれだけ考えるかを effort で決める時代へ",
+    category: "AI",
+    difficulty: 2,
+    date: "2026-12-29",
+    happened: "2026-12-21",
+    summary:
+      "Anthropic が、AI のモデル Claude Opus 5.6 と Claude Sonnet 5.6 を公開しました。料金は前の 5.5 と同じまま、プログラミングや仕事の力が上がったと発表しています。API では、2つのモデルとも「考える(thinking)」が必ずオンになり、どれだけ考えるかは effort という設定で決めるようになりました。",
+    lead:
+      "2026年12月21日、AI の会社 Anthropic が、新しいモデル Claude Opus 5.6 と Claude Sonnet 5.6 を公開しました。公式の発表によると、Opus 5.6 は、大きなプログラムの調査や障害の原因さがしのような、何時間もかかる複雑な仕事を、あまり手助けなしで進められるようになり、図やグラフ、3D のデザインを読む力も上がりました。Sonnet 5.6 は、バグの修正や報告書の下書きのような、ふだんのたくさんの仕事向けです。API(プログラムから AI を呼び出す窓口)でのモデルの名前は claude-opus-5-6 と claude-sonnet-5-6 で、料金は 5.5 と同じです。報道では、Tech Times などが、料金が変わらないことや、発表された性能の数字を伝えています。",
+    sections: [
+      [
+        "何が発表されたの?",
+        "公式の発表と API の資料によると、2026年12月時点の料金は、100万トークン(トークンは、AI が文を数える単位)あたり、Opus 5.6 が入力 4ドル・出力 20ドル、Sonnet 5.6 が入力 2ドル・出力 10ドルで、どちらも 5.5 と同じです。API の資料のモデルの一覧では、どちらも一度に読める量(コンテキストウィンドウ)が 100万トークン、1回に書ける量の上限が 12万8千トークン(128K)です。速さは、Opus 5.6 が「中くらい」、Sonnet 5.6 が「速い」と書かれています。",
+        "使える場所は、Claude のアプリ(有料のプラン。Sonnet 5.6 は無料プランでも使え、無料プランのはじめのモデルになりました)、Claude Code、API のほか、AWS・Google Cloud・Microsoft Foundry です。",
+        "性能について、公式の発表は、プログラミングの試験(ベンチマーク)FrontierCode 2.0 で Opus 5.6 が 57.6%、Sonnet 5.6 が 52.1% だったと書いています。これは Anthropic 自身が測って発表した数字で、Tech Times も同じ数字を伝えています。ベンチマークは「決まった問題での点数」なので、自分の仕事でもよくなるかは、自分で試して確かめる必要があります。",
+      ],
+      [
+        "なぜ「考える」のが必ずオンになったの?(背景)",
+        "最近の AI のモデルには、答えを書く前に、問題を考える文(thinking)を書いてから答えるしくみがあります。むずかしい問題ほど、先に考えたほうが正しく答えやすいからです。Claude では、これを「アダプティブ(適応型)な thinking」と呼び、問題のむずかしさに合わせて、考える量をモデル自身が変えます。API の資料によると、かんたんな1つの事実の質問ならほとんど考えず、むずかしいバグならじっくり考えます。",
+        "移行ガイドによると、Opus 5.6 では、すべてのリクエストで thinking がオンになります。thinking を切ろうとして thinking: {\"type\": \"disabled\"} を送ると、400 のエラーになります。考える量を少なくしたいときは、effort を low にするように案内されています。Sonnet 5.6 についても、effort の資料に「アダプティブな thinking は常にオン」と書かれています(公式の変更履歴では、Sonnet 5.6 で常にオンになったことが特に書かれています)。",
+        "つまり、「考えるか、考えないか」を選ぶのではなく、「どれだけがんばるか」を effort で選ぶ形にそろえた、と言えます。",
+      ],
+      [
+        "effort って何?(しくみ)",
+        "effort(がんばりの度合い)は、モデルが答えにどれだけトークンを使うかを決める設定です。effort の資料によると、low・medium・high・xhigh・max の5つがあり、Opus 5.6 と Sonnet 5.6 のはじめの値は medium です。effort は、考える文だけでなく、答えの文や、道具を呼ぶ回数(ツール呼び出し)にも効きます。高いほど、たくさんトークンを使って力を出し、低いほど、少し力を落とすかわりに速く安くなります。",
+        "資料は、effort は「きっちりしたトークンの予算ではなく、ふるまいの目安」だと説明しています。low でも、本当にむずかしい問題では、少しは考えます。また、考えた文は、画面に出さなくても出力のトークンとして料金がかかり、max_tokens(1回の出力の上限)にもふくまれます。資料は、むずかしい仕事で xhigh や max を使うなら、max_tokens を大きくし(Opus 5.6 なら、エージェントのプログラミングでは最大の 128,000)、ストリーミング(答えを少しずつ受け取るしくみ)を使うようにすすめています。",
+        "考えた中身は、ふだんは空の thinking ブロックとして返ってきます。display を \"summarized\" にすると、考えた内容の要約が入ります。資料によると、要約はモデルの元の言葉そのままではないので、表示のためだけに使います。",
+      ],
+      [
+        "しくみをもう少しくわしく — 危ない分野は、前のモデルが答える",
+        "公式の発表によると、Opus 5.6 は、安全のためのしくみ(セーフガード)を強めるために、公開を少し待っていました。新しいモデルは力が強いぶん、使い方によっては危ない分野(たとえば生物の危険な使い方)で、悪い人の手助けになってしまうおそれがあるからです。",
+        "そこで、生物などの一部の分野で、決められた種類の質問が来たときは、新しいモデルではなく、前のモデルが答える形にしています。発表によると、生物の分野では Opus 5.6 から Opus 5 へ、Sonnet 5.6 から Sonnet 5.5 へ、と前のモデルに回されます。Sonnet のモデルにこのしくみが入るのは、はじめてだそうです。暗号や高度な数学、LLM(大規模言語モデル)の学習の研究の一部も、前のモデルに回される分野としてあげられています。",
+        "ふつうのプログラミングや文書の仕事では、気にすることは少ないはずですが、「同じアプリなのに、ある質問だけ答えの感じがちがう」ときの理由の1つとして、知っておくとよいでしょう。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "API で使っている人は、モデルの名前を変える前に、公式の移行ガイドを読みます。たとえば、thinking を disabled にしていたプログラムは、Opus 5.6 ではエラーになります。effort のはじめの値も、前のモデルとちがうことがあるので、資料は「effort をはっきり書き、自分の仕事で、いくつかの値を試して決める」ようにすすめています。",
+        "どのモデルを使うかは、「新しいから」「いちばん強いから」で決めないことです。公式の資料は、モデルを選ぶときに、できること・速さ・料金をくらべ、自分の問題で作ったテスト(eval)で確かめることを、いちばん大事な手順としてあげています。effort を下げるだけで十分なことも多く、資料には「モデルを変えるより、effort の調整のほうがうまくいくことが多い」と書かれています。",
+        "アプリで使う人は、まず今までどおりに使ってみて、むずかしい仕事で、前より少ない手助けで進むかを確かめてみるとよいでしょう。",
+      ],
+    ],
+    points: [
+      "2026年12月21日、Anthropic が Claude Opus 5.6 と Claude Sonnet 5.6 を公開。料金は 5.5 と同じ(Opus 入力 4ドル・出力 20ドル、Sonnet 入力 2ドル・出力 10ドル、100万トークンあたり)",
+      "API のモデル名は claude-opus-5-6 と claude-sonnet-5-6。コンテキストウィンドウは 100万トークン、出力の上限は 128K",
+      "2つのモデルとも、アダプティブな thinking が常にオン。disabled を送るとエラーになる",
+      "考える量は effort(low・medium・high・xhigh・max)で決める。はじめの値は medium",
+      "考えた文も出力のトークンとして料金がかかり、max_tokens にふくまれる",
+      "危ない分野の一部の質問は、前のモデルが答える形にしている",
+    ],
+    sources: [
+      { title: "Claude Opus 5.6 and Claude Sonnet 5.6(Anthropic 公式)", url: "https://www.anthropic.com/claude-opus-5-6", kind: "公式" },
+      { title: "Claude Opus 5.6 and Claude Sonnet 5.6(Claude の変更履歴)", url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6", kind: "公式" },
+      { title: "Claude Opus 5.6 migration guide(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide", kind: "公式" },
+      { title: "Effort(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/build-with-claude/effort", kind: "公式" },
+      { title: "Thinking(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/build-with-claude/thinking", kind: "公式" },
+      { title: "Models overview(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/about-claude/models/overview", kind: "公式" },
+      { title: "Anthropic Launches Claude Opus 5.6, Sonnet 5.6 With Enhanced Coding Capabilities(Tech Times)", url: "https://www.techtimes.com/articles/332835/20261222/anthropic-launches-claude-opus-56-sonnet-56-enhanced-coding-capabilities.htm", kind: "報道" },
+    ],
+    checked: "2026-12-29",
+    terms: ["ai-reasoning-thinking-effort", "ai-model-selection", "ai-llm-basics", "ai-tokens-context", "ai-streaming", "ai-evals"],
+  },
 ];
 
 function findTopic(id) {

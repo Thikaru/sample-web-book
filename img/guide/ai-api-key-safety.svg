@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="460" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">API キーの置き場所と、料金の上限</text>
+<rect x="20" y="46" width="270" height="190" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34.0" y="68.0" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">✕ よくない置き方</text>
+<rect x="34" y="80" width="242" height="62" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="155.0" y="101.1" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ブラウザで動く JavaScript に</text>
+<text x="155.0" y="114.6" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">キーを書く</text>
+<text x="155.0" y="128.1" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">→ 開発者ツールで、だれでも見られる</text>
+<rect x="34" y="152" width="242" height="72" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="155.0" y="172.2" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">キーを書いたファイル(.env など)を</text>
+<text x="155.0" y="185.0" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">GitHub に push</text>
+<text x="155.0" y="197.8" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">→ 公開のリポジトリでは見つかり、</text>
+<text x="155.0" y="210.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">Anthropic がキーを自動で無効にする</text>
+<rect x="310" y="46" width="270" height="190" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="324.0" y="68.0" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">○ よい置き方</text>
+<rect x="324" y="80" width="110" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="379.0" y="104.0" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">ブラウザ</text>
+<path d="M379 122 L379 140" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="324" y="142" width="242" height="46" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="445.0" y="161.7" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">自分のサーバー</text>
+<text x="445.0" y="175.9" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">(キーは環境変数に置く)</text>
+<path d="M445 190 L445 202" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<rect x="380" y="202" width="130" height="28" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="445.0" y="219.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">AI の API</text>
+<text x="446.0" y="112.0" font-size="9.5" xml:space="preserve">.env は .gitignore に入れる</text>
+<rect x="20" y="252" width="560" height="158" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="34.0" y="274.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">料金の上限(2026年12月時点の Anthropic の資料)</text>
+<text x="34.0" y="296.0" font-size="10.5" xml:space="preserve">組織の段階ごとの月の上限:  Start 500ドル / Build 1,000ドル / Scale 200,000ドル</text>
+<text x="34.0" y="316.0" font-size="10.5" xml:space="preserve">それより低い上限を、自分で決められる(ワークスペースごとにも決められる)</text>
+<rect x="34" y="330" width="258" height="66" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="163.0" y="353.6" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">段階の上限に届いた</text>
+<text x="163.0" y="366.4" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">→ 次の月の1日 00:00(UTC)まで停止</text>
+<text x="163.0" y="379.2" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">429(retry-after なし)</text>
+<rect x="308" y="330" width="258" height="66" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="437.0" y="353.6" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">自分で決めた上限に届いた</text>
+<text x="437.0" y="366.4" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">→ 400(invalid_request_error)</text>
+<text x="437.0" y="379.2" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">上限を上げるか外すと再開</text>
+<text x="20.0" y="432.0" font-size="11" font-weight="700" xml:space="preserve">もれたら: すぐにキーを消す → 新しいキーを作る → アプリを切りかえる</text>
+<text x="20.0" y="450.0" font-size="10.5" xml:space="preserve">ふだんから: 用途ごとにキーを分ける・決まった間隔で作り直す・使用量を見る</text>
+</g>
+</svg>
