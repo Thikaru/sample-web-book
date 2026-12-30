@@ -1443,6 +1443,70 @@ const TOPICS = [
     checked: "2026-12-29",
     terms: ["ai-reasoning-thinking-effort", "ai-model-selection", "ai-llm-basics", "ai-tokens-context", "ai-streaming", "ai-evals"],
   },
+  {
+    id: "ansible-galaxy-offline-security-incident-2026-12",
+    title: "Ansible Galaxy がセキュリティの問題で止まる — 「部品の置き場」が止まると、自動のビルドも止まる",
+    category: "クラウド・運用",
+    difficulty: 2,
+    date: "2026-12-30",
+    happened: "2026-12-26",
+    summary:
+      "サーバーの設定を自動で行う道具 Ansible の、部品(ロールやコレクション)を配る公式の置き場「Ansible Galaxy」が、2026年12月26日から止まっています。12月28日、Ansible のコミュニティは、セキュリティの問題(インシデント)の調査のためにサイトを止めていると説明しました。部品をネットから取ってくる自動のビルドが、つぎつぎに失敗しています。",
+    lead:
+      "Ansible(アンシブル)は、たくさんのサーバーに、同じ設定やソフトの入れ方を自動で行うための道具です。その部品を配る公式のサイトが Ansible Galaxy(galaxy.ansible.com)です。報道によると、Galaxy は 2026年12月26日から使えなくなり、はじめは「メンテナンス」と説明されていました。12月28日、Ansible のコミュニティのまとめ役は、公式のフォーラムで、セキュリティのインシデント(問題が起きたこと)が見つかり、被害を広げないためにサイトを止めた、と知らせました。あわせて、認証情報(パスワードや鍵など)を作り直し(ローテーション)、Galaxy のすべてのログイン(セッション)を無効にした、と伝えています。調べと直しは続いていて、いつもどるかは示されていません(TMCnet・Brandefense・The Tech Bag などが、このフォーラムの知らせを伝えています)。",
+    sections: [
+      [
+        "そもそも Ansible Galaxy って?",
+        "Ansible の公式ドキュメントによると、Galaxy は、コミュニティが作った自動化の部品を、さがしたり、ダウンロードしたり、共有したりできる無料のサイトです。部品には、ロール(「Web サーバーを用意する」のような、ひとまとまりの仕事)や、コレクション(いくつものロールやモジュール・プラグインを1つにまとめたパッケージ)があります。",
+        "ansible-galaxy というコマンドは、ほかの場所を設定しないかぎり、galaxy.ansible.com から部品を取ってきます。requirements.yml というファイルに使う部品と版を書いておけば、1つのコマンドでまとめて入れられます。npm(JavaScript の部品の置き場)や PyPI(Python の部品の置き場)と同じような、「パッケージの置き場(レジストリ)」の1つです。",
+      ],
+      [
+        "何が起きたの?(わかっていることと、まだわからないこと)",
+        "Ansible のコミュニティが認めているのは、「セキュリティのインシデントがあった」「調べている間はサイトを止める」「認証情報を作り直し、すべてのセッションを無効にした」ということです。Brandefense の記事によると、12月28日の知らせ(14:20 UTC に更新)は、どこから入られたのか、どの部品やアカウントに関係するのかは書いていません。",
+        "一方、セキュリティ会社 Lava は、攻撃は 12月7日に始まり、まだ知られていなかった弱点(ゼロデイ)が使われ、12月26日に見つけて Red Hat(Ansible を開発する会社)に知らせた、と説明していると報じられています。これは Lava の説明で、Ansible の側は、入られ方や始まった日を認めていません。解説記事は、「公式に認められたこと」と「1つの会社が言っていること」を分けて読むように注意しています。",
+        "ふつうの利用者にとって大事な、「配られた部品が書きかえられたのか」は、まだはっきりしていません。報道によると、セキュリティ会社 StepSecurity は、12月7日〜26日に出された 318 のコレクションの 1,026 の版を調べ、調べた範囲では悪い変更は見つからなかった、としています。ただし、「すべての可能性を消せたわけではない」とも書いています。",
+      ],
+      [
+        "何が困っているの?(影響)",
+        "いちばん大きな影響は、自動のビルドです。CI/CD(コードを変えるたびに、テストや公開を自動で行うしくみ)の中で、毎回 ansible-galaxy で部品をネットから取ってくる作り方をしていると、Galaxy が止まったとたんに失敗します。The Tech Bag によると、Galaxy にアクセスすると HTTP の 503(今は対応できません)が返り、何回やり直しても直りません。すでに手元(ふつうは ~/.ansible/collections)に入っている部品を使うだけなら、そのまま動きます。",
+        "部品を出す側にも影響があります。報道によると、Ansible のコミュニティの開発者は、公開の手順が Galaxy にたよっているため、Ansible のコミュニティ版のパッケージ 15.2.0 と、community.general の 14.2.0 を、Galaxy がもどるまで出せない、と伝えています。",
+      ],
+      [
+        "どんなしくみが狙われたと言われている?",
+        "解説記事によると、Lava は、Galaxy が、アップロードされたコレクションの説明を作るために ansible-doc という道具を動かしていて、そのときにコレクションの中の Python のファイルの一部が実行されるしくみが狙われた、と説明しています。つまり、「だれでも部品をアップロードできる」場所で、アップロードされた中身をサーバーが動かしてしまうと、その中に悪いプログラムがあれば、サーバーの権限で動いてしまう、ということです。",
+        "同じ解説記事は、Red Hat が、公開している Galaxy のソフト(galaxy_ng)の設定で、アップロードされたコレクションに ansible-doc を動かす処理を 12月27日に止めた、と伝えています。ここまでが報じられている内容で、攻撃のくわしい手順は、調べが終わるまで公開されていません。",
+      ],
+      [
+        "しくみをもう少しくわしく — 置き場が1つだと、そこが弱点になる",
+        "パッケージの置き場は、たくさんの人が「ここから取れば安心」と信じて使う場所です。だからこそ、置き場が止まると、そこにたよるすべてのビルドが止まります。そして、置き場の中の部品が書きかえられると、それを取ってきた人のところで、悪いプログラムが動いてしまうおそれがあります。このように、使っている部品や道具の側から入りこむ攻撃を、ソフトウェアサプライチェーン攻撃と呼びます。",
+        "解説記事は、「版の番号を決めて(ピン留めして)おけば安心」とは言えない、と注意しています。置き場そのものがのっとられると、同じ版の番号のまま中身を差しかえられるおそれがあるからです。そのため、部品の中身を、作った人の Git のリポジトリの同じタグ(版の印)とくらべる、という確かめ方がすすめられています。また、ansible-galaxy collection verify は、止まっている Galaxy とくらべるしくみなので、今は使えない、とも書かれています。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "まず、自分のビルドが、毎回ネットの置き場から部品を取ってきていないかを確かめます。Ansible の公式ドキュメントには、ansible-galaxy collection download で、コレクションと、それが使うほかのコレクション、そして requirements.yml を、まとめてダウンロードしておく方法があります。ダウンロードしたフォルダを、ネットにつながらない機械に持っていき、そのフォルダの中で ansible-galaxy collection install -r requirements.yml を実行すれば入れられます。Galaxy がもどったら、このように手元に写しをとっておくと、置き場が止まってもビルドが止まりません。",
+        "解説記事は、12月7日より後に部品を入れたかを調べ、入れた部品は作った人の Git のリポジトリとくらべること、GitHub のアカウントで Galaxy にログインしたことがあるなら、GitHub の設定で「Ansible Galaxy」のアプリの許可を取り消すこと、部品を出している人は、Galaxy がもどったら API のトークンを作り直すことをすすめています。",
+        "Ansible を使っていない人にも、学べることがあります。npm でも PyPI でも Docker Hub でも、「ビルドのたびに、外の置き場から取ってくる」作り方は、置き場が止まったり、のっとられたりしたときに、いっしょに困ります。大事な部品は、写しを手元や自分たちの置き場にとっておく、中身を確かめる、という考え方は、どの道具でも同じです。",
+      ],
+    ],
+    points: [
+      "Ansible の部品(ロール・コレクション)を配る公式の置き場 Ansible Galaxy が、2026年12月26日から止まっている",
+      "12月28日、Ansible のコミュニティが、セキュリティのインシデントの調査のために止めていると説明。認証情報の作り直しと、すべてのセッションの無効化も行った",
+      "攻撃が12月7日に始まった、ゼロデイが使われた、というのはセキュリティ会社 Lava の説明で、Ansible は認めていない",
+      "部品が書きかえられたかは、まだはっきりしない。調べた範囲では悪い変更は見つかっていない、という報告がある",
+      "毎回 Galaxy から部品を取ってくる CI/CD は 503 で失敗する。手元に入っている部品は使える",
+      "ansible-galaxy collection download で、部品の写しを手元にとっておける。置き場にたよりきらないことが大事",
+    ],
+    sources: [
+      { title: "Security Incident Keeps Ansible Galaxy Offline, Delays Releases(TMCnet)", url: "https://insight.tmcnet.com/insight/security-incident-keeps-ansible-galaxy-offline-delays-releases-698822", kind: "報道" },
+      { title: "Ansible Community Galaxy Outage: Response(Brandefense)", url: "https://brandefense.io/security-news/ansible-community-galaxy-outage/", kind: "報道" },
+      { title: "Ansible Galaxy has been down since 26 December, and builds that use it fail with a 503(The Tech Bag)", url: "https://www.thetechbag.com/blog/ansible-galaxy-down-no-return-time", kind: "報道" },
+      { title: "Ansible Galaxy breach: what we know and how to check your collections(Stéphane Robert)", url: "https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/", kind: "解説" },
+      { title: "Downloading collections(Ansible Documentation)", url: "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_downloading.html", kind: "公式" },
+      { title: "Galaxy User Guide(Ansible Documentation)", url: "https://docs.ansible.com/ansible/6/galaxy/user_guide.html", kind: "公式" },
+    ],
+    checked: "2026-12-30",
+    terms: ["github-actions", "package-manager", "secrets", "git-github", "ai-api-key-safety"],
+  },
 ];
 
 function findTopic(id) {

@@ -1111,4 +1111,40 @@ error.focus();</code></pre>
 <h4>対応しているブラウザ</h4>
 <p>MDN では、h1〜h6 は Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。</p>
 `,
+  "js-addeventlistener-options": `
+<h4>3つ目の引数は2つの書き方がある</h4>
+<p>MDN によると、<code>addEventListener</code> の3つ目には、オブジェクト(options)か、<code>true</code> / <code>false</code>(useCapture)のどちらかを渡せます。<code>true</code> / <code>false</code> は古い書き方で、<code>{ capture: true }</code> と同じ意味です。くわしく決めたいときは、オブジェクトの書き方を使います。</p>
+<pre><code>el.addEventListener("click", onClick, { once: true });
+el.addEventListener("click", onClick, true);   // { capture: true } と同じ</code></pre>
+
+<h4>once — 1回だけ</h4>
+<p><code>once: true</code> のリスナーは、多くても1回だけ動き、動いたあとに自動で外れます(MDN)。「はじめての操作のときだけ説明を出す」「1回しか受け取れないクーポン」のような場面で、<code>removeEventListener</code> を自分で書かなくてすみます。</p>
+
+<h4>signal — AbortController でまとめて外す</h4>
+<p><code>signal</code> には、<code>AbortController</code> の <code>signal</code> を渡します。MDN によると、その <code>AbortController</code> の <code>abort()</code> が呼ばれると、リスナーが外れます。</p>
+<pre><code>const controller = new AbortController();
+const { signal } = controller;
+
+window.addEventListener("keydown", onKey, { signal });
+window.addEventListener("pointermove", onMove, { signal });
+button.addEventListener("click", () => { /* … */ }, { signal });
+
+// あとで、3つまとめて外す
+controller.abort();</code></pre>
+<p><code>removeEventListener</code> で外すには、登録したときと同じ関数を渡す必要があります。そのため、無名関数(<code>() =&gt; { … }</code>)で登録すると、ふつうは外せません。<code>signal</code> なら、関数をとっておかなくても外せます。<code>fetch</code> を途中でやめるのにも同じ <code>AbortController</code> が使えるので、「画面を閉じたら、通信もリスナーも全部やめる」のように、1つの <code>abort()</code> でまとめて片づけられます。</p>
+<p>一度 <code>abort()</code> した <code>AbortController</code> は、もとにもどせません。もう一度使うときは、見本の②のように、<code>new AbortController()</code> で新しく作ります。</p>
+
+<h4>passive — preventDefault() を呼ばない約束</h4>
+<p><code>passive: true</code> は、「このリスナーは <code>preventDefault()</code> を呼ばない」という約束です。MDN によると、こう約束しておくと、ブラウザはリスナーが終わるのを待たずに、スクロールなどのいつもの動きを始められます。そのため、スクロールがカクつくのを防げます。passive のリスナーで <code>preventDefault()</code> を呼んでも、何も起きません(コンソールに注意が出ることがあります)。見本の③で、右の箱だけスクロールできるのはこのためです。</p>
+<p>MDN によると、<code>wheel</code>・<code>mousewheel</code>・<code>touchstart</code>・<code>touchmove</code> を、<code>Window</code>・<code>Document</code>・<code>document.documentElement</code>・<code>document.body</code> に付けたときは、passive のはじめの値が <code>true</code> になっています。古いコードでもスクロールがなめらかになるようにするためです。これらで本当に <code>preventDefault()</code> を使いたいときは、<code>{ passive: false }</code> をはっきり書く必要があります。</p>
+
+<h4>capture — 先に受け取る</h4>
+<p><code>capture: true</code> のリスナーは、イベントが下の要素にとどく前の「キャプチャの段階」で動きます。MDN によると、キャプチャの段階のリスナーは、ターゲットの段階やバブリング(下から上へ伝わる)段階のリスナーより先に呼ばれます。removeEventListener の MDN のページによると、外すときに見くらべられるオプションは <code>capture</code> だけです。<code>capture: true</code> で登録したリスナーは、<code>capture: true</code> を付けて外さないと外れません(passive の値などは関係ありません)。MDN は、ブラウザによってふるまいがちがったことがあるので、登録したときと同じ値を書いておくようにすすめています。</p>
+
+<h4>同じリスナーは1回分だけ</h4>
+<p>MDN によると、同じ要素の同じイベントに、すでに登録されている関数をもう一度登録しても、2回目は足されません(removeEventListener の MDN のページによると、capture の値がちがうときは、別のリスナーとして足されます)。ただし、無名関数は、書いてある中身が同じでも、作るたびに別の関数です。見本の④のように、無名関数を2回登録すると、2回動きます。くり返しの中でリスナーを付けるときは、名前のある関数を使うと、メモリのむだも減り、あとで外すこともできます。</p>
+
+<h4>対応しているブラウザ</h4>
+<p>MDN では、<code>addEventListener</code> は Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。ただし、一部の機能は対応の時期がちがうことがある、と書かれています。古いブラウザまで使う必要があるときは、MDN の対応表で、<code>once</code>・<code>passive</code>・<code>signal</code> のそれぞれを確かめます。</p>
+`,
 };

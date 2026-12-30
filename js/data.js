@@ -14917,6 +14917,158 @@ document.getElementById("showBad").addEventListener("click", () => check(bad));
 document.getElementById("showGood").addEventListener("click", () => check(good));
 check(bad);`,
   },
+  {
+    id: "js-addeventlistener-options",
+    title: "addEventListener のオプション(once・passive・signal)— リスナーを「1回だけ」「まとめて外す」",
+    category: "JS",
+    level: "応用",
+    date: "2026-12-30",
+    summary:
+      "addEventListener の3つ目には、{ once: true } のようなオプションの入れ物を渡せます。once で「1回だけ動いて自動で外れる」、signal で「AbortController の abort() でまとめて外す」、passive で「preventDefault() を呼ばないと約束して、スクロールをなめらかにする」ができます。",
+    description:
+      "addEventListener(イベント(クリックやキーを押すなどのできごと)が起きたときに動く関数=リスナーを登録するメソッド)は、ふだん addEventListener(\"click\", 関数) のように2つの値で使います。MDN によると、3つ目に options というオブジェクトを渡すと、リスナーの動き方を細かく決められます。once を true にすると、リスナーは多くても1回だけ動き、動いたあとに自動で外れます。signal に AbortSignal(AbortController が持つ「やめて」の合図)を渡すと、その AbortController の abort() を呼んだときに、リスナーが外れます。同じ signal をいくつものリスナーに渡しておけば、abort() を1回呼ぶだけで、全部をまとめて外せます。removeEventListener を何回も書かなくてよく、無名関数(名前のない関数)で登録したリスナーも外せます。passive を true にすると、「このリスナーは preventDefault()(ブラウザのいつもの動きを止めるメソッド)を呼びません」と約束したことになります。MDN によると、ブラウザはリスナーが終わるのを待たずにスクロールなどを始められるので、動きのカクつきを防げます。約束をやぶって preventDefault() を呼んでも、何も起きません(コンソールに注意が出ることがあります)。また、wheel・mousewheel・touchstart・touchmove のイベントを Window・Document・documentElement・body に付けたときは、passive のはじめの値が true になります。capture を true にすると、イベントが下の要素にとどく前の「キャプチャの段階」で動きます。MDN では、addEventListener は Baseline の「Widely available」で、2015年7月から主なブラウザで使えます(一部の機能は、対応の時期がちがうことがあると書かれています)。",
+    points: [
+      "3つ目の引数に { once: true } のようなオブジェクトを渡すと、リスナーの動き方を決められる",
+      "once: true … 多くても1回だけ動き、動いたあとに自動で外れる",
+      "signal … AbortController の abort() を呼ぶと外れる。同じ signal を渡したリスナーを、まとめて外せる",
+      "passive: true … preventDefault() を呼ばない約束。呼んでも何も起きない。スクロールがなめらかになる",
+      "wheel・touchstart・touchmove を window・document・body に付けると、passive のはじめの値は true",
+      "同じ関数を同じ要素・同じイベント・同じ capture で2回登録しても、1回分になる(無名関数は毎回ちがう関数なので2回分になる)",
+    ],
+    html: `<h1>🎧 addEventListener のオプション</h1>
+
+<section class="box">
+  <h2 class="demo-title">① once — 1回だけ受け取る</h2>
+  <button id="coupon" type="button">クーポンを受け取る</button>
+  <p id="couponLog" class="log">まだ押していません</p>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">② signal — まとめて外す</h2>
+  <p class="buttons">
+    <button id="start" type="button">ゲームを始める</button>
+    <button id="stop" type="button" disabled>ゲームを終わる(abort)</button>
+  </p>
+  <div id="field" class="field" tabindex="0">ここをクリックするか、ここを選んでキーを押してね</div>
+  <p id="gameLog" class="log">クリック 0 回 / キー 0 回</p>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">③ passive — preventDefault() を呼ばない約束</h2>
+  <div class="scrolls">
+    <div class="scroller" id="notPassive">
+      <p class="label">passive: false</p>
+      <p>ホイールでスクロールしてみてね。</p><p>preventDefault() が効くので…</p><p>動かない</p><p>4</p><p>5</p><p>6</p><p>7</p>
+    </div>
+    <div class="scroller" id="isPassive">
+      <p class="label">passive: true</p>
+      <p>ホイールでスクロールしてみてね。</p><p>preventDefault() は無視されて…</p><p>動く</p><p>4</p><p>5</p><p>6</p><p>7</p>
+    </div>
+  </div>
+  <p id="wheelLog" class="log">ホイールを回すと、ここに結果が出ます</p>
+</section>
+
+<section class="box">
+  <h2 class="demo-title">④ 同じ関数を2回登録すると?</h2>
+  <p class="buttons">
+    <button id="sameFn" type="button">同じ関数を2回登録したボタン</button>
+    <button id="anonFn" type="button">無名関数を2回登録したボタン</button>
+  </p>
+  <p id="twiceLog" class="log">押すと、リスナーが何回動いたかが出ます</p>
+</section>`,
+    css: `body { font-family: sans-serif; padding: 12px; color: #3b3355; background: #fbfaff; }
+h1 { font-size: 1.3rem; }
+.demo-title { font-size: 1rem; margin: 0 0 8px; color: #6a4bd0; }
+.box { margin-bottom: 14px; padding: 12px; border: 2px solid #ddd6fe; border-radius: 12px; background: #fff; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+button { padding: 6px 12px; border: none; border-radius: 8px; background: #7c3aed; color: #fff; font-size: 0.85rem; cursor: pointer; }
+button:hover { background: #6d28d9; }
+button:disabled { background: #c4b5fd; cursor: not-allowed; }
+.log { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; background: #f3efff; font-size: 0.88rem; }
+
+/* ② signal */
+.field { padding: 18px; border: 2px dashed #c4b5fd; border-radius: 10px; text-align: center; font-size: 0.88rem; }
+.field.on { border-color: #1f9e8e; background: #e0f5f1; }
+.field:focus { outline: 3px solid #8464e8; }
+
+/* ③ passive */
+.scrolls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.scroller { height: 110px; overflow-y: auto; border: 2px solid #ddd6fe; border-radius: 10px; padding: 0 8px; font-size: 0.85rem; }
+.scroller p { margin: 6px 0; }
+.label { position: sticky; top: 0; background: #fff; font-weight: bold; color: #e85d9e; }`,
+    js: `// ① once: true … 1回動いたら、自動で外れる
+const couponLog = document.getElementById("couponLog");
+document.getElementById("coupon").addEventListener("click", () => {
+  couponLog.textContent = "🎉 クーポンを受け取りました(もう一度押しても、何も起きません)";
+}, { once: true });
+
+// ② signal … abort() で、同じ signal を渡したリスナーを全部まとめて外す
+const field = document.getElementById("field");
+const gameLog = document.getElementById("gameLog");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+let controller = null;
+let clicks = 0;
+let keys = 0;
+
+function showGame() {
+  gameLog.textContent = "クリック " + clicks + " 回 / キー " + keys + " 回" + (controller ? "(受付中)" : "(止まっています)");
+}
+
+startBtn.addEventListener("click", () => {
+  controller = new AbortController();
+  const { signal } = controller;
+  clicks = 0;
+  keys = 0;
+  // 無名関数でも、signal を渡しておけばあとで外せる
+  field.addEventListener("click", () => { clicks++; showGame(); }, { signal });
+  field.addEventListener("keydown", () => { keys++; showGame(); }, { signal });
+  // 外れたときに知らせてもらう(signal の abort イベント)
+  signal.addEventListener("abort", () => field.classList.remove("on"), { once: true });
+  field.classList.add("on");
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  showGame();
+});
+
+stopBtn.addEventListener("click", () => {
+  controller.abort();   // ここで click と keydown のリスナーが両方外れる
+  controller = null;
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  showGame();
+});
+
+// ③ passive … true だと、preventDefault() を呼んでも効かない
+const wheelLog = document.getElementById("wheelLog");
+function onWheel(event) {
+  event.preventDefault();  // ブラウザのスクロールを止めようとする
+  wheelLog.textContent = event.currentTarget.id + ": preventDefault() を呼んだ → defaultPrevented は " + event.defaultPrevented;
+}
+document.getElementById("notPassive").addEventListener("wheel", onWheel, { passive: false });
+document.getElementById("isPassive").addEventListener("wheel", onWheel, { passive: true });
+
+// ④ 同じ関数は1回分だけ。無名関数は、見た目が同じでも別の関数
+const twiceLog = document.getElementById("twiceLog");
+let count = 0;
+function countUp() { count++; }
+
+const sameBtn = document.getElementById("sameFn");
+sameBtn.addEventListener("click", countUp);
+sameBtn.addEventListener("click", countUp);          // 2回目は登録されない
+
+const anonBtn = document.getElementById("anonFn");
+anonBtn.addEventListener("click", () => { count++; });
+anonBtn.addEventListener("click", () => { count++; }); // 別の関数なので、2つとも登録される
+
+[sameBtn, anonBtn].forEach((btn) => {
+  btn.addEventListener("click", () => {
+    // このリスナーは最後に登録したので、ほかのリスナーのあとに動く
+    twiceLog.textContent = btn.textContent + ": リスナーが " + count + " 回動きました";
+    count = 0;
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

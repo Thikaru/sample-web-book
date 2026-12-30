@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="470" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">ガードレール — 入力と出力に置くチェック</text>
+<rect x="20" y="56" width="90" height="50" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="65.0" y="77.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">使う人の</text>
+<text x="65.0" y="91.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">入力</text>
+<rect x="130" y="56" width="120" height="50" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="190.0" y="77.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">入力の</text>
+<text x="190.0" y="91.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">ガードレール</text>
+<rect x="270" y="56" width="120" height="50" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="330.0" y="77.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">本番のモデル</text>
+<text x="330.0" y="91.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">(エージェント)</text>
+<rect x="410" y="56" width="170" height="50" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="495.0" y="77.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">出力の</text>
+<text x="495.0" y="91.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">ガードレール</text>
+<path d="M112 81 L128 81" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<path d="M252 81 L268 81" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<path d="M392 81 L408 81" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<rect x="270" y="140" width="120" height="44" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="330.0" y="158.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ツールの</text>
+<text x="330.0" y="172.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ガードレール</text>
+<rect x="270" y="206" width="120" height="36" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="330.0" y="227.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">道具(ツール)</text>
+<path d="M330 108 L330 138" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<path d="M330 186 L330 204" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<text x="398.0" y="228.0" font-size="9.5" xml:space="preserve">道具を呼ぶ前と後に調べる</text>
+<path d="M495 108 L495 140" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<text x="495.0" y="158.0" font-size="10" font-weight="700" text-anchor="middle" fill="#137a6d" xml:space="preserve">問題なし → 使う人へ</text>
+<path d="M190 108 L190 140" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<rect x="110" y="142" width="150" height="52" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="185.0" y="158.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">引っかかったら</text>
+<text x="185.0" y="171.1" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">トリップワイヤーで止め</text>
+<text x="185.0" y="183.9" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">ことわりの文を返す</text>
+<rect x="20" y="258" width="280" height="120" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34.0" y="280.0" font-size="12" font-weight="700" fill="#5b3fc4" xml:space="preserve">チェックのしかた</text>
+<text x="32.0" y="312.0" font-size="10" xml:space="preserve">ふつうのコード: 長さ・形(JSON)・決まった言葉</text>
+<text x="32.0" y="325.5" font-size="10" xml:space="preserve">速く安いモデル: 目的に合うか・危なくないか</text>
+<text x="32.0" y="339.0" font-size="10" xml:space="preserve">(構造化出力で判定を返させる)</text>
+<text x="32.0" y="352.5" font-size="10" xml:space="preserve">チェックする AI が断ったら → 有害と同じに扱う</text>
+<rect x="310" y="258" width="270" height="120" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="324.0" y="280.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">入力のチェックの動かし方</text>
+<text x="322.0" y="312.0" font-size="10" xml:space="preserve">並べて動かす: 待ち時間が短い。ただし止める前に</text>
+<text x="322.0" y="325.5" font-size="10" xml:space="preserve">  トークンや道具を使ってしまうことがある</text>
+<text x="322.0" y="339.0" font-size="10" xml:space="preserve">先に終わらせる: だめな入力では、</text>
+<text x="322.0" y="352.5" font-size="10" xml:space="preserve">  本番のモデルがまったく動かない</text>
+<rect x="20" y="392" width="560" height="48" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="300.0" y="419.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">どれも完全ではないので重ねる(入力・プロンプト・権限・出力・人の確認)。チェック自体のエラーにも備える</text>
+<text x="20.0" y="460.0" font-size="9.5" xml:space="preserve">OpenAI Agents SDK の資料、Anthropic の資料(Mitigate jailbreaks and prompt injections)、OWASP にもとづく</text>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 512" width="600" height="512"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="512" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">プロンプトインジェクションと、重ねて守るしくみ</text>
+<rect x="20" y="50" width="270" height="70" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34.0" y="72.0" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">直接</text>
+<text x="155.0" y="99.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">使う人が入力した文から</text>
+<rect x="310" y="50" width="270" height="70" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="324.0" y="72.0" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">間接</text>
+<text x="445.0" y="92.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">Web ページ・メール・ファイル・道具の結果など</text>
+<text x="445.0" y="106.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">外から読みこんだ文から</text>
+<rect x="160" y="140" width="280" height="50" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="300.0" y="161.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">モデルには、指示もデータも</text>
+<text x="300.0" y="175.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">同じ「文」として届く → 取りちがえることがある</text>
+<path d="M155 122 L220 138" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<path d="M445 122 L380 138" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<rect x="20" y="206" width="560" height="238" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34.0" y="228.0" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">重ねる守り(どれも完全ではない)</text>
+<rect x="34" y="240" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="44.0" y="255.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">① 外の文はデータとして分ける</text>
+<text x="44.0" y="268.0" font-size="9.5" xml:space="preserve">Claude では tool_result に入れ、出どころを書き、JSON にする。システムプロンプトに「信頼できないデータ」と書く</text>
+<rect x="34" y="280" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="44.0" y="295.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">② 入力と道具の結果をチェックする</text>
+<text x="44.0" y="308.0" font-size="9.5" xml:space="preserve">軽いモデルの分類器で、あやしいものはエラーやまとめに置きかえる</text>
+<rect x="34" y="320" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="44.0" y="335.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">③ 最小権限</text>
+<text x="44.0" y="348.0" font-size="9.5" xml:space="preserve">秘密を見せない・道具をサンドボックスで動かす・権限をせまくする</text>
+<rect x="34" y="360" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="44.0" y="375.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">④ 出力の形をコードで確かめる</text>
+<text x="44.0" y="388.0" font-size="9.5" xml:space="preserve">決めた形(JSON など)以外は受け取らない</text>
+<rect x="34" y="400" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="44.0" y="415.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">⑤ 危ない操作は人が承認する</text>
+<text x="44.0" y="428.0" font-size="9.5" xml:space="preserve">送信・削除・支払いなど、取り消せない操作の前に</text>
+<rect x="20" y="452" width="560" height="28" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="300.0" y="469.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">攻撃をまねたテスト(レッドチーム)と、ログの見直しをつづける</text>
+<text x="20.0" y="500.0" font-size="9.5" xml:space="preserve">OWASP の LLM01:2025 と Anthropic の資料にもとづく。具体的な攻撃の文はのせていない</text>
+</g>
+</svg>
