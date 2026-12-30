@@ -81,6 +81,8 @@
   <script src="js/growth.js"></script>
   <script src="js/papers.js"></script>
   <script src="js/reading.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/quiz.js"></script>
   <script>
     const grid = document.getElementById("cardGrid");
     const countEl = document.getElementById("resultCount");
@@ -94,7 +96,7 @@
           matchesAny(era, x.era) &&
           matchesAny(category, x.category) &&
           matchesAny(difficulty, difficultyOf(x)) &&
-          matchesReadFilter(status, "paper", x.id) &&
+          matchesReadFilter(status, "paper", x.id, { quiz: isQuizPassed("paper:" + x.id) }) &&
           normalize([x.title, x.original, x.authors, x.summary].join(" ")).includes(word))
         .sort((a, b) => a.year - b.year);
 
@@ -107,6 +109,7 @@
             <span class="badge badge-term">${escapeHtml(x.category)}</span>
             ${difficultyBadge(x)}
             ${readBadge("paper", x.id)}
+            ${quizBadge("paper:" + x.id)}
             <span class="card-date">${x.year}年</span>
           </div>
           <h2>${escapeHtml(x.title)}</h2>
@@ -119,7 +122,7 @@
     const era = setupMultiFilter(document.getElementById("eraBar"), PAPER_ERAS.map((c) => [c, c]), renderCards);
     const category = setupMultiFilter(document.getElementById("categoryBar"), PAPER_CATEGORIES.map((c) => [c, c]), renderCards);
     const difficulty = setupMultiFilter(document.getElementById("difficultyBar"), Object.entries(DIFFICULTIES), renderCards);
-    const status = setupMultiFilter(document.getElementById("statusBar"), READ_FILTERS, renderCards);
+    const status = setupMultiFilter(document.getElementById("statusBar"), [...READ_FILTERS, ["quiz", icon("star") + "クイズ合格"]], renderCards);
     search.addEventListener("input", renderCards);
     renderCards();
   </script>

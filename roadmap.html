@@ -77,9 +77,16 @@
   <script src="js/topics.js"></script>
   <script src="js/papers.js"></script>
   <script src="js/reading.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/quiz.js"></script>
   <script src="js/roadmap.js"></script>
   <script>
     const stages = roadmapStages();
+    // その段階で、クイズがあるもののうち、全問正解したものの数
+    const quizCount = (s) => {
+      const keys = s.items.map((x) => x.kind + ":" + x.id).filter((k) => QUIZZES[k]);
+      return keys.length ? `・クイズ合格 ${keys.filter(isQuizPassed).length} / ${keys.length}` : "";
+    };
     const data = loadRoadmap();
 
     function render() {
@@ -116,9 +123,9 @@
             ${ROADMAP_LEVELS.map(([v, label]) => `<button type="button" class="filter-btn${level === v ? " is-active" : ""}" data-stage="${s.id}" data-level="${v}" aria-pressed="${level === v}">${label}</button>`).join("")}
           </div>
           <div class="roadmap-meter" role="img" aria-label="${read} / ${s.items.length} 件を読みました"><span style="width:${pct}%"></span></div>
-          <p class="roadmap-count">${read} / ${s.items.length} 件(${pct}%)${level === "explain" ? "・「人に説明できる」なので、次に読むものからは外しています" : ""}</p>
+          <p class="roadmap-count">${read} / ${s.items.length} 件(${pct}%)${quizCount(s)}${level === "explain" ? "・「人に説明できる」なので、次に読むものからは外しています" : ""}</p>
           <ul class="roadmap-items">${s.items.map((x) => `
-            <li class="${roadmapDone(x) ? "is-done" : ""}"><a href="${x.href}"><span class="badge badge-term">${x.label}</span> ${escapeHtml(x.title)}</a> ${difficultyBadge(x)} ${roadmapDone(x) ? `<span class="badge badge-read">${icon("check")}読んだ</span>` : ""}</li>`).join("")}
+            <li class="${roadmapDone(x) ? "is-done" : ""}"><a href="${x.href}"><span class="badge badge-term">${x.label}</span> ${escapeHtml(x.title)}</a> ${difficultyBadge(x)} ${roadmapDone(x) ? `<span class="badge badge-read">${icon("check")}読んだ</span>` : ""} ${quizBadge(x.kind + ":" + x.id)}</li>`).join("")}
           </ul>
         </section>`;
       }).join("");

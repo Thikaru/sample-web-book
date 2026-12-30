@@ -6,7 +6,7 @@
  * 読み込んでも、今あるデータは消さずに合わせる。
  * ========================================================= */
 
-const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-read", "sws-roadmap", "sws-share", "sws-playground"];
+const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-read", "sws-roadmap", "sws-quiz", "sws-share", "sws-playground"];
 
 function exportBackup() {
   const data = {};
@@ -72,6 +72,23 @@ function importBackup(text) {
     reads[kind] = mine;
   });
   next["sws-read"] = reads;
+
+  // 理解度チェック: よいほうの点数を残し、説明の判定は今の端末に無いときだけ入れる
+  const quizzes = record(readStore("sws-quiz", {}));
+  Object.entries(record(data["sws-quiz"])).forEach(([key, r]) => {
+    if (!/^(term|paper):[a-z0-9-]+$/.test(key)) return;
+    const mine = record(quizzes[key]);
+    const theirs = record(r);
+    const merged = { ...mine };
+    if (Number.isFinite(theirs.best) && Number.isFinite(theirs.total) && !(mine.best >= theirs.best)) {
+      Object.assign(merged, { best: theirs.best, total: theirs.total, date: String(theirs.date || "").slice(0, 10) });
+    }
+    if (!mine.explain && (theirs.explain === "pass" || theirs.explain === "retry")) {
+      Object.assign(merged, { explain: theirs.explain, explainDate: String(theirs.explainDate || "").slice(0, 10) });
+    }
+    quizzes[key] = merged;
+  });
+  next["sws-quiz"] = quizzes;
 
   // ロードマップ: 今の端末で選んでいないものだけ入れる
   const road = record(readStore("sws-roadmap", {}));

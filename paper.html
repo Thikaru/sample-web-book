@@ -68,6 +68,8 @@
   <script src="js/vendor/temml.min.js"></script>
   <script src="js/detail-page.js"></script>
   <script src="js/reading.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/quiz.js"></script>
   <script>
     // URLの ?id=xxx から表示する論文を決める
     const paper = findPaper(new URLSearchParams(location.search).get("id"));
@@ -121,6 +123,7 @@
           <ul>${prereq.map((t) => `<li><a href="term.html?id=${t.id}">${escapeHtml(t.term)}</a>${readBadge("term", t.id)}</li>`).join("")}</ul>
           <p>わからない言葉があったら、先にこちらを読むと、論文の説明がわかりやすくなります。</p></div>`);
       root.querySelector("#detail-more h2").after(root.querySelector(".paper-prereq"));
+      renderQuiz(root, "paper:" + paper.id, paper.title);
       watchReading("paper", paper.id);
     }
   </script>

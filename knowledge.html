@@ -87,6 +87,8 @@
   <script src="js/guides.js"></script>
   <script src="js/vendor/temml.min.js"></script>
   <script src="js/reading.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/quiz.js"></script>
   <script>
     const grid = document.getElementById("cardGrid");
     const countEl = document.getElementById("resultCount");
@@ -118,7 +120,7 @@
           matchesAny(category, x.category) &&
           matchesAny(difficulty, difficultyOf(x)) &&
           matchesAny(kind, x.kind) &&
-          matchesReadFilter(status, x.kind, x.id, { learned: x.kind === "term" && learnedIds.includes(x.id) }) &&
+          matchesReadFilter(status, x.kind, x.id, { learned: x.kind === "term" && learnedIds.includes(x.id), quiz: x.kind === "term" && isQuizPassed("term:" + x.id) }) &&
           normalize([x.name, x.words, x.summary].join(" ")).includes(word))
         .sort((a, b) => b.date.localeCompare(a.date));
 
@@ -132,6 +134,7 @@
             <span class="badge badge-term">${escapeHtml(x.category)}</span>
             ${difficultyBadge(x)}
             ${readBadge(x.kind, x.id)}
+            ${x.kind === "term" ? quizBadge("term:" + x.id) : ""}
             ${x.kind === "term" && learnedIds.includes(x.id) ? `<span class="badge badge-learned">${icon("check")}おぼえた</span>` : ""}
           </div>
           <h2>${escapeHtml(x.name)}</h2>
@@ -144,7 +147,7 @@
     const category = setupMultiFilter(document.getElementById("categoryBar"), TERM_CATEGORIES.map((c) => [c, c]), renderCards);
     const difficulty = setupMultiFilter(document.getElementById("difficultyBar"), Object.entries(DIFFICULTIES), renderCards);
     const kind = setupMultiFilter(document.getElementById("kindBar"), [["guide", icon("picture") + "図解"], ["term", icon("glossary") + "用語"]], renderCards);
-    const status = setupMultiFilter(document.getElementById("statusBar"), [...READ_FILTERS, ["learned", icon("check") + "おぼえたもの"]], renderCards);
+    const status = setupMultiFilter(document.getElementById("statusBar"), [...READ_FILTERS, ["learned", icon("check") + "おぼえたもの"], ["quiz", icon("star") + "クイズ合格"]], renderCards);
     search.addEventListener("input", renderCards);
     renderCards();
   </script>

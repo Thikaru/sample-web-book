@@ -2055,3 +2055,30 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
   .roadmap-stage { margin-left: 16px; padding: 14px 14px 12px 26px; }
   .roadmap-step { left: -24px; width: 30px; height: 30px; }
 }
+
+/* ---------- 理解度チェック(js/quiz.js) ---------- */
+.badge-quiz { background: #fff3c4; color: #a37c00; }
+.badge-quiz .icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 2px; }
+.quiz-lead, .quiz-note { font-size: 13px; color: var(--text-dim); }
+.quiz-list { margin: 0; padding: 0; list-style: none; }
+.quiz-num { display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; background: var(--purple); color: #fff; font-size: 13px; }
+.quiz-item { margin: 0 0 14px; }
+.quiz-item fieldset { margin: 0; padding: 0; border: none; }
+.quiz-item legend { padding: 0; margin-bottom: 6px; font-weight: 700; }
+.quiz-choice { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--border); background: #fff; cursor: pointer; }
+.quiz-choice:hover { border-color: var(--purple); }
+.quiz-choice input { margin-top: 0.3em; }
+.quiz-choice:has(input:checked) { border-color: var(--purple); background: #f6f2ff; }
+.quiz-item.is-correct .quiz-feedback { color: #137a6d; }
+.quiz-item.is-wrong .quiz-feedback { color: #c2185b; }
+.quiz-feedback { margin: 6px 0 0; font-size: 14px; font-weight: 700; }
+.quiz-feedback .icon { width: 1em; height: 1em; vertical-align: -0.12em; }
+.quiz-score { font-weight: 800; }
+.quiz-explain { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: #fdf6ee; }
+.quiz-explain h3 { margin-top: 0; }
+.quiz-task { font-weight: 700; }
+.quiz-answer-label { display: block; margin: 10px 0 4px; font-size: 13px; font-weight: 700; color: var(--text-dim); }
+.quiz-answer { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border); font: inherit; resize: vertical; }
+.quiz-ai, .quiz-record { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--text-dim); }
+.quiz-ai .filter-btn, .quiz-record .filter-btn { padding: 4px 12px; font-size: 13px; }
+.quiz-record-state { font-weight: 700; color: #6a4bd0; }

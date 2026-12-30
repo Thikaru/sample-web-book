@@ -124,6 +124,15 @@ AI・Web・ゲームで使う数学を、毎日3件、`js/terms.js` に足す。
 6. `term-details.js` の `more` は【初級】→【中級】→【上級】の順に見出しを並べ、「知っていると、こう判断できる」という見出しで、AI や Web の開発で役立つ判断の例を複数書く。どこで使われているか(AI・Web・ゲーム)を必ず書く
 7. 図は `img/guide/` に作る。グラフは、式から計算した点で描く(手で形をまねない)
 
+### 理解度チェックの追加(D・E のあと)
+
+D と E で足した用語ごとに、`js/quizzes.js` の `QUIZZES` に `"term:<id>"` のキーで、4択3問(`questions`)と、自分の言葉で説明する問題1つ(`explain` の `task` と `rubric`)を足す。
+
+- 問題と正解は、その日に書いた用語のページ(terms.js・term-details.js)にある内容だけから作る。ページにないことを正解にしない
+- 正解が1つに決まるようにし、ほかの選択肢は、はっきりまちがいにする。`why` に、ページのどこに書いてあるかがわかる短い解説を書く
+- `rubric` は2〜3個。何が書けていれば合格かを、具体的に書く
+- 足したら、`node --check js/quizzes.js` を通す
+
 ### ロードマップへの追加(D・E のあと)
 
 新しい AI開発・数学の用語は、`js/roadmap.js` の `ROADMAP_STAGES` の、合う段階の `items` に `["term", "<id>"]` を足す(段階の意味は、それぞれの `summary` を読む)。数学の用語は、書かなくても「数学の土台」に自動で入る。どの段階にも合わない AI開発の用語は、書かなくても「新しく増えた AI開発の用語」に自動で入る。
@@ -138,7 +147,7 @@ AI・Web・ゲームで使う数学を、毎日3件、`js/terms.js` に足す。
 - E: 今日の日付の `category: "数学"` の用語が3件あること
 - `git status` で、下の「触ってよいファイル」以外が変わっていないこと
 
-触ってよいファイル: `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`js/roadmap.js`・`docs/topics.md`・`img/guide/`
+触ってよいファイル: `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`js/roadmap.js`・`js/quizzes.js`・`docs/topics.md`・`img/guide/`
 
 ### コミットと push
 
