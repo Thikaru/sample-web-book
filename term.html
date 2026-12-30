@@ -93,6 +93,12 @@
           <span class="card-date">${term.date} 追加</span>`,
         short: term.summary,
         lead: term.description,
+        moreHtml: (TERM_DETAILS[term.id] || {}).sources ? `
+          <h3>${icon("link")}参考にした資料</h3>
+          <ul class="topic-sources">${TERM_DETAILS[term.id].sources.map((x) => `
+            <li><a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title)}</a></li>`).join("")}
+          </ul>
+          <p class="topic-checked">${escapeHtml(term.date)} に、これらの資料を読んで書いた内容です。その後に変わっていることがあります。</p>` : "",
         points: term.points,
         example: term.example,
         advanced: ADVANCED["term:" + term.id],

@@ -1146,5 +1146,11 @@ controller.abort();</code></pre>
 
 <h4>対応しているブラウザ</h4>
 <p>MDN では、<code>addEventListener</code> は Baseline の「Widely available」で、2015年7月から主なブラウザで使えます。ただし、一部の機能は対応の時期がちがうことがある、と書かれています。古いブラウザまで使う必要があるときは、MDN の対応表で、<code>once</code>・<code>passive</code>・<code>signal</code> のそれぞれを確かめます。</p>
+
+<h4>参考にした資料</h4>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" target="_blank" rel="noopener noreferrer">EventTarget: addEventListener() method(MDN)</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener" target="_blank" rel="noopener noreferrer">EventTarget: removeEventListener() method(MDN)</a></li>
+</ul>
 `,
 };

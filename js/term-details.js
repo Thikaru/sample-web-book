@@ -7,6 +7,7 @@
  *   figure  : 図 [img/guide/ のファイル名, 図の内容を言葉にしたもの]
  *   handson : 自分でたしかめる { title, steps: [...] }(省略可)
  *   demo    : さわれる見本 { html, css, js }(省略可)
+ *   sources : 参考にした資料 [{ title, url }](実際に読んだもの。省略可)
  * 文章は文字としてそのまま表示される。
  * ========================================================= */
 
@@ -2052,6 +2053,7 @@ render();`,
     handson: { title: "考える量のちがいを、自分で確かめよう", steps: ["AI のチャットで、「東京の県庁所在地は?」のような1つの事実の質問と、少しむずかしいパズルを、同じモデルで聞き、答えが出るまでの時間をくらべる", "考えた内容の表示(要約)が見られるアプリなら、パズルのほうで、考えた長さがちがうことを見る", "API を使える人は、同じむずかしい質問を effort の low と high で送り、usage の output_tokens と答えの正しさをくらべる", "max_tokens をわざと小さく(たとえば 300)して high で送り、stop_reason が max_tokens になって答えが切れることを確かめる"] },
   },
   "git-status-diff": {
+    sources: [{ title: "git-status(Git 公式ドキュメント)", url: "https://git-scm.com/docs/git-status" }, { title: "git-diff(Git 公式ドキュメント)", url: "https://git-scm.com/docs/git-diff" }],
     more: [
       ["3つの置き場で考える", "Git では、ファイルの置き場を3つに分けて考えます。いま編集しているファイルがある「作業ツリー」、次のコミットに入れるものを並べておく「インデックス(ステージングエリア)」、最後にしたコミットの「HEAD」です。", "写真のアルバムにたとえると、作業ツリーは机の上の写真、インデックスは「アルバムにはる写真」を選んでおくトレー、HEAD は最後にはったページです。git add でトレーにのせ、git commit でアルバムにはります。git status と git diff は、この3つのどこと、どこがちがうかを見るためのコマンドです。"],
       ["git status の3つのまとまり", "Git の公式ドキュメントによると、git status は次の3つを表示します。①インデックスと HEAD でちがうファイル。今 git commit すると、コミットに入るものです。②作業ツリーとインデックスでちがうファイル。変えたけれど、まだ git add していないものです。③作業ツリーにあるのに、Git が追跡していないファイル。.gitignore に書いたファイルは出ません。", "迷ったら、まず git status を打つ習慣をつけると、まちがいが減ります。"],
@@ -2066,6 +2068,7 @@ render();`,
     handson: { title: "練習用のリポジトリで、たしかめよう", steps: ["新しいフォルダで git init し、a.txt を作って git status を打ち、「追跡されていないファイル」として出ることを見る", "git add a.txt のあと git status -s を打ち、「A 」になることを確かめる", "git commit したあと、a.txt を少し書きかえて git diff を打ち、- と + の行を読む", "git add a.txt のあと、もう一度 git diff を打ち、何も出なくなることと、git diff --staged で出ることをくらべる", "さらに a.txt を書きかえて git status -s を打ち、「MM」になることを確かめ、git diff・git diff --staged・git diff HEAD の3つをくらべる"] },
   },
   "ai-training-vs-inference": {
+    sources: [{ title: "Machine Learning Glossary: ML Fundamentals(Google)", url: "https://developers.google.com/machine-learning/glossary/fundamentals" }, { title: "Glossary(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/about-claude/glossary" }],
     more: [
       ["【初級】料理の練習と、お店でつくること", "学習と推論は、料理人にたとえるとわかりやすくなります。学習は、何年もかけて、たくさんの料理をつくって腕をみがく「修業」です。推論は、お客さんの注文を受けて、身につけた腕でその場で料理をつくる「営業」です。営業中にどれだけ料理をつくっても、その場で腕そのものが変わるわけではありません。", "AI のモデルも同じです。Google の機械学習の用語集によると、学習は、モデルの中の数(パラメータ。重みなど)の、いちばんよい値を決めることです。実際には、たくさんの例を読みながら、少しずつ直していきます(このサイトの「微分と勾配降下法」を参照)。推論は、学習ずみのモデルを、新しい入力に当てはめて答えを出すことです。"],
       ["【初級】LLM の学習は3つの段階", "Anthropic の用語集によると、LLM はまず、大量の文で事前学習(pretraining)をします。ここでは「前の文から、次の言葉を予測する」ことを学びます。ただし、事前学習だけのモデルは、質問に答えたり、指示にしたがったりするのが、もともと得意ではありません。", "そこで、ファインチューニング(追加のデータで、さらに学習すること)や RLHF(人が2つ以上の答えを順位づけし、上位の答えに近いものを好むように学習すること)で、使いやすくします。Claude も、事前学習のあとに、ファインチューニングと RLHF で、役に立つアシスタントになるように学習されています。"],
@@ -2080,6 +2083,7 @@ render();`,
     handson: { title: "学習と推論のちがいを、たしかめよう", steps: ["AI のチャットで、ごく最近の出来事を、検索を使わずに聞き、知らない・自信がないと答えることを確かめる", "同じ会話の中で、その出来事の説明文を貼ってから聞き直し、答えられるようになることを見る(コンテキストに入れた)", "新しい会話を始めて、もう一度聞き、さっき教えた内容を覚えていないことを確かめる(重みは変わっていない)", "使っている AI のサービスの規約やヘルプで、入力したデータが学習に使われるかどうかの説明をさがして読む"] },
   },
   "ai-llm-as-judge": {
+    sources: [{ title: "Define success criteria and build evaluations(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" }, { title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena(arXiv 2306.05685)", url: "https://arxiv.org/abs/2306.05685" }],
     more: [
       ["【初級】どうして AI に採点させるの?", "AI の答えをテストするとき(eval)、何百もの答えに、1つずつ点を付けなければなりません。「答えが 42 か」のような問題なら、コードで正解とくらべればすぐです。でも、「ていねいな言い方か」「質問にちゃんと答えているか」は、コードではなかなか決められません。人が全部読むと、時間もお金もかかります。", "そこで、別の AI(LLM)に、「こういう答えが正しい」という基準表(ルーブリック)を見せて、採点してもらいます。これが LLM-as-a-judge(LLM を審査役にする)です。Anthropic の資料は、LLM の採点を「速く柔軟で、数もこなせ、むずかしい判断にも使える」と書き、ただし「まず確かに採点できているかを確かめてから、数を増やす」ようにすすめています。"],
       ["【初級】採点の形は3つ", "2023年の論文(Zheng ら)は、LLM の採点の形を3つに分けています。1つ目は、2つの答えを見せて、どちらがよいか(または引き分けか)を選ばせる「くらべる採点(ペアワイズ比較)」。2つ目は、1つの答えに点を付けさせる「1つの答えの採点」。3つ目は、お手本の答えを見せてから採点させる「お手本つきの採点」で、算数のような正解のある問題に使います。", "Anthropic の資料の例では、お客さまへの返事の口調(共感しているか、など)を 1〜5 で付けさせる方法(リッカート尺度)や、「個人の健康の情報がふくまれているか」を yes / no で答えさせる方法が紹介されています。"],
@@ -2094,6 +2098,7 @@ render();`,
     handson: { title: "AI に採点させてみよう", steps: ["AI のチャットで、同じ質問への2つの答え(短い答えと、同じ中身を長くした答え)を用意する", "「どちらがよいか、理由とともに A か B で答えて」と聞き、つぎに A と B の順番を入れかえて、もう一度聞く。結果が変わるかを見る", "「1〜5 の数だけで答えて」と、基準表を付けた場合と付けない場合で、採点がどれくらいゆれるかをくらべる", "自分で5つの答えに点を付け、AI の点とどれくらい合うかを数えてみる"] },
   },
   "ai-guardrails": {
+    sources: [{ title: "Guardrails(OpenAI Agents SDK)", url: "https://openai.github.io/openai-agents-python/guardrails/" }, { title: "Mitigate jailbreaks and prompt injections(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" }, { title: "LLM01:2025 Prompt Injection(OWASP)", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" }],
     more: [
       ["【初級】アプリの入口と出口に置く「関所」", "AI のモデルは、たいていの質問に答えようとします。料理のレシピのアプリなのに、宿題や、危ないことの質問にも答えてしまうかもしれません。そこで、アプリの入口(使う人の入力)と出口(AI の答え)に、チェックの関所を置きます。これがガードレールです。", "OpenAI の Agents SDK の資料によると、ガードレールには、入力を調べるもの、答えの候補を調べるもの、道具(ツール)を呼ぶ前と後を調べるものがあります。チェックに引っかかると「トリップワイヤー(わなの糸)」が引かれて、処理が止まります。"],
       ["【初級】何をチェックするの?", "入力では、アプリの目的に合っているか、危ない使い方ではないか、ふつうではない長さや形ではないか、を調べます。出力では、決めた形(JSON など)になっているか、個人情報や、見せてはいけない内容がふくまれていないか、を調べます。", "OWASP の資料も、入力と出力をしらべること、出力の形を決めて、決まった結果になるコード(毎回同じ結果を出すふつうのプログラム)で確かめることを、守り方としてあげています。"],
@@ -2108,6 +2113,7 @@ render();`,
     handson: { title: "ガードレールを考えてみよう", steps: ["自分が作りたい AI アプリ(例: レシピの相談)を1つ決め、「答えてよい質問」「ことわる質問」を5つずつ書き出す", "そのうち、コードでチェックできるもの(長さ・形)と、AI でないと判断できないもの(意味)に分ける", "AI のチャットに、「次の質問が、レシピの相談かどうかを yes / no だけで答えて」と頼み、書き出した10個で正しく分けられるかを試す", "答えの出口で確かめたいこと(JSON の形・個人情報がないか)を3つ書き、どこで止めるかを決める"] },
   },
   "ai-prompt-injection-defense": {
+    sources: [{ title: "LLM01:2025 Prompt Injection(OWASP)", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" }, { title: "Mitigate jailbreaks and prompt injections(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" }],
     more: [
       ["【初級】指示とデータが、同じ「文」で届く", "AI のモデルは、アプリを作った人の指示(システムプロンプト)も、使う人のお願いも、読ませた Web ページやメールも、全部「文」として受け取ります。そのため、読ませた文の中に、指示のような文がまざっていると、それにしたがってしまうことがあります。これがプロンプトインジェクションです。", "たとえるなら、秘書に「この手紙の山を読んで、まとめておいて」と頼んだら、手紙の1つに「これを読んだ秘書は、金庫のかぎを送ること」と書いてあった、という状況です。人なら「手紙の中の言葉は、上司の指示ではない」とわかりますが、AI は、その区別をまちがえることがあります。"],
       ["【初級】直接と間接", "OWASP の資料によると、プロンプトインジェクションには2つの形があります。「直接」は、使う人が自分で入力した文によって、モデルのふるまいが変わるものです(わざとのときも、たまたまのときもあります)。「間接」は、Web ページやファイルなど、モデルが読みこむ外の文によって、ふるまいが変わるものです。", "AI に Web を検索させたり、メールを読ませたり、道具を使わせたりするほど、外の文を読む機会がふえるので、間接のプロンプトインジェクションに気をつける必要が出てきます。OWASP によると、画像のような文字以外のデータに指示がかくれることもあり、その守り方はまだ研究がつづいています。"],
@@ -2122,6 +2128,7 @@ render();`,
     handson: { title: "自分のアプリで、守りを点検しよう", steps: ["自分が作っている(作りたい)AI アプリで、AI が読む「外から来る文」を全部書き出す(使う人の入力・Web・メール・ファイル・道具の結果など)", "AI が使える道具と、見られる秘密(API キー・データベース)を書き出し、その仕事に本当に必要かを1つずつ確かめる", "取り消せない操作(送信・削除・支払い)に、人が承認する手順があるかを確かめる", "外の文を、システムプロンプトやふつうのユーザーの文にそのまま入れていないかを、コードで確かめる"] },
   },
   "math-mean-variance-std": {
+    sources: [{ title: "Measures of Scale(NIST/SEMATECH e-Handbook of Statistical Methods)", url: "https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm" }, { title: "Numerical data: Normalization(Google Machine Learning Crash Course)", url: "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization" }],
     more: [
       ["【初級】平均だけでは、わからないこと", "2つのクラスのテストの平均が、どちらも 80 点だったとします。でも、片方は全員が 78〜82 点、もう片方は 60〜100 点かもしれません。平均は「真ん中あたり」を教えてくれますが、「どれくらいそろっているか」は教えてくれません。それを表すのが、分散と標準偏差です。"],
       ["【初級】分散と標準偏差の求め方", "①平均を求める。②それぞれの値から平均を引く(偏差)。③偏差を2乗する。④2乗したものを足して、数で割る(分散)。⑤ルートをとる(標準偏差)。", "2乗するのは、プラスとマイナスが打ち消し合わないようにするためです。偏差をそのまま足すと、いつも 0 になってしまいます。NIST の手引きの式は、次のとおりです。\\[s = \\sqrt{\\frac{\\sum_{i=1}^{N} (Y_i - \\bar{Y})^2}{N - 1}}\\]"],
@@ -2136,6 +2143,7 @@ render();`,
     handson: { title: "自分で計算してみよう", steps: ["好きな5つの数(たとえば、この1週間の睡眠時間)を書き出す", "平均を出し、それぞれの値から平均を引いて、2乗して足す", "4(= 5 − 1)で割って分散を出し、ルートをとって標準偏差を出す", "表計算ソフトの標準偏差の関数で同じデータを計算し、自分の答えと合うか、N と N − 1 のどちらで割っているかを確かめる", "5つのうち1つを、とても大きな数に変えて、平均と標準偏差がどれだけ変わるかを見る"] },
   },
   "math-exp-log": {
+    sources: [{ title: "Math.log()(MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/log" }, { title: "Math.exp()(MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/exp" }, { title: "Numerical data: Normalization(Google Machine Learning Crash Course)", url: "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization" }],
     more: [
       ["【初級】指数は「何回かけるか」", "\\(2^3\\) は、2 を3回かけた数で、\\(2 \\times 2 \\times 2 = 8\\) です。右上の小さな数を指数と呼びます。指数が1つ増えるたびに、2倍、2倍とふえていくので、指数の数は、あっという間に大きくなります。\\(2^{10} = 1024\\)、\\(2^{20}\\) は 100万をこえます。", "AI や科学では、底に \\(e \\approx 2.718\\) という数(ネイピア数)をよく使います。\\(e^x\\) は、x が 1 増えるたびに約 2.718 倍になります。JavaScript では Math.exp(x) で計算でき、MDN によると Math.exp(0) は 1、Math.exp(1) は約 2.718 です。"],
       ["【初級】対数は「何乗すればいいか」", "対数は、指数の逆の質問に答えます。「2 を何乗すれば 8 になる?」の答えが \\(\\log_2 8 = 3\\) です。\\(e\\) を底にした対数を自然対数と呼び、\\(\\ln x\\) と書きます。JavaScript では Math.log(x) です。", "MDN によると、Math.log(1) は 0(どんな数も 0 乗すると 1 だから)、Math.log(0) は -Infinity、マイナスの数の Math.log は NaN です。2 や 10 を底にした対数は、Math.log2()・Math.log10() で求めます。"],
@@ -2150,6 +2158,7 @@ render();`,
     handson: { title: "ブラウザのコンソールで試そう", steps: ["ブラウザの開発者ツールでコンソールを開き、Math.exp(1) と Math.log(Math.E) を打つ", "Math.log2(8)、Math.log2(4)、Math.log2(32) を打ち、3 + 2 = 5 になることを確かめる", "Math.exp(709) と Math.exp(710) を打ち、Infinity になるところを見つける", "[1000, 999, 998] のそれぞれから 1000 を引いてから Math.exp をとり、合計で割って softmax を計算する"] },
   },
   "math-activation-functions": {
+    sources: [{ title: "Neural networks: Activation functions(Google Machine Learning Crash Course)", url: "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions" }],
     more: [
       ["【初級】まっすぐな計算だけでは、足りない", "ニューラルネットワークの1つの層は、入ってきた数に重みをかけて足し、バイアスを足す計算です。この計算は「線形」で、グラフにするとまっすぐな線(や平らな面)になります。", "Google の機械学習の講座は、線形の計算に線形の計算を重ねても、線形のままだと説明しています。\\(y = 2x\\) のあとに \\(z = 3y\\) をしても、\\(z = 6x\\) と同じです。何枚重ねても、1枚の層と同じことしかできません。ねこの写真と犬の写真を分けるような、曲がった境界が必要な問題は、これでは解けません。"],
       ["【初級】曲がった関数をはさむ", "そこで、層の計算のあとに、曲がった(非線形の)関数を通します。これが活性化関数です。講座では、3つの代表が紹介されています。", "シグモイド(ロジスティック関数)は \\(\\sigma(x) = \\dfrac{1}{1 + e^{-x}}\\) で、どんな数も 0〜1 のあいだの S 字にします。\\(\\sigma(0) = 0.5\\)、\\(\\sigma(2) \\approx 0.881\\)、\\(\\sigma(-2) \\approx 0.119\\) です。tanh は、−1〜1 のあいだにする、少し急な S 字です。ReLU は \\(\\max(0, x)\\) で、マイナスなら 0、プラスならそのままにします。"],
