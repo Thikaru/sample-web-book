@@ -49,7 +49,7 @@ function createEditor(container, initialCode, options = {}) {
         <span class="preview-dot"></span>
         <span class="preview-label">プレビュー</span>
       </div>
-      <iframe class="preview-frame" title="プレビュー" sandbox="allow-scripts"></iframe>
+      <iframe class="preview-frame" title="プレビュー" sandbox="allow-scripts" allow="clipboard-write"></iframe>
     </section>
   `;
 

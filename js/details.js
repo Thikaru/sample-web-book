@@ -86,7 +86,7 @@ const SAMPLE_DETAILS = {
 <h4>ブラウザがタダでくれる機能</h4>
 <p>details は開閉状態の管理・クリック/キーボード操作・支援技術への状態通知(展開/折りたたみ)をすべて標準装備しています。同じものをdivとJSで自作すると、ARIA属性やフォーカス管理まで含めて数十行必要です。</p>
 <h4>name属性による排他制御</h4>
-<p>同じ <code>name</code> を持つ details のうち開けるのは1つだけ、というラジオボタン的挙動が2024年に標準化されました。FAQで「他を自動で閉じたい」ときのJSが丸ごと不要になります。</p>
+<p>同じ <code>name</code> を持つ details のうち開けるのは1つだけ、というラジオボタン的挙動が、2024年に全主要ブラウザで使えるようになりました(Chrome 120・Safari 17.2・Firefox 130)。FAQで「他を自動で閉じたい」ときのJSが丸ごと不要になります。</p>
 <h4>知っておくと便利な仕様</h4>
 <ul>
 <li><code>open</code> 属性の有無をCSSの <code>details[open]</code> で拾える</li>
@@ -171,7 +171,7 @@ const SAMPLE_DETAILS = {
 
   "css-selectors-basic": `
 <h4>詳細度(specificity)という点数</h4>
-<p>競合したとき、ブラウザは「idは100点、classは10点、タグ名は1点」のような点数で勝敗を決めます(同点なら後に書いた方が勝ち)。<code>!important</code> は最終兵器ですが乱用すると収拾がつかなくなるので、まず詳細度の整理で解決を。</p>
+<p>競合したとき、ブラウザは「id の数 → class の数 → タグ名の数」の順に、左の欄から比べて勝敗を決めます(すべて同じなら後に書いた方が勝ち)。足し算の点数ではないので、class をいくつ重ねても id 1つには勝てません。<code>!important</code> は最終兵器ですが乱用すると収拾がつかなくなるので、まず詳細度の整理で解決を。</p>
 <h4>組み合わせセレクタの早見表</h4>
 <ul>
 <li><code>A B</code>(スペース)— Aの中のB全部(孫もひ孫も)</li>
@@ -281,7 +281,7 @@ const SAMPLE_DETAILS = {
 <p><code>background-size: 200%</code> で背景を2倍幅にし、<code>background-position</code> を端から端へアニメさせると、ハイライトが文字の上を通過します。ローディング中のスケルトンUIの「シマー」も同じ原理です。</p>
 <h4>実務の注意点</h4>
 <ul>
-<li>Safari対応に <code>-webkit-background-clip: text</code> の併記を</li>
+<li>古いブラウザ(Chrome 119 以前など)のために <code>-webkit-background-clip: text</code> の併記を</li>
 <li>透明文字はコピー選択時に見づらいことがある → <code>::selection</code> で選択色を指定すると親切</li>
 <li>グラデが薄い色を含むとき、背景とのコントラスト(読みやすさ)に注意</li>
 </ul>`,
@@ -393,7 +393,7 @@ const SAMPLE_DETAILS = {
 <h4>オプションを使いこなす</h4>
 <ul>
 <li><code>threshold: 0.5</code> — 半分見えたら発火(0〜1、配列で複数指定も)</li>
-<li><code>rootMargin: "0px 0px -20% 0px"</code> — 判定ラインを画面下20%手前に前倒し</li>
+<li><code>rootMargin: "0px 0px -20% 0px"</code> — 判定の枠を画面の下から20%ぶん内側に縮める(要素が少し上まで来てから発火=遅くなる)</li>
 <li><code>observer.unobserve(el)</code> — 一度表示したら監視解除(再アニメ防止+省エネ)</li>
 </ul>
 <h4>画像の遅延読み込みにも</h4>
@@ -437,7 +437,7 @@ const SAMPLE_DETAILS = {
 <li>速度に ±20ms の揺らぎを足すと人間らしさが出る</li>
 </ul>
 <h4>アクセシビリティの配慮</h4>
-<p>読み上げソフトには1文字ずつの変化がノイズになるため、完成形のテキストを <code>aria-label</code> で持たせ、アニメ部分は <code>aria-hidden="true"</code> にするのが丁寧です。prefers-reduced-motion では最初から全文表示にする配慮も。</p>`,
+<p>読み上げソフトには1文字ずつの変化がノイズになるため、完成形のテキストを、画面には見えないが読み上げられる要素(よく visually-hidden というクラスで作る)に入れておき、アニメ部分は <code>aria-hidden="true"</code> にするのが丁寧です。p や span には aria-label を付けても使えない(名前を付けることが禁止されている)ので注意します。prefers-reduced-motion では最初から全文表示にする配慮も。</p>`,
 
   "js-fetch-api": `
 <h4>「404はエラーじゃない」問題</h4>
@@ -468,7 +468,7 @@ const SAMPLE_DETAILS = {
 
   "js-localstorage-memo": `
 <h4>localStorageの性格を知る</h4>
-<p>保存容量は約5MB、同期処理(呼んだ瞬間に完了)、そして<strong>オリジン(ドメイン)ごと</strong>に分離されます。有効期限はなく、ユーザーが消すかコードで消すまで残ります。一時的でよければ、タブを閉じると消える <code>sessionStorage</code> という兄弟も。</p>
+<p>保存容量は約5MB、同期処理(呼んだ瞬間に完了)、そして<strong>オリジン(プロトコル・ドメイン・ポート番号の組)ごと</strong>に分離されます。有効期限はなく、ユーザーが消すかコードで消すまで残ります。一時的でよければ、タブを閉じると消える <code>sessionStorage</code> という兄弟も。</p>
 <h4>JSONで往復するときの注意</h4>
 <ul>
 <li><code>JSON.parse</code> は壊れた文字列で例外を投げる → try/catchか初期値の用意を</li>
@@ -500,7 +500,7 @@ const SAMPLE_DETAILS = {
 <li>日時: <code>datetime="2026-08-24T18:00"</code></li>
 <li>期間: <code>datetime="PT1H30M"</code>(1時間30分)、<code>datetime="P3D"</code>(3日間)</li>
 </ul>
-<p>この「期間」の書き方はISO 8601という国際規格の表記で、P(Period)の後に年月日、Tの後に時分秒を続けます。</p>
+<p>この「期間」の書き方はISO 8601という国際規格の表記で、Pの後に日数(D)、Tの後に時分秒を続けます。ISO 8601 には年(Y)・月(M)の書き方もありますが、HTML の datetime の期間には年と月は使えません。</p>
 <h4>どこで役に立つか</h4>
 <p>検索エンジンはブログ記事の公開日をtime要素から読み取って検索結果に表示することがあり、ブラウザ拡張機能やカレンダーアプリが日時を自動認識してリマインダー登録を提案することもあります。見た目の自由さを保ちながら、機械にも親切にできる小さな一手間です。</p>`,
 
@@ -1070,7 +1070,7 @@ error.focus();</code></pre>
 <p>「手順の1番目」のように、番号そのものが文書の意味の一部なら、まず HTML で <code>&lt;ol&gt;</code> を使います。CSS カウンターは、その番号の見せ方を変えたいときや、見出しのように <code>&lt;ol&gt;</code> ではない要素に番号を付けたいときに使う、と考えるとまよいません。</p>
 
 <h4>対応しているブラウザ</h4>
-<p>web-features(Baseline の情報をまとめた一覧)では、CSS カウンターは Baseline の「Widely available」で、2018年1月から主なブラウザで使えるとされています。</p>
+<p>web-features(Baseline の情報をまとめた一覧)では、CSS カウンターは Baseline の「Widely available」で、2015年7月から主なブラウザで使えるとされています(2018年1月に Widely available になりました)。</p>
 `,
   "html-headings": `
 <h4>6つのレベル</h4>
