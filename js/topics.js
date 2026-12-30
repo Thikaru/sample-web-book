@@ -59,7 +59,7 @@ const TOPICS = [
         "何ができるようになる?",
         "ブログの一覧から記事へ、商品一覧から商品ページへ、のようにふつうのリンクで移るサイトでも、切り替えに動きを付けられます。JavaScript で中身を入れ替える作りに変えなくてかまいません。",
         "一覧の小さな写真が、次のページの大きな写真へ広がっていくような動きも作れます。対応していないブラウザでは、これまでどおりパッと切り替わるだけなので、ページが壊れることはありません。",
-        "ただし、資料を読んだ 2026年12月9日の時点では、MDN の @view-transition のページと、Web の機能の対応状況をまとめた web-features explorer は、まだ「Limited availability(一部のブラウザだけ)」の表示でした。Baseline の表示がどう変わるかは、これからの更新を確かめる必要があります。",
+        "資料を読んだ 2026年12月9日の時点では、MDN の @view-transition のページと、Web の機能の対応状況をまとめた web-features explorer は、まだ「Limited availability(一部のブラウザだけ)」の表示でした。(2026年12月31日の追記)その後、web-features explorer では、ページをまたぐビュー遷移が 2026年12月8日から Baseline の「Newly available」になったと表示されています。MDN の @view-transition のページも「Baseline 2026 Newly available」の表示に変わりました。",
       ],
       [
         "どんな技術が使われている?",
@@ -95,7 +95,7 @@ const TOPICS = [
       { title: "Same-document view transitions are now Baseline Newly available(web.dev)", url: "https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available", kind: "公式" },
       { title: "Cross-document view transitions(web-features explorer)", url: "https://web-platform-dx.github.io/web-features-explorer/features/cross-document-view-transitions", kind: "解説" },
     ],
-    checked: "2026-12-10",
+    checked: "2026-12-31",
     samples: ["js-view-transition", "css-keyframes-animation"],
   },
   {
@@ -254,7 +254,7 @@ const TOPICS = [
         "私たち(作る人)にできること",
         "これから新しくゲームを作り始めるなら、長く使える 6.7 LTS は有力な候補です。公式の告知では、移る前にアップグレードガイドを読み、Project Auditor で問題を洗い出すことを勧めています。",
         "フォーラムでは、6.3 から移したときに問題が出たという利用者の声もあります。いま動いているゲームを移すときは、必ずバックアップや Git で元に戻せるようにしてから試しましょう。",
-        "Unity 7 で CoreCLR に変わることを見すえて、Project Auditor で Mono に頼った書き方が無いかを、早めに確かめておくと安心です。",
+        "Unity 7 で CoreCLR に変わることを見すえて、Project Auditor で Mono に頼った書き方が無いかを、早めに確かめておくと安心です。(2026年12月31日の追記)報道によると、この記事のあと、2026年12月中ごろに Unity 7 のベータ版が公開され、エディターでも CoreCLR が使われるようになりました。正式版は、引き続き 2027年はじめの予定とされています。ベータ版は試すための版なので、出したゲームを動かしているプロジェクトでは使わないようにしましょう。",
       ],
     ],
     points: [
@@ -268,8 +268,9 @@ const TOPICS = [
       { title: "Unite Seoul 2026 Keynote Recap: Announcing Unity 7(Unity Blog)", url: "https://unity.com/blog/unite-seoul-keynote-2026-recap", kind: "公式" },
       { title: "Unity 6.7 LTS is Out Now With Real-Time Bounce Lighting Without Baking(80 Level)", url: "https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking", kind: "報道" },
       { title: "Unity Releases Unity 6.7 LTS with Two Years of Support(Inven Global)", url: "https://www.invenglobal.com/articles/29783/unity-releases-unity-67-lts-with-two-years-of-support", kind: "報道" },
+      { title: "Unity 7 Beta is here(80 Level)", url: "https://80.lv/articles/unity-7-beta-is-here/", kind: "報道" },
     ],
-    checked: "2026-12-10",
+    checked: "2026-12-31",
   },
   {
     id: "aurora-postgresql-database-branching",
@@ -375,7 +376,7 @@ const TOPICS = [
       ],
       [
         "私たち(作る人・使う人)にできること",
-        "使う人は、Chrome を最新の版にしましょう。新しい版は数日から数週間かけて順番に配られるので、自分の Chrome の版の番号が 159 になっているかを確かめると安心です。",
+        "使う人は、Chrome を最新の版にしましょう。新しい版は数日から数週間かけて順番に配られるので、自分の Chrome の版の番号を確かめると安心です。(2026年12月31日の追記)その後、2026年12月17日に、16件のセキュリティの修正(そのうち Critical が1件)を入れた 159.0.8154.112(Windows と Mac は .112 / .113)が出ています。159 になっているだけでなく、それより新しい番号になっているかを確かめましょう。",
         "作る人は、Chrome 159 のリリースノートで、自分のサイトに関係する変更がないかを確かめましょう。リリースノートでは、Service Worker の静的ルーティングで取り消されたリクエストの fetch() のエラーの文が「Failed to fetch」から変わることや、CSSImportRule.styleSheet が null を返す場面が増えることも挙げられています。エラーの文で処理を分けているプログラムは、注意が必要です。",
         "AccentColor を使うときは、ほかのブラウザでも同じ色になるとは限りません。大事な色は、accent-color と同じ色を CSS の変数(カスタムプロパティ)にも入れておくなど、どのブラウザでも同じ見た目になる書き方をしておくと安心です。",
       ],
@@ -394,8 +395,9 @@ const TOPICS = [
       { title: "Chrome 150 release notes(Chrome for Developers)", url: "https://developer.chrome.com/release-notes/150", kind: "公式" },
       { title: "Ready for developer testing: Single-axis scroll containers(Chrome for Developers)", url: "https://developer.chrome.com/blog/single-axis-scroll-containers-ready-for-testing", kind: "公式" },
       { title: "<system-color>(MDN Web Docs)", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/system-color", kind: "解説" },
+      { title: "Stable Channel Update for Desktop(2026年12月17日、Chrome Releases)", url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html", kind: "公式" },
     ],
-    checked: "2026-12-12",
+    checked: "2026-12-31",
     terms: ["http-https"],
     samples: ["css-accent-color", "css-scroll-snap"],
   },
@@ -539,7 +541,7 @@ const TOPICS = [
     summary:
       "2026年12月4日、Microsoft の TypeScript チームが TypeScript 7.1 の RC(リリース候補)を公開しました。Go 言語で書き直された 7.0 にくらべ、大きなプロジェクトの型チェックが最大2.2倍速くなり、7.0 では無かったコンパイラ API(ほかの道具から TypeScript を使うための入り口)が新しい形でもどってきました。",
     lead:
-      "2026年12月4日、TypeScript(JavaScript に「型」を足した言語)の開発チームが、公式ブログで TypeScript 7.1 RC を発表しました。RC は Release Candidate(リリース候補)の略で、「ほぼ完成。正式版の前に試してください」という版です。npm install -D typescript@rc で試せます。7.1 には、7.0 よりさらに速い型チェック、7.0 では用意されていなかった新しいコンパイラ API、.vue や .svelte のようなファイルも型チェックできるようにする「コンテンツマッパー」などが入っています。記事では、正式版は「これから2週間ほどで」出す予定とされています(12月14日の時点で、公式ブログの最新の記事はこの RC でした)。",
+      "2026年12月4日、TypeScript(JavaScript に「型」を足した言語)の開発チームが、公式ブログで TypeScript 7.1 RC を発表しました。RC は Release Candidate(リリース候補)の略で、「ほぼ完成。正式版の前に試してください」という版です。npm install -D typescript@rc で試せます。7.1 には、7.0 よりさらに速い型チェック、7.0 では用意されていなかった新しいコンパイラ API、.vue や .svelte のようなファイルも型チェックできるようにする「コンテンツマッパー」などが入っています。記事では、正式版は「これから2週間ほどで」出す予定とされています(12月14日の時点で、公式ブログの最新の記事はこの RC でした)。(2026年12月31日の追記: 12月17日に TypeScript 7.1 の正式版が公開され、npm install -D typescript で入るようになりました。正式版の記事では、新しい API とコンテンツマッパーの説明や例が増えています。)",
     sections: [
       [
         "そもそも、TypeScript 7 って何?",
@@ -556,7 +558,7 @@ const TOPICS = [
         "何ができるようになる?",
         "1つ目は速さです。RC の記事では、型チェック役のスレッドを4つ(初期値)にして、ファイルを出力せずに型チェックだけをする(--noEmit)条件で、7.0 とくらべています。mui-docs というプロジェクトでは19.1秒が8.77秒(2.2倍)、VS Code では19.4秒が14.9秒(1.3倍)になりました。使うメモリも、5つのプロジェクトで26.6%〜49.2%減っています。どれだけ速くなるかはプロジェクトによってちがう点に注意してください。",
         "2つ目は、新しい JavaScript の書き方への対応です。--target es2026 と --lib es2026 が正式に使えるようになり、Math.sumPrecise()・Iterator.concat()・Array.fromAsync()・Map の getOrInsert()・Uint8Array の base64 と16進数の変換などの型が入りました。さらに、まだ提案の段階の Promise.allKeyed や Iterator.zip なども、esnext(最新の提案もふくめた設定)のほうに入っています。",
-        "3つ目は、source phase imports(ソース段階のインポート)です。import source m from \"./mod.wasm\" のように書くと、WebAssembly(ブラウザなどで速く動く、機械語に近い形式のプログラム)のファイルを、まだ動かし始めていない「モジュールの元」として受け取れます。これは TC39(JavaScript の仕様を決める委員会)で議論中の提案で、TypeScript では --module を esnext・nodenext・preserve のどれかにしたときに使えます。",
+        "3つ目は、source phase imports(ソース段階のインポート)です。import source m from \"./mod.wasm\" のように書くと、WebAssembly(ブラウザなどで速く動く、機械語に近い形式のプログラム)のファイルを、まだ動かし始めていない「モジュールの元」として受け取れます。これは TC39(JavaScript の仕様を決める委員会)で議論中の提案で、TypeScript では --module を esnext・nodenext・preserve のどれかにし、さらに --lib か --target に esnext を指定したときに使えます。",
       ],
       [
         "新しいコンパイラ API のしくみ",
@@ -579,7 +581,7 @@ const TOPICS = [
       ],
     ],
     points: [
-      "2026年12月4日、TypeScript 7.1 RC が公開された。npm install -D typescript@rc で試せる。正式版は「2週間ほどで」の予定",
+      "2026年12月4日、TypeScript 7.1 RC が公開された。npm install -D typescript@rc で試せる。正式版は 2026年12月17日に公開された",
       "7.0(2026年7月)は tsc を Go 言語で書き直した版で、ビルドがふつう8〜12倍速くなった",
       "7.1 RC は 7.0 より、型チェックが1.2〜2.2倍速く、メモリが26.6〜49.2%少ない(公式の5つのプロジェクトでの測定)",
       "7.0 には無かったコンパイラ API が、Snapshot や Disposable を使う新しい形で用意された",
@@ -590,8 +592,9 @@ const TOPICS = [
       { title: "Announcing TypeScript 7.0(TypeScript 公式ブログ, 2026-07-08)", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/", kind: "公式" },
       { title: "TypeScript(公式ブログの記事一覧)", url: "https://devblogs.microsoft.com/typescript/", kind: "公式" },
       { title: "TypeScript 7.1 RC: Source Phase Imports, Content Mappers, 2.2x Faster(Tech Insider)", url: "https://tech-insider.org/typescript-7-1-rc-source-phase-imports-content-mappers-2-2x-faster/", kind: "報道" },
+      { title: "Announcing TypeScript 7.1(Microsoft TypeScript Blog)", url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/", kind: "公式" },
     ],
-    checked: "2026-12-15",
+    checked: "2026-12-31",
     terms: ["package-manager"],
     samples: ["js-iterator-helpers", "js-promise-combinators"],
   },
@@ -705,7 +708,7 @@ const TOPICS = [
       [
         "私たち(作る人・使う人)にできること",
         "Vite を使っているなら、まず 8.4 に上げて、server.fs.strict: 'extended' と server.fs.allow: [] をためしてみましょう。次の大きな版で標準になる予定なので、早めにためして、表示されなくなるファイルがないかを確かめておくと、あとで困りません。プラグインを作っている人は、import を使わずにファイルを指す作りになっていないかを確かめ、必要なら addSafeModule を使います。",
-        "開発サーバーは、自分のパソコンの中だけで使う前提の道具です。公式ドキュメントによると、server.host の初期値は 'localhost' で、0.0.0.0 や true にすると、同じネットワークのほかの機械からもつながるようになります。また、server.allowedHosts を true にすると、DNS リバインディング(ドメイン名の行き先をとちゅうで切りかえて、ブラウザに別の機械へ話しかけさせる攻撃)で、どんな Web サイトからでも開発サーバーへリクエストを送れてしまうと、強く注意されています。server.cors を true にすると、どんなサイトからでもソースコードを読まれてしまうおそれがあるとも書かれています。必要なときだけ、必要な相手だけに開くようにしましょう。",
+        "開発サーバーは、自分のパソコンの中だけで使う前提の道具です。公式ドキュメントによると、server.host の初期値は 'localhost' で、0.0.0.0 や true にすると、同じネットワークのほかの機械からもつながるようになります。また、server.allowedHosts を true にすると、DNS リバインディング(ドメイン名の行き先をとちゅうで切りかえて、ブラウザに別の機械へ話しかけさせる攻撃)で、どんな Web サイトからでも開発サーバーへリクエストを送れてしまうと、強く注意されています。server.cors を true にすると、どんなサイトからでもソースコードを読まれてしまうおそれがあるとも書かれています。必要なときだけ、必要な相手だけに開くようにしましょう。(2026年12月31日の追記: 開発サーバーの脆弱性 CVE-2026-140097 が実際に悪用されていると報じられ、12月11日に CISA の KEV(悪用が確認された脆弱性の一覧)に加えられました。ネットワークに開いた開発サーバーが対象で、ファイルを読まれたり、開発サーバーの中でプログラムを動かされたりするおそれがあります。11月9日に出た修正版(6.4.6・7.3.8・8.1.7・8.2.5・8.3.7)で直っていて、8.4 は対象の版に入っていません。開発サーバーを外に開いていた人は、上げるだけでなく、入りこまれた痕跡がないかも確かめます。)",
         ".env のような秘密のファイルは、開発サーバーのフォルダにあっても見せない設定になっていますが、公式ドキュメントは、プラグインが別の道すじでファイルを読める場合もあるので、見せないことを Vite が保証することはできない、と書いています。秘密の情報は、そもそもプロジェクトの公開してよい場所に置かないことが、いちばんの守りです。",
       ],
     ],
@@ -719,8 +722,10 @@ const TOPICS = [
     sources: [
       { title: "Vite 8.4 の発表(Vite 公式ブログ)", url: "https://vite.dev/blog/announcing-vite8-4", kind: "公式" },
       { title: "Server Options(Vite 公式ドキュメント。server.fs.strict・server.fs.allow・server.fs.deny・server.host など)", url: "https://vite.dev/config/server-options", kind: "公式" },
+      { title: "CVE-2026-140097 Vite dev server vulnerability exploited(Help Net Security)", url: "https://helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited", kind: "報道" },
+      { title: "Critical Vite vulnerability exploited before CVE publication(SecurityWeek)", url: "https://securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication", kind: "報道" },
     ],
-    checked: "2026-12-17",
+    checked: "2026-12-31",
     terms: ["secrets", "package-manager"],
     samples: ["js-fetch-api"],
   },
@@ -944,7 +949,7 @@ const TOPICS = [
     summary:
       "Node.js 26 に入っている JSON.parse() に、重大な脆弱性(CVE-2026-143945)が見つかりました。こわれた JSON を読ませるだけで、サーバーが止まったり、条件によっては外から命令を動かされたりするおそれがあります。Node.js 26.15.1 で直っていて、アップデートと再起動が必要です。",
     lead:
-      "2026年12月17日、Node.js(ブラウザの外で JavaScript を動かすソフト)のプロジェクトは、ふだんの更新として 26.15.1 を出しました。そのあとで、この版に「重大(Critical)」の脆弱性の修正がふくまれていたことを公式ブログで知らせました。番号は CVE-2026-143945 です。対象は Node.js 26 の 26.15.0 までと、試し版の Node.js 27 アルファ版の 27.0.0-alpha.0.3.0 までです。Node.js 24 と 22 は、問題のある部分を持っていないため対象外です。公式ブログは、ほかによける方法はなく、アップデートが唯一の対策だと書いています。",
+      "2026年12月17日、Node.js(ブラウザの外で JavaScript を動かすソフト)のプロジェクトは、ふだんの更新として 26.15.1 を出しました。そのあとで、この版に「重大(Critical)」の脆弱性の修正がふくまれていたことを公式ブログで知らせました。番号は CVE-2026-143945 です。対象は Node.js 26 の 26.15.0 までと、試し版の Node.js 27 アルファ版の 27.0.0-alpha.0.3.0 までです。Node.js 24 と 22 は、問題のある部分を持っていないため対象外です。公式ブログは、ほかによける方法はなく、アップデートが唯一の対策だと書いています。(2026年12月31日の追記: 公開から1日ほどで、GitHub に試しの攻撃コード(PoC)がいくつも出ました。12月20日には、利用者が書いた JavaScript を動かすサービスをねらう攻撃用のスクリプトも見つかったと、ReversingLabs が伝えています。Microsoft は12月22日の時点で、実際の攻撃による被害は確認していないとしつつ、1回のリクエストでプロセスを落とせるので、まずサービスが止まることに注意し、リバースプロキシや WAF を直す代わりにしないよう呼びかけています。)",
     sections: [
       [
         "JSON.parse() って何だっけ?",
@@ -997,8 +1002,10 @@ const TOPICS = [
     sources: [
       { title: "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse(Node.js 公式ブログ)", url: "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability", kind: "公式" },
       { title: "Node.js Patches Critical Remote Code Execution Vulnerability in JSON.parse()(Socket)", url: "https://socket.dev/blog/nodejs-json-parse-rce", kind: "解説" },
+      { title: "Defending against critical JSON.parse vulnerability in Node.js(Microsoft Security Blog)", url: "https://microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js", kind: "解説" },
+      { title: "Threat bulletin: attack script and PoC exploit implementations for Node.js V8 JSON.parse vulnerability(ReversingLabs)", url: "https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability", kind: "解説" },
     ],
-    checked: "2026-12-21",
+    checked: "2026-12-31",
     terms: ["api", "docker", "package-manager"],
     samples: ["js-json-stringify-parse", "js-try-catch-error"],
   },
@@ -1347,7 +1354,7 @@ const TOPICS = [
         "どんな技術で悪用されたの?(しくみ)",
         "今回の出来事は、ソフトウェアサプライチェーン攻撃(ソフトを作って届けるまでの道のりのどこかをねらう攻撃)の一つとして見ることができます。ねらわれたのは、Redis のソフトを使う人のパソコンではなく、Redis 社がソフトを作るための「工場」にあたる部分でした。",
         "GitHub Actions では、テストや公開のときに、クラウドの合いかぎや、配布の署名の鍵などを「シークレット」としてワークフローにわたします。GitHub の公式の資料「Secure use reference」は、「リポジトリに書きこみの権限がある人は、そのリポジトリに設定されたすべてのシークレットを読める」と注意しています。ワークフローのファイルを書きかえられる人は、シークレットを使う手順も書けるからです。今回は、技術者のアカウントのトークンが盗まれたことで、攻撃者がこの「書きこめる人」の立場になってしまいました。",
-        "公式ブログによると、悪いワークフローのうち2つは、APT の配布物に署名する秘密の鍵を使えるビルドの環境をねらっていました。そのため Redis は、念のために鍵を新しくし、新しい鍵は AWS KMS(鍵を外に出さずに、署名だけをしてくれる、AWS のサービス)の中で使う形に変えました。秘密の鍵が GitHub Actions の中に置かれない形です。",
+        "BleepingComputer は、セキュリティ会社 StepSecurity の調べとして、悪いワークフローのうち2つが、APT の配布物に署名する秘密の鍵を使えるビルドの環境をねらっていたと伝えています(盗んだ鍵を使おうとしたあとは見つかっていない、とも伝えています)。公式ブログによると、Redis は念のために署名の鍵を新しくし、APT 用と RPM 用の鍵を分けました。さらに、署名を AWS KMS(鍵を外に出さずに、署名だけをしてくれる、AWS のサービス)の中で作るようにして、秘密の鍵を GitHub Actions の中に置かない形にしていく、と書いています。",
       ],
       [
         "しくみをもう少しくわしく — 1つの合いかぎが、次の合いかぎを呼ぶ",
@@ -1367,7 +1374,7 @@ const TOPICS = [
       "2026年12月13日、Redis 社のテスト結果を管理するサービスに入られ、しまわれていた認証情報が読まれた。公表は12月16日",
       "12月14日、盗まれた GitHub のトークンで、公開と社内のリポジトリに悪いワークフローが足され、もれた認証情報がさらに集められた",
       "入門向けの 26 個のデータベースのバックアップ(8.4 MB)が持ち出された。Redis は、ソフトウェアの書きかえはなかったと説明している",
-      "Redis はトークンを取り消し、208 のリポジトリで GitHub Actions を止め、配布の署名の鍵を新しくして AWS KMS で署名する形にした",
+      "Redis はトークンを取り消し、208 のリポジトリで GitHub Actions を止め、配布の署名の鍵を新しくし、AWS KMS で署名する形に移している",
       "packages.redis.io から入れている人は、古い鍵を消して新しい鍵を設定する必要がある",
       "GitHub の資料: リポジトリに書きこめる人は、すべてのシークレットを読める。権限をしぼり、ワークフローの変更にレビューを入れる",
     ],
@@ -1377,7 +1384,7 @@ const TOPICS = [
       { title: "Redis suffers security breach exposing customer database backups(BleepingComputer)", url: "https://bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups", kind: "報道" },
       { title: "Redis Development Systems Hacked, Customer Data Exposed(SecurityWeek)", url: "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/amp/", kind: "報道" },
     ],
-    checked: "2026-12-28",
+    checked: "2026-12-31",
     terms: ["github-actions", "secrets", "git-github", "authentication", "database"],
   },
   {
@@ -1438,6 +1445,7 @@ const TOPICS = [
       { title: "Effort(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/build-with-claude/effort", kind: "公式" },
       { title: "Thinking(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/build-with-claude/thinking", kind: "公式" },
       { title: "Models overview(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/about-claude/models/overview", kind: "公式" },
+      { title: "Choosing the right model(Claude Platform Docs)", url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", kind: "公式" },
       { title: "Anthropic Launches Claude Opus 5.6, Sonnet 5.6 With Enhanced Coding Capabilities(Tech Times)", url: "https://www.techtimes.com/articles/332835/20261222/anthropic-launches-claude-opus-56-sonnet-56-enhanced-coding-capabilities.htm", kind: "報道" },
     ],
     checked: "2026-12-29",

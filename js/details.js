@@ -413,7 +413,7 @@ const SAMPLE_DETAILS = {
 <h4>アニメのカスタマイズ</h4>
 <p><code>::view-transition-old(名前)</code> / <code>::view-transition-new(名前)</code> という疑似要素に、普通のCSSアニメーションが書けます。フェードの時間を変える、スライドインにする、などデザインは自由自在です。</p>
 <h4>ページをまたぐ遷移も</h4>
-<p>同一オリジンのページ間遷移(MPA)でも <code>@view-transition { navigation: auto; }</code> を書くだけでクロスフェードできます(Chrome/Safari/Edge対応済み、2026年時点でFirefoxが追従中)。「SPAでないと滑らかな遷移ができない」時代が終わりつつあります。</p>`,
+<p>同一オリジンのページ間遷移(MPA)でも <code>@view-transition { navigation: auto; }</code> を書くだけでクロスフェードできます(2026年12月の Firefox 162 で主要ブラウザがそろい、MDN では Baseline 2026 の「Newly available」。まだ新しいので古いブラウザでは動かないことがあります)。「SPAでないと滑らかな遷移ができない」時代が終わりつつあります。</p>`,
 
   "js-xray-card": `
 <h4>fixedの座標系だけ特別</h4>
@@ -425,7 +425,7 @@ const SAMPLE_DETAILS = {
 <li>複数の「窓」要素を置いて、1枚の絵をのぞかせるパズルUI</li>
 </ul>
 <h4>iOS Safariの回避策</h4>
-<p>iOSではfixed背景が長年不安定です。本格対応するなら「背景用のfixed配置レイヤー + カード側は <code>clip-path</code> や <code>mask</code> で切り抜く」構成に置き換えます。効果は同じで、全環境で安定します。</p>`,
+<p>iOS の Safari では、fixed の背景は効きません(MDN の対応表では部分対応で、指定しても効果がないとされています)。本格対応するなら「背景用のfixed配置レイヤー + カード側は <code>clip-path</code> や <code>mask</code> で切り抜く」構成に置き換えます。効果は同じで、全環境で安定します。</p>`,
 
   "js-typewriter": `
 <h4>状態機械として読む</h4>
@@ -537,7 +537,7 @@ const SAMPLE_DETAILS = {
 <h4>自分でトグルするときの注意</h4>
 <p>ユーザーがクリックでアコーディオンを開閉する場合、単純に<code>hidden</code>属性の有無を切り替えるだけでよく、閉じるときは<code>hidden</code>ではなく<code>hidden="until-found"</code>を指定し直す必要があります(そうしないと再度ページ内検索で見つけられなくなってしまいます)。この見本のJSでも、クリック時とbeforematch時で処理を分けてこの点を扱っています。</p>
 <h4>対応状況について</h4>
-<p><code>beforematch</code>イベント自体は2025年12月にBaseline入りしましたが、<code>hidden="until-found"</code>属性を含めた機能全体は、2026年9月時点でSafariの対応が済んでいないため「Widely available」の表示には至っていません。ただし<code>hidden</code>属性自体は古いブラウザにも昔からある属性なので、未対応環境では単に「ずっと非表示のまま」というだけの、安全なフォールバックになります。</p>`,
+<p><code>beforematch</code>イベント自体は2025年12月にBaseline入りしましたが、<code>hidden="until-found"</code>属性を含めた機能全体は、Safari 26.2 では一致した文字までスクロールしない不具合があって部分対応とされ、2026年12月時点で Baseline にもなっていません(Limited availability)。Firefox は 148 から対応しています。ただし<code>hidden</code>属性自体は古いブラウザにも昔からある属性なので、未対応環境では単に「ずっと非表示のまま」というだけの、安全なフォールバックになります。</p>`,
 
   "js-array-copy-methods": `
 <h4>「破壊的」と「非破壊的」という2系統</h4>
