@@ -33,6 +33,8 @@
       <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
       <a href="knowledge.html" class="is-current"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
       <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="papers.html"><img class="icon" src="img/icon/read.svg" alt=""><span>論文</span></a>
+      <a href="roadmap.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>ロード<wbr>マップ</span></a>
       <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
       <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
@@ -58,6 +60,9 @@
     <div class="filter-bar" id="kindBar">
       <span class="filter-label">種類:</span>
     </div>
+    <div class="filter-bar" id="statusBar">
+      <span class="filter-label">記録:</span>
+    </div>
 
     <p class="result-count" id="resultCount" role="status"></p>
     <div class="card-grid" id="cardGrid"></div>
@@ -79,12 +84,12 @@
   <script src="js/data.js"></script>
   <script src="js/terms.js"></script>
   <script src="js/guides.js"></script>
+  <script src="js/reading.js"></script>
   <script>
     const grid = document.getElementById("cardGrid");
     const countEl = document.getElementById("resultCount");
     const search = document.getElementById("termSearch");
     const learnedIds = getLearnedTermIds();
-    const state = { category: "all", difficulty: "all", kind: "all" };
 
     // 図解と用語を、同じ形にそろえて1つの一覧にする
     const items = [
@@ -108,9 +113,10 @@
       const word = normalize(search.value.trim());
       const list = items
         .filter((x) =>
-          (state.category === "all" || x.category === state.category) &&
-          (state.difficulty === "all" || difficultyOf(x) === Number(state.difficulty)) &&
-          (state.kind === "all" || (state.kind === "learned" ? x.kind === "term" && learnedIds.includes(x.id) : x.kind === state.kind)) &&
+          matchesAny(category, x.category) &&
+          matchesAny(difficulty, difficultyOf(x)) &&
+          matchesAny(kind, x.kind) &&
+          matchesReadFilter(status, x.kind, x.id, { learned: x.kind === "term" && learnedIds.includes(x.id) }) &&
           normalize([x.name, x.words, x.summary].join(" ")).includes(word))
         .sort((a, b) => b.date.localeCompare(a.date));
 
@@ -123,6 +129,7 @@
             <span class="badge badge-kind">${x.kind === "guide" ? icon("picture") + "図解" : icon("glossary") + "用語"}</span>
             <span class="badge badge-term">${escapeHtml(x.category)}</span>
             ${difficultyBadge(x)}
+            ${readBadge(x.kind, x.id)}
             ${x.kind === "term" && learnedIds.includes(x.id) ? `<span class="badge badge-learned">${icon("check")}おぼえた</span>` : ""}
           </div>
           <h2>${escapeHtml(x.name)}</h2>
@@ -131,23 +138,11 @@
         : `<p style="color: var(--text-dim);">該当するものはまだありません。</p>`;
     }
 
-    // しぼり込みのボタンを作る
-    function setupBar(id, key, filters) {
-      const bar = document.getElementById(id);
-      bar.insertAdjacentHTML("beforeend", [["all", "すべて"], ...filters]
-        .map(([value, label]) => `<button class="filter-btn${value === "all" ? " is-active" : ""}" data-filter="${value}">${label}</button>`)
-        .join(""));
-      bar.addEventListener("click", (e) => {
-        const btn = e.target.closest(".filter-btn");
-        if (!btn) return;
-        bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-        state[key] = btn.dataset.filter;
-        renderCards();
-      });
-    }
-    setupBar("categoryBar", "category", TERM_CATEGORIES.map((c) => [c, c]));
-    setupBar("difficultyBar", "difficulty", Object.entries(DIFFICULTIES));
-    setupBar("kindBar", "kind", [["guide", icon("picture") + "図解"], ["term", icon("glossary") + "用語"], ["learned", icon("check") + "おぼえたもの"]]);
+    // しぼり込みのボタン(いくつでも選べる)
+    const category = setupMultiFilter(document.getElementById("categoryBar"), TERM_CATEGORIES.map((c) => [c, c]), renderCards);
+    const difficulty = setupMultiFilter(document.getElementById("difficultyBar"), Object.entries(DIFFICULTIES), renderCards);
+    const kind = setupMultiFilter(document.getElementById("kindBar"), [["guide", icon("picture") + "図解"], ["term", icon("glossary") + "用語"]], renderCards);
+    const status = setupMultiFilter(document.getElementById("statusBar"), [...READ_FILTERS, ["learned", icon("check") + "おぼえたもの"]], renderCards);
     search.addEventListener("input", renderCards);
     renderCards();
   </script>

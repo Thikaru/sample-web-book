@@ -6,7 +6,7 @@
  * 読み込んでも、今あるデータは消さずに合わせる。
  * ========================================================= */
 
-const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-share", "sws-playground"];
+const BACKUP_KEYS = ["sws-memos", "sws-growth", "sws-learned", "sws-learned-terms", "sws-read-topics", "sws-read", "sws-roadmap", "sws-share", "sws-playground"];
 
 function exportBackup() {
   const data = {};
@@ -60,6 +60,26 @@ function importBackup(text) {
   ["sws-learned", "sws-learned-terms", "sws-read-topics"].forEach((key) => {
     next[key] = [...new Set([...texts(readStore(key, [])), ...texts(data[key])])];
   });
+
+  // 最後まで読んだ記録: 種類ごとに合わせ、同じものは早いほうの日付を残す
+  const reads = record(readStore("sws-read", {}));
+  Object.entries(record(data["sws-read"])).forEach(([kind, ids]) => {
+    if (!/^[a-z]+$/.test(kind)) return;
+    const mine = { ...record(reads[kind]) };
+    Object.entries(record(ids)).forEach(([id, day]) => {
+      if (typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && (!mine[id] || day < mine[id])) mine[id] = day;
+    });
+    reads[kind] = mine;
+  });
+  next["sws-read"] = reads;
+
+  // ロードマップ: 今の端末で選んでいないものだけ入れる
+  const road = record(readStore("sws-roadmap", {}));
+  const theirs = record(data["sws-roadmap"]);
+  next["sws-roadmap"] = {
+    levels: { ...record(theirs.levels), ...record(road.levels) },
+    goals: texts(road.goals).length ? texts(road.goals) : texts(theirs.goals),
+  };
 
   // 実験場のコード: 今の端末に無いときだけ入れる
   const code = record(data["sws-playground"]);

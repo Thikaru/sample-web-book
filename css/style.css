@@ -1453,7 +1453,7 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
 
 @media (max-width: 600px) {
   .site-header { flex-direction: column; gap: 6px; padding: 8px 10px; }
-  .site-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; }
+  .site-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
   .site-nav a { justify-content: center; padding: 7px 2px; border-radius: 12px; background: #fff; font-size: 12px; white-space: normal; text-align: center; line-height: 1.25; word-break: keep-all; }
   .site-header { position: static; }
   .filter-bar { flex-wrap: nowrap; margin-right: -14px; padding-block: 2px 6px; overflow-x: auto; }
@@ -1982,4 +1982,76 @@ body.memo-open { padding-bottom: calc(min(46vh, 420px) + 72px); }
 /* せまい画面では、1行の数式を少し小さくして、はみ出しにくくする */
 @media (max-width: 480px) {
   .detail-box math.tml-display { font-size: 1.1em; }
+}
+
+/* ---------- 読んだ記録と、複数選択のしぼり込み(js/reading.js) ---------- */
+.filter-hint { font-size: 12px; color: var(--text-dim); }
+.badge-read { background: #e6e0ff; color: #6a4bd0; }
+.badge-read .icon, .read-note .icon, .read-toast .icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 2px; }
+.read-note { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; background: #e6e0ff; color: #6a4bd0; font-size: 13px; font-weight: 700; }
+.read-sentinel { height: 1px; }
+.read-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50;
+  margin: 0; padding: 10px 18px; border-radius: 999px; background: #4a3f5e; color: #fff;
+  font-size: 14px; font-weight: 700; box-shadow: var(--shadow); transition: opacity 0.6s;
+}
+.read-toast.is-hiding { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .read-toast { transition: none; } }
+
+/* ---------- 論文(papers.html / paper.html) ---------- */
+.badge-paper-classic { background: #fff3c4; color: #a37c00; }
+.badge-paper-recent { background: #ffe0ef; color: #c2185b; }
+.paper-original { margin: -4px 0 6px; font-size: 13px; color: var(--text-dim); font-style: italic; }
+.paper-roadmap-link { margin: 0 0 18px; }
+.paper-prereq { margin: 0 0 18px; padding: 14px 18px; border-radius: 16px; background: #f3efff; }
+.paper-prereq h3 { margin-top: 0; }
+.paper-prereq ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.paper-prereq li a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--border); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
+.paper-prereq li .badge { margin-left: 4px; }
+.paper-prereq p { margin: 10px 0 0; font-size: 13px; color: var(--text-dim); }
+.paper-results { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; }
+.paper-results th, .paper-results td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.paper-results th { width: 42%; background: #fdf6ee; font-weight: 700; }
+@media (max-width: 600px) {
+  .paper-results th, .paper-results td { display: block; width: auto; }
+  .paper-results td { border-top: none; }
+}
+
+/* ---------- AI 勉強ロードマップ(roadmap.html) ---------- */
+.roadmap-box { margin-bottom: 18px; padding: 16px 20px; border-radius: var(--radius); background: #fff; border: 2px solid var(--border); }
+.roadmap-box h2 { margin: 0 0 10px; font-size: 18px; }
+.roadmap-box .filter-bar { margin-bottom: 8px; }
+.roadmap-note, .roadmap-from, .roadmap-count { font-size: 13px; color: var(--text-dim); }
+.roadmap-next { border-color: #c9bdf5; background: #faf8ff; }
+.roadmap-next ol { margin: 0; padding-left: 1.4em; }
+.roadmap-next li { margin: 6px 0; }
+.roadmap-next a { font-weight: 700; color: var(--text); }
+.roadmap-total { margin: 0 0 8px; font-weight: 700; }
+.roadmap-stage { position: relative; margin: 0 0 16px 22px; padding: 16px 20px 14px 30px; border-radius: var(--radius); background: #fff; border: 2px solid var(--border); }
+.roadmap-stage::before { content: ""; position: absolute; left: -14px; top: 0; bottom: -18px; width: 4px; background: var(--border); }
+.roadmap-stage:last-child::before { bottom: 50%; }
+.roadmap-stage.is-here { border-color: var(--pink); box-shadow: var(--shadow); }
+.roadmap-stage.is-dim { opacity: 0.6; }
+.roadmap-stage.is-skip .roadmap-items { opacity: 0.7; }
+.roadmap-stage-head { display: flex; align-items: center; gap: 10px; }
+.roadmap-stage-head h2 { margin: 0; font-size: 19px; }
+.roadmap-step { position: absolute; left: -30px; top: 14px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 800; }
+.roadmap-stage.is-here .roadmap-step { background: var(--pink); }
+.roadmap-check { font-size: 14px; padding: 8px 12px; border-radius: 12px; background: #fdf6ee; }
+.roadmap-level { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; font-size: 13px; font-weight: 700; color: var(--text-dim); }
+.roadmap-level .filter-btn { padding: 4px 12px; font-size: 13px; }
+.roadmap-meter { height: 10px; border-radius: 999px; background: #f1ecf8; overflow: hidden; }
+.roadmap-meter span { display: block; height: 100%; background: var(--gradient); }
+.roadmap-count { margin: 6px 0 4px; }
+.roadmap-items { margin: 6px 0 0; padding: 0; list-style: none; }
+.roadmap-items li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+.roadmap-items li:last-child { border-bottom: none; }
+.roadmap-items li a { color: var(--text); font-weight: 700; text-decoration: none; }
+.roadmap-items li a:hover { color: var(--pink); }
+.roadmap-items li.is-done a { color: var(--text-dim); }
+.roadmap-items .badge { margin-left: 2px; }
+@media (max-width: 600px) {
+  .roadmap-box .filter-bar { flex-wrap: wrap; margin-right: 0; overflow: visible; }
+  .roadmap-stage { margin-left: 16px; padding: 14px 14px 12px 26px; }
+  .roadmap-step { left: -24px; width: 30px; height: 30px; }
 }

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" width="600" height="430"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="430" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">word2vec の2つのモデル — CBOW と Skip-gram</text>
+<rect x="20" y="46" width="270" height="250" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34.0" y="68.0" font-size="12" font-weight="700" fill="#5b3fc4" xml:space="preserve">CBOW: まわり → 真ん中</text>
+<text x="60.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">入力</text>
+<text x="155.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">projection</text>
+<text x="250.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">出力</text>
+<rect x="30" y="112" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="60.0" y="130.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t−2)</text>
+<rect x="30" y="164" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="60.0" y="182.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t−1)</text>
+<rect x="30" y="216" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="60.0" y="234.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t+1)</text>
+<rect x="30" y="268" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="60.0" y="286.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t+2)</text>
+<rect x="220" y="190" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="250.0" y="208.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t)</text>
+<rect x="120" y="170" width="70" height="70" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="155.0" y="201.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">SUM</text>
+<text x="155.0" y="215.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">(平均)</text>
+<path d="M92 127 L118 205" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<path d="M92 179 L118 205" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<path d="M92 231 L118 205" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<path d="M92 283 L118 205" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<path d="M192 205 L218 205" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<rect x="310" y="46" width="270" height="250" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="324.0" y="68.0" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">Skip-gram: 真ん中 → まわり</text>
+<text x="350.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">入力</text>
+<text x="445.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">projection</text>
+<text x="540.0" y="92.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">出力</text>
+<rect x="320" y="190" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="350.0" y="208.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t)</text>
+<rect x="510" y="112" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="540.0" y="130.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t−2)</text>
+<rect x="510" y="164" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="540.0" y="182.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t−1)</text>
+<rect x="510" y="216" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="540.0" y="234.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t+1)</text>
+<rect x="510" y="268" width="60" height="30" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="540.0" y="286.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">w(t+2)</text>
+<rect x="410" y="170" width="70" height="70" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="445.0" y="201.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve"></text>
+<text x="445.0" y="215.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ベクトル</text>
+<path d="M382 205 L408 205" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<path d="M482 205 L508 127" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<path d="M482 205 L508 179" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<path d="M482 205 L508 231" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<path d="M482 205 L508 283" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<rect x="20" y="310" width="560" height="92" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="34.0" y="332.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">ベクトルの計算で、言葉の関係をさがす(4.1節)</text>
+<text x="300.0" y="363.3" font-size="10.5" text-anchor="middle" xml:space="preserve">vector(biggest) − vector(big) + vector(small) に、いちばん近い言葉は?  →  smallest</text>
+<text x="300.0" y="377.5" font-size="10.5" text-anchor="middle" xml:space="preserve">テスト: 意味の問題 8,869 問 + 文法の問題 10,675 問(ぴったり一致だけ正解)</text>
+<text x="20.0" y="422.0" font-size="9.5" xml:space="preserve">Mikolov ほか(2013)の図1と4.1節にもとづく</text>
+</g>
+</svg>

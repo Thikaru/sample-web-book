@@ -161,4 +161,6 @@ function renderSamplePage(sample) {
     ],
     learned: { kind: "sample", yes: "学んだ!", no: "学んだらチェック", now: () => getLearnedIds().includes(sample.id), toggle: () => toggleLearned(sample.id) },
   });
+  // 最後まで読んだら「読んだ」にする(js/reading.js)
+  if (typeof watchReading === "function") watchReading("sample", sample.id);
 }

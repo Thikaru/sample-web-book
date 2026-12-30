@@ -32,6 +32,8 @@
       <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
       <a href="knowledge.html" class="is-current"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
       <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="papers.html"><img class="icon" src="img/icon/read.svg" alt=""><span>論文</span></a>
+      <a href="roadmap.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>ロード<wbr>マップ</span></a>
       <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
       <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
     </nav>
@@ -57,6 +59,7 @@
   <script src="js/glossary.js"></script>
   <script src="js/advanced.js"></script>
   <script src="js/detail-page.js"></script>
+  <script src="js/reading.js"></script>
   <script>
     // URLの ?id=xxx から表示する図解を決める
     const guide = GUIDES.find((g) => g.id === new URLSearchParams(location.search).get("id"));
@@ -98,6 +101,7 @@
         <p style="margin: 32px 0 0;"><a class="btn btn-secondary" href="guide.html?id=${next.id}">次の図解: ${escapeHtml(next.title)}</a></p>`;
       page.querySelectorAll(".detail-short, .guide-section").forEach(explainWords);
       page.querySelector(".term-heading").insertAdjacentHTML("beforebegin", wordList(page));
+      watchReading("guide", guide.id);
     }
   </script>
   <script src="js/backup.js"></script>

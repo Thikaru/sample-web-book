@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>論文 — Web Stack Lab</title>
+  <meta name="description" content="AI と IT の大事な論文を、本文を読んでから、要約・しくみ・結果・限界まで、やさしく説明します。読むのに必要な用語にもつながります。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="論文 — Web Stack Lab">
+  <meta property="og:description" content="AI と IT の大事な論文を、本文を読んでから、要約・しくみ・結果・限界まで、やさしく説明します。読むのに必要な用語にもつながります。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/paper.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="papers.html" class="is-current"><img class="icon" src="img/icon/read.svg" alt=""><span>論文</span></a>
+      <a href="roadmap.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>ロード<wbr>マップ</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page detail-page">
+    <p style="margin: 0 0 16px;">
+      <a href="papers.html" style="color: var(--text-dim); text-decoration: none; font-size: 14px;">← 論文の一覧へ戻る</a>
+    </p>
+    <div id="detail"></div>
+  </main>
+
+  <footer class="site-footer">
+    論文の説明は、論文の本文を読んで確かめた日の内容です。数字は、読んだ版の論文にあるものだけを書いています。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+<script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/papers.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/advanced.js"></script>
+  <script src="js/vendor/temml.min.js"></script>
+  <script src="js/detail-page.js"></script>
+  <script src="js/reading.js"></script>
+  <script>
+    // URLの ?id=xxx から表示する論文を決める
+    const paper = findPaper(new URLSearchParams(location.search).get("id"));
+    const root = document.getElementById("detail");
+    const list = (items) => `<ul class="advanced-list">${items.map((t) => `<li>${richText(t)}</li>`).join("")}</ul>`;
+
+    if (!paper) {
+      root.innerHTML = `
+        ${crowlFace()}<h1 class="page-title">論文が見つかりませんでした</h1>
+        <p class="page-lead">URLが間違っている可能性があります。</p>`;
+    } else {
+      document.title = paper.title + " — Web Stack Lab";
+      const extra = `
+        <h3>${icon("trophy")}主な結果(論文の表・本文の数字)</h3>
+        <table class="paper-results"><tbody>${paper.results.map(([a, b]) => `<tr><th scope="row">${richText(a)}</th><td>${richText(b)}</td></tr>`).join("")}</tbody></table>
+        <h3>${icon("warning")}著者が書いている限界・注意</h3>${list(paper.limits)}
+        <h3>${icon("rocket")}現場で使うなら</h3>${list(paper.field)}
+        <h3>${icon("sparkle")}これからにつながること</h3>${list(paper.future)}
+        <h3>${icon("link")}論文を読む</h3>
+        <ul class="topic-sources">
+          <li><span class="badge badge-learned">原文</span> <a href="${escapeHtml(paper.links.abs)}" target="_blank" rel="noopener noreferrer">論文のページ(arXiv)</a></li>
+          <li><span class="badge badge-learned">PDF</span> <a href="${escapeHtml(paper.links.pdf)}" target="_blank" rel="noopener noreferrer">PDF をダウンロード</a></li>
+          ${paper.links.html ? `<li><span class="badge badge-term">HTML</span> <a href="${escapeHtml(paper.links.html)}" target="_blank" rel="noopener noreferrer">ブラウザで読める版</a></li>` : ""}
+        </ul>
+        <p class="topic-checked">${escapeHtml(paper.readVersion)}。${escapeHtml(paper.checked)} に確かめた内容です。</p>`;
+      const others = PAPERS.filter((p) => p !== paper);
+      renderDetail(root, {
+        title: paper.title,
+        sub: `${paper.original} — ${paper.authors}(${paper.venue})`,
+        meta: `
+          <span class="badge ${paper.era === "古典" ? "badge-paper-classic" : "badge-paper-recent"}">${escapeHtml(paper.era)}</span>
+          <span class="badge badge-term">${escapeHtml(paper.category)}</span>
+          ${difficultyBadge(paper)}
+          <span class="card-date">${paper.year}年の論文・${paper.date} 追加</span>`,
+        short: paper.summary,
+        lead: paper.lead,
+        figure: paper.figure,
+        more: paper.sections,
+        moreHtml: extra,
+        points: paper.points,
+        related: [
+          ...others.map((p) => ({ href: "paper.html?id=" + p.id, icon: "books", label: `論文: ${p.title}` })),
+          { href: "roadmap.html", icon: "sprout", label: "AI 勉強ロードマップ" },
+        ],
+        learned: { kind: "term", yes: "読んだ!", no: "読んだらチェック", now: () => isRead("paper", paper.id), toggle: () => toggleRead("paper", paper.id) },
+      });
+      // 読む前に知っておくとよい用語(読んだ・おぼえた の印つき)
+      const prereq = paper.prereq.map(findTerm).filter(Boolean);
+      root.querySelector("#detail-more").insertAdjacentHTML("afterbegin", `
+        <div class="paper-prereq"><h3>${icon("glossary")}読む前に知っておくとよい用語</h3>
+          <ul>${prereq.map((t) => `<li><a href="term.html?id=${t.id}">${escapeHtml(t.term)}</a>${readBadge("term", t.id)}</li>`).join("")}</ul>
+          <p>わからない言葉があったら、先にこちらを読むと、論文の説明がわかりやすくなります。</p></div>`);
+      root.querySelector("#detail-more h2").after(root.querySelector(".paper-prereq"));
+      watchReading("paper", paper.id);
+    }
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

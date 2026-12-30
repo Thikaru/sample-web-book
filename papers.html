@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>論文 — Web Stack Lab</title>
+  <meta name="description" content="AI と IT の大事な論文を、本文を読んでから、要約・しくみ・結果・限界まで、やさしく説明します。読むのに必要な用語にもつながります。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/papers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="論文 — Web Stack Lab">
+  <meta property="og:description" content="AI と IT の大事な論文を、本文を読んでから、要約・しくみ・結果・限界まで、やさしく説明します。読むのに必要な用語にもつながります。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/papers.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="papers.html" class="is-current"><img class="icon" src="img/icon/read.svg" alt=""><span>論文</span></a>
+      <a href="roadmap.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>ロード<wbr>マップ</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title"><img class="icon" src="img/icon/books.svg" alt=""> 論文</h1>
+    <p class="page-lead">AI と IT の大事な論文を、本文を読んでから、やさしく説明します。古典(今の技術の土台)と、最近の論文(これからを支える技術)があります。</p>
+    <p class="paper-roadmap-link"><a class="btn btn-secondary" href="roadmap.html">${'{'}icon{'}'}</a></p>
+
+    <div class="filter-bar">
+      <label class="filter-label" for="paperSearch">さがす:</label>
+      <input class="term-search" id="paperSearch" type="search" placeholder="例:Transformer、RAG">
+    </div>
+    <div class="filter-bar" id="eraBar">
+      <span class="filter-label">時代:</span>
+    </div>
+    <div class="filter-bar" id="categoryBar">
+      <span class="filter-label">分類:</span>
+    </div>
+    <div class="filter-bar" id="difficultyBar">
+      <span class="filter-label">難易度:</span>
+    </div>
+    <div class="filter-bar" id="statusBar">
+      <span class="filter-label">記録:</span>
+    </div>
+
+    <p class="result-count" id="resultCount" role="status"></p>
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    論文の説明は、論文の本文を読んで確かめた日の内容です。数字は、読んだ版の論文にあるものだけを書いています。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+<script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/papers.js"></script>
+  <script src="js/reading.js"></script>
+  <script>
+    const grid = document.getElementById("cardGrid");
+    const countEl = document.getElementById("resultCount");
+    const search = document.getElementById("paperSearch");
+    const normalize = (text) => text.normalize("NFKC").toLowerCase();
+
+    function renderCards() {
+      const word = normalize(search.value.trim());
+      const list = PAPERS
+        .filter((x) =>
+          matchesAny(era, x.era) &&
+          matchesAny(category, x.category) &&
+          matchesAny(difficulty, difficultyOf(x)) &&
+          matchesReadFilter(status, "paper", x.id) &&
+          normalize([x.title, x.original, x.authors, x.summary].join(" ")).includes(word))
+        .sort((a, b) => a.year - b.year);
+
+      countEl.textContent = `${list.length} 本見つかりました(古い順)`;
+      grid.innerHTML = list.length
+        ? list.map((x) => `
+        <a class="sample-card" href="paper.html?id=${x.id}">
+          <div class="card-meta">
+            <span class="badge ${x.era === "古典" ? "badge-paper-classic" : "badge-paper-recent"}">${escapeHtml(x.era)}</span>
+            <span class="badge badge-term">${escapeHtml(x.category)}</span>
+            ${difficultyBadge(x)}
+            ${readBadge("paper", x.id)}
+            <span class="card-date">${x.year}年</span>
+          </div>
+          <h2>${escapeHtml(x.title)}</h2>
+          <p class="paper-original">${escapeHtml(x.original)}</p>
+          <p>${escapeHtml(x.summary)}</p>
+        </a>`).join("")
+        : `<p style="color: var(--text-dim);">該当する論文はまだありません。</p>`;
+    }
+
+    const era = setupMultiFilter(document.getElementById("eraBar"), PAPER_ERAS.map((c) => [c, c]), renderCards);
+    const category = setupMultiFilter(document.getElementById("categoryBar"), PAPER_CATEGORIES.map((c) => [c, c]), renderCards);
+    const difficulty = setupMultiFilter(document.getElementById("difficultyBar"), Object.entries(DIFFICULTIES), renderCards);
+    const status = setupMultiFilter(document.getElementById("statusBar"), READ_FILTERS, renderCards);
+    search.addEventListener("input", renderCards);
+    renderCards();
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

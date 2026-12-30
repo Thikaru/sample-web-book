@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 勉強ロードマップ — Web Stack Lab</title>
+  <meta name="description" content="AI の勉強を、数学の土台から研究の最前線まで、段階ごとに道すじにしました。自分の知っている度を選ぶと、次に読むものをすすめます。">
+  <meta name="author" content="Pika1823">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://thikaru.github.io/sample-web-book/roadmap.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Stack Lab">
+  <meta property="og:title" content="AI 勉強ロードマップ — Web Stack Lab">
+  <meta property="og:description" content="AI の勉強を、数学の土台から研究の最前線まで、段階ごとに道すじにしました。自分の知っている度を選ぶと、次に読むものをすすめます。">
+  <meta property="og:url" content="https://thikaru.github.io/sample-web-book/roadmap.html">
+  <meta property="og:image" content="https://thikaru.github.io/sample-web-book/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Stack Lab と長老フクロウのクロウル">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff7ee">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html"><span class="logo-crowl"><img src="img/crowl-face.svg" alt=""></span><span class="logo-text">Web Stack Lab</span></a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="index.html"><img class="icon" src="img/icon/sprout.svg" alt=""><span>HOME</span></a>
+      <a href="today.html"><img class="icon" src="img/icon/sparkle.svg" alt=""><span>新知識</span></a>
+      <a href="samples.html"><img class="icon" src="img/icon/books.svg" alt=""><span>コード見本</span></a>
+      <a href="knowledge.html"><img class="icon" src="img/icon/glossary.svg" alt=""><span>専門知識</span></a>
+      <a href="topics.html"><img class="icon" src="img/icon/news.svg" alt=""><span>ホット<wbr>トピック</span></a>
+      <a href="papers.html"><img class="icon" src="img/icon/read.svg" alt=""><span>論文</span></a>
+      <a href="roadmap.html" class="is-current"><img class="icon" src="img/icon/sprout.svg" alt=""><span>ロード<wbr>マップ</span></a>
+      <a href="growth.html"><img class="icon" src="img/icon/trophy.svg" alt=""><span>成長の証</span></a>
+      <a href="playground.html"><img class="icon" src="img/icon/play.svg" alt=""><span>実験場</span></a>
+    </nav>
+  </header>
+
+  <main class="page roadmap-page">
+    <h1 class="page-title"><img class="icon" src="img/icon/sprout.svg" alt=""> AI 勉強ロードマップ</h1>
+    <p class="page-lead">数学の土台から研究の最前線まで、AI の勉強を8つの段階の道すじにしました。それぞれの段階で「知っている度」を選ぶと、知っている所を飛ばして、次に読むものをすすめます。読んだ記録と選んだ答えは、このブラウザにだけ保存されます。</p>
+
+    <section class="roadmap-box">
+      <h2>ゴール(いくつでも)</h2>
+      <div class="filter-bar" id="goalBar"></div>
+      <p class="roadmap-note">ゴールを選ぶと、そのゴールに関係する段階から、次に読むものを選びます。何も選ばないと、すべての段階から選びます。</p>
+    </section>
+
+    <section class="roadmap-box roadmap-next">
+      <h2>次に読むもの</h2>
+      <p class="roadmap-total" id="roadmapTotal"></p>
+      <ol id="roadmapNext"></ol>
+    </section>
+
+    <div id="roadmapStages"></div>
+  </main>
+
+  <footer class="site-footer">
+    読んだかどうかは、説明のページを最後まで読んだとき(または「おぼえた」「学んだ」を押したとき)に記録されます。
+    <nav class="footer-links" aria-label="サイトについて">
+      <a href="about.html">クロウルと木の育て方</a>
+      <a href="policy.html">利用規約とデータの扱い</a>
+    </nav>
+    <small>© 2026 Pika1823</small>
+  </footer>
+
+<script src="js/util.js"></script>
+  <script src="js/crowl.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/growth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/topics.js"></script>
+  <script src="js/papers.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script>
+    const stages = roadmapStages();
+    const data = loadRoadmap();
+
+    function render() {
+      // 全体の進み具合(同じものが2つの段階にあっても、1つと数える)
+      const unique = new Map();
+      stages.forEach((s) => s.items.forEach((x) => unique.set(x.kind + ":" + x.id, x)));
+      const done = [...unique.values()].filter(roadmapDone).length;
+      document.getElementById("roadmapTotal").textContent = `ぜんぶで ${unique.size} 件のうち、${done} 件を読みました(${unique.size ? Math.round((done / unique.size) * 100) : 0}%)`;
+
+      const next = roadmapNext(stages, data);
+      document.getElementById("roadmapNext").innerHTML = next.length
+        ? next.map((x) => `<li><a href="${x.href}"><span class="badge badge-term">${x.label}</span> ${escapeHtml(x.title)}</a> <span class="roadmap-from">${escapeHtml(x.stage)}</span></li>`).join("")
+        : `<li>選んだゴールの段階は、ぜんぶ読みました。ほかのゴールも選んでみましょう。</li>`;
+
+      // 今ここ = 飛ばしていない段階のうち、まだ読み終えていない最初の段階
+      const goals = new Set(data.goals);
+      const here = stages.find((s) => data.levels[s.id] !== "explain" && (!goals.size || s.goals.some((g) => goals.has(g))) && s.items.some((x) => !roadmapDone(x)));
+
+      document.getElementById("roadmapStages").innerHTML = stages.map((s, i) => {
+        const read = s.items.filter(roadmapDone).length;
+        const pct = s.items.length ? Math.round((read / s.items.length) * 100) : 0;
+        const level = data.levels[s.id] || "";
+        const dim = goals.size && !s.goals.some((g) => goals.has(g));
+        return `
+        <section class="roadmap-stage${s === here ? " is-here" : ""}${dim ? " is-dim" : ""}${level === "explain" ? " is-skip" : ""}" id="stage-${s.id}">
+          <div class="roadmap-stage-head">
+            <span class="roadmap-step">${i + 1}</span>
+            <h2>${escapeHtml(s.title)}${s === here ? ` <span class="badge badge-new">今ここ</span>` : ""}</h2>
+          </div>
+          <p>${escapeHtml(s.summary)}</p>
+          <p class="roadmap-check"><b>この段階のゴール:</b> ${escapeHtml(s.check)}</p>
+          <div class="roadmap-level" role="group" aria-label="${escapeHtml(s.title)} の知っている度">
+            <span>知っている度:</span>
+            ${ROADMAP_LEVELS.map(([v, label]) => `<button type="button" class="filter-btn${level === v ? " is-active" : ""}" data-stage="${s.id}" data-level="${v}" aria-pressed="${level === v}">${label}</button>`).join("")}
+          </div>
+          <div class="roadmap-meter" role="img" aria-label="${read} / ${s.items.length} 件を読みました"><span style="width:${pct}%"></span></div>
+          <p class="roadmap-count">${read} / ${s.items.length} 件(${pct}%)${level === "explain" ? "・「人に説明できる」なので、次に読むものからは外しています" : ""}</p>
+          <ul class="roadmap-items">${s.items.map((x) => `
+            <li class="${roadmapDone(x) ? "is-done" : ""}"><a href="${x.href}"><span class="badge badge-term">${x.label}</span> ${escapeHtml(x.title)}</a> ${difficultyBadge(x)} ${roadmapDone(x) ? `<span class="badge badge-read">${icon("check")}読んだ</span>` : ""}</li>`).join("")}
+          </ul>
+        </section>`;
+      }).join("");
+    }
+
+    // ゴール(いくつでも選べる。選んだものは保存する)
+    const goalSet = setupMultiFilter(document.getElementById("goalBar"), ROADMAP_GOALS, () => {
+      data.goals = [...goalSet];
+      saveRoadmap(data);
+      render();
+    });
+    data.goals.forEach((g) => document.querySelector(`#goalBar [data-filter="${g}"]`)?.click());
+
+    // 知っている度(もう一度押すと、選んでいない状態にもどる)
+    document.getElementById("roadmapStages").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-level]");
+      if (!btn) return;
+      const { stage, level } = btn.dataset;
+      if (data.levels[stage] === level) delete data.levels[stage];
+      else data.levels[stage] = level;
+      saveRoadmap(data);
+      render();
+    });
+    render();
+  </script>
+  <script src="js/backup.js"></script>
+  <script src="js/ask.js"></script>
+  <script src="js/memo.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="420" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">RLHF と DPO — 人の好みに合わせる学習の手順</text>
+<text x="20.0" y="62.0" font-size="13" font-weight="700" fill="#c2185b" xml:space="preserve">RLHF</text>
+<rect x="20" y="74" width="125" height="60" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="82.5" y="100.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">くらべたデータ</text>
+<text x="82.5" y="114.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">x, y_w, y_l</text>
+<rect x="165" y="74" width="125" height="60" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="227.5" y="100.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ほうびのモデル</text>
+<text x="227.5" y="114.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">を学習</text>
+<path d="M147 104 L163 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="310" y="74" width="125" height="60" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="372.5" y="100.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">強化学習(PPO)</text>
+<text x="372.5" y="114.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">答えを作り点を付け更新</text>
+<path d="M292 104 L308 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="455" y="74" width="125" height="60" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="517.5" y="107.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">できたモデル</text>
+<path d="M437 104 L453 104" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<path d="M372 136 C 372 160, 332 160, 332 136" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<text x="352.0" y="172.0" font-size="9.5" text-anchor="middle" xml:space="preserve">くり返す</text>
+<text x="20.0" y="210.0" font-size="13" font-weight="700" fill="#137a6d" xml:space="preserve">DPO</text>
+<rect x="20" y="222" width="170" height="60" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="105.0" y="248.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">くらべたデータ</text>
+<text x="105.0" y="262.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">x, y_w, y_l</text>
+<rect x="220" y="222" width="170" height="60" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="305.0" y="248.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">言語モデルを直接</text>
+<text x="305.0" y="262.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">2択の分類の損失で学習</text>
+<path d="M192 252 L218 252" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="420" y="222" width="170" height="60" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
+<text x="505.0" y="255.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">できたモデル</text>
+<path d="M392 252 L418 252" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
+<rect x="20" y="300" width="560" height="86" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
+<text x="34.0" y="322.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">DPO の損失(4章)</text>
+<text x="300.0" y="350.3" font-size="10.5" text-anchor="middle" xml:space="preserve">−log σ( β·log(π_θ(y_w|x) ÷ π_ref(y_w|x)) − β·log(π_θ(y_l|x) ÷ π_ref(y_l|x)) )</text>
+<text x="300.0" y="364.5" font-size="10.5" text-anchor="middle" xml:space="preserve">好まれた答え y_w の確率を上げ、好まれなかった答え y_l の確率を下げる</text>
+<text x="20.0" y="408.0" font-size="9.5" xml:space="preserve">Rafailov ほか(2023)の図1と4章にもとづく。DPO は、ほうびのモデルも、学習中に答えを作ることも要らない</text>
+</g>
+</svg>
