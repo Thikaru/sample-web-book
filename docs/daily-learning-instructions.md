@@ -6,6 +6,7 @@
 ## ゴール
 
 毎日、次の A・B・C を1件ずつと、D の AI開発の用語を4件、E の数学の用語を3件追加し、GitHub の `main` に**確認なしで直接 push** する(1日に合計10件)。
+あわせて、F として、公開して1週間以内のものを見直し、まちがいや表示の問題があれば直す。
 
 | | 追加するもの | ファイル | ページ |
 |---|---|---|---|
@@ -138,6 +139,25 @@ D と E で足した用語ごとに、`js/quizzes.js` の `QUIZZES` に `"term:<
 
 新しい AI開発・数学の用語は、`js/roadmap.js` の `ROADMAP_STAGES` の、合う段階の `items` に `["term", "<id>"]` を足す(段階の意味は、それぞれの `summary` を読む)。数学の用語は、書かなくても「数学の土台」に自動で入る。どの段階にも合わない AI開発の用語は、書かなくても「新しく増えた AI開発の用語」に自動で入る。
 
+### F. 公開1週間以内のものの見直し(毎日)
+
+`date` が TODAY から7日以内(TODAY をふくまない、前の7日分)の、見本・ホットトピック・用語(C・D・E)・論文・理解度チェック・図を見直す。今日の分(A〜E)を作ったあとに行い、同じコミットに入れる。
+
+1. 一覧を出す:
+   ```sh
+   node -e 'const fs=require("fs");const T=process.argv[1];const d=(s)=>new Date(s+"T00:00:00Z");const near=(x)=>{const n=(d(T)-d(x.date))/864e5;return n>=1&&n<=7};for(const [f,v] of [["js/data.js","SAMPLES"],["js/topics.js","TOPICS"],["js/terms.js","TERMS"],["js/papers.js","PAPERS"]]){const a=new Function(fs.readFileSync(f,"utf8")+";return "+v)();console.log(v,a.filter(near).map(x=>x.id).join(" "))}' "$TODAY"
+   ```
+2. それぞれについて、次を確かめる:
+   - **内容**: 「資料によると」「論文は〜と書いています」と書いた所が、本当にその資料・論文に書いてあるか。数字・日付・バージョン・対応状況・コマンド・コードの出力が合っているか(計算やコードは `node -e` で実際に動かす)。条件つきで正しいことに、条件が書いてあるか(「〜の場合」)。言いすぎ(「すべての」「必ず」「完全に」など)がないか
+   - **ホットトピック**: 公開のあとに状況が変わっていないか(続報・訂正・復旧など)。変わっていたら、新しく分かったことを本文に足し、`sources` と `checked` を直す。わかっていることと、まだわからないこと・1社だけの主張を分けて書いているか
+   - **図**: 図の言葉・数字・矢印の向きが、本文と資料に合っているか(`CLAUDE.md` の「図の描き方」)
+   - **理解度チェック**: 正解がそのページに書いてあり、1つに決まるか。ほかの選択肢がはっきりまちがいか
+   - **表示**: `python3 -m http.server` で、その見本・記事・用語・論文のページを PC とスマホの幅で開き、JavaScript のエラー・横へのはみ出し・生の `\(` や `${` などの文字・読めない画像がないか
+   - **つながり**: `related`・`prereq`・`terms`・`samples`・ロードマップの id が、実在するものを指しているか
+3. 問題が見つかったら直す。まちがいを直すときに限り、既存の見本・用語・記事を書きかえてよい(消さない。題材は変えない)。直した理由を、コミットメッセージに1行ずつ書く
+4. 自分で確かめられなかった所は、推測で直さない。報告に「確かめられなかった所」として書く
+5. 最後の報告に、「見直した件数」「直した所(どこを・なぜ)」「確かめられなかった所」を短く書く
+
 ### 確認
 
 - 構文: `for f in js/*.js; do node --check "$f" || exit 1; done`
@@ -148,7 +168,7 @@ D と E で足した用語ごとに、`js/quizzes.js` の `QUIZZES` に `"term:<
 - E: 今日の日付の `category: "数学"` の用語が3件あること
 - `git status` で、下の「触ってよいファイル」以外が変わっていないこと
 
-触ってよいファイル: `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`js/roadmap.js`・`js/quizzes.js`・`docs/topics.md`・`img/guide/`
+触ってよいファイル(F の見直しで、まちがいを直すときは、表示に関係するこれらのファイルと、そのページの HTML も直してよい): `js/data.js`・`js/details.js`・`js/sample-page.js`・`js/topics.js`・`js/terms.js`・`js/term-details.js`・`js/advanced.js`・`js/glossary.js`・`js/roadmap.js`・`js/quizzes.js`・`docs/topics.md`・`img/guide/`
 
 ### コミットと push
 
