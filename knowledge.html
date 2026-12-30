@@ -23,6 +23,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/temml.css">
 </head>
 <body>
   <header class="site-header">
@@ -84,6 +85,7 @@
   <script src="js/data.js"></script>
   <script src="js/terms.js"></script>
   <script src="js/guides.js"></script>
+  <script src="js/vendor/temml.min.js"></script>
   <script src="js/reading.js"></script>
   <script>
     const grid = document.getElementById("cardGrid");
@@ -104,7 +106,7 @@
     todayEl.innerHTML = `
       <span class="term-today-label">${icon("sparkle")} 本日の用語</span>
       <strong>${escapeHtml(today.term)}</strong>
-      <span>${escapeHtml(today.summary)}</span>`;
+      <span>${cardText(today.summary)}</span>`;
 
     // 全角・半角、大文字・小文字の違いを気にせず検索できるようにする
     const normalize = (text) => text.normalize("NFKC").toLowerCase();
@@ -133,7 +135,7 @@
             ${x.kind === "term" && learnedIds.includes(x.id) ? `<span class="badge badge-learned">${icon("check")}おぼえた</span>` : ""}
           </div>
           <h2>${escapeHtml(x.name)}</h2>
-          <p>${escapeHtml(x.summary)}</p>
+          <p>${cardText(x.summary)}</p>
         </a>`).join("")
         : `<p style="color: var(--text-dim);">該当するものはまだありません。</p>`;
     }

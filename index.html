@@ -23,6 +23,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/temml.css">
 </head>
 <body>
   <header class="site-header">
@@ -97,6 +98,7 @@
   <script src="js/guides.js"></script>
   <script src="js/topics.js"></script>
   <script src="js/papers.js"></script>
+  <script src="js/vendor/temml.min.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
     const growth = getGrowth();
@@ -122,7 +124,7 @@
     const todayCard = (href, name, label, title, text) => `
       <a class="sample-card today-card" href="${href}">
         <img src="img/icon/${name}.svg" alt="">
-        <div><span class="today-label">${label}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></div>
+        <div><span class="today-label">${label}</span><h3>${escapeHtml(title)}</h3><p>${cardText(text)}</p></div>
       </a>`;
     $("homeToday").innerHTML =
       todayCard("term.html?id=" + term.id, "glossary", "今日の用語", term.term, term.summary) +

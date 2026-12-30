@@ -43,7 +43,7 @@
   <main class="page">
     <h1 class="page-title"><img class="icon" src="img/icon/books.svg" alt=""> 論文</h1>
     <p class="page-lead">AI と IT の大事な論文を、本文を読んでから、やさしく説明します。古典(今の技術の土台)と、最近の論文(これからを支える技術)があります。</p>
-    <p class="paper-roadmap-link"><a class="btn btn-secondary" href="roadmap.html">${'{'}icon{'}'}</a></p>
+    <p class="paper-roadmap-link"><a class="btn btn-secondary" href="roadmap.html"><img class="icon" src="img/icon/sprout.svg" alt=""> AI 勉強ロードマップで、読む順番を見る</a></p>
 
     <div class="filter-bar">
       <label class="filter-label" for="paperSearch">さがす:</label>
@@ -111,7 +111,7 @@
           </div>
           <h2>${escapeHtml(x.title)}</h2>
           <p class="paper-original">${escapeHtml(x.original)}</p>
-          <p>${escapeHtml(x.summary)}</p>
+          <p>${cardText(x.summary)}</p>
         </a>`).join("")
         : `<p style="color: var(--text-dim);">該当する論文はまだありません。</p>`;
     }

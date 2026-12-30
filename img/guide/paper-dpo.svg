@@ -2,6 +2,7 @@
 <g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
 <text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">RLHF と DPO — 人の好みに合わせる学習の手順</text>
 <text x="20.0" y="62.0" font-size="13" font-weight="700" fill="#c2185b" xml:space="preserve">RLHF</text>
+<text x="80.0" y="62.0" font-size="10" xml:space="preserve">(最初の「見本で学習する SFT」は、図では省略)</text>
 <rect x="20" y="74" width="125" height="60" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
 <text x="82.5" y="100.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">くらべたデータ</text>
 <text x="82.5" y="114.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">x, y_w, y_l</text>
@@ -30,7 +31,7 @@
 <text x="505.0" y="255.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">できたモデル</text>
 <path d="M392 252 L418 252" stroke="#9a90ad" stroke-width="2" fill="none" marker-end="url(#gy)"/>
 <rect x="20" y="300" width="560" height="86" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2"/>
-<text x="34.0" y="322.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">DPO の損失(4章)</text>
+<text x="34.0" y="322.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">DPO の損失(4章。データの組ごとのこの値を、データ全体で平均する)</text>
 <text x="300.0" y="350.3" font-size="10.5" text-anchor="middle" xml:space="preserve">−log σ( β·log(π_θ(y_w|x) ÷ π_ref(y_w|x)) − β·log(π_θ(y_l|x) ÷ π_ref(y_l|x)) )</text>
 <text x="300.0" y="364.5" font-size="10.5" text-anchor="middle" xml:space="preserve">好まれた答え y_w の確率を上げ、好まれなかった答え y_l の確率を下げる</text>
 <text x="20.0" y="408.0" font-size="9.5" xml:space="preserve">Rafailov ほか(2023)の図1と4章にもとづく。DPO は、ほうびのモデルも、学習中に答えを作ることも要らない</text>

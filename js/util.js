@@ -34,3 +34,24 @@ function escapeHtml(text) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
+
+/**
+ * 一覧のカードなどの短い文を HTML にする。\( … \) の数式は、temml を読みこんだページでは数式として、
+ * 読みこんでいないページでは中身の文字だけにして出す(生の \( \) が見えないようにする)
+ */
+function cardText(text) {
+  const source = String(text);
+  let html = "";
+  let from = 0;
+  for (const match of source.matchAll(/\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g)) {
+    html += escapeHtml(source.slice(from, match.index));
+    const tex = match[1] !== undefined ? match[1] : match[2];
+    try {
+      html += typeof temml !== "undefined" ? temml.renderToString(tex, { displayMode: false }) : escapeHtml(tex);
+    } catch {
+      html += escapeHtml(tex);
+    }
+    from = match.index + match[0].length;
+  }
+  return html + escapeHtml(source.slice(from));
+}

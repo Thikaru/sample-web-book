@@ -106,7 +106,7 @@
             <span class="card-date">${x.date}</span>
           </div>
           <h2>${escapeHtml(x.title)}</h2>
-          <p>${escapeHtml(x.summary)}</p>
+          <p>${cardText(x.summary)}</p>
         </a>`).join("")
         : `<p style="color: var(--text-dim);">${TOPICS.length ? "該当する記事はまだありません。" : "最初の記事を準備しています。お楽しみに!"}</p>`;
     }

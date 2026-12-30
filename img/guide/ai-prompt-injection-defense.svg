@@ -14,7 +14,7 @@
 <path d="M155 122 L220 138" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
 <path d="M445 122 L380 138" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
 <rect x="20" y="206" width="560" height="238" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="34.0" y="228.0" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">重ねる守り(どれも完全ではない)</text>
+<text x="34.0" y="228.0" font-size="12" font-weight="700" fill="#137a6d" xml:space="preserve">重ねる守り(完全に防げる方法があるかは、はっきりしない — OWASP)</text>
 <rect x="34" y="240" width="532" height="34" rx="8" fill="#fff" stroke="#1f9e8e" stroke-width="1.5"/>
 <text x="44.0" y="255.0" font-size="10.5" font-weight="700" fill="#137a6d" xml:space="preserve">① 外の文はデータとして分ける</text>
 <text x="44.0" y="268.0" font-size="9.5" xml:space="preserve">Claude では tool_result に入れ、出どころを書き、JSON にする。システムプロンプトに「信頼できないデータ」と書く</text>

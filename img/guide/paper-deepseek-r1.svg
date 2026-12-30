@@ -17,12 +17,12 @@
 <text x="310.0" y="160.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">① コールドスタート</text>
 <text x="310.0" y="173.5" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">何千件かの長い考え方の見本で学習</text>
 <rect x="180" y="198" width="260" height="48" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
-<text x="310.0" y="218.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">② 推論の強化学習</text>
-<text x="310.0" y="231.5" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">+ 言語をそろえるほうび</text>
+<text x="310.0" y="218.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">② 推論の強化学習(+ 言語をそろえるほうび)</text>
+<text x="310.0" y="231.5" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">このモデルで③のデータを集める</text>
 <path d="M310 189 L310 197" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
 <rect x="180" y="256" width="260" height="48" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
-<text x="310.0" y="276.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">③ 選んだデータで学習</text>
-<text x="310.0" y="289.5" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">正しい約60万件 + 推論でない約20万件(2回)</text>
+<text x="310.0" y="276.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">③ V3-Base を学習し直す</text>
+<text x="310.0" y="289.5" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">正しい約60万件 + 推論でない約20万件(2エポック)</text>
 <path d="M310 247 L310 255" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
 <rect x="180" y="314" width="260" height="48" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
 <text x="310.0" y="334.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">④ すべての場面の強化学習</text>

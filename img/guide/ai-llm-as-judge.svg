@@ -35,15 +35,15 @@
 <text x="34.0" y="250.0" font-size="12" font-weight="700" fill="#c2185b" xml:space="preserve">気をつけるかたより(論文)と、守り方</text>
 <rect x="34" y="262" width="172" height="104" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
 <text x="120.0" y="290.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">位置のバイアス</text>
-<text x="120.0" y="303.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">先に書いた答えを</text>
-<text x="120.0" y="317.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">選びやすい</text>
+<text x="120.0" y="303.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">特定の位置(多くは先)の</text>
+<text x="120.0" y="317.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">答えを選びやすい</text>
 <text x="120.0" y="330.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">→ 順番を入れかえて</text>
 <text x="120.0" y="344.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">2回聞く</text>
 <rect x="214" y="262" width="172" height="104" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
 <text x="300.0" y="290.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">長さのバイアス</text>
-<text x="300.0" y="303.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">長い答えを</text>
-<text x="300.0" y="317.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">よいと思いやすい</text>
-<text x="300.0" y="330.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">→ 基準表に</text>
+<text x="300.0" y="303.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">長い答えをよいと思う</text>
+<text x="300.0" y="317.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">(GPT-4 は弱かった)</text>
+<text x="300.0" y="330.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">→ 例: 基準表に</text>
 <text x="300.0" y="344.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">「短く必要なことだけ」</text>
 <rect x="394" y="262" width="172" height="104" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
 <text x="480.0" y="290.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">自分びいき</text>

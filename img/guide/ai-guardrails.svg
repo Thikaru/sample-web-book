@@ -28,15 +28,15 @@
 <text x="495.0" y="158.0" font-size="10" font-weight="700" text-anchor="middle" fill="#137a6d" xml:space="preserve">問題なし → 使う人へ</text>
 <path d="M190 108 L190 140" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
 <rect x="110" y="142" width="150" height="52" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="185.0" y="158.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">引っかかったら</text>
-<text x="185.0" y="171.1" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">トリップワイヤーで止め</text>
-<text x="185.0" y="183.9" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">ことわりの文を返す</text>
+<text x="185.0" y="158.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">引っかかると止まる(例外)</text>
+<text x="185.0" y="171.1" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">→ アプリの側で、</text>
+<text x="185.0" y="183.9" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">ことわりの文を返す例</text>
 <rect x="20" y="258" width="280" height="120" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="34.0" y="280.0" font-size="12" font-weight="700" fill="#5b3fc4" xml:space="preserve">チェックのしかた</text>
 <text x="32.0" y="312.0" font-size="10" xml:space="preserve">ふつうのコード: 長さ・形(JSON)・決まった言葉</text>
 <text x="32.0" y="325.5" font-size="10" xml:space="preserve">速く安いモデル: 目的に合うか・危なくないか</text>
 <text x="32.0" y="339.0" font-size="10" xml:space="preserve">(構造化出力で判定を返させる)</text>
-<text x="32.0" y="352.5" font-size="10" xml:space="preserve">チェックする AI が断ったら → 有害と同じに扱う</text>
+<text x="32.0" y="352.5" font-size="10" xml:space="preserve">チェックの AI が断ったら → 有害と同じに扱う(Anthropic)</text>
 <rect x="310" y="258" width="270" height="120" rx="10" fill="#fff6d8" stroke="#e0a800" stroke-width="2" stroke-dasharray="5 4"/>
 <text x="324.0" y="280.0" font-size="12" font-weight="700" fill="#8a6500" xml:space="preserve">入力のチェックの動かし方</text>
 <text x="322.0" y="312.0" font-size="10" xml:space="preserve">並べて動かす: 待ち時間が短い。ただし止める前に</text>
@@ -44,7 +44,8 @@
 <text x="322.0" y="339.0" font-size="10" xml:space="preserve">先に終わらせる: だめな入力では、</text>
 <text x="322.0" y="352.5" font-size="10" xml:space="preserve">  本番のモデルがまったく動かない</text>
 <rect x="20" y="392" width="560" height="48" rx="10" fill="#e0f5f1" stroke="#1f9e8e" stroke-width="2"/>
-<text x="300.0" y="419.4" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">どれも完全ではないので重ねる(入力・プロンプト・権限・出力・人の確認)。チェック自体のエラーにも備える</text>
+<text x="300.0" y="412.3" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">どのチェックにも見のがしがありうるので重ねる(入力・プロンプト・権限・出力・人の確認)。</text>
+<text x="300.0" y="426.5" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">チェック自体のエラーにも備える</text>
 <text x="20.0" y="460.0" font-size="9.5" xml:space="preserve">OpenAI Agents SDK の資料、Anthropic の資料(Mitigate jailbreaks and prompt injections)、OWASP にもとづく</text>
 </g>
 </svg>
