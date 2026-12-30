@@ -763,6 +763,13 @@ const GLOSSARY = [
   ["ジェイルブレイク|jailbreak", "AI に、安全のための決まりを無視させようとすること。プロンプトインジェクションの1つの形。", "term.html?id=ai-prompt-injection-defense"],
   ["レッドチーム|red teaming", "攻撃する側の立場になって、自分たちのシステムをわざと攻めてみて、弱いところを見つけるテスト。", "term.html?id=ai-prompt-injection-defense"],
   ["OWASP", "Web やアプリのセキュリティについての資料を公開している、世界的な団体。"],
+  ["分散|variance", "データが平均からどれくらいちらばっているかを表す数。平均からのずれを2乗して平均したもの。", "term.html?id=math-mean-variance-std"],
+  ["標準偏差|standard deviation", "分散のルート。ちらばりを、もとのデータと同じ単位で表す。", "term.html?id=math-mean-variance-std"],
+  ["Z スコア|z-score", "値が平均から標準偏差いくつ分はなれているかを表す数。(値 − 平均) ÷ 標準偏差。", "term.html?id=math-mean-variance-std"],
+  ["外れ値", "ほかのデータから大きくはなれた値。"],
+  ["ネイピア数", "約 2.718 の数 e。AI や科学の指数と対数の底によく使われる。", "term.html?id=math-exp-log"],
+  ["オーバーフロー|overflow", "計算の結果が大きすぎて、コンピューターで表せなくなること。JavaScript では Infinity になる。", "term.html?id=math-exp-log"],
+  ["シグモイド|sigmoid", "どんな数も 0〜1 のあいだの S 字にする関数。1 ÷ (1 + e^(−x))。", "term.html?id=math-activation-functions"],
 ];
 
 const glossaryWords = GLOSSARY.flatMap(([words, text, href]) => words.split("|").map((word) => ({ word, text, href }))).sort(
