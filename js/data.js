@@ -15069,6 +15069,207 @@ anonBtn.addEventListener("click", () => { count++; }); // 別の関数なので�
   });
 });`,
   },
+  {
+    id: "css-relative-color",
+    title: "相対色構文(rgb(from …))— 1つの色から、うすい色・こい色・半透明を作る",
+    category: "CSS",
+    level: "応用",
+    modern: true,
+    difficulty: 3,
+    date: "2026-12-31",
+    summary:
+      "相対色構文は、oklch(from var(--brand) l c h) のように、もとの色を「from」で指定し、その明るさや色合いなどの成分を取り出して、少しだけ変えた新しい色を作る書き方です。ブランドの色を1つ決めるだけで、うすい背景・こい文字・半透明の影・反対の色を、CSS だけで作れます。",
+    description:
+      "これまで、ボタンの「ふだんの色」「マウスをのせたときの少しこい色」「うすい背景の色」は、1つずつ色の番号を調べて書く必要がありました。相対色構文(relative color syntax)を使うと、もとになる色(オリジンカラー)から、新しい色を計算で作れます。書き方は、rgb()・hsl()・oklch() などの色の関数の中で、はじめに from と、もとの色を書きます。MDN によると、そのあとに書く r g b や l c h のような言葉(チャンネルキーワード)は、もとの色のそれぞれの成分の値(数)になります。たとえば rgb(from red r g b / 0.5) は「赤の r・g・b はそのままで、透明度だけ 0.5」、oklch(from var(--brand) calc(l - 0.15) c h) は「ブランドの色を、明るさだけ少し下げた色」です。チャンネルキーワードはただの数になるので、calc() の中で、単位を付けずに足したり引いたりできます。MDN と web-features によると、相対色構文は Chrome と Edge 125、Firefox 128、Safari 18 で使え、2024年9月から Baseline(主なブラウザの最新版で使える)の「Newly available」です。",
+    points: [
+      "書き方は 色の関数(from もとの色 成分1 成分2 成分3 / 透明度)。from のあとには、色の名前・#16進数・var(--色)・currentColor なども書ける",
+      "rgb() なら r g b、hsl() なら h s l、oklch() なら l c h が、もとの色の成分の値になる",
+      "成分は数になるので、calc(l - 0.15) のように calc() で計算できる(単位は付けない)",
+      "/ のあとを書かないと、透明度はもとの色のものが使われる",
+      "明るさを変えるなら oklch() がおすすめ。人の目に感じる明るさに近い形で変わる",
+      "Chrome・Edge 125、Firefox 128、Safari 18 から。古いブラウザ向けに、ふつうの色を先に書いておく",
+    ],
+    html: `<h1>🎨 相対色構文を試そう</h1>
+<p id="support" class="support"></p>
+
+<section class="box">
+  <h2>① ブランドの色を1つ選ぶだけ</h2>
+  <label class="picker">ブランドの色 <input id="brand" type="color" value="#8464e8"></label>
+  <div class="preview">
+    <div class="card">
+      <h3>うすい背景・こい見出し</h3>
+      <p>このカードの色は、ぜんぶブランドの色から計算しています。</p>
+      <button type="button" class="main-button">ボタン(のせると、こくなる)</button>
+    </div>
+  </div>
+</section>
+
+<section class="box">
+  <h2>② 明るさだけを変えて、色の段階を作る</h2>
+  <div class="steps">
+    <span class="step s1">l + 0.3</span>
+    <span class="step s2">l + 0.15</span>
+    <span class="step s3">もとの色</span>
+    <span class="step s4">l − 0.15</span>
+    <span class="step s5">l − 0.3</span>
+  </div>
+</section>
+
+<section class="box">
+  <h2>③ 透明度だけ・色合いだけを変える</h2>
+  <div class="steps">
+    <span class="step a1">/ 0.6</span>
+    <span class="step a2">/ 0.25</span>
+    <span class="step h1">h + 180(反対の色)</span>
+    <span class="step h2">h + 120</span>
+    <span class="step h3">h − 120</span>
+  </div>
+</section>
+
+<section class="box">
+  <h2>④ 計算した色の値</h2>
+  <ul id="values" class="values"></ul>
+</section>`,
+    css: `body {
+  font-family: sans-serif;
+  padding: 16px;
+  color: #3d3450;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.support { font-size: 14px; }
+.box {
+  border: 1px solid #e6e0f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+/* もとの色(オリジンカラー)は、カスタムプロパティに1つだけ */
+:root {
+  --brand: #8464e8;
+}
+
+/* ① ぜんぶ --brand から作る。
+   対応していないブラウザ向けに、ふつうの色を先に書いておく */
+.card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f3f0fa;
+  background: oklch(from var(--brand) 0.96 calc(c * 0.25) h);
+  border: 2px solid oklch(from var(--brand) calc(l + 0.2) c h);
+  box-shadow: 0 8px 20px rgb(from var(--brand) r g b / 0.3);
+}
+.card h3 {
+  color: oklch(from var(--brand) calc(l - 0.25) c h);
+}
+.card p { margin: 0 0 10px; }
+.main-button {
+  font: inherit;
+  color: #fff;
+  background: var(--brand);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+.main-button:hover,
+.main-button:focus-visible {
+  /* 明るさだけ 0.1 下げる → 少しこい同じ色 */
+  background: oklch(from var(--brand) calc(l - 0.1) c h);
+}
+.main-button:focus-visible {
+  outline: 3px solid rgb(from var(--brand) r g b / 0.4);
+  outline-offset: 2px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.step {
+  flex: 1 1 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 6px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  background: var(--brand);
+}
+
+/* ② oklch の l(明るさ)は 0〜1 の数。calc() で足し引きする */
+.s1 { background: oklch(from var(--brand) calc(l + 0.3) c h); color: #3d3450; text-shadow: none; }
+.s2 { background: oklch(from var(--brand) calc(l + 0.15) c h); }
+.s3 { background: var(--brand); }
+.s4 { background: oklch(from var(--brand) calc(l - 0.15) c h); }
+.s5 { background: oklch(from var(--brand) calc(l - 0.3) c h); }
+
+/* ③ 透明度だけ(/ のあと)と、色合いだけ(h)を変える */
+.a1 { background: rgb(from var(--brand) r g b / 0.6); }
+.a2 { background: rgb(from var(--brand) r g b / 0.25); color: #3d3450; text-shadow: none; }
+.h1 { background: oklch(from var(--brand) l c calc(h + 180)); }
+.h2 { background: oklch(from var(--brand) l c calc(h + 120)); }
+.h3 { background: oklch(from var(--brand) l c calc(h - 120)); }
+
+.values {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.values code { background: #f3f0fa; padding: 1px 4px; border-radius: 4px; }`,
+    js: `const support = document.querySelector("#support");
+const picker = document.querySelector("#brand");
+const list = document.querySelector("#values");
+
+// 相対色構文に対応しているかを、CSS.supports() で調べる
+// (@supports や CSS.supports の中では var() を使えないので、red で試す)
+if (CSS.supports("color", "rgb(from red r g b)")) {
+  support.textContent = "✅ このブラウザは相対色構文に対応しています";
+} else {
+  support.textContent = "⚠️ このブラウザは相対色構文にまだ対応していません。先に書いたふつうの色で表示しています";
+}
+
+// ブランドの色を変えると、--brand だけを書きかえる。ほかの色は CSS が計算しなおす
+function showValues() {
+  const card = getComputedStyle(document.querySelector(".card"));
+  const title = getComputedStyle(document.querySelector(".card h3"));
+  const dark = getComputedStyle(document.querySelector(".s4"));
+  const opposite = getComputedStyle(document.querySelector(".h1"));
+  const rows = [
+    ["もとの色(--brand)", picker.value],
+    ["カードの背景", card.backgroundColor],
+    ["見出しの文字", title.color],
+    ["l − 0.15 の色", dark.backgroundColor],
+    ["h + 180 の色", opposite.backgroundColor],
+  ];
+  list.replaceChildren(
+    ...rows.map(([label, value]) => {
+      const li = document.createElement("li");
+      li.append(label + ": ");
+      const code = document.createElement("code");
+      code.textContent = value;
+      li.append(code);
+      return li;
+    })
+  );
+}
+
+picker.addEventListener("input", () => {
+  document.documentElement.style.setProperty("--brand", picker.value);
+  showValues();
+});
+
+showValues();`,
+  },
 ];
 
 /* ---------------------------------------------------------

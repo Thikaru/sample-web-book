@@ -37,7 +37,7 @@ const ROADMAP_STAGES = [
     goals: ["app", "math", "research", "dev"],
     check: "LLM が次のトークンを予測して文を書くこと、学習と推論のちがい、コンテキストウィンドウの意味を説明できる",
     summary: "LLM がどうやって文を書くのか、何を知っていて何を知らないのかを知る段階です。古典の論文で、今の AI の土台も読みます。",
-    items: [["term", "ai-llm-basics"], ["term", "ai-tokens-context"], ["term", "ai-training-vs-inference"], ["term", "ai-embeddings"], ["term", "ai-hallucination"], ["term", "ai-reasoning-thinking-effort"], ["paper", "word2vec-2013"], ["paper", "transformer-2017"], ["paper", "gpt3-few-shot-2020"]],
+    items: [["term", "ai-llm-basics"], ["term", "ai-tokens-context"], ["term", "ai-training-vs-inference"], ["term", "ai-embeddings"], ["term", "ai-hallucination"], ["term", "ai-reasoning-thinking-effort"], ["paper", "word2vec-2013"], ["paper", "transformer-2017"], ["paper", "gpt3-few-shot-2020"], ["term", "ai-tokenizer-bpe"], ["term", "ai-quantization"]],
     auto: (x) => x.kind === "paper" && x.era === "古典",
   },
   {
@@ -46,7 +46,7 @@ const ROADMAP_STAGES = [
     goals: ["app", "dev"],
     check: "システムプロンプト・構造化出力・ストリーミング・レート制限・料金を考えて、AI の API を呼ぶプログラムを書ける",
     summary: "自分のプログラムから AI を呼び出すための基本です。プロンプトの書き方、答えの形、速さと料金、キーの守り方を学びます。",
-    items: [["term", "ai-prompt-basics"], ["term", "ai-system-prompt-roles"], ["term", "ai-structured-output"], ["term", "ai-streaming"], ["term", "ai-rate-limits-retry"], ["term", "ai-prompt-caching"], ["term", "ai-api-key-safety"], ["term", "ai-model-selection"], ["term", "ai-multimodal-vision-pdf"]],
+    items: [["term", "ai-prompt-basics"], ["term", "ai-system-prompt-roles"], ["term", "ai-structured-output"], ["term", "ai-streaming"], ["term", "ai-rate-limits-retry"], ["term", "ai-prompt-caching"], ["term", "ai-api-key-safety"], ["term", "ai-model-selection"], ["term", "ai-multimodal-vision-pdf"], ["term", "ai-open-weight-local-llm"]],
   },
   {
     id: "rag",
@@ -54,7 +54,7 @@ const ROADMAP_STAGES = [
     goals: ["app"],
     check: "資料を小さく分け、ベクトルとキーワードで検索し、並べかえて AI に渡す流れを、自分で組み立てられる",
     summary: "AI に、自分たちの資料をもとに答えさせるしくみです。何を・何件・どの順に渡すかで、答えの質が大きく変わります。",
-    items: [["term", "ai-rag"], ["term", "ai-chunking"], ["term", "ai-vector-database-pgvector"], ["term", "ai-hybrid-search"], ["term", "ai-reranking"], ["paper", "lost-in-the-middle-2023"]],
+    items: [["term", "ai-rag"], ["term", "ai-chunking"], ["term", "ai-vector-database-pgvector"], ["term", "ai-hybrid-search"], ["term", "ai-reranking"], ["paper", "lost-in-the-middle-2023"], ["term", "ai-fine-tuning-vs-rag"]],
   },
   {
     id: "agent",

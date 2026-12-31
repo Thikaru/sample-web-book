@@ -1153,4 +1153,45 @@ controller.abort();</code></pre>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener" target="_blank" rel="noopener noreferrer">EventTarget: removeEventListener() method(MDN)</a></li>
 </ul>
 `,
+  "css-relative-color": `
+<h4>なぜ「色から色を作る」しくみが要るの?</h4>
+<p>サイトの色は、ブランドの色を1つ決めても、そのまわりに「うすい背景」「こい文字」「マウスをのせたときの色」「半透明の影」など、たくさんの仲間の色が必要になります。これまでは、デザインの道具で1つずつ色を作り、その番号を CSS に書いていました。ブランドの色を変えると、仲間の色を全部作り直す必要がありました。相対色構文(relative color syntax)は、仲間の色を「もとの色から、明るさを 0.15 下げた色」のように、計算として書けるようにしたものです。もとの色をカスタムプロパティ(<code>--brand</code> のような、CSS の変数)に入れておけば、そこを1か所変えるだけで、仲間の色もすべて変わります。</p>
+<h4>書き方</h4>
+<pre><code>色の関数(from もとの色 成分1 成分2 成分3)
+色の関数(from もとの色 成分1 成分2 成分3 / 透明度)</code></pre>
+<ul>
+<li><code>from</code> のあとに、もとの色(オリジンカラー)を書きます。MDN によると、色の名前・<code>#8464e8</code> のような16進数・<code>var(--brand)</code>・<code>currentColor</code>、さらにほかの相対色も書けます。</li>
+<li>そのあとの3つは、新しい色の成分です。そこに <code>r</code> や <code>l</code> のようなチャンネルキーワードを書くと、もとの色のその成分の値がそのまま入ります。数を直接書けば、その成分だけ決めた値になります。MDN の例では、<code>rgb(from red 200 g b)</code> は r だけを 200 にした <code>rgb(200 0 0)</code> になります。</li>
+<li><code>/</code> のあとは透明度です。MDN によると、書かないと 100% ではなく、<strong>もとの色の透明度</strong>が使われます。</li>
+</ul>
+<h4>関数ごとのチャンネルキーワード</h4>
+<ul>
+<li><code>rgb()</code>: <code>r g b</code>(赤・緑・青。MDN によると 0〜255 の数として入る)</li>
+<li><code>hsl()</code>: <code>h s l</code>(色合い・あざやかさ・明るさ)</li>
+<li><code>hwb()</code>: <code>h w b</code>(色合い・白さ・黒さ)</li>
+<li><code>lab()</code>・<code>oklab()</code>: <code>l a b</code></li>
+<li><code>lch()</code>・<code>oklch()</code>: <code>l c h</code>(明るさ・あざやかさ・色合い)</li>
+<li>どの関数でも <code>alpha</code>(透明度)が使えます。</li>
+</ul>
+<h4>成分は「ただの数」— calc() で計算する</h4>
+<p>MDN によると、チャンネルキーワードは <code>&lt;number&gt;</code>(単位のない数)になります。色合い(h)も、0〜360 の度の数として入ります。そのため <code>calc(l - 0.15)</code> や <code>calc(h + 180)</code> のように、単位を付けずに計算します。MDN は、<code>lch()</code> で <code>calc(l + 20%)</code> と書くと、l が数なので正しくない書き方になる、と注意しています。見本の <code>oklch()</code> では、l は 0〜1 の数として入っているので、<code>calc(l - 0.15)</code> のように小さな数を足し引きしています(見本の④で、計算した値を確かめられます)。</p>
+<h4>どの関数で計算すればいい?</h4>
+<p>明るさを変えたいときは、<code>oklch()</code> で <code>l</code> を変えるのがおすすめです。oklch は、人の目に感じる明るさに近い形で作られた色の表し方なので、色合いをあまり変えずに、明るさだけを変えやすいからです。透明度だけを変えたいときは、<code>rgb(from var(--brand) r g b / 0.3)</code> のように、どの関数でもかまいません。反対の色(補色)は、<code>oklch(from var(--brand) l c calc(h + 180))</code> のように、色合いを180度まわします。MDN の例では、120度ずつまわして3色の組(トライアド)も作っています。</p>
+<h4>気をつけること</h4>
+<ul>
+<li><strong>@supports では var() が使えない</strong>: MDN によると、<code>@supports</code> や <code>CSS.supports()</code> で調べるときは、<code>var(--brand)</code> ではなく <code>red</code> のような本物の色で試します。見本の JS も <code>CSS.supports("color", "rgb(from red r g b)")</code> で調べています。</li>
+<li><strong>古いブラウザ向けに、ふつうの色を先に書く</strong>: 対応していないブラウザは、相対色構文の行を読みとばします。見本のカードの背景のように、同じ性質を2回書き、1回目にふつうの色を書いておくと、そちらが使われます。</li>
+<li><strong>古い Safari の書き方</strong>: MDN によると、Safari 16.4 からの古い実装では、色合いの計算に <code>calc(h + 180deg)</code> のような単位が必要で、MDN の例はそのために <code>@supports</code> で書き分けています。いまの仕様では単位を付けません。</li>
+<li><strong>読み出したときの形</strong>: MDN によると、<code>hsl()</code>・<code>hwb()</code>・<code>rgb()</code> で作った相対色は、JavaScript で読み出すと <code>color(srgb …)</code> の形で返ることがあります。<code>lab()</code>・<code>oklab()</code>・<code>lch()</code>・<code>oklch()</code> は、その形のまま返ります。見本の④でも <code>oklch(…)</code> のまま出ています。</li>
+<li><strong>文字の読みやすさは自分で確かめる</strong>: 計算で作った色が、背景との明るさの差(コントラスト)を十分にとれているかは、相対色構文は気にしてくれません。とくに、明るさを大きく変えたときは確かめます。</li>
+</ul>
+<h4>対応しているブラウザ</h4>
+<p>MDN と web-features(Web の機能の対応状況をまとめた一覧)によると、相対色構文は Chrome・Edge 125(2024年5月)、Firefox 128(2024年7月)、Safari 18(2024年9月)で使えます。2024年9月16日から Baseline の「Newly available」で、web-features の一覧では、2027年3月ごろに「Widely available」(多くの人のブラウザで使える)になる見こみとされています。</p>
+
+<h4>参考にした資料</h4>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS%5Fcolors/Relative%5Fcolors" target="_blank" rel="noopener noreferrer">Using relative colors(MDN)</a></li>
+<li><a href="https://web-platform-dx.github.io/web-features-explorer/features/relative-color" target="_blank" rel="noopener noreferrer">Relative colors(web-features explorer)</a></li>
+</ul>
+`,
 };

@@ -1473,6 +1473,7 @@ const TOPICS = [
         "Ansible のコミュニティが認めているのは、「セキュリティのインシデントがあった」「調べている間はサイトを止める」「認証情報を作り直し、すべてのセッションを無効にした」ということです。Brandefense の記事によると、12月28日の知らせ(14:20 UTC に更新)は、どこから入られたのか、どの部品やアカウントに関係するのかは書いていません。",
         "一方、セキュリティ会社 Lava は、攻撃は 12月7日に始まり、まだ知られていなかった弱点(ゼロデイ)が使われ、12月26日に見つけて Red Hat(Ansible を開発する会社)に知らせた、と説明していると報じられています。これは Lava の説明で、Ansible の側は、入られ方や始まった日を認めていません。解説記事は、「公式に認められたこと」と「1つの会社が言っていること」を分けて読むように注意しています。",
         "ふつうの利用者にとって大事な、「配られた部品が書きかえられたのか」は、まだはっきりしていません。報道によると、セキュリティ会社 StepSecurity は、12月7日〜26日に出された 318 のコレクションの 1,026 の版を調べ、調べた範囲では悪い変更は見つからなかった、としています。ただし、「すべての可能性を消せたわけではない」とも書いています。",
+        "続報(12月31日に確認): 12月29日、Lava は自社のブログで、技術的な説明を公開しました。Lava によると、攻撃者は12月7日に、1つの名前空間から6つのコレクション(14の版)を約16分のあいだにアップロードし、アップロードされたコードが、Galaxy のサーバーの中の取りこみの処理で、ほかから切りはなされないまま動いた、としています。その結果、クラウドの鍵や、データベースのパスワード、GitHub の利用者のトークンなどの秘密の情報に手が届いた、と Lava は説明しています。これも Lava の説明で、Red Hat は、報告を受けて調べている、と認めているものの、自分たちの根本の原因は公表していません。12月30日に更新された報道でも、Galaxy は止まったままで、もどる日は示されていません。",
       ],
       [
         "何が困っているの?(影響)",
@@ -1509,11 +1510,71 @@ const TOPICS = [
       { title: "Ansible Community Galaxy Outage: Response(Brandefense)", url: "https://brandefense.io/security-news/ansible-community-galaxy-outage/", kind: "報道" },
       { title: "Ansible Galaxy has been down since 26 December, and builds that use it fail with a 503(The Tech Bag)", url: "https://www.thetechbag.com/blog/ansible-galaxy-down-no-return-time", kind: "報道" },
       { title: "Ansible Galaxy breach: what we know and how to check your collections(Stéphane Robert)", url: "https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/", kind: "解説" },
+      { title: "Ansible Galaxy Registry Breach: Full Technical Details(Lava)", url: "https://lava.security/blog/ansible-galaxy-zero-day-breach", kind: "解説" },
+      { title: "Ansible Galaxy Compromise: What We Verified Across 1,026 Collection Versions(StepSecurity)", url: "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure", kind: "解説" },
+      { title: "Ansible Galaxy December 2026 breach and collection checks(HOL)", url: "https://hol.org/blog/ansible-galaxy-compromise", kind: "報道" },
       { title: "Downloading collections(Ansible Documentation)", url: "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_downloading.html", kind: "公式" },
       { title: "Galaxy User Guide(Ansible Documentation)", url: "https://docs.ansible.com/ansible/6/galaxy/user_guide.html", kind: "公式" },
     ],
-    checked: "2026-12-30",
+    checked: "2026-12-31",
     terms: ["github-actions", "package-manager", "secrets", "git-github", "ai-api-key-safety"],
+  },
+  {
+    id: "openssh-10-7-ai-bug-reports",
+    title: "OpenSSH 10.7 — AI が見つけた不具合の報告がふえ、「まとめずに、こまめに直して出す」方針へ",
+    category: "セキュリティ",
+    difficulty: 2,
+    date: "2026-12-31",
+    happened: "2026-12-28",
+    summary:
+      "サーバーに安全に入るための道具 OpenSSH の新しい版 10.7 が、2026年12月28日に出ました。発表によると、AI を使って見つけた不具合の報告がとても多く届き、10.6 からの2か月半で、2025年の1年分より多くの変更が入りました。AI が見つけた不具合は、ほかの人もあとから見つけていたため、OpenSSH は当面、直した物をまとめずに、こまめに新しい版を出すと決めました。",
+    lead:
+      "SSH(エスエスエイチ)は、はなれた場所にあるサーバーへ、暗号化した通信で入って操作するためのしくみです。その SSH を、もっとも広く使われている形で作っているのが、OpenBSD のチームが開発する OpenSSH です。2026年12月28日、開発者の Damien Miller さんが、セキュリティの情報を共有するメーリングリスト(oss-security)で、OpenSSH 10.7 を出したと発表しました。発表は、この版には「これまでにない数の不具合の修正」が入っていて、10.6 からの2か月半で、2025年の1年間より多くの変更を取りこんだ、と書いています。その大きな理由が、AI のモデルや、AI に手伝わせた調べで見つかった、セキュリティの不具合の報告でした。",
+    sections: [
+      [
+        "なぜ起きたの?(原因・背景)",
+        "発表によると、OpenSSH のチームには、セキュリティの不具合の報告がとてもたくさん届いています。その多くは、AI のモデルが出したものか、AI を使って調べたものでした。発表は、AI の報告の多くは、ありそうな攻撃の場面(現実的な脅威モデル)で考えると、セキュリティへの影響はないと判断されている、と書いています。それでも、チームはこうした報告を歓迎していて、とくに、人が中身を確かめたもの、試すための手順(テストケース)や直し方の案がついたものを歓迎する、としています。",
+        "報道によると、リリースノートには、ほかの研究者とならんで Anthropic の名前も、報告した人としてあがっています。The New Stack と Linuxiac は、Anthropic の、オープンソースのコードを AI で調べて報告するサービスからの報告もあった、と伝えています。ただし、10.7 の変更のうち、どれだけがそこからの報告なのかは、報道でも示されていません。",
+      ],
+      [
+        "何が変わったの?(影響)",
+        "いちばん大きな変化は、新しい版の出し方です。発表によると、AI のツールが見つけた不具合が、別の研究者にも、あとからそれぞれ見つけられていたことがありました。チームは、これは、見つけても報告しない攻撃者も、同じ不具合を見つけられることを示している、と考えました。そこで、当面は、直した物をためて次の予定の版にまとめるのではなく、もっとこまめに新しい版を出す、と決めました。",
+        "使う人にとっては、OpenSSH の更新が、これまでより多く届くようになるということです。サーバーを管理する人は、「年に何回かの大きな更新」ではなく、「ときどき来る、セキュリティの修正をふくむ更新」を、早めに取りこむ準備が必要になります。",
+      ],
+      [
+        "どんな不具合が直されたの?(しくみ)",
+        "発表の「Security」の節には、たくさんの修正が並んでいます。たとえば、ssh(接続する側のプログラム)で、ふつうは使わない「-O proxy」という多重化(1つの接続を、いくつものセッションで使い回すしくみ)の使い方をしているときに、悪意のあるサーバーにつなぐと、もう返したはずのメモリを使ってしまう誤り(use-after-free)が起きる、という修正があります。発表は、これを遠くから悪用されうるもの、と書いています。ほかに、Kerberos(会社などで使われる、まとめてログインするためのしくみ)の、条件がそろったときの問題や、端末やログに、改行や文字の向きを変える特別な文字がそのまま出てしまう問題、scp・sftp(SSH でファイルを送る道具)の多くの修正などがあります。",
+        "ここでは、攻撃のくわしい手順にはふれません。大事なのは、修正の多くは「ふつうの使い方では起きにくい」「条件がそろったときだけ」のものでも、まとめて直されていること、そして、そうした小さな不具合を AI がたくさん見つけられるようになった、ということです。",
+      ],
+      [
+        "しくみをもう少しくわしく — 鍵の種類と、これからの変更",
+        "10.7 では、暗号の選び方も変わりました。発表によると、ssh-keygen(SSH の鍵を作るコマンド)で、種類を指定しないで作ったときの鍵が、これまでの Ed25519 から、ECDSA の NIST P-384 という種類に変わりました。Linuxiac によると、いま使っている Ed25519 の鍵はそのまま使え、ssh-keygen -t ed25519 と書けば、これまでどおり Ed25519 の鍵を作れます。発表は、この変更の理由を書いていません。",
+        "また、ポスト量子暗号(将来の量子コンピューターでも解かれにくいように作った暗号)の署名として、ML-DSA-87 と ECDSA P-384 を組み合わせたもの(複合署名)が加わりました。量子に強い方式と、これまでの方式を両方使うので、片方に弱点が見つかっても、もう片方で守れるようにした形です。署名や鍵交換(通信を始めるときに、暗号の鍵を安全に決めるやりとり)で、どの方式を先に試すかの順番も変わりました。",
+        "発表は、これからの予定も書いています。データを圧縮して送る機能は、圧縮と暗号の組み合わせ方に関わる弱点がいくつも見つかっていて、確かに直すのがむずかしいため、今後の版で取りのぞいていき、まずサーバーの側で、はじめから無効にします。次の版では、古い形の鍵交換(有限体のディフィー・ヘルマン鍵交換)を接続する側で、384ビットより小さい楕円曲線の鍵交換をサーバーの側で、はじめから無効にする予定です。古い機器や古い設定とつなぐ人は、つながらなくなる前に確かめる必要があります。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "まず、使っている OS やサービスの OpenSSH の更新を、早めに入れることです。多くの人は、OpenSSH を自分で組み立てずに、Linux のディストリビューション(OS のまとまり)や Mac の更新として受け取ります。その場合は、それぞれの配る側から更新が出たときに入れます。こまめな版が出る方針になったので、更新を自動で知らせるしくみを用意しておくと安心です。",
+        "次に、新しい鍵を作るスクリプトや手順書があるなら、種類を「指定しない」書き方になっていないかを見直します。鍵の種類にこだわりがあるなら、ssh-keygen -t ed25519 のように、種類をはっきり書いておくと、版がかわっても同じ鍵ができます。また、古いルーターや古い機器に SSH でつないでいる人は、次の版で古い鍵交換が無効になる予定なので、その機器が新しい方式に対応しているかを確かめておきます。",
+        "最後に、AI と不具合の報告の関係です。AI で不具合を見つけて報告するときは、OpenSSH のチームが書いているように、人が中身を確かめ、試し方や直し方を添えると、受け取る側の助けになります。逆に、自分たちのソフトを作っている人は、AI で見つけやすくなった不具合を、攻撃者も見つけられるかもしれない、と考えて、直した物をこまめに出す準備をしておくとよいでしょう。",
+      ],
+    ],
+    points: [
+      "OpenSSH 10.7 が 2026年12月28日に出た。10.6 からの2か月半で、2025年の1年分より多くの変更が入った",
+      "AI のモデルや AI を使った調べからの報告が多く届いた。多くは現実的な場面では影響がないと判断されたが、チームは歓迎している",
+      "AI が見つけた不具合を、ほかの人もあとから見つけていたので、当面は直した物をまとめず、こまめに新しい版を出す",
+      "ssh-keygen で種類を指定しないときの鍵が、Ed25519 から ECDSA P-384 に変わった(Ed25519 の鍵はそのまま使える)",
+      "ポスト量子暗号の複合署名(ML-DSA-87 と ECDSA P-384)が加わった",
+      "今後、圧縮の機能を取りのぞき、次の版で古い鍵交換をはじめから無効にする予定。古い機器とつなぐ人は確かめておく",
+    ],
+    sources: [
+      { title: "Announce: OpenSSH 10.7 released(oss-security メーリングリスト)", url: "https://www.openwall.com/lists/oss-security/2026/12/28/5", kind: "公式" },
+      { title: "OpenSSH 10.7 Released, More Frequent Releases Expected Due To AI Security Reports(Phoronix)", url: "https://phoronix.com/news/OpenSSH-10.7-Released", kind: "報道" },
+      { title: "OpenSSH 10.7 Released With an Unprecedented Number of Bug Fixes(Linuxiac)", url: "https://linuxiac.com/openssh-10-7-released-with-an-unprecedented-number-of-bug-fixes/", kind: "報道" },
+      { title: "OpenSSH 10.7 と AI の脆弱性スキャナーについての記事(The New Stack)", url: "https://thenewstack.io/openssh-ai-vulnerability-scanner/", kind: "報道" },
+    ],
+    checked: "2026-12-31",
+    terms: ["ssh", "linux-commands", "passkey"],
   },
 ];
 

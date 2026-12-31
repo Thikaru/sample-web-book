@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="600" height="470" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="300.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">文字コード(UTF-8)と文字化け</text>
+<text x="30.0" y="58.0" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">① 文字 → コードポイント(Unicode の番号)→ UTF-8 のバイト</text>
+<rect x="30" y="70" width="80" height="28" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="70.0" y="87.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">文字</text>
+<rect x="110" y="70" width="140" height="28" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="180.0" y="87.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">コードポイント</text>
+<rect x="250" y="70" width="230" height="28" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="365.0" y="87.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">UTF-8 のバイト(16進数)</text>
+<rect x="480" y="70" width="90" height="28" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="525.0" y="87.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">バイト数</text>
+<rect x="30" y="104" width="80" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="70.0" y="122.0" font-size="14" font-weight="700" text-anchor="middle" xml:space="preserve">A</text>
+<rect x="110" y="104" width="140" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="180.0" y="121.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">U+0041</text>
+<rect x="250" y="104" width="230" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="365.0" y="121.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">41</text>
+<rect x="480" y="104" width="90" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="525.0" y="121.3" font-size="12" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="30" y="134" width="80" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="70.0" y="152.0" font-size="14" font-weight="700" text-anchor="middle" xml:space="preserve">é</text>
+<rect x="110" y="134" width="140" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="180.0" y="151.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">U+00E9</text>
+<rect x="250" y="134" width="230" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="365.0" y="151.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">C3 A9</text>
+<rect x="480" y="134" width="90" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="525.0" y="151.3" font-size="12" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="30" y="164" width="80" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="70.0" y="182.0" font-size="14" font-weight="700" text-anchor="middle" xml:space="preserve">あ</text>
+<rect x="110" y="164" width="140" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="180.0" y="181.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">U+3042</text>
+<rect x="250" y="164" width="230" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="365.0" y="181.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">E3 81 82</text>
+<rect x="480" y="164" width="90" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="525.0" y="181.3" font-size="12" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="30" y="194" width="80" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="70.0" y="212.0" font-size="14" font-weight="700" text-anchor="middle" xml:space="preserve">😀</text>
+<rect x="110" y="194" width="140" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="180.0" y="211.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">U+1F600</text>
+<rect x="250" y="194" width="230" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="365.0" y="211.3" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">F0 9F 98 80</text>
+<rect x="480" y="194" width="90" height="26" rx="6" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="525.0" y="211.3" font-size="12" text-anchor="middle" xml:space="preserve">4</text>
+<text x="300.0" y="238.0" font-size="10.5" text-anchor="middle" xml:space="preserve">英数字は1バイト(ASCII と同じ)、日本語の多くは3バイト。MDN: 1文字は1〜4バイト</text>
+<text x="30.0" y="272.0" font-size="12" font-weight="700" text-anchor="start" xml:space="preserve">② 文字化け: 同じバイトを、ちがう文字コードで読む</text>
+<rect x="30" y="286" width="150" height="50" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="105.0" y="307.5" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">UTF-8 で保存した</text>
+<text x="105.0" y="322.4" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">「café」</text>
+<rect x="200" y="286" width="190" height="50" rx="10" fill="#fff3c4" stroke="#e0a800" stroke-width="2"/>
+<text x="295.0" y="307.5" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">バイト</text>
+<text x="295.0" y="322.4" font-size="11" font-weight="700" text-anchor="middle" xml:space="preserve">63 61 66 C3 A9</text>
+<path d="M182 311 L198 311" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<rect x="420" y="282" width="160" height="26" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="500.0" y="298.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">UTF-8 で読む → café</text>
+<rect x="420" y="314" width="160" height="26" rx="10" fill="#fde7f1" stroke="#e85d9e" stroke-width="2"/>
+<text x="500.0" y="330.6" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">Windows-1252 で読む → cafÃ©</text>
+<path d="M392 302 L418 295" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<path d="M392 320 L418 327" stroke="#e85d9e" stroke-width="2" fill="none" marker-end="url(#pk)"/>
+<text x="300.0" y="362.0" font-size="10.5" text-anchor="middle" xml:space="preserve">Windows-1252 は1バイトを1文字として読むので、é の2バイト C3・A9 が</text>
+<text x="300.0" y="376.2" font-size="10.5" text-anchor="middle" xml:space="preserve">「Ã」と「©」の2文字になってしまう(バイトはこわれていない。読み方がちがう)</text>
+<rect x="30" y="398" width="540" height="56" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="300.0" y="418.0" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">HTML: &lt;meta charset="utf-8"&gt; を、ファイルのはじめの1024バイトの中に書き、</text>
+<text x="300.0" y="432.2" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">ファイルも UTF-8 で保存する(W3C)。新しい形式は UTF-8 だけを使う(WHATWG)</text>
+</g></svg>
