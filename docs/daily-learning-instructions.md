@@ -36,10 +36,11 @@
 2. 今日の日付を**日本時間**で決める: `TZ=Asia/Tokyo date +%F`(以下 TODAY)
 3. 今日の分があるか調べる:
    ```sh
-   grep -c "date: \"$TODAY\"" js/data.js js/topics.js
+   grep -c "date: \"$TODAY\"" js/data.js
+   node -e 'const fs=require("fs");const t=new Function(fs.readFileSync("js/topics.js","utf8")+";return TOPICS")().filter(x=>x.date===process.argv[1]&&!x.special);console.log("B:",t.length)' "$TODAY"
    node -e 'const fs=require("fs");const s=fs.readFileSync("js/terms.js","utf8");const t=new Function(s+";return TERMS")().filter(x=>x.date===process.argv[1]);console.log("C:",t.filter(x=>x.category!=="AI開発"&&x.category!=="数学").length,"D:",t.filter(x=>x.category==="AI開発").length,"E:",t.filter(x=>x.category==="数学").length)' "$TODAY"
    ```
-   - A は `js/data.js` の `SAMPLES`、B は `js/topics.js` の `TOPICS` に、`date` が TODAY のものがあれば「その分はもうある」
+   - A は `js/data.js` の `SAMPLES`、B は `js/topics.js` の `TOPICS` に、`date` が TODAY のものがあれば「その分はもうある」。ただし B は、`special: true`(`category: "特集"`。お正月などの特集の記事)のものは数えない。特集があっても、ふつうのホットトピックを1件足す
    - C は `js/terms.js` の `TERMS` に、`date` が TODAY で `category` が `"AI開発"` と `"数学"` 以外のものがあれば「もうある」
    - D は `js/terms.js` の `TERMS` に、`date` が TODAY で `category` が `"AI開発"` のものが4件あれば「もうある」。4件より少なければ、足りない数だけ足す
    - E は `js/terms.js` の `TERMS` に、`date` が TODAY で `category` が `"数学"` のものが3件あれば「もうある」。3件より少なければ、足りない数だけ足す
