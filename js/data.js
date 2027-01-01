@@ -15270,6 +15270,159 @@ picker.addEventListener("input", () => {
 
 showValues();`,
   },
+  {
+    id: "html-details-animation",
+    title: "details の開け閉めを、なめらかに動かす(::details-content と interpolate-size)",
+    category: "HTML",
+    level: "応用",
+    modern: true,
+    difficulty: 2,
+    date: "2027-01-01",
+    summary:
+      "<details> は、JavaScript なしで開け閉めできる便利な要素ですが、ふつうは一瞬でぱっと開きます。CSS の ::details-content(開け閉めする中身の部分)に transition を付けると、ふわっと現れ、すっと消える動きにできます。対応しているブラウザでは、interpolate-size で高さ 0 から auto までもなめらかに動かせます。",
+    description:
+      "<details> と <summary> を使うと、よくある質問のような開け閉めの部品を、HTML だけで作れます(見本「details と summary でアコーディオン」)。ただ、そのままだと一瞬で開き、一瞬で閉じます。これまで、なめらかに動かすには、JavaScript で中身の高さを測って動かす必要がありました。MDN によると、::details-content は、<details> の開け閉めする中身(summary 以外の部分)を表す疑似要素で、2025年9月から Baseline(主なブラウザの最新版で使える)になりました。web-features の一覧では、Chrome・Edge 131、Firefox 143、Safari 18.4 から使えます。MDN の例では、details::details-content に opacity(透明度)と content-visibility の transition を付け、details[open]::details-content で opacity を 1 にします。閉じているときの中身は content-visibility: hidden で見えなくなっているので、これを transition-behavior: allow-discrete(とびとびの値の切りかえを、アニメーションの終わりまで待たせる指定)つきで動かすと、閉じるときにも、中身がフェードアウトし終わるまで見えたままになります。さらに、高さを 0 から auto まで動かすには、interpolate-size: allow-keywords を使います。MDN によると、これは長さ(0 など)と、auto・max-content のような中身で決まる大きさの間を、アニメーションできるようにする性質で、親から子へ受けつがれるので、:root に1回書けば、ページ全体で使えます。ただし、interpolate-size は 2026年12月時点で Chrome・Edge 129 からで、Firefox と Safari ではまだ使えません(MDN では、まだ Baseline ではない「Limited availability」)。使えないブラウザでは、高さは一気に変わり、透明度のフェードだけが動きます。開け閉めそのものはどのブラウザでもできるので、新しい機能で見た目を少しずつ良くする作り方(段階的な強化)にぴったりです。",
+    points: [
+      "::details-content = details の、開け閉めする中身の部分。details[open]::details-content で「開いているとき」を書く",
+      "閉じるときも動かすには、content-visibility の transition に allow-discrete を付ける",
+      "高さ 0 → auto を動かすには :root { interpolate-size: allow-keywords; }(2026年12月時点で Chrome・Edge だけ)",
+      "高さを 0 にするときは overflow: clip で、中身がはみ出さないようにする",
+      "使えないブラウザでも開け閉めはできる。動きは「おまけ」として足す",
+      "動きが苦手な人のために、prefers-reduced-motion: reduce では transition を止める",
+    ],
+    html: `<h1>📂 details の開け閉めを、なめらかに</h1>
+<p id="support" class="support"></p>
+
+<section class="box">
+  <h2>① ふつうの details(一瞬で開く)</h2>
+  <details class="item">
+    <summary>送料はいくらですか?</summary>
+    <div class="answer">
+      <p>3,000円以上のご注文で無料です。それより少ないときは、全国一律500円です。</p>
+    </div>
+  </details>
+</section>
+
+<section class="box">
+  <h2>② なめらかに開け閉めする details</h2>
+  <p class="note">同じ name なので、1つを開くと、ほかは閉じます。</p>
+  <details class="item smooth" name="faq">
+    <summary>送料はいくらですか?</summary>
+    <div class="answer">
+      <p>3,000円以上のご注文で無料です。それより少ないときは、全国一律500円です。</p>
+    </div>
+  </details>
+  <details class="item smooth" name="faq">
+    <summary>届くまで何日かかりますか?</summary>
+    <div class="answer">
+      <p>ふつうは、ご注文の2〜3日後にお届けします。</p>
+      <p>島や一部の地域では、もう少しかかることがあります。長い中身でも、高さに合わせて動きます。</p>
+    </div>
+  </details>
+  <details class="item smooth" name="faq">
+    <summary>返品はできますか?</summary>
+    <div class="answer">
+      <p>届いてから30日以内なら、返品できます。</p>
+    </div>
+  </details>
+</section>
+
+<section class="box">
+  <h2>③ 開け閉めの記録(toggle イベント)</h2>
+  <ol id="log" class="log"></ol>
+</section>`,
+    css: `/* ページ全体で、高さ 0 ⇔ auto のアニメーションを許す(対応ブラウザだけで効く) */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #3d3450;
+  background: #faf8ff;
+}
+.box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgb(80 60 140 / 0.08);
+}
+h2 { font-size: 1rem; margin: 4px 0 10px; }
+.note { font-size: 0.85rem; color: #6b6280; margin: 0 0 8px; }
+.support { font-size: 0.85rem; background: #f3f0fa; padding: 8px 10px; border-radius: 8px; }
+
+/* 見た目: 三角の代わりに「+」を出す */
+.item {
+  border: 1px solid #ddd5f3;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+.item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: #8464e8;
+  transition: rotate 0.3s ease;
+}
+.item[open] summary::after { rotate: 45deg; }
+.answer { padding: 0 14px 10px; }
+.answer p { margin: 6px 0; }
+
+/* ここが主役: 開け閉めする中身(::details-content)を動かす */
+.smooth::details-content {
+  block-size: 0;          /* 閉じているときの高さ */
+  overflow: clip;         /* 高さ 0 のとき、中身がはみ出さない */
+  opacity: 0;
+  transition:
+    block-size 0.4s ease,
+    opacity 0.4s ease,
+    content-visibility 0.4s allow-discrete;  /* 閉じ終わるまで見せておく */
+}
+.smooth[open]::details-content {
+  block-size: auto;       /* interpolate-size のおかげで、auto まで動く */
+  opacity: 1;
+}
+
+/* 動きが苦手な人には、アニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  .smooth::details-content,
+  .item summary::after {
+    transition: none;
+  }
+}
+
+.log { font-size: 0.85rem; margin: 0; padding-left: 1.4em; min-height: 1.5em; }`,
+    js: `// 対応状況を調べて表示する
+const hasContent = CSS.supports("selector(::details-content)");
+const hasInterpolate = CSS.supports("interpolate-size: allow-keywords");
+document.getElementById("support").textContent =
+  "このブラウザは ::details-content に" + (hasContent ? "対応しています" : "まだ対応していません") +
+  "。interpolate-size に" + (hasInterpolate ? "対応しているので、高さもなめらかに動きます。" : "まだ対応していないので、高さは一気に変わり、透明度だけが動きます。");
+
+// toggle イベントで、開け閉めを記録する
+const log = document.getElementById("log");
+document.querySelectorAll("details").forEach((details, i) => {
+  details.addEventListener("toggle", () => {
+    const li = document.createElement("li");
+    const title = details.querySelector("summary").textContent;
+    li.textContent = (i === 0 ? "① " : "② ") + title + " → " + (details.open ? "開いた" : "閉じた");
+    log.prepend(li);
+    while (log.children.length > 5) log.lastElementChild.remove();
+  });
+});`,
+  },
 ];
 
 /* ---------------------------------------------------------

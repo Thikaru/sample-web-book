@@ -1462,7 +1462,7 @@ const TOPICS = [
     date: "2026-12-30",
     happened: "2026-12-26",
     summary:
-      "サーバーの設定を自動で行う道具 Ansible の、部品(ロールやコレクション)を配る公式の置き場「Ansible Galaxy」が、2026年12月26日から止まっています。12月28日、Ansible のコミュニティは、セキュリティの問題(インシデント)の調査のためにサイトを止めていると説明しました。部品をネットから取ってくる自動のビルドが、つぎつぎに失敗しています。",
+      "サーバーの設定を自動で行う道具 Ansible の、部品(ロールやコレクション)を配る公式の置き場「Ansible Galaxy」が、2026年12月26日から止まりました。12月28日、Ansible のコミュニティは、セキュリティの問題(インシデント)の調査のためにサイトを止めていると説明しました。部品をネットから取ってくる自動のビルドが、つぎつぎに失敗しました。12月30日には、機能を制限したモードで、部品のダウンロードだけが再開しています(アップロードは止めたまま)。",
     lead:
       "Ansible(アンシブル)は、たくさんのサーバーに、同じ設定やソフトの入れ方を自動で行うための道具です。その部品を配る公式のサイトが Ansible Galaxy(galaxy.ansible.com)です。報道によると、Galaxy は 2026年12月26日から使えなくなり、はじめは「メンテナンス」と説明されていました。12月28日、Ansible のコミュニティのまとめ役は、公式のフォーラムで、セキュリティのインシデント(問題が起きたこと)が見つかり、被害を広げないためにサイトを止めた、と知らせました。あわせて、認証情報(パスワードや鍵など)を作り直し(ローテーション)、Galaxy のすべてのログイン(セッション)を無効にした、と伝えています。調べと直しは続いていて、いつもどるかは示されていません(TMCnet・Brandefense・The Tech Bag などが、このフォーラムの知らせを伝えています)。",
     sections: [
@@ -1477,10 +1477,11 @@ const TOPICS = [
         "一方、セキュリティ会社 Lava は、攻撃は 12月7日に始まり、まだ知られていなかった弱点(ゼロデイ)が使われ、12月26日に見つけて Red Hat(Ansible を開発する会社)に知らせた、と説明していると報じられています。これは Lava の説明で、Ansible の側は、入られ方や始まった日を認めていません。解説記事は、「公式に認められたこと」と「1つの会社が言っていること」を分けて読むように注意しています。",
         "ふつうの利用者にとって大事な、「配られた部品が書きかえられたのか」は、まだはっきりしていません。報道によると、セキュリティ会社 StepSecurity は、12月7日〜26日に出された 318 のコレクションの 1,026 の版を調べ、調べた範囲では悪い変更は見つからなかった、としています。ただし、「すべての可能性を消せたわけではない」とも書いています。",
         "続報(12月31日に確認): 12月29日、Lava は自社のブログで、技術的な説明を公開しました。Lava によると、攻撃者は12月7日に、1つの名前空間から6つのコレクション(14の版)を約16分のあいだにアップロードし、アップロードされたコードが、Galaxy のサーバーの中の取りこみの処理で、ほかから切りはなされないまま動いた、としています。その結果、クラウドの鍵や、データベースのパスワード、GitHub の利用者のトークンなどの秘密の情報に手が届いた、と Lava は説明しています。これも Lava の説明で、Red Hat は、報告を受けて調べている、と認めているものの、自分たちの根本の原因は公表していません。12月30日に更新された報道でも、Galaxy は止まったままで、もどる日は示されていません。",
+        "続報(2027年1月1日に確認): Ansible の公式フォーラムの知らせ(12月30日 15:30 UTC に更新)によると、Galaxy は「機能を制限したモード」で再開しました。コレクションとロールのダウンロードはでき、アップロードは止めたままです。知らせによると、本番のデータベースにあるすべての部品を、ディスクにある写しとチェックサム(中身から計算した、確かめるための値)とくらべ、データがこわれたり書きかえられたりした証拠は見つからなかった、としています。あわせて、Web の画面のすべてのログインと、GitHub アプリのログインを無効にし、すべての Galaxy のトークン(GALAXY_TOKEN)を無効にしました。そのため、使う人は GitHub アプリの許可をやり直し、トークンを作り直す必要があります。調べは続いていて、すべての機能がもどる日は示されていません。入られ方(Lava の言うゼロデイ)について、Ansible の側は、この知らせでも説明していません。",
       ],
       [
         "何が困っているの?(影響)",
-        "いちばん大きな影響は、自動のビルドです。CI/CD(コードを変えるたびに、テストや公開を自動で行うしくみ)の中で、毎回 ansible-galaxy で部品をネットから取ってくる作り方をしていると、Galaxy が止まったとたんに失敗します。The Tech Bag によると、Galaxy にアクセスすると HTTP の 503(今は対応できません)が返り、何回やり直しても直りません。すでに手元(ふつうは ~/.ansible/collections)に入っている部品を使うだけなら、そのまま動きます。",
+        "いちばん大きな影響は、自動のビルドです。CI/CD(コードを変えるたびに、テストや公開を自動で行うしくみ)の中で、毎回 ansible-galaxy で部品をネットから取ってくる作り方をしていると、Galaxy が止まったとたんに失敗します。The Tech Bag によると、Galaxy にアクセスすると HTTP の 503(今は対応できません)が返り、何回やり直しても直りませんでした(12月30日からは、ダウンロードは再開しています)。すでに手元(ふつうは ~/.ansible/collections)に入っている部品を使うだけなら、そのまま動きます。",
         "部品を出す側にも影響があります。報道によると、Ansible のコミュニティの開発者は、公開の手順が Galaxy にたよっているため、Ansible のコミュニティ版のパッケージ 15.2.0 と、community.general の 14.2.0 を、Galaxy がもどるまで出せない、と伝えています。",
       ],
       [
@@ -1501,14 +1502,15 @@ const TOPICS = [
       ],
     ],
     points: [
-      "Ansible の部品(ロール・コレクション)を配る公式の置き場 Ansible Galaxy が、2026年12月26日から止まっている",
+      "Ansible の部品(ロール・コレクション)を配る公式の置き場 Ansible Galaxy が、2026年12月26日から止まった。12月30日に、ダウンロードだけができる「機能を制限したモード」で再開した",
       "12月28日、Ansible のコミュニティが、セキュリティのインシデントの調査のために止めていると説明。認証情報の作り直しと、すべてのセッションの無効化も行った",
       "攻撃が12月7日に始まった、ゼロデイが使われた、というのはセキュリティ会社 Lava の説明で、Ansible は認めていない",
-      "部品が書きかえられたかは、まだはっきりしない。調べた範囲では悪い変更は見つかっていない、という報告がある",
+      "Ansible は、すべての部品をディスクの写しとチェックサムでくらべ、書きかえの証拠は見つからなかったとしている。すべてのトークンが無効になったので、作り直しが必要",
       "毎回 Galaxy から部品を取ってくる CI/CD は 503 で失敗する。手元に入っている部品は使える",
       "ansible-galaxy collection download で、部品の写しを手元にとっておける。置き場にたよりきらないことが大事",
     ],
     sources: [
+      { title: "Galaxy.ansible.com is in limited functionality mode(Ansible 公式フォーラム)", url: "https://forum.ansible.com/t/galaxy-ansible-com-is-in-limited-functionality-mode/47041", kind: "公式" },
       { title: "Security Incident Keeps Ansible Galaxy Offline, Delays Releases(TMCnet)", url: "https://insight.tmcnet.com/insight/security-incident-keeps-ansible-galaxy-offline-delays-releases-698822", kind: "報道" },
       { title: "Ansible Community Galaxy Outage: Response(Brandefense)", url: "https://brandefense.io/security-news/ansible-community-galaxy-outage/", kind: "報道" },
       { title: "Ansible Galaxy has been down since 26 December, and builds that use it fail with a 503(The Tech Bag)", url: "https://www.thetechbag.com/blog/ansible-galaxy-down-no-return-time", kind: "報道" },
@@ -1519,7 +1521,7 @@ const TOPICS = [
       { title: "Downloading collections(Ansible Documentation)", url: "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_downloading.html", kind: "公式" },
       { title: "Galaxy User Guide(Ansible Documentation)", url: "https://docs.ansible.com/ansible/6/galaxy/user_guide.html", kind: "公式" },
     ],
-    checked: "2026-12-31",
+    checked: "2027-01-01",
     terms: ["github-actions", "package-manager", "secrets", "git-github", "ai-api-key-safety"],
   },
   {
@@ -1653,6 +1655,64 @@ const TOPICS = [
     checked: "2027-01-01",
     terms: ["ai-evals", "ai-guardrails", "github-actions", "package-manager", "ai-reasoning-thinking-effort"],
     samples: ["js-view-transition"],
+  },
+  {
+    id: "fastapi-0-169-mcp-server",
+    title: "FastAPI 0.169 に MCP サーバーが組みこまれた — Python の関数を、そのまま AI の道具に",
+    category: "開発ツール",
+    difficulty: 2,
+    date: "2027-01-01",
+    happened: "2026-12-27",
+    summary:
+      "Python で Web の API を作る人気のフレームワーク FastAPI が、2026年12月27日の 0.169.0 で、MCP(AI のアプリが道具を見つけて使うための共通の約束ごと)のサーバーを組みこめるようになりました。app.mcp() の1行で /mcp に MCP サーバーができ、@mcp.tool を付けた関数を、Claude や ChatGPT のような AI が道具として呼べます。ただし公式の資料は、はじめの設定では、MCP サーバーにたどりつける人はだれでも道具を呼べること、FastAPI の依存関係(認証など)は MCP の道具には効かないことを、強く注意しています。",
+    lead:
+      "FastAPI(ファストエーピーアイ)は、Python で Web の API を作るためのフレームワークです。2026年12月27日に出た 0.169.0 のリリースノートには、「app.mcp() と FastMCP による MCP のサポートを追加」と書かれています。MCP(Model Context Protocol)は、AI のアプリが、サーバーの用意した「道具(ツール)」を見つけて使うための、共通の約束ごとです。今回の変更で、MCP サーバーを FastAPI のアプリそのものに組みこめるようになりました。公式のチュートリアルによると、「fastapi[standard,mcp]」として追加の部品(FastMCP)といっしょに入れ、app.mcp() を呼ぶと、アプリの /mcp に MCP サーバーができます。そのあとの版(0.170.x)は、自動の HEAD への対応や、不具合の修正などで、12月31日の 0.170.9 まで続けて出ています。",
+    sections: [
+      [
+        "なぜ起きたの?(原因・背景)",
+        "AI が、答えるだけでなく、道具を使って調べたり操作したりする使い方(エージェント)が広がっています。そのとき、AI のアプリと道具をつなぐ共通の形として、MCP が使われるようになりました。FastAPI の公式チュートリアルは、MCP を、AI のアプリが、サーバーの提供する道具を見つけて使えるようにする約束ごと、と説明しています。",
+        "チュートリアルの例はネットのお店です。在庫を調べる Python の関数を道具にしておくと、AI のアシスタントが「プランバスの在庫はある?」という質問に答えるために、その道具を呼べます。すでに FastAPI で API を作っている人にとっては、同じアプリの中に、AI 向けの入口を足せるようになった、ということです。",
+      ],
+      [
+        "何ができるようになる?(影響)",
+        "公式チュートリアルの最小の例では、app = FastAPI() のあとに mcp = app.mcp() と書き、在庫を返す関数に @mcp.tool を付けるだけです。FastMCP は、関数の docstring(関数の説明の文)と型注釈(引数や返り値の型を書いたもの)を使って、その道具が何をするのか、どんな引数を取るのかを、AI のアプリに伝えます。",
+        "依存関係を使わないかんたんな関数なら、@mcp.tool と @app.get() を両方付けて、同じ関数を、ふつうの Web の API(/items/{item}/stock)としても、MCP の道具としても使えます。app.mcp(\"/assistant\") のように書けば、MCP サーバーの場所も変えられます。MCP サーバーは、ほかの部分と同じように、ふつうの FastAPI のアプリとしてデプロイでき、公開のドメインに置くときは、FASTAPI_PUBLIC_URL に公開の URL を設定します。",
+        "報道(Let's Data Science)も、MCP のサポートは追加の部品として入れるものであること、道具は Streamable HTTP という通信のしかたで使うこと、そして公式の資料の注意を、同じように伝えています。",
+      ],
+      [
+        "どんな技術が使われている?(しくみ)",
+        "MCP には、道具をつなぐ通信のしかた(トランスポート)がいくつかあり、FastAPI の MCP サーバーは Streamable HTTP を使います。MCP の仕様によると、Streamable HTTP では、サーバーは1つの入口(MCP エンドポイント。たとえば https://example.com/mcp)を用意し、AI のアプリ(クライアント)は、1つひとつのお願いを、JSON-RPC(JSON でお願いと返事をやりとりする形)の HTTP の POST で送ります。サーバーは、1つの JSON で返すか、SSE(サーバーから小さな知らせを続けて送るしくみ)で、途中の知らせと最後の返事を送ります。",
+        "道具を呼ぶときは、たとえば tools/call というお願いに、道具の名前と引数を入れて送ります。チュートリアルの例では、FastMCP のコマンドで、道具の一覧(get_stock(item: str) -> int)を見たり、item=plumbus を付けて呼んで、結果 5 を受け取ったりできます。",
+      ],
+      [
+        "しくみをもう少しくわしく — 「だれでも呼べる」と「認証が効かない」",
+        "今回の変更で、いちばん大事なのは、公式チュートリアルの警告です。チュートリアルは、はじめの設定では、MCP サーバーにたどりつける人はだれでも、その道具を呼べる、と書いています。さらに、FastAPI の依存関係(Depends。ログインしている人を調べる処理などを、共通の部品として差しこむしくみ)は、アプリ全体に付けたものもふくめて、MCP の道具には効きません。たとえば、GET /items/{item}/stock に、ログインを求める依存関係を付けても、同じ関数の get_stock の道具は、MCP のクライアントから呼べるままです。",
+        "また、FastAPI の Depends() だけで書いた引数は、FastMCP が、MCP のクライアントが値をわたせる引数として見せてしまうことがある、とも書いています。たとえば「いまのユーザー」を取る依存関係だと、本来はサーバーが決めるはずの値を、外から入れられる形になりかねません。守るには、app.mcp(auth=...) で、FastMCP の認証のしくみをわたします。同じ処理を両方で使いたいときは、FastMCP 側の Depends(MCPDepends として読みこむ)を、FastAPI の Depends() といっしょに Annotated の型に書きます。",
+        "MCP の仕様も、Streamable HTTP のサーバーは、すべての接続で Origin ヘッダー(どのサイトから来たお願いか)を確かめなければならない、自分の機械で動かすときは 0.0.0.0(すべての入口)ではなく 127.0.0.1(自分の機械だけ)で待つべき、すべての接続にきちんとした認証を入れるべき、と書いています。これがないと、DNS リバインディングという手口で、悪いサイトから、手元の MCP サーバーにお願いを送られるおそれがあるからです。",
+      ],
+      [
+        "私たち(作る人・使う人)にできること",
+        "FastAPI で MCP を使うなら、まず「この道具は、だれに呼ばれてもよいか」を1つずつ考えます。公開してよいのは、だれに呼ばれても困らない読み取りだけの道具にし、それ以外は app.mcp(auth=...) で認証を付けます。ふつうの API にだけ付けた認証で、MCP の道具も守れていると思いこまないことが大切です。",
+        "次に、道具の引数を見直します。サーバーが決めるべき値(ログインしている人など)が、AI から入れられる引数になっていないかを、FastMCP のコマンドで道具の一覧を出して確かめます。手元で試すときは、自分の機械の中だけで待ち受ける設定にし、公開するときは FASTAPI_PUBLIC_URL を正しく設定します。",
+        "AI の道具は、人の画面のボタンと同じように、押されたら本当に動くものです。ボタンを画面に置くときに「だれが押せるか」を考えるのと同じように、道具を AI に見せるときも、「だれが、どの AI から呼べるか」を考えてから出しましょう。",
+      ],
+    ],
+    points: [
+      "FastAPI 0.169.0(2026年12月27日)で、app.mcp() と FastMCP による MCP のサポートが入った",
+      "fastapi[standard,mcp] で入れ、app.mcp() で /mcp に MCP サーバーができる。@mcp.tool を付けた関数が、AI の道具になる",
+      "道具の説明は、関数の docstring と型注釈から作られる。通信は MCP の Streamable HTTP",
+      "公式の警告: はじめの設定では、たどりつける人はだれでも道具を呼べる",
+      "FastAPI の依存関係(認証など)は MCP の道具には効かない。守るには app.mcp(auth=...) を使う",
+      "MCP の仕様は、Origin ヘッダーの確認、手元では 127.0.0.1 で待つこと、認証を求めている",
+    ],
+    sources: [
+      { title: "Release Notes(FastAPI 公式ドキュメント)", url: "https://fastapi.tiangolo.com/ja/release-notes", kind: "公式" },
+      { title: "MCP - Model Context Protocol(FastAPI 公式チュートリアル)", url: "https://fastapi.tiangolo.com/tutorial/mcp/", kind: "公式" },
+      { title: "Streamable HTTP(Model Context Protocol の仕様)", url: "https://modelcontextprotocol.io/specification/latest/basic/transports/streamable-http", kind: "公式" },
+      { title: "FastAPI adds built-in MCP server support powered by FastMCP(Let's Data Science)", url: "https://letsdatascience.com/news/fastapi-adds-built-in-mcp-server-support-powered-by-fastmcp-876ae420", kind: "報道" },
+    ],
+    checked: "2027-01-01",
+    terms: ["ai-tool-use-agents", "ai-agent-design-patterns", "api", "authentication", "ai-streaming"],
   },
 ];
 

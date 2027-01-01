@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="640" height="520" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="320.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">SPF・DKIM・DMARC — 受信サーバーが確かめる順番(example.com の例)</text>
+<rect x="20" y="50" width="170" height="60" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="105.0" y="76.6" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">送信サーバー</text>
+<text x="105.0" y="90.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">(example.com のメール)</text>
+<rect x="450" y="50" width="170" height="60" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="535.0" y="76.6" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">受信サーバー</text>
+<text x="535.0" y="90.8" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">(相手のメールサービス)</text>
+<path d="M192 80 L448 80" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<text x="320.0" y="70.0" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">① メールを送る(SMTP)</text>
+<text x="320.0" y="98.0" font-size="9.5" text-anchor="middle" xml:space="preserve">MAIL FROM: bounce@example.com</text>
+<text x="320.0" y="112.0" font-size="9.5" text-anchor="middle" xml:space="preserve">From: info@example.com</text>
+<text x="528.0" y="135.0" font-size="9.5" font-weight="700" text-anchor="end" fill="#1f9e8e" xml:space="preserve">受信サーバーが、example.com の DNS の記録を調べる</text>
+<text x="528.0" y="147.0" font-size="9" text-anchor="end" fill="#1f9e8e" xml:space="preserve">(DNS サーバーとのやりとりは、図では省略)</text>
+<rect x="20" y="150" width="600" height="80" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="30.0" y="172.0" font-size="12" font-weight="700" text-anchor="start" fill="#8464e8" xml:space="preserve">② SPF(RFC 7208)</text>
+<text x="30.0" y="192.0" font-size="10.5" text-anchor="start" xml:space="preserve">MAIL FROM のドメイン example.com の TXT レコード  v=spf1 ip4:203.0.113.0/24 -all を見て、</text>
+<text x="30.0" y="210.0" font-size="10.5" text-anchor="start" xml:space="preserve">つないできた送信元の IP アドレスが、許可された一覧に入っているかを確かめる → pass / fail / softfail など</text>
+<rect x="20" y="245" width="600" height="80" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="30.0" y="267.0" font-size="12" font-weight="700" text-anchor="start" fill="#e85d9e" xml:space="preserve">③ DKIM(RFC 6376)</text>
+<text x="30.0" y="287.0" font-size="10.5" text-anchor="start" xml:space="preserve">メールの DKIM-Signature ヘッダーの d=example.com と s=sel1 から、sel1._domainkey.example.com の</text>
+<text x="30.0" y="305.0" font-size="10.5" text-anchor="start" xml:space="preserve">TXT レコードの公開鍵を取り、署名を検証する → 署名したあとに、署名した部分が変わっていないか</text>
+<rect x="20" y="340" width="600" height="100" rx="10" fill="#fff6d6" stroke="#e0a800" stroke-width="2"/>
+<text x="30.0" y="362.0" font-size="12" font-weight="700" text-anchor="start" fill="#b88a00" xml:space="preserve">④ DMARC(RFC 9989。RFC 7489 を置きかえ)</text>
+<text x="30.0" y="382.0" font-size="10.5" text-anchor="start" xml:space="preserve">From のドメイン(example.com)と、pass した SPF か DKIM のドメインが合っているか(アラインメント)を見る。</text>
+<text x="30.0" y="400.0" font-size="10.5" text-anchor="start" xml:space="preserve">どちらも合わなければ、_dmarc.example.com の TXT  v=DMARC1; p=quarantine; rua=mailto:… の方針に従う</text>
+<text x="30.0" y="418.0" font-size="10.5" text-anchor="start" xml:space="preserve">p=none(何もしない・様子を見る) / quarantine(あやしいものとして扱う) / reject(はっきり不正として扱う)</text>
+<path d="M535 112 L535 148" stroke="#1f9e8e" stroke-width="2" fill="none" marker-end="url(#gr)"/>
+<rect x="20" y="455" width="290" height="50" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="165.0" y="476.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">⑤ 受信サーバーは、方針を参考に</text>
+<text x="165.0" y="490.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">受信箱・迷惑メール・受け取らない を決める</text>
+<rect x="330" y="455" width="290" height="50" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="475.0" y="476.8" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">⑥ rua のあて先へ、集計レポートが届く</text>
+<text x="475.0" y="490.2" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">(RFC 9990)→ 送る側が設定をなおす</text>
+</g></svg>

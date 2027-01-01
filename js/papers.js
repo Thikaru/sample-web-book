@@ -68,7 +68,7 @@ const PAPERS = [
       ],
       [
         "どうやって「よいベクトル」かを測ったの?",
-        "著者たちは、意味の問題 8,869 問と、文法の問題 10,675 問のテストを作りました。たとえば「big と biggest の関係のように、small と同じ関係の言葉は?」という問題です。答えは、\\(\\text{vector}(\\text{biggest}) - \\text{vector}(\\text{big}) + \\text{vector}(\\text{small})\\) を計算し、それにいちばん近い(コサイン類似度が大きい)言葉をさがします。smallest が出れば正解です。",
+        "著者たちは、意味の問題 8,869 問と、文法の問題 10,675 問のテストを作りました。たとえば「big と biggest の関係のように、small と同じ関係の言葉は?」という問題です。答えは、\\[\\begin{aligned} &\\text{vector}(\\text{biggest}) - \\text{vector}(\\text{big}) \\\\ &\\quad + \\text{vector}(\\text{small}) \\end{aligned}\\]を計算し、それにいちばん近い(コサイン類似度が大きい)言葉をさがします。smallest が出れば正解です。",
         "問題の種類は、首都と国(Athens–Greece)、通貨(Angola–kwanza)、男女(brother–sister)、比較級(great–greater)、過去形(walking–walked)、複数形(mouse–mice)などです。ぴったり同じ言葉のときだけ正解にし、似た意味の言葉は不正解にする、きびしい採点です。",
       ],
       [

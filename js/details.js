@@ -1194,4 +1194,49 @@ controller.abort();</code></pre>
 <li><a href="https://web-platform-dx.github.io/web-features-explorer/features/relative-color" target="_blank" rel="noopener noreferrer">Relative colors(web-features explorer)</a></li>
 </ul>
 `,
+  "html-details-animation": `
+<h4>なぜ、これまで details は動かしにくかったの?</h4>
+<p><code>&lt;details&gt;</code> の中身は、閉じているときは見えない状態になり、開くと一瞬で現れます。高さを <code>0</code> から中身に合わせた高さ(<code>auto</code>)まで動かしたくても、CSS の <code>transition</code> は、<code>auto</code> のような「中身で決まる大きさ」へは動かせませんでした。そのため、JavaScript で中身の高さを測り、数字に直して動かす方法がよく使われていました。いまは、2つの新しい CSS で、これを CSS だけで書けます。</p>
+<h4>① ::details-content — 開け閉めする中身をつかまえる</h4>
+<p>MDN によると、<code>::details-content</code> は、<code>&lt;details&gt;</code> の中で、開け閉めする中身(<code>&lt;summary&gt;</code> 以外の部分)を表す疑似要素です。中身を自分で <code>div</code> に包まなくても、ここにスタイルを書けます。</p>
+<pre><code>details::details-content {
+  opacity: 0;
+  transition: opacity 600ms, content-visibility 600ms allow-discrete;
+}
+details[open]::details-content {
+  opacity: 1;
+}</code></pre>
+<p>これは MDN の例と同じ形です。閉じている中身は <code>content-visibility: hidden</code> で見えなくなっています。<code>content-visibility</code> は、とびとびに切りかわる値なので、ふつうは閉じた瞬間に消えます。<code>allow-discrete</code>(<code>transition-behavior: allow-discrete</code>)を付けると、切りかえがアニメーションの終わりまで待たされるので、フェードアウトが見えるようになります。</p>
+<h4>② interpolate-size — 高さ 0 から auto まで動かす</h4>
+<p>MDN によると、<code>interpolate-size: allow-keywords</code> は、<code>0</code> や <code>2.5rem</code> のような長さと、<code>auto</code>・<code>max-content</code>・<code>fit-content</code> などの中身で決まる大きさの間を、アニメーションできるようにする性質です。はじめの値は <code>numeric-only</code>(できない)です。親から子へ受けつがれるので、<code>:root</code> に1回書けばページ全体に効きます。MDN は、はじめから有効にできないのは、多くのサイトが「中身で決まる大きさは動かない」ことを前提に作られているからだ、と説明しています。なお、中身で決まる大きさどうし(<code>auto</code> から <code>max-content</code> など)は動かせず、片方は長さである必要があります。</p>
+<pre><code>:root { interpolate-size: allow-keywords; }
+
+.smooth::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.4s ease, content-visibility 0.4s allow-discrete;
+}
+.smooth[open]::details-content {
+  block-size: auto;
+}</code></pre>
+<p>Chrome の記事「More options for styling &lt;details&gt;」も、<code>interpolate-size</code> と <code>overflow: clip</code> を使って、<code>::details-content</code> の高さを動かす例をのせています。同じ記事によると、中身を <code>div</code> で包んで、その高さを動かす方法では、開くときしか動きません。</p>
+<h4>気をつけること</h4>
+<ul>
+<li><strong>対応していないブラウザ</strong>: <code>::details-content</code> を知らないブラウザは、そのルールを読みとばし、ふつうの details として開け閉めします。<code>interpolate-size</code> を知らないブラウザでは、高さは一気に変わり、透明度だけが動きます。どちらでも使えなくなることはありません。</li>
+<li><strong>ページ内検索</strong>: Chrome の記事によると、閉じた details の中の文字をページ内検索やリンクで探すと、details は自動で開きます。これは今回の書き方でも変わりません。</li>
+<li><strong>三角の印(マーカー)</strong>: 同じ記事によると、三角の印のスタイルは、ブラウザによってやり方がちがい、まだそろっていません。見本では、<code>list-style: none</code> と <code>::-webkit-details-marker</code> で印を消し、<code>summary::after</code> で自分の「+」を出しています。</li>
+<li><strong>動きが苦手な人</strong>: <code>prefers-reduced-motion: reduce</code> のときは、<code>transition: none</code> にします。</li>
+</ul>
+<h4>対応しているブラウザ</h4>
+<p>MDN と web-features(Web の機能の対応状況をまとめた一覧)によると、<code>::details-content</code> は Chrome・Edge 131(2024年11月)、Safari 18.4(2025年3月)、Firefox 143(2025年9月)で使え、2025年9月16日から Baseline の「Newly available」です。<code>interpolate-size</code> は Chrome・Edge 129(2024年9月)からで、2026年12月時点の web-features では、Firefox と Safari は対応しておらず、「Limited availability」です(Mozilla は賛成、WebKit は対応の立場と書かれています)。</p>
+
+<h4>参考にした資料</h4>
+<ul>
+<li><a href="https://developer.mozilla.org/docs/Web/CSS/::details-content" target="_blank" rel="noopener noreferrer">::details-content(MDN)</a></li>
+<li><a href="https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interpolate-size" target="_blank" rel="noopener noreferrer">interpolate-size(MDN)</a></li>
+<li><a href="https://developer.chrome.com/blog/styling-details" target="_blank" rel="noopener noreferrer">More options for styling &lt;details&gt;(Chrome for Developers)</a></li>
+<li><a href="https://web-platform-dx.github.io/web-features-explorer/features/details-content" target="_blank" rel="noopener noreferrer">::details-content(web-features explorer)</a></li>
+<li><a href="https://web-platform-dx.github.io/web-features-explorer/features/interpolate-size" target="_blank" rel="noopener noreferrer">interpolate-size(web-features explorer)</a></li>
+</ul>
+`,
 };

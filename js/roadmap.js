@@ -62,7 +62,7 @@ const ROADMAP_STAGES = [
     goals: ["app", "dev"],
     check: "道具を使う AI エージェントを作るときに、権限・人の承認・入力と出力のチェックをどこに置くかを決められる",
     summary: "AI に道具を持たせて、自分で調べたり操作したりさせる段階です。できることが増えるぶん、守り方が大事になります。",
-    items: [["term", "ai-tool-use-agents"], ["term", "ai-guardrails"], ["term", "ai-prompt-injection-defense"]],
+    items: [["term", "ai-tool-use-agents"], ["term", "ai-guardrails"], ["term", "ai-prompt-injection-defense"], ["term", "ai-agent-design-patterns"], ["term", "ai-context-engineering"], ["term", "ai-compaction"]],
   },
   {
     id: "eval",
@@ -78,7 +78,7 @@ const ROADMAP_STAGES = [
     goals: ["dev"],
     check: "AI に任せる仕事と自分で確かめる仕事を分け、変更を git で見なおしながら、AI と一緒に開発を進められる",
     summary: "AI のコーディングアシスタントやエージェントを、ふだんの開発で上手に使う段階です。AI が変えた所を、自分で確かめる力も大事です。",
-    items: [["term", "ai-prompt-basics"], ["term", "ai-tool-use-agents"], ["term", "git-status-diff"], ["term", "github-actions"], ["topic", "claude-opus-5-6-sonnet-5-6"], ["topic", "openai-skydive-computer-use"]],
+    items: [["term", "ai-prompt-basics"], ["term", "ai-tool-use-agents"], ["term", "git-status-diff"], ["term", "github-actions"], ["topic", "claude-opus-5-6-sonnet-5-6"], ["topic", "openai-skydive-computer-use"], ["term", "ai-coding-assistant-tips"]],
   },
   {
     id: "frontier",

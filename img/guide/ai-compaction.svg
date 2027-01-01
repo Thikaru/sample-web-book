@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 500" width="620" height="500"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="620" height="500" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="310.0" y="26.0" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">コンパクション — 長い会話の前の部分を要約に置きかえる</text>
+<text x="20.0" y="60.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">前: 会話がのびて、入力トークンが上限に近づく</text>
+<rect x="20" y="70" width="70" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="55.0" y="93.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">システム</text>
+<rect x="96" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="124.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり1</text>
+<rect x="158" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="186.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり2</text>
+<rect x="220" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="248.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり3</text>
+<rect x="282" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="310.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり4</text>
+<rect x="344" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="372.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり5</text>
+<rect x="406" y="70" width="56" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="434.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">やりとり6</text>
+<rect x="468" y="70" width="62" height="40" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="499.0" y="93.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">新しい質問</text>
+<line x1="540" y1="62" x2="540" y2="118" stroke="#e85d9e" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="545.0" y="80.0" font-size="10" font-weight="700" text-anchor="start" fill="#e85d9e" xml:space="preserve">しきい値</text>
+<text x="545.0" y="95.0" font-size="9.5" text-anchor="start" fill="#e85d9e" xml:space="preserve">(例: 15万</text>
+<text x="545.0" y="108.0" font-size="9.5" text-anchor="start" fill="#e85d9e" xml:space="preserve">トークン)</text>
+<path d="M300 118 L300 150" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
+<text x="310.0" y="140.0" font-size="10.5" font-weight="700" text-anchor="start" fill="#8464e8" xml:space="preserve">モデルが、前の部分の要約を書く</text>
+<text x="20.0" y="172.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">後: 要約(compaction ブロック)+ 最近のやりとりで続ける</text>
+<rect x="20" y="182" width="70" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="55.0" y="205.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">システム</text>
+<rect x="96" y="182" width="240" height="40" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
+<text x="216.0" y="198.9" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">compaction ブロック(要約)</text>
+<text x="216.0" y="211.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">決めたこと・未解決の問題・大事な細部</text>
+<rect x="342" y="182" width="120" height="40" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
+<text x="402.0" y="205.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">新しい質問と答え</text>
+<text x="20.0" y="250.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">Claude API のしきい値コンパクションの場合(2026年12月時点の資料):</text>
+<text x="30.0" y="270.0" font-size="10" text-anchor="start" xml:space="preserve">・context_management の edits に type: "compact_20260112" を入れる。trigger の初期値は 15万、最小は 5万入力トークン</text>
+<text x="30.0" y="288.0" font-size="10" text-anchor="start" xml:space="preserve">・返事の content のはじめに compaction ブロックが入る。次のリクエストに返事をそのまま入れると、その前は落とされる</text>
+<text x="30.0" y="306.0" font-size="10" text-anchor="start" xml:space="preserve">・要約のための処理もトークンを使う。料金は usage.iterations の全部を足して数える</text>
+<text x="20.0" y="340.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">ほかの方法(Anthropic の記事)</text>
+<rect x="20" y="352" width="185" height="80" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="112.5" y="382.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">ツールの結果の消去</text>
+<text x="112.5" y="395.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">古いツールの結果だけを消す</text>
+<text x="112.5" y="409.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">(いちばん軽い方法)</text>
+<rect x="218" y="352" width="185" height="80" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="310.5" y="382.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">メモを外に書く</text>
+<text x="310.5" y="395.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">NOTES.md・やることリスト</text>
+<text x="310.5" y="409.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">をあとで読み直す</text>
+<rect x="416" y="352" width="185" height="80" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
+<text x="508.5" y="382.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">サブエージェント</text>
+<text x="508.5" y="395.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">別のきれいなコンテキストで調べ、</text>
+<text x="508.5" y="409.0" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">短いまとめだけ返す</text>
+<text x="310.0" y="458.0" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">要約すると、細かいことは消える。はじめは「落とさない」ことを優先して、要約の指示を調整する</text>
+<text x="310.0" y="480.0" font-size="9.5" text-anchor="middle" xml:space="preserve">(Claude API の「Compaction」の資料と、Anthropic の記事にもとづく)</text>
+</g></svg>
