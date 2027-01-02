@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 436" width="620" height="436"><defs><marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a90ad"/></marker><marker id="pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8464e8"/></marker><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d9e"/></marker><marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e8e"/></marker><marker id="ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker></defs><rect width="620" height="436" fill="#fff"/>
+<g font-family="'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" fill="#4a3f5e">
+<text x="310" y="26" font-size="15" font-weight="700" text-anchor="middle" xml:space="preserve">蒸留 — 教師の「確率の分布」を手本に、小さな生徒を学習させる</text>
+<rect x="20" y="70" width="150" height="116" rx="8" fill="#ece6fd" stroke="#8464e8" stroke-width="1.5"/>
+<text x="95" y="94" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">教師モデル</text>
+<text x="95" y="112" font-size="9.5" text-anchor="middle" xml:space="preserve">大きい・かしこい</text>
+<text x="95" y="126" font-size="9.5" text-anchor="middle" xml:space="preserve">おそい・高い</text>
+<text x="95" y="152" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">点数(ロジット)</text>
+<text x="95" y="170" font-size="9" text-anchor="middle" xml:space="preserve">車 6・トラック 2・ニンジン −2</text>
+<rect x="494" y="70" width="110" height="116" rx="8" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="1.5"/>
+<text x="549" y="94" font-size="12" font-weight="700" text-anchor="middle" xml:space="preserve">生徒モデル</text>
+<text x="549" y="112" font-size="9.5" text-anchor="middle" xml:space="preserve">小さい</text>
+<text x="549" y="126" font-size="9.5" text-anchor="middle" xml:space="preserve">速い・安い</text>
+<text x="549" y="152" font-size="9" text-anchor="middle" fill="#7a6f8e" xml:space="preserve">同じ入力で</text>
+<text x="549" y="166" font-size="9" text-anchor="middle" fill="#7a6f8e" xml:space="preserve">学習する</text>
+<text x="256" y="62" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">T = 1(ふつう)</text>
+<text x="256" y="78" font-size="9" text-anchor="middle" fill="#7a6f8e" xml:space="preserve">ほぼ「車」だけ</text>
+<line x1="190" y1="250" x2="322" y2="250" stroke="#4a3f5e" stroke-width="1.5"/>
+<rect x="194" y="112.6" width="34" height="137.4" fill="#f4f2f8" stroke="#9a90ad" stroke-width="1.2"/>
+<text x="211" y="108.6" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.9817</text>
+<text x="211" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">車</text>
+<rect x="237" y="247.5" width="34" height="2.5" fill="#f4f2f8" stroke="#9a90ad" stroke-width="1.2"/>
+<text x="254" y="243.5" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.0180</text>
+<text x="254" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">トラック</text>
+<rect x="280" y="249.2" width="34" height="0.8" fill="#f4f2f8" stroke="#9a90ad" stroke-width="1.2"/>
+<text x="297" y="245.2" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.0003</text>
+<text x="297" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">ニンジン</text>
+<text x="410" y="62" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">T = 4(なだらか)</text>
+<text x="410" y="78" font-size="9" text-anchor="middle" fill="#e85d9e" xml:space="preserve">「トラックが近い」が見える</text>
+<line x1="344" y1="250" x2="476" y2="250" stroke="#4a3f5e" stroke-width="1.5"/>
+<rect x="348" y="156.9" width="34" height="93.1" fill="#fde8f2" stroke="#e85d9e" stroke-width="1.2"/>
+<text x="365" y="152.9" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.6652</text>
+<text x="365" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">車</text>
+<rect x="391" y="215.7" width="34" height="34.3" fill="#fde8f2" stroke="#e85d9e" stroke-width="1.2"/>
+<text x="408" y="211.7" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.2447</text>
+<text x="408" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">トラック</text>
+<rect x="434" y="237.4" width="34" height="12.6" fill="#fde8f2" stroke="#e85d9e" stroke-width="1.2"/>
+<text x="451" y="233.4" font-size="8.6" font-weight="700" text-anchor="middle" xml:space="preserve">0.0900</text>
+<text x="451" y="263" font-size="8.8" text-anchor="middle" xml:space="preserve">ニンジン</text>
+<text x="410" y="284" font-size="9.5" font-weight="700" text-anchor="middle" fill="#e85d9e" xml:space="preserve">↑ ソフトターゲット</text>
+<line x1="170" y1="128" x2="186" y2="128" stroke="#8464e8" stroke-width="1.5" marker-end="url(#pu)"/>
+<line x1="480" y1="200" x2="492" y2="160" stroke="#e85d9e" stroke-width="1.5" marker-end="url(#pk)"/>
+<text x="549" y="206" font-size="9.5" font-weight="700" text-anchor="middle" fill="#e85d9e" xml:space="preserve">ソフトターゲットに</text>
+<text x="549" y="220" font-size="9.5" font-weight="700" text-anchor="middle" fill="#e85d9e" xml:space="preserve">合わせて学習</text>
+<text x="95" y="206" font-size="9.5" text-anchor="middle" xml:space="preserve">温度 T で割って</text>
+<text x="95" y="220" font-size="9.5" text-anchor="middle" xml:space="preserve">softmax にする</text>
+<rect x="20" y="306" width="580" height="60" rx="8" fill="#fbfaff" stroke="#c9bff0" stroke-width="1.5"/>
+<text x="310" y="326" font-size="10.5" font-weight="700" text-anchor="middle" xml:space="preserve">温度つき softmax:  q_i = exp(z_i / T) ÷ Σ_j exp(z_j / T)</text>
+<text x="310" y="346" font-size="9.5" text-anchor="middle" xml:space="preserve">生徒の損失 = 重み付き平均 [ 同じ T でソフトターゲットとの交差エントロピー(T² をかける)</text>
+<text x="310" y="360" font-size="9.5" text-anchor="middle" xml:space="preserve">+ T = 1 で正解ラベルとの交差エントロピー(重みは小さめ) ]</text>
+<rect x="20" y="376" width="580" height="48" rx="8" fill="#fffaf0" stroke="#e0a800" stroke-width="1.5"/>
+<text x="310" y="396" font-size="9.5" text-anchor="middle" xml:space="preserve">MNIST(Hinton たち): 教師 67 個・ふつうに学習した小さなモデル 146 個・蒸留 74 個のまちがい</text>
+<text x="310" y="414" font-size="9.5" text-anchor="middle" xml:space="preserve">DistilBERT(arXiv v4): BERT より 40% 小さく(6600万パラメータ)、60% 速く、力の 97% を残した</text>
+</g></svg>

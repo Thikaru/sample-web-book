@@ -1506,7 +1506,7 @@ const TOPICS = [
       "12月28日、Ansible のコミュニティが、セキュリティのインシデントの調査のために止めていると説明。認証情報の作り直しと、すべてのセッションの無効化も行った",
       "攻撃が12月7日に始まった、ゼロデイが使われた、というのはセキュリティ会社 Lava の説明で、Ansible は認めていない",
       "Ansible は、すべての部品をディスクの写しとチェックサムでくらべ、書きかえの証拠は見つからなかったとしている。すべてのトークンが無効になったので、作り直しが必要",
-      "毎回 Galaxy から部品を取ってくる CI/CD は 503 で失敗する。手元に入っている部品は使える",
+      "止まっていた間、毎回 Galaxy から部品を取ってくる CI/CD は 503 で失敗した(12月30日からダウンロードは再開)。手元に入っている部品は使える",
       "ansible-galaxy collection download で、部品の写しを手元にとっておける。置き場にたよりきらないことが大事",
     ],
     sources: [
@@ -1521,7 +1521,7 @@ const TOPICS = [
       { title: "Downloading collections(Ansible Documentation)", url: "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_downloading.html", kind: "公式" },
       { title: "Galaxy User Guide(Ansible Documentation)", url: "https://docs.ansible.com/ansible/6/galaxy/user_guide.html", kind: "公式" },
     ],
-    checked: "2027-01-01",
+    checked: "2027-01-02",
     terms: ["github-actions", "package-manager", "secrets", "git-github", "ai-api-key-safety"],
   },
   {
@@ -1617,7 +1617,7 @@ const TOPICS = [
       ],
       [
         "流れ5: 「部品の置き場」とビルドのしくみがねらわれた",
-        "2026年の終わりのセキュリティの話で多かったのは、アプリそのものより、それを作るしくみがねらわれた話です。Redis の会社は、テスト結果を管理するサービスから認証情報を読まれ、GitHub Actions に悪いワークフローを足されて、さらに多くの認証情報を集められた、と公表しました。Ansible の部品を配る公式の置き場 Ansible Galaxy は、セキュリティの問題の調査のために 12月26日から止まり、置き場から部品を取ってくる自動のビルドがつぎつぎに失敗しました(2026年12月31日に確かめた時点でも、止まったままでした)。",
+        "2026年の終わりのセキュリティの話で多かったのは、アプリそのものより、それを作るしくみがねらわれた話です。Redis の会社は、テスト結果を管理するサービスから認証情報を読まれ、GitHub Actions に悪いワークフローを足されて、さらに多くの認証情報を集められた、と公表しました。Ansible の部品を配る公式の置き場 Ansible Galaxy は、セキュリティの問題の調査のために 12月26日から止まり、置き場から部品を取ってくる自動のビルドがつぎつぎに失敗しました。Ansible の公式フォーラムの知らせによると、12月30日からは、ダウンロードだけができる「機能を制限したモード」で再開し、アップロードは止めたままです(2027年1月2日に確かめた時点)。",
         "ほかにも、直す前から悪用されていたゼロデイ脆弱性(Outlook、F5 の BIG-IP APM)や、Node.js 26 の JSON.parse() の重大な脆弱性、開発サーバーの Vite の脆弱性の悪用などがありました。どれも、くわしい中身は各記事に、しくみと守り方まで書いています。",
       ],
       [
@@ -1651,8 +1651,9 @@ const TOPICS = [
       { title: "このサイトの記事: Node.js 27 のアルファ版と年1回の新しい版", url: "topic.html?id=nodejs-27-alpha-yearly-release", kind: "解説" },
       { title: "このサイトの記事: Redis の開発のしくみへの不正アクセス", url: "topic.html?id=redis-dev-systems-breach-2026-12", kind: "解説" },
       { title: "このサイトの記事: Ansible Galaxy の停止", url: "topic.html?id=ansible-galaxy-offline-security-incident-2026-12", kind: "解説" },
+      { title: "Galaxy.ansible.com is in limited functionality mode(Ansible 公式フォーラム)", url: "https://forum.ansible.com/t/galaxy-ansible-com-is-in-limited-functionality-mode/47041", kind: "公式" },
     ],
-    checked: "2027-01-01",
+    checked: "2027-01-02",
     terms: ["ai-evals", "ai-guardrails", "github-actions", "package-manager", "ai-reasoning-thinking-effort"],
     samples: ["js-view-transition"],
   },
@@ -1713,6 +1714,74 @@ const TOPICS = [
     ],
     checked: "2027-01-01",
     terms: ["ai-tool-use-agents", "ai-agent-design-patterns", "api", "authentication", "ai-streaming"],
+  },
+  {
+    id: "state-of-js-2026-results",
+    title: "State of JavaScript 2026 の結果 — AI が書くコードは「半分以上」があたりまえに、Vite が webpack をぬく",
+    category: "Web言語",
+    difficulty: 1,
+    date: "2027-01-02",
+    happened: "2026-12",
+    summary:
+      "JavaScript を使う開発者への毎年のアンケート「State of JavaScript」の、10回目になる 2026年の結果が、2026年12月に公開されました。自分のコードのうち AI が書いた割合の中央値は、1年前の 25% から 75% に上がりました。ビルドの道具では、10年ほど1位だった webpack を Vite がぬいて、いちばん使われる道具になりました。作った人は、AI が道具を選ぶ時代に合わせて、来年の調査の形を変えるかもしれない、と書いています。",
+    lead:
+      "State of JavaScript(ステート・オブ・ジャバスクリプト)は、Sacha Greif さんと Devographics が毎年行っている、JavaScript を使う開発者へのアンケートです。Web Standards によると、2026年の調査は 2026年11月5日〜12月5日に行われ、2,627人が答えました。結果のサイト(2026.stateofjs.com)は 2026年12月に公開され、JavaScript Weekly が12月15日の号で、Web Standards が12月23日に、その中身を伝えています。今年は、調査が始まってちょうど10回目です。いちばん大きく変わったのは、AI でコードを書く割合と、ビルドの道具の順位でした。",
+    sections: [
+      [
+        "なぜ話題になったの?(背景)",
+        "State of JavaScript は、どのフレームワーク(開発の骨組み)や道具が使われているか、使った人が満足しているかを、10年にわたって同じような質問で聞いてきました。毎年同じ形で聞くので、「去年とくらべてどう変わったか」がわかるのが強みです。",
+        "2026年は、AI の道具でコードを書く人が一気にふえた年でした。結果のサイトには、AI の使い方だけをまとめたページがあり、コードのうちどれだけを AI が書いたか、AI が気持ちにどう影響したか、まで聞いています。ビルドの道具でも、長く1位だった webpack が、はじめて1位からおりました。",
+      ],
+      [
+        "何がわかったの?(結果)",
+        "AI: 自分のコードのうち、AI が書いた割合をたずねた質問(2,325人が回答)では、中央値(答えを小さい順にならべたときの、まん中の値)が 75% でした。結果のサイトによると、1年前は 25% でした。コードを書くのに使った AI の道具(2,306人が回答。いくつでも選べる)は、Claude Code が 1,371人でいちばん多く、次が Claude(975人)、ChatGPT(835人)、GitHub Copilot(746人)でした。一方、AI が自分の気持ちにあたえた影響は、中央値で「少しマイナス」でした。自由に書く欄では、自分で書く力がおとろえること、書く楽しさが減ることへの心配と、仕事が速くなるという声の、両方が多く出ています。",
+        "ビルドの道具: 結果のサイトは、webpack が「王冠を Vite にゆずった」と書いています。いちばん使われているビルドの道具が、webpack から Vite になりました。満足度の1位は Rolldown(Rust で書かれた、速いバンドラー)です。困っていることでは、「設定」がいちばん多くあげられました。",
+        "フレームワーク: React は、使ったことがある人が 86.1% で、いまもいちばん使われています。ただ、満足度は 70% で、Solid(91%)、Svelte(87%)、Vue.js(83%)より低くなっています。Angular は 39% でした。",
+        "JavaScript の新しい機能: これからの提案で楽しみなもの(2,465人が回答)の1位は、日付と時刻の新しい道具 Temporal(1,569人)、2位は Signals(1,041人。値が変わったら、それを使っている所を自動で更新するしくみ)でした。「JavaScript / TypeScript に足りないもの」では、標準ライブラリ(はじめから入っている便利な道具のまとまり。1,196人)と、静的型付け(1,181人)が上位です。",
+      ],
+      [
+        "どんな技術の話?(しくみ)— バンドラーと Vite",
+        "JavaScript のプログラムは、たくさんのファイル(モジュール)に分けて書き、import でおたがいを読みこみます。そのまま公開すると、ブラウザがファイルを1つずつ取りに行くので、時間がかかります。そこで、公開の前に、たくさんのファイルを、少ない数のファイルにまとめる道具を使います。これがバンドラー(バンドル=たばねる道具)で、webpack は、その代表として長く使われてきました。",
+        "ただ、これまでのバンドラーは、開発中も、ブラウザに見せる前に、アプリ全体をまとめていました。Vite の公式ガイドによると、アプリが大きくなるほど、開発サーバーの起動や、書きかえを画面に反映するのに時間がかかるようになっていました。",
+      ],
+      [
+        "しくみをもう少しくわしく — Vite は「まとめる所」と「まとめない所」を分ける",
+        "Vite の公式ガイドは、Vite が開発中のコードを2つに分けると説明しています。1つは、ほとんど変わらないライブラリ(依存関係)で、これは最初に一度だけ、速い道具でまとめておきます。もう1つは、自分で書いて何度も変えるコードで、これはまとめずに、ES モジュール(ブラウザがそのまま理解できる import のしくみ)として、ブラウザが求めたファイルだけを、その場で変換してわたします。",
+        "こうすると、アプリがどれだけ大きくても、開発サーバーはすぐに起動します。ファイルを1つ直したときも、HMR(ページを読みこみ直さずに、変わった部品だけを入れかえるしくみ)で、そのファイルの分だけを入れかえます。",
+        "一方、公開するときは、いまもまとめます。公式ガイドによると、まとめないまま公開すると、import が何段も重なって、ネットの往復がふえ、おそくなるからです。Vite は、はじめは開発中に esbuild、公開用に Rollup という別々の道具を使っていて、結果が食いちがうことがありました。それを1つにするために作られたのが、Rust で書かれた Rolldown です。今回の調査で Rolldown の満足度が1位だったのは、この流れの中にあります。",
+        "もう1つの大事な読み方として、このアンケートは、自分から参加した人の答えです。世界のすべての開発者を、くじのように選んで聞いたものではありません。「75%」は、「答えた人たちの、まん中の人」の値で、「世界のコードの75%を AI が書いている」という意味ではないことに気をつけましょう。",
+      ],
+      [
+        "私たち(作る人・学ぶ人)にできること",
+        "これから Web 開発を学ぶなら、ビルドの道具は、まず Vite から始めるのが、いまの流れに合っています。ただし、仕事で出会うプロジェクトには、webpack で作られたものもまだ多くあります。「バンドラーは、たくさんのファイルを公開用にまとめる道具」という考え方をおさえておけば、どちらにも入りやすくなります。",
+        "AI がコードの多くを書くようになっても、書かれたコードが正しいかを読んで確かめるのは人の仕事です。アンケートでも、自分で書く力がおとろえることを心配する声が多く出ていました。AI に書いてもらったコードは、このサイトのエディタのような所で、自分で動かして、1行ずつ意味を確かめる習慣をつけましょう。",
+        "Temporal のように、みんなが楽しみにしている機能は、もうブラウザに入りはじめています(このサイトの「Safari 27.3 が Temporal に対応」の記事)。「楽しみな機能」の順位は、次に何を学ぶとよいかの、よい手がかりになります。",
+        "作った Sacha Greif さんは、まとめのページで、AI がライブラリを選ぶようになると「どのライブラリを使っているか」を聞く意味が小さくなる、と書き、2027年の調査がどんな形になるのか、そもそも行われるのかもわからない、としています。10年続いた「定点観測」の形が、AI によって変わろうとしています。",
+      ],
+    ],
+    points: [
+      "State of JavaScript 2026 は10回目。2026年11月5日〜12月5日に行われ、2,627人が答えた(Web Standards による)。結果は 2026年12月に公開",
+      "コードのうち AI が書いた割合の中央値は、1年前の 25% から 75% に。使われた AI の道具は Claude Code がいちばん多い",
+      "いちばん使われるビルドの道具が webpack から Vite に。満足度の1位は Rust で書かれた Rolldown",
+      "Vite は、ライブラリは一度だけまとめ、自分のコードはまとめずに ES モジュールでわたすので、開発サーバーがすぐ起動する。公開するときはまとめる",
+      "React はいちばん使われているが、満足度は 70% で、Solid・Svelte・Vue.js より低い",
+      "楽しみな新機能の1位は Temporal、2位は Signals",
+      "自分から参加した人のアンケートなので、数字は「答えた人たち」の傾向として読む",
+    ],
+    sources: [
+      { title: "State of JavaScript 2026: AI(公式の結果)", url: "https://2026.stateofjs.com/en-US/ai-usage/", kind: "公式" },
+      { title: "State of JavaScript 2026: Build Tools(公式の結果)", url: "https://2026.stateofjs.com/en-US/libraries/build-tools/", kind: "公式" },
+      { title: "State of JavaScript 2026: Libraries(公式の結果)", url: "https://2026.stateofjs.com/en-US/libraries/", kind: "公式" },
+      { title: "State of JavaScript 2026: Features(公式の結果)", url: "https://2026.stateofjs.com/en-US/features/", kind: "公式" },
+      { title: "State of JavaScript 2026: Conclusion(公式の結果)", url: "https://2026.stateofjs.com/en-US/conclusion/", kind: "公式" },
+      { title: "Why Vite(Vite 公式ガイド)", url: "https://vite.dev/guide/why", kind: "公式" },
+      { title: "Issue #815: Vite finally beats webpack in the State of JS(JavaScript Weekly)", url: "https://javascriptweekly.com/issues/815", kind: "報道" },
+      { title: "State of JavaScript 2026 survey results(Web Standards)", url: "https://web-standards.dev/news/2026/12/state-of-js-2026-survey-results/", kind: "報道" },
+      { title: "State of JavaScript 2026(Web Standards。調査の開始の知らせ)", url: "https://web-standards.dev/news/2026/11/state-of-javascript-2026/", kind: "報道" },
+    ],
+    checked: "2027-01-02",
+    terms: ["framework-library", "package-manager", "ai-coding-assistant-tips", "math-mean-variance-std", "deploy"],
+    samples: ["js-date-basics"],
   },
 ];
 

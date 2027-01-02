@@ -3395,6 +3395,309 @@ H([0.5, 0.5]) + KL([0.5, 0.5], [0.9, 0.1])   // 1.7369…
 // loss = nn.KLDivLoss(reduction="batchmean")(F.log_softmax(logits, dim=1), target_probs)`,
     related: ["math-entropy-information", "math-loss-cross-entropy", "math-conditional-probability-bayes", "math-expected-value", "math-probability-softmax", "math-exp-log", "ai-training-vs-inference"],
   },
+  {
+    id: "lint-formatter",
+    difficulty: 1,
+    term: "Lint とフォーマッター(ESLint と Prettier — まちがい探しと、見た目の整え役)",
+    reading: "lint / リント / リンター / linter / ESLint / イーエスリント / フォーマッター / formatter / Prettier / プリティア / 静的解析 / コードの品質 / コードスタイル / ルール / rule / --fix / 自動修正 / eslint.config.js / flat config / defineConfig / prettier --write / prettier --check / eslint-config-prettier / no-unused-vars / 抽象構文木 / AST / Espree / CI / プルリクエスト",
+    category: "CI/CD・自動化",
+    level: "基礎",
+    date: "2027-01-02",
+    summary: "Lint(リンター)は、コードを動かさずに読んで、「使っていない変数」のような、バグになりそうな所を見つける道具。フォーマッターは、字下げ・改行・クォートなどの見た目を、決まった形に自動で整える道具。JavaScript では ESLint と Prettier がよく使われ、Prettier の資料は「見た目は Prettier、バグ探しはリンター」と役目を分けることをすすめている。",
+    description:
+      "チームでコードを書くと、人によって字下げの幅や、クォートの種類(' か \")がばらばらになりがちです。また、打ちまちがえた変数の名前や、使っていない変数のように、動かしてみるまで気づきにくいまちがいもあります。こうしたことを、人の目ではなく道具で見つけたり直したりするのが、Lint とフォーマッターです。ESLint の資料「Core Concepts」によると、ESLint は設定を変えられる JavaScript のリンターで、動かしたときに起きそうなバグ、よいとされる書き方から外れた所、書き方のくせなどを見つけて、直すのを助けます。中心になるのはルール(rule)で、1つのルールが「コードがこう書かれているか」を調べ、外れていたらどうするかを決めます。ESLint にははじめから何百ものルールがあり、設定ファイル(eslint.config.js など)で、どのルールを \"error\"・\"warn\"・\"off\" にするかを書きます。一部のルールは、コードの動きを変えずに自動で直せる「修正(fix)」を持っていて、--fix を付けて動かすと直ります。動きが変わるかもしれない直し方は「提案(suggestion)」として、エディタの中でだけ出ます。ESLint は、コードをまず抽象構文木(AST。コードの組み立てを木の形に表したもの)に直してから調べます(はじめの設定のパーサーは Espree)。一方、Prettier の資料「Prettier vs. Linters」によると、Prettier はルールを1つずつ入れたり切ったりする道具ではなく、プログラム全体を、いちから決まった形で印刷し直します。リンターのルールには、見た目のルール(1行の長さ、字下げ、スペースの入れ方など)と、コードの品質のルール(no-unused-vars など、バグを見つけるもの)の2種類があり、Prettier は見た目のルールの仕事を全部引き受けますが、品質のルールには何もしません。そのため資料は、「見た目は Prettier、品質はリンター」と分けるようにすすめています。2つをいっしょに使うときは、eslint-config-prettier で、ぶつかる ESLint の見た目のルールを切ります。Prettier の資料「Rationale」によると、Prettier のいちばん大事な決まりは、整える前とまったく同じ動きをする、正しいコードを出すことです。",
+    points: [
+      "Lint(リンター)= コードを動かさずに読み、バグになりそうな所や、決まりから外れた所を見つける(例: ESLint)",
+      "フォーマッター = 字下げ・改行・クォートなどの見た目を、決まった形に整える(例: Prettier)",
+      "ESLint はルールの組み合わせ。設定ファイル(eslint.config.js)で \"error\"・\"warn\"・\"off\" を決める",
+      "--fix で、動きを変えない直し方だけを自動で直せる。動きが変わりうるものは「提案」としてエディタに出る",
+      "Prettier はプログラム全体を印刷し直す。整える前と同じ動きのコードを出すことが、いちばんの決まり",
+      "役目を分ける: 見た目は Prettier、品質はリンター。ぶつかる見た目のルールは eslint-config-prettier で切る",
+    ],
+    example: `// eslint.config.js(ESLint の設定ファイル。資料の形をもとにした例)
+import { defineConfig } from "eslint/config";
+
+export default defineConfig([
+  {
+    rules: {
+      "no-unused-vars": "error",   // 使っていない変数は、まちがいとして知らせる
+      "prefer-const": "warn",      // 書きかえない変数は const に(注意だけ)
+    },
+  },
+]);
+
+# ターミナルで
+npx eslint .            # まちがいを探す
+npx eslint . --fix      # 自動で直せるものは直す
+npx prettier . --check  # 見た目が整っているかだけを調べる(CI 向け)
+npx prettier . --write  # 見た目を整えて、ファイルを書きかえる`,
+    related: ["github-actions", "git-github", "package-manager", "ai-coding-assistant-tips", "deploy"],
+  },
+  {
+    id: "ai-observability-tracing",
+    difficulty: 1,
+    term: "AI 機能のログと観測(トレース)",
+    reading: "ログ / 観測 / オブザーバビリティ / observability / トレース / trace / スパン / span / OpenTelemetry / オープンテレメトリー / OTel / セマンティック規約 / semantic conventions / gen_ai / gen_ai.operation.name / gen_ai.request.model / gen_ai.usage.input_tokens / gen_ai.usage.output_tokens / error.type / トークン数 / 待ち時間 / レイテンシ / 料金 / request-id / 個人情報 / PII / マスキング / 計装 / instrumentation",
+    category: "AI開発",
+    level: "基礎",
+    date: "2027-01-02",
+    summary: "AI を使った機能で、1回ごとに「何を送り、何が返り、何トークンで、何秒かかり、いくらで、エラーはあったか」を記録し、あとから追えるようにすること。いくつもの手順をまとめて1本の流れとして見るのがトレースで、その中の1つずつの手順がスパン。OpenTelemetry には、生成 AI 用の記録の名前の決まり(gen_ai.* ではじまる名前)がある。",
+    description:
+      "AI の答えは、同じ質問でも毎回少しちがいます。そのため、あとから「なぜあの答えになったのか」「なぜおそかったのか」「なぜ今月は料金が高いのか」を調べるには、その場その場の記録が欠かせません。ふつうのプログラムのログ(いつ何が起きたかの記録)に加えて、AI の機能では、使ったモデルの名前、入力と出力のトークン数(料金のもとになる数)、答えが返るまでの時間、止まった理由、エラーの種類、道具(ツール)を呼んだかどうか、を1回ごとに残すのが基本です。Claude API の資料によると、すべての返事には request-id というヘッダーが付き、問い合わせのときはこの ID を伝えるように、と書かれています。これも記録しておくと、あとで1回のやりとりを特定できます。AI のエージェントは、1つのお願いの中で、検索・モデルの呼び出し・道具の実行を何回もくり返します。そこで役に立つのがトレース(trace)です。OpenTelemetry(記録を集めるための、オープンソースの共通のしくみ)の仕様では、1つ1つの処理をスパン(span)と呼び、スパンには、名前、始まりと終わりの時刻、名前と値の組(アトリビュート)、親のスパンの ID などが入ります。スパンは親と子の関係でつながり、同じトレースのスパンは、同じトレース ID を持ちます。こうすると「お願い全体に 8 秒かかったうち、どの手順に何秒かかったか」が、木の形で見えます。OpenTelemetry には、生成 AI 用の、アトリビュートの名前の決まり(semantic conventions)もあります。たとえば、gen_ai.operation.name(chat などの操作の名前)、gen_ai.request.model(お願いしたモデル)、gen_ai.usage.input_tokens と gen_ai.usage.output_tokens(トークン数)、error.type(エラーの種類)などです。2027年1月時点で、この決まりは OpenTelemetry の本体の仕様から、生成 AI 専用の別のリポジトリ(semantic-conventions-genai)にうつっていて、そこの資料では状態が Development(開発中。名前が変わることがある)となっています。プロンプトや答えの本文(gen_ai.input.messages など)は、個人情報などがふくまれやすいので、はじめは記録しない「オプトイン(自分で選んだときだけ)」の扱いです。本文をログに残すときは、残す理由・見られる人・消す時期を決め、メールアドレスなどは消すか伏せてから残します。",
+    points: [
+      "1回ごとに、モデル・トークン数・待ち時間・料金・止まった理由・エラー・道具の呼び出し・request-id を残す",
+      "トレース = 1つのお願いの全体の流れ。スパン = その中の1つずつの手順。親と子でつながる",
+      "OpenTelemetry に生成 AI 用の名前の決まり(gen_ai.*)がある。2027年1月時点で Development(変わることがある)",
+      "プロンプトや答えの本文は、個人情報がふくまれやすいので、記録はオプトイン。残すなら伏せてから、消す時期も決める",
+      "平均の待ち時間だけでなく、p95(遅いほうから5%の所)も見る",
+      "記録は、eval や料金の見直し、エラーの調査に使う材料になる",
+    ],
+    example: `// 1回の AI の呼び出しを、スパン1つとして記録する(考え方の例)
+const span = tracer.startSpan("chat claude-haiku-5-5"); // 名前は「操作 モデル」
+span.setAttribute("gen_ai.operation.name", "chat");
+span.setAttribute("gen_ai.request.model", "claude-haiku-5-5");
+const res = await callModel(prompt);
+span.setAttribute("gen_ai.usage.input_tokens", res.usage.input_tokens);
+span.setAttribute("gen_ai.usage.output_tokens", res.usage.output_tokens);
+span.setAttribute("app.request_id", res._request_id); // 問い合わせ用の ID(名前は自分のアプリで決めたもの)
+span.end(); // 終わりの時刻も記録され、待ち時間がわかる
+// プロンプトの本文は、はじめは記録しない(個人情報がまざりやすい)`,
+    related: ["ai-evals", "ai-rate-limits-retry", "ai-api-key-safety", "ai-tool-use-agents", "ai-agent-design-patterns", "ai-streaming", "ai-embedding-model-choice", "math-percent-percentile", "math-normal-distribution"],
+  },
+  {
+    id: "ai-embedding-model-choice",
+    difficulty: 2,
+    term: "埋め込みモデルの選び方と次元数",
+    reading: "埋め込みモデル / エンベディングモデル / embedding model / 次元数 / dimensions / 次元を短くする / text-embedding-3-small / text-embedding-3-large / Matryoshka Representation Learning / マトリョーシカ / MRL / 正規化 / 単位ベクトル / コサイン類似度 / 内積 / MTEB / Massive Text Embedding Benchmark / ベンチマーク / output_dimensionality / halfvec / pgvector / 再埋め込み",
+    category: "AI開発",
+    level: "応用",
+    date: "2027-01-02",
+    summary: "埋め込みモデルは、できること(言語・長さ・得意な仕事)、次元数(数がいくつ並ぶか)、料金と速さでくらべて選ぶ。次元数が大きいほど、保存する量と計算がふえる。いまのモデルには、次元を短くしても意味をたもてるものがある。どれを選んでも、資料を入れるときと検索するときは、同じモデル・同じ次元数にそろえる。",
+    description:
+      "エンベディング(文章の意味を数の並びにしたもの)を作るモデルは、たくさんあります。何を選ぶかで、検索の当たり方・保存にかかる量・速さ・料金が変わります。まず、次元数です。次元数は、1つのベクトルに並ぶ数の個数です。OpenAI の資料では、text-embedding-3-small は 1536、text-embedding-3-large は 3072 が、もとの長さです。数1つを 4 バイト(float32)で持つと、100万件の文章で、1536 次元なら約 6.1GB、3072 次元なら約 12.3GB になります。ベクトルデータベースの pgvector の資料(1.0.0)によると、vector 型の HNSW と IVFFlat の索引は 2,000 次元まで(halfvec なら 4,000 次元まで)です。次に、次元を短くする方法です。OpenAI の資料によると、text-embedding-3 のモデルでは、dimensions というパラメータで、ベクトルの後ろのほうの数を取りのぞいて短くでき、それでも意味を表す性質は失われません。資料には、ベンチマークの MTEB で、3072 を 256 に短くした text-embedding-3-large でも、1536 次元の text-embedding-ada-002 より成績がよい、と書かれています。こうできるのは、はじめのほうの数だけでも使えるように学習しているからです。この考え方の論文が Matryoshka Representation Learning(MRL。2022年)で、入れ子の人形のように、はじめの 8・16・32…個の数のそれぞれでも役に立つように、まとめて学習します。Google の Vertex AI の資料でも、output_dimensionality で次元を小さくでき、保存と計算が少なくなり、質の下がりは小さい、と説明しています。3つ目は正規化(ベクトルの長さを 1 にそろえること)です。OpenAI の埋め込みは長さが 1 なので、コサイン類似度(向きの近さ)を、内積だけで計算できます。ただし、自分でベクトルを切って短くしたときは、長さが 1 でなくなるので、もう一度正規化します。4つ目はベンチマークの見方です。MTEB は、8種類の仕事(検索・分類・クラスタリングなど)、58のデータセット、112の言語で埋め込みをくらべるために作られました。論文は、どの方法もすべての仕事でいちばんではなかった、と書いています。平均点だけでなく、自分の使い方に近い仕事(多くは検索)の点を見て、最後は自分のデータで試します。そして、いちばん大事な決まりは、資料を入れるときと、質問を検索するときに、同じモデル・同じ次元数を使うことです。モデルを変えたら、ためてある資料のベクトルも全部作り直します(再埋め込み)。",
+    points: [
+      "くらべるのは、できること(言語・長さ・仕事)・次元数・料金と速さ",
+      "次元数が2倍なら、保存する量もおよそ2倍。\\(10^6\\ \\text{件} \\times 1536 \\times 4\\ \\text{バイト} \\approx 6.1\\ \\text{GB}\\)",
+      "text-embedding-3 は dimensions で短くできる。MRL という学習のしかたで、はじめのほうの数だけでも使える",
+      "自分で切って短くしたら、もう一度正規化する。長さ 1 どうしなら、コサイン類似度 = 内積",
+      "MTEB は平均点だけで決めず、自分の仕事に近い種類の点を見る。最後は自分のデータで試す",
+      "資料を入れるときと検索するときは、同じモデル・同じ次元数。モデルを変えたら全部作り直す",
+    ],
+    example: `// OpenAI の Node.js SDK で、次元を短くして埋め込みを作る(例)
+const res = await openai.embeddings.create({
+  model: "text-embedding-3-small",
+  input: "ネコの飼い方",
+  dimensions: 512,          // もとの 1536 を 512 に短くする
+});
+const v = res.data[0].embedding; // 512 個の数
+
+// 自分で切ったときは、もう一度長さを 1 にそろえる
+const normalize = (a) => { const n = Math.hypot(...a); return a.map((x) => x / n); };
+const short = normalize(fullVector.slice(0, 256));
+
+// 長さが 1 どうしなら、内積がそのままコサイン類似度
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);`,
+    related: ["ai-embeddings", "ai-vector-database-pgvector", "ai-chunking", "ai-hybrid-search", "ai-reranking", "ai-rag", "ai-model-selection", "ai-quantization", "ai-evals", "math-vectors-dot-product", "ai-distillation", "ai-observability-tracing"],
+  },
+  {
+    id: "ai-distillation",
+    difficulty: 2,
+    term: "蒸留(大きなモデルの力を、小さなモデルにうつす)",
+    reading: "蒸留 / じょうりゅう / 知識蒸留 / knowledge distillation / distillation / 教師モデル / 生徒モデル / teacher / student / ソフトターゲット / soft targets / 温度 / temperature / softmax / Hinton / ヒントン / DistilBERT / BERT / GLUE / DeepSeek-R1-Distill / 小さなモデル / 利用規約 / 競合するモデル",
+    category: "AI開発",
+    level: "応用",
+    date: "2027-01-02",
+    summary: "蒸留は、大きくてかしこいモデル(教師)の出す答えを手本にして、小さなモデル(生徒)を学習させ、力をうつす方法。正解だけでなく、教師が出す「ほかの答えの確率」まで手本にすると、よく学べる。小さくなるので、速く・安く動かせる。ただし、ほかの会社のモデルの出力を使うときは、利用規約の制限を確かめる。",
+    description:
+      "大きなモデルはかしこいですが、動かすのに時間とお金がかかります。そこで、大きなモデルの力を、小さなモデルにうつす方法が考えられました。これが蒸留です。よく知られているのが、Geoffrey Hinton たちの論文「Distilling the Knowledge in a Neural Network」(arXiv に 2015年3月)です。ポイントは、正解のラベル(「これは車」のような1つの答え)だけでなく、大きなモデルが出す確率の分布そのものを手本にすることです。論文の例では、BMW の写真を、ごみ収集車とまちがえる確率は小さくても、ニンジンとまちがえる確率よりずっと大きい、と書かれています。この「まちがいの確率のちがい」に、ものどうしがどれくらい似ているかという知識が入っています。ただ、ふつうの softmax(点数を確率に変える計算)では、そういう小さな確率は 0 に近すぎて、手本として効きません。そこで、softmax に温度 \\(T\\) を入れ、\\(q_i = \\frac{\\exp(z_i / T)}{\\sum_j \\exp(z_j / T)}\\) とします。\\(T\\) を大きくすると、確率の分布がなだらかになり、小さな確率も見えるようになります。これをソフトターゲットと呼びます。生徒は、同じ高い温度で、ソフトターゲットに合わせるように学習し、あわせて、ふつうの正解ラベルにも合わせます(論文では、こちらの重みをかなり小さくしたときがいちばんよい結果でした)。論文の MNIST(手書き数字)の実験では、大きなモデルのまちがいが 67 個、小さなモデルをふつうに学習したら 146 個、温度 20 で蒸留したら 74 個でした。その後、この方法で言語のモデルを小さくしたのが DistilBERT(2019年)です。論文(arXiv の v4)によると、BERT より 40% 小さく(1億1000万 → 6600万パラメータ)、60% 速く、言語を理解する力の 97% を残しました。いまの LLM でも、大きなモデルに答えを作らせ、そのデータで小さなモデルを学習させることを、蒸留と呼びます。DeepSeek-R1 の論文では、R1 が作った約 80万件のデータで小さなモデルを学習(SFT だけ)しました。気をつけることもあります。ほかの会社のモデルの出力を学習に使うときは、利用規約を確かめます。たとえば、OpenAI の利用規約(2026年1月1日から有効)は、出力を OpenAI と競合するモデルの開発に使うことを禁じていて、Anthropic の商用の利用規約(2025年6月17日から有効)も、競合する AI モデルの学習のためにサービスを使うことを禁じています。",
+    points: [
+      "蒸留 = 大きなモデル(教師)の答えを手本に、小さなモデル(生徒)を学習させる",
+      "正解だけでなく、教師の確率の分布(ソフトターゲット)を手本にすると、似ているものの知識もうつる",
+      "softmax に温度 \\(T\\) を入れて、分布をなだらかにする。\\(T\\) が大きいほど、小さな確率が見える",
+      "DistilBERT は BERT より 40% 小さく、60% 速く、力の 97% を残した(論文の v4)",
+      "LLM では、大きなモデルが作ったデータで、小さなモデルを SFT することも蒸留と呼ぶ",
+      "ほかの会社のモデルの出力を学習に使う前に、利用規約を確かめる(競合するモデルの学習を禁じている所がある)",
+    ],
+    example: `// 温度つき softmax(ブラウザのコンソールで試せる)
+const softmaxT = (z, T = 1) => {
+  const m = Math.max(...z);
+  const e = z.map((v) => Math.exp((v - m) / T));
+  const s = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / s);
+};
+const logits = [6, 2, -2];   // 例: 「車」「トラック」「ニンジン」の点数
+softmaxT(logits, 1);  // [0.9817, 0.0180, 0.0003] … ほぼ「車」だけ
+softmaxT(logits, 4);  // [0.6652, 0.2447, 0.0900] … 「トラックのほうが近い」が見える`,
+    related: ["ai-fine-tuning-vs-rag", "ai-model-selection", "ai-quantization", "ai-open-weight-local-llm", "ai-training-vs-inference", "ai-transformer-attention", "ai-embedding-model-choice", "math-probability-softmax", "math-kl-divergence", "math-loss-cross-entropy"],
+  },
+  {
+    id: "ai-transformer-attention",
+    difficulty: 3,
+    term: "Transformer と注意機構(アテンション)",
+    reading: "Transformer / トランスフォーマー / 注意機構 / アテンション / attention / 自己注意 / セルフアテンション / self-attention / Q / K / V / クエリ / キー / バリュー / scaled dot-product attention / スケール化内積アテンション / softmax / マルチヘッド / multi-head / 因果マスク / causal mask / 位置エンコーディング / RoPE / KV キャッシュ / O(n^2) / Attention Is All You Need",
+    category: "AI開発",
+    level: "応用",
+    date: "2027-01-02",
+    summary: "Transformer は、今の多くの LLM の土台になっているモデルの作り。中心にあるのが注意機構(アテンション)で、それぞれのトークンが、ほかのどのトークンをどれだけ見るかを、Q(さがすもの)・K(見出し)・V(中身)の3つのベクトルで計算する。式は \\(\\mathrm{softmax}(QK^{\\top} / \\sqrt{d_k})\\,V\\)。すべての組を計算するので、長さ \\(n\\) の文では \\(n^2\\) に比例して計算がふえる。",
+    description:
+      "Transformer は、2017年の論文「Attention Is All You Need」で発表された、モデルの作りです(サイトの論文の記事でくわしく読めます)。それまでの RNN のように、文を前から1語ずつ読むのではなく、すべてのトークンが、ほかのすべてのトークンを一度に見ます。そのしくみが、注意機構(アテンション)です。それぞれのトークンのベクトルから、重み行列をかけて、3つのベクトルを作ります。Q(クエリ。「自分は何をさがしているか」)、K(キー。「自分はどんな見出しか」)、V(バリュー。「見られたときにわたす中身」)です。あるトークンの Q と、すべてのトークンの K の内積をとると、合いぐあいの点数が出ます。点数を softmax で、合計 1 の重みにし、その重みで V を足し合わせたものが、そのトークンの新しいベクトルになります。全部のトークンをまとめて行列で書くと、論文の式\\[\\mathrm{Attention}(Q, K, V) = \\mathrm{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right) V\\]になります。\\(d_k\\) は K のベクトルの次元数です。\\(\\sqrt{d_k}\\) で割るのは、論文によると、次元が大きいと内積の値が大きくなりすぎ、softmax が、勾配(学習で直す向き)がとても小さくなる所に入ってしまうのをふせぐためです。論文では、この計算を、ちがう重みで 8 個同時に行い(マルチヘッド。\\(h = 8\\)、1つの頭は \\(d_k = 64\\)、全体は \\(d_{\\mathrm{model}} = 512\\))、つなげて使います。いろいろな見方を一度に使えるからです。アテンションには弱点もあります。長さ \\(n\\) の文では、\\(n \\times n\\) 組の点数を計算するので、論文の表では、自己注意の1層の計算量は \\(O(n^2 \\cdot d)\\) です。トークンが 2 倍になると、この部分の計算はおよそ 4 倍になります。また、アテンションだけでは順番がわからないので、位置の情報を足します。論文では sin と cos で作った位置エンコーディングを足しました。今の LLM では、回転で位置を入れる RoPE(2021年の RoFormer の論文)などもよく使われます。文を書くデコーダーでは、まだ書いていない先のトークンを見られないように、点数の行列の右上(自分より後ろ)を \\(-\\infty\\) にしてから softmax をとります(因果マスク)。こうすると、その場所の重みは 0 になります。",
+    points: [
+      "Q(さがすもの)・K(見出し)・V(中身)の3つのベクトルを、それぞれのトークンから作る",
+      "式は \\(\\mathrm{softmax}(QK^{\\top} / \\sqrt{d_k})\\,V\\)。内積で合いぐあいを出し、softmax で重みにして、V を足し合わせる",
+      "\\(\\sqrt{d_k}\\) で割るのは、内積が大きくなりすぎて、softmax の勾配が小さくなるのをふせぐため",
+      "マルチヘッド = ちがう重みで何個も同時に計算して、つなげる(論文では 8 個)",
+      "自己注意の計算量は \\(O(n^2 \\cdot d)\\)。トークンが 2 倍なら、この部分はおよそ 4 倍",
+      "順番は位置エンコーディング(sin・cos、RoPE など)で入れる。デコーダーは因果マスクで先を見ない",
+    ],
+    example: `// 3 トークン、d_k = 2 の小さな例(ブラウザのコンソールで試せる)
+const Q = [[1, 0], [0, 1], [1, 1]];
+const K = [[1, 0], [0, 1], [1, 1]];
+const V = [[1, 0], [0, 2], [2, 2]];
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const softmax = (r) => { const m = Math.max(...r); const e = r.map((x) => Math.exp(x - m)); const s = e.reduce((a, b) => a + b); return e.map((x) => x / s); };
+const attention = (causal) => Q.map((q, i) => {
+  const scores = K.map((k, j) => (causal && j > i) ? -Infinity : dot(q, k) / Math.sqrt(2));
+  const w = softmax(scores);                                   // 重み(合計 1)
+  return [0, 1].map((c) => w.reduce((s, wj, j) => s + wj * V[j][c], 0));
+});
+attention(false); // およそ [[1.203, 1.198], [1.000, 1.604], [1.255, 1.503]]
+attention(true);  // およそ [[1, 0], [0.330, 1.340], [1.255, 1.503]] … 1番目は自分しか見ない`,
+    related: ["ai-llm-basics", "ai-tokens-context", "ai-tokenizer-bpe", "ai-context-engineering", "ai-prompt-caching", "ai-embeddings", "ai-distillation", "math-vectors-dot-product", "math-matrix-multiplication", "math-probability-softmax", "math-partial-derivative-chain-rule"],
+  },
+  {
+    id: "math-percent-percentile",
+    difficulty: 1,
+    term: "割合とパーセント・パーセンタイル(p95 など — 「平均」ではわからない遅さを見る)",
+    reading: "割合 / 百分率 / パーセント / percent / % / パーセントポイント / percentage point / ポイント / pt / パーセンタイル / percentile / 百分位数 / 分位数 / quantile / p50 / p90 / p95 / p99 / 95パーセンタイル / 中央値 / median / 平均 / mean / 最近順位法 / nearest-rank / 線形補間 / linear interpolation / numpy.percentile / numpy.quantile / inverted_cdf / 応答時間 / レイテンシ / latency / テールレイテンシ / ロングテール / SLO / 変化率",
+    category: "数学",
+    level: "基礎",
+    date: "2027-01-02",
+    summary: "割合は「部分 ÷ 全体」、パーセントはそれを100倍した数。パーセンタイルは、データを小さい順に並べたとき「下から何%の所にある値か」を表し、Web の応答時間の p95(95パーセンタイル)は「95% のリクエストがこの時間以内に終わった」という意味になる。平均は一部のとても遅いリクエストに引っぱられるので、Google の SRE の本は、平均よりパーセンタイルで見ることをすすめている。計算のしかたがいくつもあり、道具によって答えが少しちがうことや、「1% から 2%」は「1パーセントポイント増えた(2倍になった)」と言うことも知っておく。",
+    description:
+      "割合は、全体のうちのどれくらいかを表す数で、「部分 ÷ 全体」で求めます。それを100倍したものがパーセント(%)です。100回のリクエストのうち3回が失敗したら、\\(3 \\div 100 = 0.03\\)、つまり 3% です。気をつけたいのは、パーセントどうしの差です。イギリスの国家統計局(ONS)の書き方の手引きによると、パーセントポイントは、パーセントどうしの差のことです。10% が 1パーセントポイント下がると 9% ですが、10% が 1% 下がると 9.9% です。エラーの割合が 1% から 2% になったら、「1パーセントポイント増えた」であり、割合としては「2倍(100% 増えた)」です。次に、パーセンタイルです。OpenStax の統計の教科書は、試験で90パーセンタイルだったとは、90点だったという意味ではなく、90% の人の点が自分と同じか低かった、という意味だと説明しています。Web では、応答時間(リクエストしてから返事が来るまでの時間)によく使います。p95 = 486ms なら、だいたい 95% のリクエストが 486ms 以内に終わった、という意味です。Google の SRE(サービスを安定して動かす仕事)の本は、応答時間を平均すると、ほとんどは速いのに一部だけとても遅い「ロングテール」が見えなくなると注意し、平均より、パーセンタイルで見ることをすすめています。本には、ふつうのリクエストは約 50ms なのに、5% は20倍遅い、という例があります。99パーセンタイルのような上のほうの値は「ありうる、いちばん悪い場合」を、50パーセンタイル(中央値)は「ふつうの場合」を表します。目標も「Get の呼び出しの 99% は 10ms 未満で終わる」のようにパーセンタイルで書きます。パーセンタイルの求め方はひとつではありません。小さい順に並べた \\(n\\) 個のうち、\\(\\lceil p \\times n \\rceil\\) 番目(\\(\\lceil \\; \\rceil\\) は切り上げ)をそのまま取る「最近順位法」や、となりの2つの値の間を、位置の割合で比例して分ける「線形補間」などがあります。NumPy(Python の数値計算のライブラリ)の percentile は、はじめの設定が線形補間(method=\"linear\")で、ほかに inverted_cdf・nearest など13の方法を選べます。下の例の20個の応答時間では、p95 は、最近順位法で 460ms、線形補間で 486ms、教科書の \\(\\frac{k}{100}(n+1)\\) 番目の方法で 720ms と、方法でちがいます。データが少ないと、上のほうのパーセンタイルは、1つ2つの値で大きく動くのです。",
+    points: [
+      "割合 = 部分 ÷ 全体。パーセントはその100倍。3/100 = 3%",
+      "パーセントどうしの差は「パーセントポイント」。1% → 2% は「+1パーセントポイント」で「2倍」",
+      "p95 は、小さい順に並べて下から 95% の所の値。「95% はこれ以内に終わった」",
+      "応答時間は、平均より p50(中央値)・p95・p99 で見る。平均は一部の遅いリクエストに引っぱられる",
+      "求め方(最近順位法・線形補間など)で答えが少しちがう。NumPy のはじめの設定は線形補間",
+      "データが少ないと、p99 のような上のほうの値は、1つの値で大きく動く",
+    ],
+    example: `// 20回分の応答時間(ミリ秒)
+const ms = [82, 88, 91, 95, 97, 99, 101, 104, 106, 110,
+            113, 117, 121, 126, 132, 140, 152, 175, 460, 980];
+const s = [...ms].sort((a, b) => a - b);
+const n = s.length;
+
+// 平均
+s.reduce((a, b) => a + b) / n          // 174.45(20個のうち17個が平均より下)
+
+// 最近順位法: ceil(p × n) 番目をそのまま取る
+const nearestRank = (p) => s[Math.ceil(p * n) - 1];
+nearestRank(0.5)    // 110
+nearestRank(0.95)   // 460
+
+// 線形補間(NumPy の percentile のはじめの設定と同じ考え方)
+const linear = (p) => {
+  const h = (n - 1) * p, j = Math.floor(h), g = h - j;
+  return j + 1 < n ? s[j] + g * (s[j + 1] - s[j]) : s[j];
+};
+linear(0.5)         // 111.5(中央値)
+linear(0.95)        // 486
+
+// パーセントとパーセントポイント
+// エラーの割合 1% → 2%: +1 パーセントポイント、割合では 2倍
+(2 - 1) / 1         // 1   → 100% 増えた`,
+    related: ["math-normal-distribution", "math-mean-variance-std", "math-expected-value", "math-partial-derivative-chain-rule", "sla-slo-sli", "ai-observability-tracing"],
+    samples: ["js-intl-format"],
+  },
+  {
+    id: "math-normal-distribution",
+    difficulty: 2,
+    term: "正規分布(平均を山の頂上にした、左右対称のつりがね形)",
+    reading: "正規分布 / normal distribution / ガウス分布 / Gaussian distribution / ガウシアン / つりがね形 / ベルカーブ / bell curve / 標準正規分布 / standard normal distribution / N(0,1) / N(μ, σ²) / 平均 / μ / 標準偏差 / σ / シグマ / 68-95-99.7 則 / 経験則 / empirical rule / Z スコア / z-score / 標準化 / 確率密度関数 / probability density function / PDF / 中心極限定理 / central limit theorem / 重みの初期化 / He の初期化 / Kaiming / Xavier / Glorot / torch.nn.init / 拡散モデル / diffusion model / DDPM / ノイズ / 3d6",
+    category: "数学",
+    level: "応用",
+    date: "2027-01-02",
+    summary: "正規分布は、平均 \\(\\mu\\) を頂上にした、左右対称のつりがね形の確率分布。形は平均と標準偏差 \\(\\sigma\\) の2つだけで決まり、平均から \\(\\pm 1\\sigma\\) に約68%、\\(\\pm 2\\sigma\\) に約95%、\\(\\pm 3\\sigma\\) に約99.7% が入る(68-95-99.7 則)。Z スコアで「平均から標準偏差いくつ分か」に直すと、どんな正規分布も同じ物差しでくらべられる。AI では、重みの初期値や、拡散モデルのノイズに使われる。ただし、Web の応答時間のように、かたよった分布にはあてはめない。",
+    description:
+      "身長や、はかりで何回も測ったときの誤差などは、平均のあたりにいちばん多く集まり、はなれるほど少なくなります。このような、左右対称のつりがね形の分布の代表が、正規分布(ガウス分布)です。NIST(アメリカ国立標準技術研究所)の統計の手引きによると、正規分布の確率密度関数(どのあたりの値が出やすいかを表す曲線)は、\\[f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} \\, e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}\\]で、\\(\\mu\\) が山の位置(平均)、\\(\\sigma\\) が山の広がり(標準偏差)です。手引きの表では、平均・中央値・最頻値がすべて \\(\\mu\\) に一致し、左右のかたより(ゆがみ)は 0 です。\\(\\mu = 0\\)、\\(\\sigma = 1\\) のものを標準正規分布と呼びます。OpenStax の統計の教科書は、正規分布なら、値のおよそ 68% が平均から \\(\\pm 1\\sigma\\) の間に、約 95% が \\(\\pm 2\\sigma\\) の間に、約 99.7% が \\(\\pm 3\\sigma\\) の間に入る、という 68-95-99.7 則(経験則)を紹介しています。式から計算すると、それぞれ 68.27%・95.45%・99.73% です。Z スコアは、値が平均から標準偏差いくつ分はなれているかを表す数で、\\[z = \\frac{x - \\mu}{\\sigma}\\]です。教科書の例では、平均 5、標準偏差 6 のとき、\\(x = 17\\) は \\(z = \\frac{17 - 5}{6} = 2\\) で、平均より \\(2\\sigma\\) 上です。どんな正規分布でも、Z スコアに直すと標準正規分布になるので、同じ物差しでくらべられます。なぜこれほどよく出てくるのかについて、NIST の手引きは中心極限定理(たくさんの値の平均は、もとの分布がどんな形でも、数が多いほど正規分布に近づく、という定理)を挙げています。ゲームで、サイコロ3つの合計(3〜18)が、まん中の 10・11 に集まり、はしの 3 や 18 がめったに出ない(それぞれ 216回に1回)のも、同じ理由です。AI では、PyTorch(AI を作るためのライブラリ)の資料に、重みを正規分布の乱数で初めに決める関数があります。He の初期化(kaiming_normal_)は、平均 0、標準偏差 \\(\\frac{\\text{gain}}{\\sqrt{\\text{fan\\_in}}}\\)(fan_in は1つの出力につながる入力の数。ReLU なら gain は \\(\\sqrt{2}\\))の正規分布を使います。画像を作る拡散モデルの論文(DDPM)は、画像に正規分布のノイズを1,000回に分けて少しずつ足し、最後はほぼ標準正規分布のノイズになる、という過程を使っています。なお、正規分布の書き方には、OpenStax のように \\(N(\\mu, \\sigma)\\) と標準偏差を書くものと、PyTorch の資料のように \\(N(\\mu, \\sigma^2)\\) と分散を書くものがあるので、2つめの数がどちらかを確かめます。",
+    points: [
+      "平均 \\(\\mu\\) を頂上にした、左右対称のつりがね形。形は \\(\\mu\\) と \\(\\sigma\\) だけで決まる",
+      "\\(\\pm 1\\sigma\\) に約68%、\\(\\pm 2\\sigma\\) に約95%、\\(\\pm 3\\sigma\\) に約99.7%(68-95-99.7 則)",
+      "Z スコア \\(z = \\frac{x - \\mu}{\\sigma}\\) で「平均から標準偏差いくつ分か」に直すと、標準正規分布でくらべられる",
+      "たくさんの値を足したり平均したりすると、正規分布に近づく(中心極限定理)。サイコロ3つの合計も、まん中に集まる",
+      "AI では、重みの初期化(He の初期化など)や、拡散モデルのノイズに使われる",
+      "\\(N(\\mu, \\sigma)\\) と \\(N(\\mu, \\sigma^2)\\) の2つの書き方がある。Web の応答時間のような、かたよった分布にはあてはめない",
+    ],
+    example: `// 正規分布の確率密度関数(NIST の手引きの式)
+const pdf = (x, mu = 0, sigma = 1) =>
+  Math.exp(-((x - mu) ** 2) / (2 * sigma ** 2)) / (sigma * Math.sqrt(2 * Math.PI));
+
+pdf(0)    // 0.3989…  標準正規分布の頂上の高さ
+pdf(1)    // 0.2419…
+
+// ±kσ の中に入る割合を、細かく分けて足し算で求める
+const within = (k, N = 100000) => {
+  let sum = 0;
+  const h = (2 * k) / N;
+  for (let i = 0; i < N; i++) sum += pdf(-k + (i + 0.5) * h) * h;
+  return sum;
+};
+within(1)   // 0.6827…
+within(2)   // 0.9545…
+within(3)   // 0.9973…
+
+// Z スコア
+(17 - 5) / 6      // 2    OpenStax の例
+(130 - 100) / 20  // 1.5  Google の機械学習の講座の例
+
+// He の初期化の標準偏差(ReLU、入力が 512 個)
+Math.sqrt(2) / Math.sqrt(512)   // 0.0625`,
+    related: ["math-percent-percentile", "math-mean-variance-std", "math-expected-value", "math-partial-derivative-chain-rule", "math-exp-log", "math-activation-functions", "ai-training-vs-inference"],
+    samples: ["js-math-random"],
+  },
+  {
+    id: "math-partial-derivative-chain-rule",
+    difficulty: 3,
+    term: "偏微分と連鎖律(誤差逆伝播のもと — 「かけ算でつなぐ」傾き)",
+    reading: "偏微分 / partial derivative / ∂ / ラウンドディー / デル / 勾配 / gradient / ∇ / ナブラ / 連鎖律 / chain rule / 合成関数の微分 / 誤差逆伝播法 / バックプロパゲーション / backpropagation / backprop / 逆伝播 / 順伝播 / forward pass / backward pass / 計算グラフ / computational graph / 上流の勾配 / upstream gradient / 局所的な勾配 / local gradient / 自動微分 / automatic differentiation / autograd / requires_grad / backward() / .grad / grad_fn / zero_grad / 数値微分 / 中心差分 / 勾配チェック / gradient check / ヤコビ行列 / Jacobian / 勾配消失 / CS231n",
+    category: "数学",
+    level: "応用",
+    date: "2027-01-02",
+    summary: "偏微分は、変数がいくつもある式で、1つの変数だけを少し動かしたときの傾き。全部の偏微分を並べたものが勾配で、AI の学習は、この勾配の逆へ重みを動かす。連鎖律は、「x が y に効き、y が z に効く」とき、x から z への傾きを、傾きどうしのかけ算 \\(\\frac{\\partial z}{\\partial x} = \\frac{\\partial z}{\\partial y} \\frac{\\partial y}{\\partial x}\\) で求める決まり。これを計算グラフの出力側から順に使うのが誤差逆伝播法で、PyTorch の autograd は、それを自動でやってくれる。",
+    description:
+      "AI のモデルには、重みが何百万個もあり、損失(まちがい度)はそのすべての重みで決まります。「この1つの重みだけを少し増やしたら、損失はどれだけ変わるか」を表すのが偏微分で、\\(\\frac{\\partial L}{\\partial w}\\) と書きます(\\(\\partial\\) は「ラウンド・ディー」などと読みます)。ほかの変数は止めたまま、1つだけを動かすのがポイントです。たとえば \\(f(x, y) = x^2 y\\) なら、\\(y\\) を止めて \\(x\\) で微分すると \\(\\frac{\\partial f}{\\partial x} = 2xy\\)、\\(x\\) を止めて \\(y\\) で微分すると \\(\\frac{\\partial f}{\\partial y} = x^2\\) です。\\((x, y) = (3, 2)\\) では 12 と 9 です。Stanford 大学の CS231n の資料は、このような偏微分を全部並べたベクトルを勾配と呼んでいます。勾配降下法は、この勾配の逆の向きへ重みを少し動かして、損失を下げます。では、何層にも重なった計算の偏微分は、どう求めるのでしょう。そこで使うのが連鎖律です。資料では、\\(y = f(x)\\)、\\(z = g(y)\\) のとき、\\[\\frac{\\partial z}{\\partial x} = \\frac{\\partial z}{\\partial y} \\, \\frac{\\partial y}{\\partial x}\\]と書きます。「x が y に効く強さ」と「y が z に効く強さ」をかけ算すると、「x が z に効く強さ」になる、ということです。CS231n の演習の資料は、\\(f(x, y, z) = (x + y) \\, z\\) を、足し算 \\(q = x + y\\) とかけ算 \\(f = qz\\) の2つの計算に分けた図(計算グラフ)で説明しています。\\(x = -2\\)、\\(y = 5\\)、\\(z = -4\\) なら、前向きの計算(順伝播)で \\(q = 3\\)、\\(f = -12\\) です。後ろ向き(逆伝播)では、出力側から順に、\\(\\frac{\\partial f}{\\partial z} = q = 3\\)、\\(\\frac{\\partial f}{\\partial q} = z = -4\\) です。足し算は、来た勾配をそのまま両方に配るので、\\(\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial y} = -4 \\times 1 = -4\\) になります。資料はこれを「上流から来た勾配 × その場所の(局所的な)勾配」と説明し、足し算は勾配を配る、かけ算は相手の値をかけて入れかえる、max は大きかったほうにだけ流す、枝分かれした所では勾配を足す、という形をまとめています。1回の逆伝播で、すべての重みの偏微分が一度に求まるのが強みです。PyTorch の autograd(自動微分)のチュートリアルでは、requires_grad=True を付けたテンソル(数の並び)で計算すると、その計算がグラフとして記録され、backward() を呼ぶと、連鎖律で勾配が求まって、それぞれの .grad にたまる(足しこまれる)、と説明しています。例の \\(Q = 3a^3 - b^2\\) では、\\(\\frac{\\partial Q}{\\partial a} = 9a^2\\)、\\(\\frac{\\partial Q}{\\partial b} = -2b\\) で、\\(a = (2, 3)\\)、\\(b = (6, 4)\\) なら、それぞれ \\((36, 81)\\) と \\((-12, -8)\\) です。",
+    points: [
+      "偏微分は、ほかの変数を止めて、1つだけ動かしたときの傾き。\\(f = x^2 y\\) なら \\(\\frac{\\partial f}{\\partial x} = 2xy\\)",
+      "偏微分を全部並べたものが勾配。勾配降下法は、その逆へ重みを動かす",
+      "連鎖律: \\(\\frac{\\partial z}{\\partial x} = \\frac{\\partial z}{\\partial y} \\frac{\\partial y}{\\partial x}\\)。つながった計算の傾きは、かけ算でつなぐ",
+      "逆伝播は「上流の勾配 × 局所的な勾配」を、出力側から順にくり返すだけ",
+      "足し算は勾配を配る、かけ算は相手の値をかける、max は勝ったほうだけ、枝分かれは足し合わせる",
+      "PyTorch の autograd は、計算を記録して backward() で勾配を求め、.grad に足しこむ。手の計算は、数値微分でくらべて確かめる",
+    ],
+    example: `// 数値微分(中心差分): 少し前と少し後ろの差から、傾きを近くで求める
+const h = 1e-5;
+const d = (f, x) => (f(x + h) - f(x - h)) / (2 * h);
+
+// 偏微分: f(x, y) = x^2 * y を、(3, 2) で
+const f = (x, y) => x * x * y;
+d((x) => f(x, 2), 3)     // 12.000…  手の計算 2xy = 12
+d((y) => f(3, y), 2)     // 9.000…   手の計算 x^2 = 9
+
+// 計算グラフ f = (x + y) * z   (CS231n の演習の数)
+const x = -2, y = 5, z = -4;
+const q = x + y;             // 順伝播: q = 3
+const out = q * z;           // 順伝播: f = -12
+const dz = q;                // ∂f/∂z = q = 3
+const dq = z;                // ∂f/∂q = z = -4
+const dx = dq * 1, dy = dq * 1;   // 足し算は配る: -4, -4
+
+// 数値微分でも同じになるかを確かめる
+d((t) => (t + y) * z, x)     // -4.000…
+d((t) => (x + y) * t, z)     //  3.000…`,
+    related: ["math-derivative-gradient-descent", "math-activation-functions", "math-matrix-multiplication", "math-loss-cross-entropy", "math-normal-distribution", "math-percent-percentile", "ai-training-vs-inference", "ai-transformer-attention"],
+  },
 ];
 
 /* ---------------------------------------------------------

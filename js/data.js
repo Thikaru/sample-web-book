@@ -15423,6 +15423,211 @@ document.querySelectorAll("details").forEach((details, i) => {
   });
 });`,
   },
+  {
+    id: "js-class-basics",
+    title: "class の基本 — 同じ形のものを、設計図からいくつも作る(constructor・メソッド・#private・extends)",
+    category: "JS",
+    level: "基礎",
+    difficulty: 2,
+    date: "2027-01-02",
+    summary:
+      "ゲームのキャラクターや、ショッピングカートの商品のように、「同じ形で中身だけがちがうもの」をいくつも作りたいときは、class(クラス)で設計図を書きます。new で設計図から1つずつ作り、constructor で中身を決め、メソッドで動きを書きます。# を付けた値は、クラスの外からさわれません。",
+    description:
+      "JavaScript で、名前・HP・攻撃力をもつキャラクターを3人作るとき、オブジェクトを3回書くこともできます。でも、人数が増えたり、「攻撃する」「回復する」のような動きも持たせたくなったりすると、同じことを何回も書くことになります。そこで使うのが class(クラス)です。MDN の「Using classes」によると、クラスはふつう class 宣言で作り、new を付けて呼ぶと、新しいインスタンス(設計図から作った1つずつの実物)ができます。インスタンスを作るときの準備は constructor(コンストラクター)に書き、その中の this は、いま作っているインスタンスを指します。クラスの中に書いた関数(メソッド)は、すべてのインスタンスで1つを共有します。名前の前に # を付けたフィールドはプライベート(private)で、MDN によると、クラスの外から読もうとすると、コードを動かす前の構文エラー(SyntaxError)になります。クラスの中に、それを外に見せるメソッドを書かないかぎり、外から取り出す方法はまったくありません。そのため、「HP は 0 より小さくならない」のような決まりを、クラスの中のメソッドだけで守らせられます。get を付けたメソッド(ゲッター)は、プロパティのように読めるのに、じつは毎回計算される値になり、set(セッター)を書かなければ読みとり専用になります。static を付けたものは、インスタンスではなくクラスそのものに付き、インスタンスからは使えません。extends を使うと、あるクラスをもとに、機能を足した新しいクラス(子クラス)を作れます。MDN によると、子クラスの constructor では、this を使う前に必ず super() を呼ぶ必要があります。また、関数の宣言とちがい、クラスの宣言は、書いた行より前では使えません(let・const と同じように ReferenceError になります)。",
+    points: [
+      "class = 設計図。new クラス名(…) で、設計図からインスタンス(実物)を1つ作る",
+      "constructor に、作るときの準備を書く。this は、いま作っているインスタンス",
+      "メソッドは、全部のインスタンスで1つを共有する",
+      "#名前 はプライベート。クラスの外から読もうとすると SyntaxError。決まりをクラスの中で守らせられる",
+      "get は「読むたびに計算される値」。set を書かなければ読みとり専用",
+      "static はクラスそのものに付く。extends で子クラスを作り、子の constructor では this の前に super() を呼ぶ",
+    ],
+    html: `<h1>⚔️ class でキャラクターを作ろう</h1>
+<p class="lead">ボタンを押すと、同じ設計図(class)から作った、ちがうキャラクターが動きます。</p>
+
+<div class="controls">
+  <input id="name" value="ミナ" maxlength="8" aria-label="名前">
+  <label><input type="checkbox" id="isMage"> 魔法使い(extends)にする</label>
+  <button id="add">new で作る</button>
+</div>
+
+<p class="info" id="count"></p>
+<div id="party" class="party"></div>
+
+<h2>ログ</h2>
+<ol id="log" class="log"></ol>`,
+    css: `body {
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+  color: #3d3450;
+  background: #faf8ff;
+}
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1rem; margin-top: 18px; }
+.lead { font-size: 0.9rem; color: #6b6280; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.controls input[type="text"], #name { padding: 6px 8px; border: 1px solid #cfc6ea; border-radius: 8px; width: 8em; }
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #8464e8;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.sub { background: #fff; color: #8464e8; border: 1px solid #8464e8; }
+.info { font-size: 0.85rem; background: #f3f0fa; padding: 6px 10px; border-radius: 8px; }
+.party { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 8px rgb(80 60 140 / 0.08);
+}
+.card.mage { border-top: 4px solid #e85d9e; }
+.card.hero { border-top: 4px solid #8464e8; }
+.card h3 { margin: 0 0 4px; font-size: 1rem; }
+.card .kind { font-size: 0.75rem; color: #6b6280; }
+.bar { height: 8px; background: #eee9f8; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.bar span { display: block; height: 100%; background: #1f9e8e; transition: width 0.3s; }
+.card .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.card.down { opacity: 0.55; }
+.log { font-size: 0.85rem; padding-left: 1.4em; min-height: 1.5em; }`,
+    js: `// ① 設計図(クラス)を書く
+class Hero {
+  // # を付けると、クラスの外からはさわれない(プライベート)
+  #hp;
+  static count = 0; // static はクラスそのものに付く(全員で1つ)
+
+  constructor(name, maxHp = 100) {
+    this.name = name;     // this = いま作っているインスタンス
+    this.maxHp = maxHp;
+    this.#hp = maxHp;
+    Hero.count++;
+  }
+
+  // ゲッター: hero.hp のように読めるが、set がないので読みとり専用
+  get hp() {
+    return this.#hp;
+  }
+
+  get isDown() {
+    return this.#hp === 0;
+  }
+
+  // メソッド: HP は 0〜maxHp の間だけ、という決まりをクラスの中で守る
+  damage(amount) {
+    this.#hp = Math.max(0, this.#hp - amount);
+    return this.name + " は " + amount + " のダメージ(HP " + this.#hp + ")";
+  }
+
+  heal(amount) {
+    if (this.isDown) return this.name + " はたおれているので回復できない";
+    this.#hp = Math.min(this.maxHp, this.#hp + amount);
+    return this.name + " は " + amount + " 回復(HP " + this.#hp + ")";
+  }
+
+  get kind() {
+    return "戦士";
+  }
+}
+
+// ② extends で、Hero をもとにした子クラスを作る
+class Mage extends Hero {
+  constructor(name) {
+    super(name, 70);   // this を使う前に super() を呼ぶ決まり
+    this.mp = 30;
+  }
+
+  // 子クラスだけのメソッド
+  fireball(target) {
+    if (this.mp < 10) return this.name + " は MP が足りない";
+    this.mp -= 10;
+    return this.name + " のファイアボール! " + target.damage(35);
+  }
+
+  get kind() {
+    return "魔法使い(MP " + this.mp + ")";
+  }
+}
+
+// ③ new で、設計図からインスタンスを作る
+const party = [new Hero("アキ"), new Mage("ソラ")];
+
+const partyEl = document.getElementById("party");
+const logEl = document.getElementById("log");
+const countEl = document.getElementById("count");
+
+function log(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  logEl.prepend(li);
+  while (logEl.children.length > 6) logEl.lastElementChild.remove();
+}
+
+function render() {
+  countEl.textContent = "Hero.count(static)= " + Hero.count + " 人 ・ #hp は外から読めないので、画面は hero.hp(ゲッター)で表示しています";
+  partyEl.textContent = "";
+  party.forEach((hero) => {
+    const card = document.createElement("div");
+    card.className = "card " + (hero instanceof Mage ? "mage" : "hero") + (hero.isDown ? " down" : "");
+
+    const h3 = document.createElement("h3");
+    h3.textContent = hero.name;
+    const kind = document.createElement("div");
+    kind.className = "kind";
+    kind.textContent = hero.kind + " ・ HP " + hero.hp + " / " + hero.maxHp;
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("span");
+    fill.style.width = (hero.hp / hero.maxHp) * 100 + "%";
+    bar.append(fill);
+
+    const btns = document.createElement("div");
+    btns.className = "btns";
+    const addButton = (label, fn, sub) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      if (sub) b.className = "sub";
+      b.addEventListener("click", () => { log(fn()); render(); });
+      btns.append(b);
+    };
+    addButton("ダメージ 20", () => hero.damage(20));
+    addButton("回復 15", () => hero.heal(15), true);
+    if (hero instanceof Mage) {
+      addButton("ファイア", () => {
+        const target = party.find((h) => h !== hero && !h.isDown);
+        return target ? hero.fireball(target) : "ねらう相手がいない";
+      });
+    }
+
+    card.append(h3, kind, bar, btns);
+    partyEl.append(card);
+  });
+}
+
+document.getElementById("add").addEventListener("click", () => {
+  const name = document.getElementById("name").value.trim() || "ななし";
+  const isMage = document.getElementById("isMage").checked;
+  const hero = isMage ? new Mage(name) : new Hero(name);
+  party.push(hero);
+  log("new " + (isMage ? "Mage" : "Hero") + "(\\"" + name + "\\") で作った");
+  render();
+});
+
+// プライベートの確かめ: 外から hero.#hp と書くと、動かす前に SyntaxError になる。
+// hero.hp = 999 としても、セッターがないので値は変わらない
+// (strict モードでは TypeError、そうでないときは何も起きずに無視される)
+try {
+  party[0].hp = 999;
+  log("アキ.hp = 999 としても、hp は " + party[0].hp + " のまま(セッターがない)");
+} catch (e) {
+  log("アキ.hp = 999 は " + e.name + " になった(セッターがない)");
+}
+
+render();`,
+  },
 ];
 
 /* ---------------------------------------------------------

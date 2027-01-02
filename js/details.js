@@ -1239,4 +1239,39 @@ details[open]::details-content {
 <li><a href="https://web-platform-dx.github.io/web-features-explorer/features/interpolate-size" target="_blank" rel="noopener noreferrer">interpolate-size(web-features explorer)</a></li>
 </ul>
 `,
+  "js-class-basics": `
+<h4>なぜ class を使うの?</h4>
+<p>同じ形のオブジェクトを何回も手で書くと、書きまちがいが増え、あとで形を変えるときも全部を直す必要があります。class に設計図を1回書いておけば、<code>new</code> で何個でも同じ形のインスタンスを作れます。動き(メソッド)も設計図に書くので、MDN のとおり、全部のインスタンスで1つを共有します。</p>
+<pre><code>class Hero {
+  constructor(name) {
+    this.name = name;   // this = いま作っているインスタンス
+    this.hp = 100;
+  }
+  damage(n) {
+    this.hp -= n;
+  }
+}
+const a = new Hero("アキ");
+const b = new Hero("ソラ");
+a.damage(20);   // a.hp は 80、b.hp は 100 のまま</code></pre>
+<h4># で「外からさわれない値」を作る</h4>
+<p>MDN によると、<code>#</code> で始まる名前のフィールドはプライベートで、クラスの外から <code>hero.#hp</code> と書くと、コードを動かす前の構文エラー(<code>SyntaxError</code>)になります。クラスが外に見せるメソッドを用意しないかぎり、外から取り出す方法はありません。そのため、「HP は 0 より小さくならない」のような決まりを、クラスのメソッドの中だけで守らせられます。外からは <code>damage()</code> や <code>heal()</code> を通してしか HP を変えられないからです。</p>
+<h4>get と static</h4>
+<p><code>get hp() { … }</code> と書くと、<code>hero.hp</code> のように、かっこなしで読めます。MDN によると、ゲッターだけでセッター(<code>set</code>)がないプロパティは読みとり専用で、代入すると strict モードでは <code>TypeError</code>、そうでないときは何も起きずに無視されます。<code>static</code> を付けたものはクラスそのものに付き、<code>Hero.count</code> のように使います。インスタンスから <code>a.count</code> と読んでも <code>undefined</code> です。</p>
+<h4>extends と super()</h4>
+<p><code>class Mage extends Hero</code> と書くと、Hero のフィールドとメソッドを受けついだ子クラスになります。子クラスの constructor では、MDN のとおり、<code>this</code> を使う前に <code>super(…)</code> で親の constructor を呼ぶ決まりです。呼ぶ前に <code>this</code> を使うと <code>ReferenceError</code> になります。子クラスで同じ名前のメソッドやゲッターを書くと(見本の <code>kind</code>)、子のほうが使われます。</p>
+<h4>気をつけること</h4>
+<ul>
+<li><strong>宣言より前では使えない</strong>: 関数の宣言とちがい、クラスの宣言は、その行より前で <code>new</code> すると <code>ReferenceError</code> になります(<code>let</code>・<code>const</code> と同じ)。</li>
+<li><strong>メソッドを取り出して渡すと this が変わる</strong>: <code>button.addEventListener("click", hero.heal)</code> のように渡すと、呼ばれたときの <code>this</code> が hero ではなくなります。見本のように <code>() =&gt; hero.heal(15)</code> とアロー関数で包みます。</li>
+<li><strong>何でも class にしない</strong>: 値をまとめるだけなら、ふつうのオブジェクトで十分です。同じ形のものを何個も作る、決まりを中に閉じこめたい、というときに使います。</li>
+</ul>
+
+<h4>参考にした資料</h4>
+<ul>
+<li><a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Using_classes" target="_blank" rel="noopener noreferrer">Using classes(MDN)</a></li>
+<li><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes/Private_elements" target="_blank" rel="noopener noreferrer">Private elements(MDN)</a></li>
+<li><a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes/static" target="_blank" rel="noopener noreferrer">static(MDN)</a></li>
+</ul>
+`,
 };

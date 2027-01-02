@@ -24,14 +24,14 @@
 <text x="545.0" y="108.0" font-size="9.5" text-anchor="start" fill="#e85d9e" xml:space="preserve">トークン)</text>
 <path d="M300 118 L300 150" stroke="#8464e8" stroke-width="2" fill="none" marker-end="url(#pu)"/>
 <text x="310.0" y="140.0" font-size="10.5" font-weight="700" text-anchor="start" fill="#8464e8" xml:space="preserve">モデルが、前の部分の要約を書く</text>
-<text x="20.0" y="172.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">後: 要約(compaction ブロック)+ 最近のやりとりで続ける</text>
+<text x="20.0" y="172.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">後: 要約(compaction ブロック)と、そのあとの答えから続ける(前のやりとりは落とす)</text>
 <rect x="20" y="182" width="70" height="40" rx="10" fill="#f4f2f8" stroke="#9a90ad" stroke-width="2"/>
 <text x="55.0" y="205.5" font-size="10" font-weight="700" text-anchor="middle" xml:space="preserve">システム</text>
 <rect x="96" y="182" width="240" height="40" rx="10" fill="#ece6fd" stroke="#8464e8" stroke-width="2"/>
 <text x="216.0" y="198.9" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">compaction ブロック(要約)</text>
 <text x="216.0" y="211.7" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">決めたこと・未解決の問題・大事な細部</text>
 <rect x="342" y="182" width="120" height="40" rx="10" fill="#e3f6f3" stroke="#1f9e8e" stroke-width="2"/>
-<text x="402.0" y="205.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">新しい質問と答え</text>
+<text x="402.0" y="205.3" font-size="9.5" font-weight="700" text-anchor="middle" xml:space="preserve">要約のあとの答え</text>
 <text x="20.0" y="250.0" font-size="11" font-weight="700" text-anchor="start" xml:space="preserve">Claude API のしきい値コンパクションの場合(2026年12月時点の資料):</text>
 <text x="30.0" y="270.0" font-size="10" text-anchor="start" xml:space="preserve">・context_management の edits に type: "compact_20260112" を入れる。trigger の初期値は 15万、最小は 5万入力トークン</text>
 <text x="30.0" y="288.0" font-size="10" text-anchor="start" xml:space="preserve">・返事の content のはじめに compaction ブロックが入る。次のリクエストに返事をそのまま入れると、その前は落とされる</text>
